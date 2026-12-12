@@ -792,7 +792,8 @@ const crore=v=>v==null?'–':'₹'+(v>=1000?Math.round(v).toLocaleString('en-IN'
 const qShort=p=>p?p.replace(/ - /,'–').replace(/(\w{3})\w*/g,'$1').replace(/–(\w{3}) (\d{4})/,'–$1 $2'):'';
 function attachAum(){
   const Q=AU&&AU.quarterly||[];if(!Q.length)return;
-  const find=(q,f)=>q.strategies.find(x=>x.codes.includes(f.code));
+  const kn=t=>String(t||'').toLowerCase().replace(/\bfund\b/g,'').replace(/[^a-z0-9]/g,'');
+  const find=(q,f)=>q.strategies.find(x=>x.codes.includes(f.code))||q.strategies.find(x=>(x.plans||[]).some(p=>kn(String(p[0]).split(' - ')[0])===kn(f.name)));
   for(const f of F){const a=find(Q[0],f),b=Q[1]&&find(Q[1],f);if(a){f.aum=a.cr;f.aumQ=Q[0].period}if(b)f.aumPrev=b.cr;if(a&&b&&b.cr>0)f.aumChg=(a.cr/b.cr-1)*100}
 }
 const benchLabel=f=>{const n=f.meta&&normB(f.meta.bench);const m=B&&B._meta&&B._meta[n];return m?m.label:''};
@@ -1129,15 +1130,23 @@ function renderWeek(){
 }
 function renderMethodBench(){const el=document.getElementById('methbench');if(!el||!B||!B._meta)return;
   const C=B._comp||{};el.innerHTML=`<div class="scroll"><table><thead><tr><th>Benchmark (as named in scheme documents)</th><th>Proxy used</th><th>Funds whose AMFI NAVs we use</th></tr></thead><tbody>${Object.entries(B._meta).map(([k,m])=>`<tr><td>${k==='_ALL'?'All SIFs reference (our own blend)':esc(k)}</td><td>${esc(m.label)}</td><td>${m.parts.map(p=>`${esc(p[2])} (AMFI code ${p[3]})`).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`}
+function amfiMonth(id){const M=AU&&AU.monthly||[];const e=M.find(x=>x.month===id);if(!e)return null;const out={cats:[],total:null};
+  for(const r of e.rows){const n=String(r[1]||'').trim();const v=r.slice(2,9).map(x=>typeof x==='number'?x:null);if(v[0]==null)continue;
+    if(/grand total/i.test(n))out.total={n:'All SIFs',sch:v[0],fol:v[1],in:v[2],out:v[3],net:v[4],aum:v[5],avg:v[6]};
+    else if(!/sub ?total/i.test(n)&&v[0]>0)out.cats.push({n:n.replace(/ Fund$/,''),sch:v[0],fol:v[1],in:v[2],out:v[3],net:v[4],aum:v[5],avg:v[6]})}
+  return out.total?out:null}
+const prevMonth=id=>{const [y,m]=id.split('-').map(Number);const d=new Date(y,m-2,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 function renderAum(){
   const el=document.getElementById('aumk');if(!el)return;const Q=AU&&AU.quarterly||[];
   if(!Q.length){el.innerHTML='<p class="mute">AUM data is loading from AMFI and will appear after the next nightly update.</p>';return}
   const q=Q[0],p=Q[1],chg=p&&p.total_cr?(q.total_cr/p.total_cr-1)*100:null;
+  const LM=(AU.monthly||[])[0],lm=LM&&amfiMonth(LM.month),pm=lm&&amfiMonth(prevMonth(LM.month));
+
   const bycat={},byamc={};
-  for(const st of q.strategies){const f=F.find(x=>st.codes.includes(x.code));const c=f?f.cat:null;const nm=c?CAT[c]:(st.cat||'').split(' - ').pop();bycat[nm]=(bycat[nm]||0)+st.cr;const a=(st.sif||'').replace(/ SIF$/,'');byamc[a]=(byamc[a]||0)+st.cr}
+  for(const st of q.strategies){const f=F.find(x=>st.codes.includes(x.code)||(st.plans||[]).some(p=>String(p[0]).split(' - ')[0].toLowerCase().replace(/\bfund\b/g,'').replace(/[^a-z0-9]/g,'')===x.name.toLowerCase().replace(/[^a-z0-9]/g,'')));const c=f?f.cat:null;const nm=CAT[c||catOfName((st.cat||'').split(' - ').pop())];bycat[nm]=(bycat[nm]||0)+st.cr;const a=(st.sif||'').replace(/ SIF$/,'');byamc[a]=(byamc[a]||0)+st.cr}
   const big=Object.entries(bycat).sort((a,b)=>b[1]-a[1]);
-  document.getElementById('aumh').textContent=`SIF assets under management: ${crore(q.total_cr)}`;
-  el.innerHTML=`<div><b>${crore(q.total_cr)}</b><span>average AUM, ${esc(q.period)}</span></div><div><b>${chg!=null?pt(chg):'–'}</b><span>change vs ${p?esc(p.period):'previous quarter'}</span></div><div><b>${q.strategies.length}</b><span>strategies reporting assets</span></div><div><b>${big[0]?Math.round(big[0][1]/q.total_cr*100)+'%':'–'}</b><span>of assets in ${big[0]?esc(big[0][0]):'–'}</span></div>`;
+  document.getElementById('aumh').textContent=`SIF assets under management: ${crore(lm?lm.total.aum:q.total_cr)}`;
+  el.innerHTML=(lm?`<div><b>${crore(lm.total.aum)}</b><span>total SIF AUM, end of ${monthName(LM.month)}</span></div><div><b>${crore(lm.total.net)}</b><span>net inflow in ${monthName(LM.month)}</span></div><div><b>${Math.round(lm.total.fol).toLocaleString('en-IN')}</b><span>investor folios${pm?', '+pt((lm.total.fol/pm.total.fol-1)*100)+' in the month':''}</span></div>`:'')+`<div><b>${crore(q.total_cr)}</b><span>average AUM, ${esc(q.period)}</span></div><div><b>${chg!=null?pt(chg):'–'}</b><span>change vs ${p?esc(p.period):'previous quarter'}</span></div><div><b>${q.strategies.length}</b><span>strategies reporting assets</span></div><div><b>${big[0]?Math.round(big[0][1]/q.total_cr*100)+'%':'–'}</b><span>of assets in ${big[0]?esc(big[0][0]):'–'}</span></div>`;
   const hb=(rows,tot)=>rows.map(([n,v])=>`<div class="hb"><span>${esc(n)}</span><span class="t"><i style="width:${Math.max(1,v/rows[0][1]*100).toFixed(1)}%"></i></span><b>${crore(v)}</b></div>`).join('');
   document.getElementById('aumcat').innerHTML=hb(big,q.total_cr)+`<p class="sm mute" style="margin:8px 0 0">${big.map(([n,v])=>`${esc(n)} ${Math.round(v/q.total_cr*100)}%`).join(' · ')}</p>`;
   document.getElementById('aumamc').innerHTML=hb(Object.entries(byamc).sort((a,b)=>b[1]-a[1]),q.total_cr);
@@ -1387,6 +1396,7 @@ function renderIssue(id){
   if(volNow!=null&&volPrev!=null)G.push(`Daily swings were <b>${volNow<volPrev*0.85?'calmer than':volNow>volPrev*1.15?'bumpier than':'about the same as'}</b> in the previous three months (${volNow.toFixed(1)}% vs ${volPrev.toFixed(1)}% annualised volatility).`);
   if(hy&&eq.length&&dnD.length){const e=ud.filter(x=>x.c==='E'||x.c==='X'),h=ud.find(x=>x.c==='H');if(h&&e.length){const ed=avg(e.map(x=>x.d));G.push(`On the <b>${dnD.length} down days</b> for SIFs, hybrid strategies fell ${f2(h.d)} on average, against ${f2(ed)} for equity-oriented strategies.`)}}
   if(wide)G.push(`Same label, different results: in <b>${CAT[wide.c]}</b>, monthly returns ranged from ${pt(wide.lo)} to ${pt(wide.hi)}.`);
+  {const mo=amfiMonth(id);if(mo)G.push(`Investors added a net <b>${crore(mo.total.net)}</b> to SIFs in the month; assets ended at <b>${crore(mo.total.aum)}</b> across ${Math.round(mo.total.fol).toLocaleString('en-IN')} folios.`)}
   G.push(`<b>${fresh.length}</b> new strateg${fresh.length===1?'y':'ies'} started publishing NAVs, taking the total to <b>${live.length}</b>.`);
   // charts
   const W=640,H=230,pad=34;
@@ -1428,7 +1438,10 @@ function renderIssue(id){
   <p class="take"><b>Takeaway.</b> A category that falls less on down days usually also rises less on up days. That trade-off is the point of hedged and hybrid strategies; it is not good or bad on its own.</p>
   <h3>4. New launches</h3>${fresh.length?`<div class="scroll"><table><thead><tr><th>Strategy</th><th>Fund house</th><th>Category</th><th>First NAV</th><th>Fund managers</th><th>Benchmark</th></tr></thead><tbody>${fresh.map(f=>`<tr><td><a href="#fund-${f.key}">${esc(f.name)}</a></td><td>${esc(amcOf(f)||f.brand)}</td><td>${CAT[f.cat]}</td><td>${fmtD(f.launch)}</td><td>${f.meta&&f.meta.managers?esc(f.meta.managers.join(', ')):'–'}</td><td>${f.meta&&f.meta.bench?esc(f.meta.bench):'–'}</td></tr>`).join('')}</tbody></table></div>`:'<p>No new strategy started publishing NAVs this month.</p>'}
   <h3>5. Regulation and industry</h3>${P.events&&P.events.length?`<ul>${P.events.map(([h,t,sk])=>`<li><b>${esc(h)}.</b> ${esc(t)}${sk&&RES.SRC[sk]?` <a class="sm" href="${RES.SRC[sk][1]}">Source</a>`:''}</li>`).join('')}</ul>`:'<p class="mute">No notable regulatory change this month.</p>'}
-  <h3>Assets under management</h3>${(()=>{const Q=AU&&AU.quarterly||[];if(!Q.length)return'<p class="mute sm">AMFI AUM data will appear here after the next nightly update.</p>';const q=Q[0],pq=Q[1];const c=pq&&pq.total_cr?(q.total_cr/pq.total_cr-1)*100:null;const bc={};for(const st of q.strategies){const f=F.find(x=>st.codes.includes(x.code));const n=f?CAT[f.cat]:(st.cat||'').split(' - ').pop();bc[n]=(bc[n]||0)+st.cr}
+  <h3>Money in SIFs: assets, flows and investors</h3>${(()=>{const mo=amfiMonth(id),pm=amfiMonth(prevMonth(id));if(!mo)return'';const t=mo.total,pt0=pm&&pm.total;const ch=pt0&&pt0.aum?(t.aum/pt0.aum-1)*100:null;
+    return `<p>At the end of ${monthName(id)}, SIFs managed <b>${crore(t.aum)}</b>${ch!=null?` (${pt(ch)} on the previous month)`:''}. Investors put in ${crore(t.in)} and took out ${crore(t.out)}, a net inflow of <b>${crore(t.net)}</b>. The number of investor folios ${pt0?`went from ${Math.round(pt0.fol).toLocaleString('en-IN')} to `:'was '}<b>${Math.round(t.fol).toLocaleString('en-IN')}</b>.</p>
+    <div class="scroll"><table><thead><tr><th>Category</th><th>Strategies</th><th>Folios</th><th>Money in</th><th>Money out</th><th>Net flow</th><th>AUM, month end</th><th>Share of AUM</th></tr></thead><tbody>${mo.cats.map(c=>`<tr><td>${esc(c.n)}</td><td>${c.sch}</td><td>${Math.round(c.fol).toLocaleString('en-IN')}</td><td>${crore(c.in)}</td><td>${crore(c.out)}</td><td>${crore(c.net)}</td><td>${crore(c.aum)}</td><td>${Math.round(c.aum/t.aum*100)}%</td></tr>`).join('')}<tr><td><b>All SIFs</b></td><td><b>${t.sch}</b></td><td><b>${Math.round(t.fol).toLocaleString('en-IN')}</b></td><td><b>${crore(t.in)}</b></td><td><b>${crore(t.out)}</b></td><td><b>${crore(t.net)}</b></td><td><b>${crore(t.aum)}</b></td><td>100%</td></tr></tbody></table></div><p class="sm mute">Source: <a href="https://www.amfiindia.com/sif/sif-monthly">AMFI SIF Monthly Report, ${monthName(id)}</a>. Amounts in ₹ crore.</p>`})()}
+  <h4>Average AUM by strategy category, latest quarter</h4>${(()=>{const Q=AU&&AU.quarterly||[];if(!Q.length)return'<p class="mute sm">AMFI AUM data will appear here after the next nightly update.</p>';const q=Q[0],pq=Q[1];const c=pq&&pq.total_cr?(q.total_cr/pq.total_cr-1)*100:null;const bc={};for(const st of q.strategies){const f=F.find(x=>st.codes.includes(x.code)||(st.plans||[]).some(p=>String(p[0]).split(' - ')[0].toLowerCase().replace(/\bfund\b/g,'').replace(/[^a-z0-9]/g,'')===x.name.toLowerCase().replace(/[^a-z0-9]/g,'')));const n=CAT[f?f.cat:catOfName((st.cat||'').split(' - ').pop())];bc[n]=(bc[n]||0)+st.cr}
     return `<p>SIFs managed an average of <b>${crore(q.total_cr)}</b> in ${esc(q.period)}${c!=null?`, ${pt(c)} on ${esc(pq.period)}`:''}, according to AMFI's latest quarterly disclosure.</p><div class="scroll"><table><thead><tr><th>Category</th><th>Average AUM</th><th>Share</th></tr></thead><tbody>${Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<tr><td>${esc(n)}</td><td>${crore(v)}</td><td>${Math.round(v/q.total_cr*100)}%</td></tr>`).join('')}</tbody></table></div><p class="sm mute">Source: <a href="https://www.amfiindia.com/sif/average-aum">AMFI SIF average AUM</a>. Size is information, not a measure of quality.</p>`})()}
   <h3>6. What this means for investors</h3><div class="means">${M.map(x=>`<p>${x}</p>`).join('')}</div>
   </div><aside class="gloss"><h4>Jargon, explained</h4><dl>${gl.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl></aside></div>
