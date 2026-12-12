@@ -189,6 +189,7 @@ window.AUMME = {
   'qsif Hybrid Long-Short Fund': [843, '2026-10-31', 'https://www.qsif.com/Admin/Factsheet/qsif_Factsheet_-_November_2026.pdf'],
   'qsif Equity Ex-Top 100 Long-Short Fund': [1264, '2026-10-31', 'https://www.qsif.com/Admin/Factsheet/qsif_Factsheet_-_November_2026.pdf'],
   'qsif Active Asset Allocator Long-Short Fund': [1099, '2026-10-31', 'https://www.qsif.com/Admin/Factsheet/qsif_Factsheet_-_November_2026.pdf'],
-  'qsif Sector Rotation Long-Short Fund': [72, '2026-10-31', 'https://www.qsif.com/Admin/Factsheet/qsif_Factsheet_-_November_2026.pdf'],
+  'qsif Sector Rotation Long-Short Fund': [125.85, '2026-11-30', 'https://portal.amfiindia.com/spages/sif_amnov2026repo.xls'], // only strategy in its AMFI category (AMFI SIF monthly report, Nov 2026)
+  'RedHex Hybrid Long-Short Fund': [2079.85, '2026-11-30', 'https://www.assetmanagement.hsbc.co.in/assets/documents/redhex-sif/en/bab0000f-9573-49a6-a440-8a2d59db8051/redhex-sif-factsheet-as-on-november-2026.pdf'],
   'Prism Hybrid Long-Short Fund': [743.60, '2026-11-30', 'https://cdnstorage-ddh3hqhvg3gyedd9.a02.azurefd.net/brcms/siffactshe-mxh9ed7r-afbc45.pdf']
 };

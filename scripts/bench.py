@@ -150,6 +150,11 @@ def blend(parts, series):
     return out
 
 
+def pct(w):
+    v = round(w * 100, 1)
+    return str(int(v)) if v == int(v) else str(v)
+
+
 def main():
     meta = json.loads(Path("data/meta.json").read_text())
     navs = json.loads(Path("data/navs.json").read_text())["funds"]
@@ -163,6 +168,8 @@ def main():
     for k, fb in FALLBACK.items():
         if k not in series and fb in series:
             series[k], comp[k] = series[fb], comp[fb] + [f"stand-in for {COMP[k][0]}"]
+    def shown(c):  # name what is actually tracked when a stand-in index is used
+        return f"{COMP[FALLBACK[c]][0]} (for {COMP[c][0]})" if len(comp.get(c, [])) > 2 else COMP[c][0]
     names = {norm(m["bench"]): m["bench"] for m in meta.values() if m.get("bench")}
     out, info = {}, {}
     for n, raw in sorted(names.items()):
@@ -171,7 +178,7 @@ def main():
             print(f"no proxy: {n}")
             continue
         out[n] = blend(p, series)
-        info[n] = {"label": " + ".join(f"{round(w*100)}% {COMP[c][0]}" for w, c in p),
+        info[n] = {"label": " + ".join(f"{pct(w)}% {shown(c)}" for w, c in p),
                    "parts": [[round(w, 4), COMP[c][0], comp[c][0], comp[c][1]] for w, c in p]}
     # category reference = most common benchmark among a category's strategies
     bykey = {}

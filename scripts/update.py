@@ -102,6 +102,19 @@ def backfill(hist, k, code, to_date):
     return n
 
 
+def back(asof, label):
+    """Start date of a standard period: calendar months back (same day, clamped to month end), as AMCs and AMFI quote them."""
+    if label in ("w1",):
+        return asof - dt.timedelta(days=7)
+    n = {"m1": 1, "m3": 3, "m6": 6, "y1": 12}[label]
+    y, m = asof.year, asof.month - n
+    while m <= 0:
+        m += 12
+        y -= 1
+    import calendar
+    return dt.date(y, m, min(asof.day, calendar.monthrange(y, m)[1]))
+
+
 def nav_on_or_before(hist, k, day, tolerance=7):
     for d in sorted((d for d in hist["navs"] if d <= day), reverse=True):
         if (dt.date.fromisoformat(day) - dt.date.fromisoformat(d)).days > tolerance:
@@ -118,8 +131,8 @@ def metrics(hist, k, asof):
         return {}, []
     last = pts[-1][1]
     out = {}
-    for label, days in (("w1", 7), ("m1", 30), ("m3", 91), ("m6", 182), ("y1", 365)):
-        p, _ = nav_on_or_before(hist, k, (asof - dt.timedelta(days=days)).isoformat())
+    for label in ("w1", "m1", "m3", "m6", "y1"):
+        p, _ = nav_on_or_before(hist, k, back(asof, label).isoformat())
         out[label] = round((last / p - 1) * 100, 3) if p else None
     p, _ = nav_on_or_before(hist, k, f"{asof.year - 1}-12-31", tolerance=10)
     out["ytd"] = round((last / p - 1) * 100, 3) if p else None
@@ -135,8 +148,8 @@ def metrics(hist, k, asof):
         out["vol"] = round((var ** 0.5) * (252 ** 0.5) * 100, 3)
     else:
         out["vol"] = None
-    def vol_since(days):
-        cut = (asof - dt.timedelta(days=days)).isoformat()
+    def vol_since(label):
+        cut = back(asof, label).isoformat()
         if pts[0][0] > cut:
             return None  # younger than the period
         sub = [v for d, v in pts if d >= cut]
@@ -145,9 +158,9 @@ def metrics(hist, k, asof):
             return None
         mu = sum(rr) / len(rr)
         return round((sum((r - mu) ** 2 for r in rr) / (len(rr) - 1)) ** 0.5 * (252 ** 0.5) * 100, 3)
-    for label, days in (("v_m1", 30), ("v_m3", 91), ("v_m6", 182), ("v_y1", 365)):
-        out[label] = vol_since(days)
-    year = [v for d, v in pts if d >= (asof - dt.timedelta(days=365)).isoformat()]
+    for label in ("m1", "m3", "m6", "y1"):
+        out["v_" + label] = vol_since(label)
+    year = [v for d, v in pts if d >= back(asof, "y1").isoformat()]
     out["hi"], out["lo"] = max(year), min(year)
     out["day"] = round((pts[-1][1] / pts[-2][1] - 1) * 100, 3) if len(pts) > 1 else None
     # monthly returns, from the last NAV of one month to the last NAV of the next
@@ -179,6 +192,7 @@ def metrics(hist, k, asof):
         out["sortino"] = round((ann - rf) / dvol, 2) if dvol > 0 else None
         out["calmar"] = round(ann / abs(mdd), 2) if mdd < 0 else None
     out["rl"] = round((last / (1000 if last > 500 else 10) - 1) * 100, 3)  # since launch, from the NFO price
+    out["rln"] = round((last / pts[0][1] - 1) * 100, 3)  # since first NAV: same window as the benchmark
     out["launch"] = pts[0][0]
     out["days"] = len(pts)
     return out, pts
@@ -263,8 +277,8 @@ def main():
     funds, series = [], {}
     for k, r in sorted(today.items(), key=lambda kv: kv[1]["name"].lower()):
         asof = dt.date.fromisoformat(r["date"])
-        p1, d1 = nav_on_or_before(hist, k, (asof - dt.timedelta(days=30)).isoformat())
-        p3, d3 = nav_on_or_before(hist, k, (asof - dt.timedelta(days=91)).isoformat())
+        p1, d1 = nav_on_or_before(hist, k, back(asof, "m1").isoformat())
+        p3, d3 = nav_on_or_before(hist, k, back(asof, "m3").isoformat())
         m, pts = metrics(hist, k, asof)
         series[k] = pts
         funds.append({"key": k, "code": r["code"], "brand": r["brand"], "name": r["name"], "cat": r["cat"], "interval": r["interval"],
