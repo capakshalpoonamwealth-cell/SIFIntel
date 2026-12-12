@@ -326,6 +326,7 @@ nav.main>a.on{background:var(--ink);color:var(--bg)}
 section:nth-of-type(even)>.w{}
 footer{background:#1d2125;color:#c9ccd0}
 :focus-visible{outline-color:var(--accentD)}
+.amcdir{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.amcd h3{margin:2px 0 0;font-size:17px}.cchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.cchips span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft,#f4f1ea);border:1px solid var(--line,#e6e2d8)}
 </style>
 </head>
 <body>
@@ -479,8 +480,8 @@ footer{background:#1d2125;color:#c9ccd0}
   </div></section>
 
   <section><div class="w">
-    <div class="head"><div><h2>Biggest fund houses in SIFs</h2><p class="lede">By number of live strategies.</p></div><a class="btn ghost" style="color:var(--mark)" href="#amcs">All fund houses</a></div>
-    <div class="g3" id="amcmini"></div>
+    <div class="head"><div><h2>SIF fund houses</h2><p class="lede">A–Z · month-end AUM from AMC factsheets</p></div><a class="btn ghost" style="color:var(--mark)" href="#amcs">Fund house details</a></div>
+    <div class="amcdir" id="amcmini"></div>
   </div></section>
 
   <section class="alt"><div class="w g2">
@@ -940,8 +941,12 @@ function renderHome(){
   document.getElementById('yr').textContent=new Date().getFullYear();
   renderBreadth();renderScores();renderHeat();renderAum();renderWeek();
   // amc mini
-  const A=amcGroups().slice(0,6);
-  document.getElementById('amcmini').innerHTML=A.map(a=>`<a class="card amc" href="#amcs"><span class="tag">${esc(sifB(a.brand))}</span><h3 style="margin-top:8px">${esc(a.amc||a.brand)}</h3><div class="mute sm">${a.list.length} strategies · average 1M ${pt(a.avg)}</div></a>`).join('');
+  const CO=Object.keys(CAT),pl=(n,w)=>n+' '+w+(n===1?'':'s');
+  document.getElementById('amcmini').innerHTML=amcGroups().map(a=>{const w=a.list.filter(f=>f.aum!=null),n=a.list.length;
+    const au=a.aum!=null?`<b>${crore(a.aum)}</b> <span class="mute">as on ${fmtD(a.d)}${a.d2!==a.d?' to '+fmtD(a.d2):''}</span>`:w.length?`<b>${crore(w.reduce((t,f)=>t+f.aum,0))}</b> <span class="mute">for ${w.length} of ${n} strategies, as on ${fmtD(a.d)}</span>`:'<span class="mute">Month-end AUM awaited</span>';
+    const cats=[...new Set(a.list.map(f=>f.cat))].sort((x,y)=>CO.indexOf(x)-CO.indexOf(y));
+    const first=a.list.map(f=>f.launch).filter(Boolean).sort()[0];
+    return `<div class="card amcd"><div class="sm mute">${esc(sifB(a.brand))}</div><h3>${esc(a.amc||a.brand)}</h3><div class="sm" style="margin-top:6px">${au}</div><div class="sm mute" style="margin-top:4px">${pl(n,'strategy').replace('strategys','strategies')}${first?' · first NAV '+fmtD(first):''}</div><div class="cchips">${cats.map(c=>`<span>${esc(CAT[c]||c)}</span>`).join('')}</div><div class="sm" style="margin-top:8px">${amcLink(a.brand)}</div></div>`}).join('');
 }
 function renderHomeCharts(){
   const svg=document.getElementById('scatter');
