@@ -191,5 +191,22 @@ window.AUMME = {
   'qsif Active Asset Allocator Long-Short Fund': [1099, '2026-10-31', 'https://www.qsif.com/Admin/Factsheet/qsif_Factsheet_-_November_2026.pdf'],
   'qsif Sector Rotation Long-Short Fund': [125.85, '2026-11-30', 'https://portal.amfiindia.com/spages/sif_amnov2026repo.xls'], // only strategy in its AMFI category (AMFI SIF monthly report, Nov 2026)
   'RedHex Hybrid Long-Short Fund': [2079.85, '2026-11-30', 'https://www.assetmanagement.hsbc.co.in/assets/documents/redhex-sif/en/bab0000f-9573-49a6-a440-8a2d59db8051/redhex-sif-factsheet-as-on-november-2026.pdf'],
-  'Prism Hybrid Long-Short Fund': [743.60, '2026-11-30', 'https://cdnstorage-ddh3hqhvg3gyedd9.a02.azurefd.net/brcms/siffactshe-mxh9ed7r-afbc45.pdf']
+  'Prism Hybrid Long-Short Fund': [743.60, '2026-11-30', 'https://cdnstorage-ddh3hqhvg3gyedd9.a02.azurefd.net/brcms/siffactshe-mxh9ed7r-afbc45.pdf'],
+  'WSIF Equity Long-Short Fund': [50.25, '2026-11-30', 'https://www.wealthcompanyamc.in/uploads/WSIF_Factsheet_November_2026_250ffa4767.pdf'],
+  'WSIF Equity Ex-Top 100 Long-Short Fund': [89.80, '2026-11-30', 'https://www.wealthcompanyamc.in/uploads/WSIF_Factsheet_November_2026_250ffa4767.pdf'],
+  'Titanium Hybrid Long-Short Fund': [568.75, '2026-11-30', 'https://www.tatamutualfund.com/system/files/2026-12/SIF%20Factsheet_30th%20Nov.pdf'],
+  'Titanium Equity Long-Short Fund': [349.6, '2026-11-30', 'https://www.tatamutualfund.com/system/files/2026-12/SIF%20Factsheet_30th%20Nov.pdf'],
+  'Titanium Active Asset Allocator Long-Short Fund': [387.7, '2026-11-30', 'https://www.tatamutualfund.com/system/files/2026-12/SIF%20Factsheet_30th%20Nov.pdf'],
+  'DynaSIF Equity Long-Short Fund': [433.17, '2026-11-30', 'https://x-docket.360.one/Dyna_SIF_Factsheet_as_on_November_30_2026_c89d794f74.pdf'],
+  'DynaSIF Active Asset Allocator Long-Short Fund': [453.83, '2026-11-30', 'https://x-docket.360.one/Dyna_SIF_Factsheet_as_on_November_30_2026_c89d794f74.pdf'],
+  'DynaSIF Equity Ex-Top 100 Long-Short Fund': [460.11, '2026-11-30', 'https://x-docket.360.one/Dyna_SIF_Factsheet_as_on_November_30_2026_c89d794f74.pdf'],
+  'Infinity Hybrid Long-Short Fund': [4651.15, '2026-11-30', 'https://vatseelabs-s3.kotakmf.com/SIFForms/2026/Factsheet---November/Infinity_Hybrid_Longg__Short_Fund.pdf'],
+  'Arthaya Equity Long-Short Fund': [149.92, '2026-11-30', 'https://www.unionmf.com/docs/arthayasiflibraries/downloads/factsheets-portfolios/factsheets/sif-factsheet---november-2026.pdf'],
+  'Select Equity Ex-Top 100 Long-Short Fund': [320.37, '2026-11-30', 'https://www.sundarammutual.com/Modules/SIF/Portfolio_Archives/2026/Nov/Equity/SIFSET.xlsx'], // monthly portfolio grand total Rs 32,036.94 lakh; no SIF factsheet published
+  'Diviniti Equity Long-Short Fund': [224.70, '2026-10-30', 'https://sif.itiamc.com/Files/DIVINITI%20SIF-Factsheet%20October%20-%202026.pdf'],
+  'Apex Hybrid Long-Short Fund': [614.86, '2026-10-30', 'https://apexsif.adityabirlacapital.com/uploads/APEX_SIF_Factsheet_Nov26_2_988fe1216e.pdf'],
+  'Apex Equity Long-Short Fund': [149.65, '2026-10-30', 'https://apexsif.adityabirlacapital.com/uploads/APEX_SIF_Factsheet_Nov26_2_988fe1216e.pdf'],
+  'Apex Equity Ex-Top 100 Long-Short Fund': [278.88, '2026-10-30', 'https://apexsif.adityabirlacapital.com/uploads/APEX_SIF_Factsheet_Nov26_2_988fe1216e.pdf'],
+  'Sapphire Equity Long-Short Fund': [211.74, '2026-10-30', 'https://www.franklintempletonindia.com/download/en-in/sif-fund-factsheets/c408ca3b-6824-4681-9ccd-9ec59dba19fe/Sapphire-SIF-Factsheet-as-on-October-30-2026.pdf'],
+  'Summit Equity Long-Short Fund': [417.08, '2026-10-31', 'https://summitsif.invescomutualfund.com/docs/siflibraries/literature---forms/sif-factsheet/summit-sif-factsheet---october-2026.pdf']
 };
