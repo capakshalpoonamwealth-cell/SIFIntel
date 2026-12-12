@@ -17,9 +17,33 @@ FIELDS = {
     "AMFI Codes (To be phased out)": "codes",
 }
 
+TAGS = {"Fund_Name": "fund", "Riskometer_as_on_Date": "risk", "Riskometer_At_the_time_of_Launch": "risk0",
+        "Benchmark_Tier_1": "bench", "Benchmark_Tier_2": "bench2", "Annual_Expense_Stated_maximum": "ter",
+        "Exit_Load_if_applicable": "exit", "Allotment_Date": "allot", "NFO_Open_Date": "nfo_open",
+        "Minimum_Application_Amount": "min", "Stated_Asset_Allocation": "alloc", "AMFI_Codes_To_be_phased_out": "codes"}
+
+def mdy(v):
+    g = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", v or "")
+    return f"{g.group(3)}-{int(g.group(1)):02d}-{int(g.group(2)):02d}" if g else v
+
 def parse(xml_text):
     root = ET.fromstring(xml_text)
     out = {}
+    if root.tag == "SchemeSummaryDocument":  # AMFI's tagged format
+        node = root.find("SchemeSummary")
+        mgr = []
+        for el in (node if node is not None else []):
+            t = " ".join((el.text or "").split())
+            if el.tag in TAGS and t not in ("", "--", "N.A.", "NA"):
+                out[TAGS[el.tag]] = t
+            if re.match(r"Fund_Manager_\d+-Name$", el.tag) and t not in ("", "--"):
+                mgr.append(t)
+        if mgr:
+            out["managers"] = "; ".join(mgr)
+        for k in ("allot", "nfo_open"):
+            if out.get(k):
+                out[k] = mdy(out[k])
+        return out
     for row in root.iter("{urn:schemas-microsoft-com:office:spreadsheet}Row"):
         cells = row.findall("ss:Cell", NS)
         texts = []
