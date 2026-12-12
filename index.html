@@ -556,10 +556,11 @@ footer{background:#1d2125;color:#c9ccd0}
     <button class="opt" data-v="10"><b>5 to 10%</b><span>Some ups and downs are fine</span></button>
     <button class="opt" data-v="20"><b>10 to 20%</b><span>I can wait out a correction</span></button>
     <button class="opt" data-v="99"><b>More than 20%</b><span>I stay invested through crashes</span></button></div></div>
-  <div class="q"><h3>4. How quickly might you need the money back?</h3><div class="opts" data-q="liq">
-    <button class="opt" data-v="daily"><b>Any day</b><span>Only strategies with daily redemption</span></button>
-    <button class="opt" data-v="some"><b>Within a few weeks is fine</b><span>Prefer daily, but interval strategies are OK</span></button>
-    <button class="opt" data-v="no"><b>I won't need it early</b><span>Interval strategies are fine</span></button></div></div>
+  <div class="q"><h3>4. How much do you plan to invest in SIFs?</h3><div class="opts" data-q="amt">
+    <button class="opt" data-v="u10"><b>Under ₹10 lakh</b><span>Below the SEBI minimum for SIFs</span></button>
+    <button class="opt" data-v="25"><b>₹10 to 25 lakh</b><span>Enough for one or two fund houses</span></button>
+    <button class="opt" data-v="100"><b>₹25 lakh to ₹1 crore</b><span>Room to spread across fund houses</span></button>
+    <button class="opt" data-v="max"><b>Above ₹1 crore</b><span>PMS and AIF are also open to you</span></button></div></div>
   <div id="fres" style="margin-top:30px"></div>
 </div></section></div>
 
@@ -1269,17 +1270,20 @@ const ans={};
 function renderFinder(){
   for(const g of document.querySelectorAll('#v-finder .opts'))for(const b of g.querySelectorAll('button'))b.setAttribute('aria-pressed',ans[g.dataset.q]===b.dataset.v);
   const el=document.getElementById('fres');
-  if(!ans.goal||!ans.time||!ans.fall||!ans.liq){el.innerHTML='<p class="mute">Answer all four to see matching categories.</p>';return}
+  if(!ans.goal||!ans.time||!ans.fall||!ans.amt){el.innerHTML='<p class="mute">Answer all four to see matching categories.</p>';return}
   // categories by goal; short horizons pull towards calmer categories, long ones allow equity
   const T=+ans.time;
   let cats={preserve:['H'],steady:['H','A'],balance:['A','H','E'],growth:['E','X','A'],max:['X','E','S']}[ans.goal];
   if(T<=1)cats=cats.filter(c=>c==='H'||c==='A').concat(cats.some(c=>c==='H'||c==='A')?[]:['A']);
-  const liqOk=f=>ans.liq!=='daily'||!f.interval;
-  const list=F.filter(f=>cats.includes(f.cat)&&liqOk(f)).sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
+  const list=F.filter(f=>cats.includes(f.cat)).sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
   const fallNote=+ans.fall<=10?'You said a fall of more than about 10% would worry you. Long-short and equity-oriented SIFs can fall more than that; check each strategy\'s worst fall and its documents.':'';
-  const why=f=>[`Launched ${f.launch?fmtD(f.launch):'–'}`,f.interval?'Interval: redeem on set days':'Daily redemption',f.mdd!=null?`Worst fall so far ${f.mdd.toFixed(1)}%`:'',f.vol!=null?`Volatility ${f.vol.toFixed(1)}%`:''].filter(Boolean).join(' · ');
-  el.innerHTML=`<h3>Categories generally designed for these needs</h3><ul>${cats.map(c=>`<li><b>${CAT[c]}</b>${RES.CATR[c]?': '+esc(RES.CATR[c].suits):''} <a href="#lab" data-labc="${c}">How it works</a></li>`).join('')}</ul>${fallNote?`<p class="note">${fallNote}</p>`:''}
-  ${list.length?`<h3 style="margin-top:18px">Strategies in these categories (A to Z)</h3><div class="res">${list.map(f=>`<a class="card" href="#fund-${f.key}"><div><span class="tag">${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(f.name)}</h3><div class="sm mute">${esc(why(f))}</div></div></a>`).join('')}</div>`:'<p class="mute">No strategy in these categories matches your redemption need yet.</p>'}
+  const amtNote={u10:'SEBI requires a minimum of ₹10 lakh per investor (PAN) across the SIF strategies of one fund house. Below that, SIFs are not open to you unless you are an accredited investor, who is exempt. Regular mutual funds in similar categories (arbitrage, balanced advantage, multi-asset, flexi-cap) have no such minimum.',
+    '25':'The ₹10 lakh minimum applies per fund house, counted across all its SIF strategies. With ₹10 to 25 lakh you can meet it at one fund house, or at most two. Spreading across strategies of the same fund house counts towards the same minimum.',
+    '100':'With ₹25 lakh to ₹1 crore you can meet the ₹10 lakh minimum at several fund houses, so you can spread across fund houses and categories rather than relying on one manager. SIFs are usually one part of a wider portfolio, not all of it.',
+    max:'Above ₹1 crore, PMS (minimum ₹50 lakh) and Category III AIFs (minimum ₹1 crore) are also open to you. SIFs differ from both: they are regulated as mutual fund products, with daily or interval NAVs, mutual fund taxation and published portfolios. Comparing costs, taxation and lock-ins side by side is worth doing before deciding.'}[ans.amt];
+  const why=f=>[`Launched ${f.launch?fmtD(f.launch):'–'}`,f.interval?'Interval: redeem only on set days':'Daily redemption',f.mdd!=null?`Worst fall so far ${f.mdd.toFixed(1)}%`:'',f.vol!=null?`Volatility ${f.vol.toFixed(1)}%`:''].filter(Boolean).join(' · ');
+  el.innerHTML=`<h3>Categories generally designed for these needs</h3><ul>${cats.map(c=>`<li><b>${CAT[c]}</b>${RES.CATR[c]?': '+esc(RES.CATR[c].suits):''} <a href="#lab" data-labc="${c}">How it works</a></li>`).join('')}</ul><p class="note">${amtNote}</p>${fallNote?`<p class="note">${fallNote}</p>`:''}
+  ${list.length?`<h3 style="margin-top:18px">Strategies in these categories (A to Z)</h3><div class="res">${list.map(f=>`<a class="card" href="#fund-${f.key}"><div><span class="tag">${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(f.name)}</h3><div class="sm mute">${esc(why(f))}</div></div></a>`).join('')}</div>`:'<p class="mute">No strategy in these categories has launched yet.</p>'}
   <div class="card" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><h3>Want to talk it through?</h3><p class="mute" style="margin:4px 0 0">Speak to our MFD desk. AMFI-registered Mutual Fund Distributor, ARN-349123. We earn commission from fund houses on investments made through us.</p></div><a class="btn" href="https://wa.me/919925005898">WhatsApp us</a></div>
   <p class="note">Listed alphabetically, not ranked. Past performance may or may not be sustained in future. SIFs need at least ₹10 lakh per fund house. ${DISC}</p>`;
 }
