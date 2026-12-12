@@ -1,7 +1,7 @@
 {
  "asof": "2026-12-11",
  "source": "https://portal.amfiindia.com/spages/SIF_NAVAll.txt",
- "updated": "2026-12-12T10:49+00:00",
+ "updated": "2026-12-12T11:08+00:00",
  "funds": [
   {
    "key": "altivaequityextop100longshort",
@@ -41,9 +41,19 @@
     "2026-06": 6.11
    },
    "win": 60.0,
+   "cdd": -3.817,
+   "bestm": 9.6,
+   "worstm": -6.84,
+   "posm": 57,
+   "sharpe": 0.92,
+   "sortino": 1.29,
+   "calmar": 1.59,
+   "ann": 19.49,
+   "dvol": 10.045,
+   "rl": 9.046,
    "launch": "2026-06-10",
    "days": 127,
-   "score": 34
+   "score": 41
   },
   {
    "key": "altivaequitylongshort",
@@ -79,6 +89,16 @@
     "2026-10": 0.87
    },
    "win": 77.8,
+   "cdd": 0.0,
+   "bestm": 12.43,
+   "worstm": 0.1,
+   "posm": 100,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 13.744,
    "launch": "2026-10-05",
    "days": 47,
    "score": null
@@ -129,9 +149,19 @@
     "2025-10": 0.09
    },
    "win": 78.2,
+   "cdd": -0.026,
+   "bestm": 3.17,
+   "worstm": -1.53,
+   "posm": 80,
+   "sharpe": 1.12,
+   "sortino": 1.66,
+   "calmar": 3.89,
+   "ann": 10.34,
+   "dvol": 2.316,
+   "rl": 11.88,
    "launch": "2025-10-24",
    "days": 280,
-   "score": 75
+   "score": 85
   },
   {
    "key": "apexequityextop100longshort",
@@ -168,6 +198,16 @@
     "2026-09": -0.6
    },
    "win": 61.5,
+   "cdd": -0.387,
+   "bestm": 3.51,
+   "worstm": -0.6,
+   "posm": 50,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 3.0,
    "launch": "2026-09-01",
    "days": 69,
    "score": null
@@ -207,6 +247,16 @@
     "2026-09": -1.9
    },
    "win": 61.5,
+   "cdd": -0.832,
+   "bestm": 9.29,
+   "worstm": -1.9,
+   "posm": 50,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 7.3,
    "launch": "2026-09-01",
    "days": 69,
    "score": null
@@ -252,6 +302,16 @@
     "2026-03": 0.0
    },
    "win": 73.5,
+   "cdd": -0.123,
+   "bestm": 2.62,
+   "worstm": -0.1,
+   "posm": 70,
+   "sharpe": 2.92,
+   "sortino": 6.13,
+   "calmar": 21.96,
+   "ann": 15.54,
+   "dvol": 1.474,
+   "rl": 10.878,
    "launch": "2026-03-30",
    "days": 175,
    "score": 88
@@ -295,9 +355,19 @@
     "2026-05": 0.0
    },
    "win": 42.3,
+   "cdd": -0.355,
+   "bestm": 11.09,
+   "worstm": -2.88,
+   "posm": 38,
+   "sharpe": 0.97,
+   "sortino": 1.6,
+   "calmar": 2.86,
+   "ann": 15.21,
+   "dvol": 5.442,
+   "rl": 7.8,
    "launch": "2026-05-29",
    "days": 135,
-   "score": 43
+   "score": 51
   },
   {
    "key": "arudhaequitylongshort",
@@ -340,9 +410,19 @@
     "2026-03": 0.01
    },
    "win": 51.4,
+   "cdd": -0.297,
+   "bestm": 6.84,
+   "worstm": -3.88,
+   "posm": 60,
+   "sharpe": 0.92,
+   "sortino": 1.36,
+   "calmar": 2.32,
+   "ann": 13.62,
+   "dvol": 5.246,
+   "rl": 7.46,
    "launch": "2026-03-30",
    "days": 177,
-   "score": 49
+   "score": 54
   },
   {
    "key": "arudhahybridlongshort",
@@ -386,9 +466,19 @@
     "2026-02": 0.45
    },
    "win": 73.2,
+   "cdd": -0.029,
+   "bestm": 1.6,
+   "worstm": -0.02,
+   "posm": 91,
+   "sharpe": -0.71,
+   "sortino": -1.31,
+   "calmar": 21.77,
+   "ann": 5.64,
+   "dvol": 0.66,
+   "rl": 5.12,
    "launch": "2026-02-04",
    "days": 210,
-   "score": 72
+   "score": 51
   },
   {
    "key": "divinitiequitylongshort",
@@ -434,9 +524,19 @@
     "2025-12": 0.25
    },
    "win": 50.0,
+   "cdd": -5.431,
+   "bestm": 10.49,
+   "worstm": -6.29,
+   "posm": 38,
+   "sharpe": -1.28,
+   "sortino": -1.74,
+   "calmar": -0.32,
+   "ann": -4.71,
+   "dvol": 6.434,
+   "rl": -4.713,
    "launch": "2025-12-03",
    "days": 253,
-   "score": 17
+   "score": 0
   },
   {
    "key": "dynasifactiveassetallocatorlongshort",
@@ -479,9 +579,19 @@
     "2026-03": 0.01
    },
    "win": 64.7,
+   "cdd": -0.784,
+   "bestm": 1.47,
+   "worstm": -1.07,
+   "posm": 80,
+   "sharpe": 0.12,
+   "sortino": 0.19,
+   "calmar": 2.72,
+   "ann": 7.05,
+   "dvol": 2.955,
+   "rl": 5.11,
    "launch": "2026-03-30",
    "days": 173,
-   "score": 64
+   "score": 51
   },
   {
    "key": "dynasifequityextop100longshort",
@@ -521,6 +631,16 @@
     "2026-06": 0.68
    },
    "win": 68.2,
+   "cdd": -1.419,
+   "bestm": 6.57,
+   "worstm": -4.92,
+   "posm": 86,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 13.624,
    "launch": "2026-06-29",
    "days": 115,
    "score": null
@@ -567,6 +687,16 @@
     "2026-02": 0.0
    },
    "win": 52.6,
+   "cdd": -2.009,
+   "bestm": 7.27,
+   "worstm": -4.67,
+   "posm": 45,
+   "sharpe": 0.17,
+   "sortino": 0.25,
+   "calmar": 0.95,
+   "ann": 8.44,
+   "dvol": 7.646,
+   "rl": 6.651,
    "launch": "2026-02-27",
    "days": 194,
    "score": 29
@@ -604,6 +734,16 @@
     "2026-11": -0.1
    },
    "win": null,
+   "cdd": 0.0,
+   "bestm": 0.2,
+   "worstm": -0.1,
+   "posm": null,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 0.301,
    "launch": "2026-11-09",
    "days": 23,
    "score": null
@@ -640,6 +780,16 @@
     "2026-12": 0.08
    },
    "win": null,
+   "cdd": -0.08,
+   "bestm": 0.08,
+   "worstm": 0.08,
+   "posm": null,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 0.106,
    "launch": "2026-12-01",
    "days": 9,
    "score": null
@@ -676,6 +826,16 @@
     "2026-12": 0.04
    },
    "win": null,
+   "cdd": 0.0,
+   "bestm": 0.04,
+   "worstm": 0.04,
+   "posm": null,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 0.19,
    "launch": "2026-12-10",
    "days": 2,
    "score": null
@@ -717,6 +877,16 @@
     "2026-07": 1.2
    },
    "win": 81.0,
+   "cdd": -0.196,
+   "bestm": 2.65,
+   "worstm": -0.1,
+   "posm": 83,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 6.68,
    "launch": "2026-07-09",
    "days": 107,
    "score": null
@@ -759,9 +929,19 @@
     "2026-06": 0.87
    },
    "win": 56.0,
+   "cdd": -0.147,
+   "bestm": 3.13,
+   "worstm": -1.46,
+   "posm": 71,
+   "sharpe": 1.07,
+   "sortino": 1.6,
+   "calmar": 3.49,
+   "ann": 11.24,
+   "dvol": 2.971,
+   "rl": 5.546,
    "launch": "2026-06-08",
    "days": 129,
-   "score": 59
+   "score": 69
   },
   {
    "key": "isifequityextop100longshort",
@@ -805,9 +985,19 @@
     "2026-02": -1.2
    },
    "win": 51.2,
+   "cdd": -1.046,
+   "bestm": 8.87,
+   "worstm": -8.61,
+   "posm": 55,
+   "sharpe": -0.13,
+   "sortino": -0.18,
+   "calmar": 0.48,
+   "ann": 4.99,
+   "dvol": 8.618,
+   "rl": 4.1,
    "launch": "2026-02-05",
    "days": 210,
-   "score": 22
+   "score": 19
   },
   {
    "key": "isifequitylongshort",
@@ -847,9 +1037,19 @@
     "2026-06": 1.8
    },
    "win": 56.0,
+   "cdd": -0.181,
+   "bestm": 7.07,
+   "worstm": -3.02,
+   "posm": 57,
+   "sharpe": 1.43,
+   "sortino": 2.06,
+   "calmar": 2.79,
+   "ann": 21.44,
+   "dvol": 7.251,
+   "rl": 10.4,
    "launch": "2026-06-08",
    "days": 129,
-   "score": 51
+   "score": 63
   },
   {
    "key": "isifhybridlongshort",
@@ -893,9 +1093,19 @@
     "2026-02": -0.59
    },
    "win": 61.0,
+   "cdd": 0.0,
+   "bestm": 8.43,
+   "worstm": -7.31,
+   "posm": 64,
+   "sharpe": 0.56,
+   "sortino": 0.82,
+   "calmar": 1.48,
+   "ann": 13.25,
+   "dvol": 8.236,
+   "rl": 11.299,
    "launch": "2026-02-05",
    "days": 210,
-   "score": 53
+   "score": 52
   },
   {
    "key": "magnumequityextop100longshort",
@@ -932,6 +1142,16 @@
     "2026-09": -1.42
    },
    "win": 53.8,
+   "cdd": 0.0,
+   "bestm": 7.06,
+   "worstm": -4.55,
+   "posm": 50,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 2.529,
    "launch": "2026-09-02",
    "days": 69,
    "score": null
@@ -982,9 +1202,19 @@
     "2025-10": -0.34
    },
    "win": 60.7,
+   "cdd": 0.0,
+   "bestm": 3.29,
+   "worstm": -2.33,
+   "posm": 67,
+   "sharpe": -0.19,
+   "sortino": -0.28,
+   "calmar": 1.48,
+   "ann": 5.75,
+   "dvol": 2.683,
+   "rl": 6.829,
    "launch": "2025-10-29",
    "days": 282,
-   "score": 61
+   "score": 42
   },
   {
    "key": "msifequitylongshort",
@@ -1020,6 +1250,16 @@
     "2026-10": 0.21
    },
    "win": 83.3,
+   "cdd": -0.563,
+   "bestm": 5.37,
+   "worstm": -0.56,
+   "posm": 67,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 5.208,
    "launch": "2026-10-26",
    "days": 33,
    "score": null
@@ -1062,9 +1302,19 @@
     "2026-06": 0.86
    },
    "win": 56.0,
+   "cdd": -0.211,
+   "bestm": 3.15,
+   "worstm": -1.41,
+   "posm": 57,
+   "sharpe": 0.34,
+   "sortino": 0.53,
+   "calmar": 3.22,
+   "ann": 7.77,
+   "dvol": 2.396,
+   "rl": 3.83,
    "launch": "2026-06-11",
    "days": 126,
-   "score": 60
+   "score": 44
   },
   {
    "key": "prismhybridlongshort",
@@ -1103,6 +1353,16 @@
     "2026-07": 0.35
    },
    "win": 73.7,
+   "cdd": 0.0,
+   "bestm": 1.41,
+   "worstm": -0.07,
+   "posm": 83,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 3.864,
    "launch": "2026-07-23",
    "days": 97,
    "score": null
@@ -1147,9 +1407,19 @@
     "2026-04": -0.04
    },
    "win": 77.4,
+   "cdd": -3.393,
+   "bestm": 13.75,
+   "worstm": -3.53,
+   "posm": 67,
+   "sharpe": 3.67,
+   "sortino": 8.32,
+   "calmar": 7.47,
+   "ann": 50.26,
+   "dvol": 5.262,
+   "rl": 29.515,
    "launch": "2026-04-24",
    "days": 158,
-   "score": 67
+   "score": 80
   },
   {
    "key": "qsifequityextop100longshort",
@@ -1196,9 +1466,19 @@
     "2025-11": 0.01
    },
    "win": 50.9,
+   "cdd": -3.106,
+   "bestm": 15.38,
+   "worstm": -7.6,
+   "posm": 50,
+   "sharpe": 0.59,
+   "sortino": 0.87,
+   "calmar": 1.01,
+   "ann": 14.39,
+   "dvol": 9.079,
+   "rl": 15.692,
    "launch": "2025-11-13",
    "days": 267,
-   "score": 27
+   "score": 41
   },
   {
    "key": "qsifequitylongshort",
@@ -1246,9 +1526,19 @@
     "2025-10": 1.36
    },
    "win": 52.6,
+   "cdd": -2.515,
+   "bestm": 13.68,
+   "worstm": -8.95,
+   "posm": 53,
+   "sharpe": 0.35,
+   "sortino": 0.49,
+   "calmar": 0.84,
+   "ann": 10.44,
+   "dvol": 7.995,
+   "rl": 12.435,
    "launch": "2025-10-08",
    "days": 290,
-   "score": 32
+   "score": 39
   },
   {
    "key": "qsifhybridlongshort",
@@ -1296,9 +1586,19 @@
     "2025-10": 0.46
    },
    "win": 55.4,
+   "cdd": -2.95,
+   "bestm": 16.91,
+   "worstm": -3.12,
+   "posm": 53,
+   "sharpe": 1.82,
+   "sortino": 3.82,
+   "calmar": 4.01,
+   "ann": 25.36,
+   "dvol": 4.935,
+   "rl": 29.682,
    "launch": "2025-10-20",
    "days": 282,
-   "score": 60
+   "score": 72
   },
   {
    "key": "qsifsectorrotationlongshort",
@@ -1339,9 +1639,19 @@
     "2026-05": 0.65
    },
    "win": 57.1,
+   "cdd": -2.446,
+   "bestm": 3.0,
+   "worstm": -1.12,
+   "posm": 75,
+   "sharpe": 0.42,
+   "sortino": 0.62,
+   "calmar": 2.16,
+   "ann": 10.17,
+   "dvol": 5.883,
+   "rl": 5.746,
    "launch": "2026-05-18",
    "days": 143,
-   "score": 58
+   "score": 56
   },
   {
    "key": "redhexhybridlongshort",
@@ -1381,6 +1691,16 @@
     "2026-06": 0.16
    },
    "win": 78.3,
+   "cdd": 0.0,
+   "bestm": 1.13,
+   "worstm": -0.18,
+   "posm": 86,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 3.683,
    "launch": "2026-06-25",
    "days": 116,
    "score": null
@@ -1425,9 +1745,19 @@
     "2026-04": 0.0
    },
    "win": 56.7,
+   "cdd": -0.745,
+   "bestm": 10.13,
+   "worstm": -5.43,
+   "posm": 44,
+   "sharpe": 0.09,
+   "sortino": 0.13,
+   "calmar": 0.86,
+   "ann": 7.53,
+   "dvol": 8.112,
+   "rl": 4.592,
    "launch": "2026-04-29",
    "days": 154,
-   "score": 42
+   "score": 20
   },
   {
    "key": "selectequityextop100longshort",
@@ -1462,6 +1792,16 @@
     "2026-11": 2.75
    },
    "win": null,
+   "cdd": -0.704,
+   "bestm": 2.75,
+   "worstm": 0.49,
+   "posm": null,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 3.682,
    "launch": "2026-11-11",
    "days": 22,
    "score": null
@@ -1499,6 +1839,16 @@
     "2026-11": 1.31
    },
    "win": null,
+   "cdd": -0.251,
+   "bestm": 1.31,
+   "worstm": -0.25,
+   "posm": null,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 1.156,
    "launch": "2026-11-04",
    "days": 26,
    "score": null
@@ -1540,6 +1890,16 @@
     "2026-07": 2.51
    },
    "win": 68.4,
+   "cdd": 0.0,
+   "bestm": 10.64,
+   "worstm": -3.96,
+   "posm": 83,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 13.7,
    "launch": "2026-07-24",
    "days": 96,
    "score": null
@@ -1578,6 +1938,16 @@
     "2026-10": 0.38
    },
    "win": 85.7,
+   "cdd": 0.0,
+   "bestm": 1.47,
+   "worstm": 0.05,
+   "posm": 100,
+   "sharpe": null,
+   "sortino": null,
+   "calmar": null,
+   "ann": null,
+   "dvol": null,
+   "rl": 2.112,
    "launch": "2026-10-16",
    "days": 38,
    "score": null
@@ -1621,9 +1991,19 @@
     "2026-05": -0.19
    },
    "win": 53.6,
+   "cdd": -1.244,
+   "bestm": 9.85,
+   "worstm": -3.68,
+   "posm": 50,
+   "sharpe": 1.03,
+   "sortino": 1.59,
+   "calmar": 2.57,
+   "ann": 16.44,
+   "dvol": 6.25,
+   "rl": 9.344,
    "launch": "2026-05-20",
    "days": 141,
-   "score": 52
+   "score": 56
   },
   {
    "key": "titaniumhybridlongshort",
@@ -1669,9 +2049,19 @@
     "2025-12": 0.64
    },
    "win": 54.2,
+   "cdd": -0.61,
+   "bestm": 8.22,
+   "worstm": -6.87,
+   "posm": 69,
+   "sharpe": 0.16,
+   "sortino": 0.24,
+   "calmar": 1.05,
+   "ann": 7.87,
+   "dvol": 5.815,
+   "rl": 7.76,
    "launch": "2025-12-17",
    "days": 243,
-   "score": 52
+   "score": 44
   },
   {
    "key": "wsifequityextop100longshort",
@@ -1712,9 +2102,19 @@
     "2026-05": -0.49
    },
    "win": 58.6,
+   "cdd": 0.0,
+   "bestm": 10.91,
+   "worstm": -4.37,
+   "posm": 62,
+   "sharpe": 0.95,
+   "sortino": 1.41,
+   "calmar": 1.77,
+   "ann": 18.85,
+   "dvol": 8.743,
+   "rl": 10.608,
    "launch": "2026-05-11",
    "days": 148,
-   "score": 43
+   "score": 53
   },
   {
    "key": "wsifequitylongshort",
@@ -1755,9 +2155,19 @@
     "2026-05": -0.88
    },
    "win": 51.7,
+   "cdd": -0.393,
+   "bestm": 11.26,
+   "worstm": -4.64,
+   "posm": 38,
+   "sharpe": 0.94,
+   "sortino": 1.45,
+   "calmar": 1.88,
+   "ann": 18.13,
+   "dvol": 8.05,
+   "rl": 10.267,
    "launch": "2026-05-11",
    "days": 148,
-   "score": 35
+   "score": 41
   }
  ]
 }
