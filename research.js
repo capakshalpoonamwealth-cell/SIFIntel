@@ -176,6 +176,8 @@ window.NFO = [
 // Month-end AUM (Rs crore) from each fund house's own factsheet: [AUM, as-on date, factsheet URL].
 // AMFI publishes scheme-wise AUM only as a quarterly average, so the site shows these where available and the AMFI average otherwise.
 window.AUMME = {
+  'Altiva Equity Ex-Top 100 Long-Short Fund': [1804, '2026-11-30', 'https://www.edelweissmf.com/Files/SIF/Downloads/Factsheet/Factsheets/Altiva_Equity_ExTop_100_LongShort_Fund_Portfolio_Update_November26_09122026103146.pdf'],
+  'Altiva Equity Long-Short Fund': [720, '2026-11-30', 'https://www.edelweissmf.com/Files/SIF/Downloads/Factsheet/Factsheets/Altiva_Equity_LongShort_Fund_Portfolio_Update_November_2026_08122026095656.pdf'],
   'Altiva Hybrid Long-Short Fund': [13164, '2026-11-30', 'https://www.edelweissmf.com/Files/SIF/Downloads/Factsheet/Factsheets/Altiva_Hybrid_LongShort_Fund_Portfolio_Update_November_2026_07122026085234.pdf'],
   'iSIF Equity Long-Short Fund': [1084.23, '2026-11-30', 'https://www.icicipruamc.com/blob/downloads/Files/sif%20factsheets/iSIF%20Factsheet%20November%202026.pdf'],
   'iSIF Equity Ex-Top 100 Long-Short Fund': [2878.62, '2026-11-30', 'https://www.icicipruamc.com/blob/downloads/Files/sif%20factsheets/iSIF%20Factsheet%20November%202026.pdf'],
