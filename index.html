@@ -12,7 +12,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0f1318);--ink:light-dark(#101418,#eef1f5);--mute:light-dark(#566170,#9aa6b4);--line:light-dark(#e3e7ec,#262d36);--panel:light-dark(#f5f7f9,#161c23);
---brand:#0a4a14;--on:#ffffff;--accent:#f49332;--mark:light-dark(#003e08,#8fd99c);--tint:light-dark(#eaf4ea,#132216);--fill:light-dark(#0a4a14,#3fae5a);--up:light-dark(#0b7a4b,#4fd39a);--down:light-dark(#c2361f,#ff8a72)}
+--brand:#0a4a14;--deep:#003e08;--foot:#03260a;--on:#ffffff;--accent:#f49332;--mark:light-dark(#003e08,#8fd99c);--tint:light-dark(#eaf4ea,#132216);--fill:light-dark(#0a4a14,#3fae5a);--up:light-dark(#0b7a4b,#4fd39a);--down:light-dark(#c2361f,#ff8a72)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -30,7 +30,7 @@ button{cursor:pointer}
 .up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}.na{color:var(--mute)}
 
 header{position:sticky;top:0;z-index:9;background:var(--bg);box-shadow:0 1px 0 var(--line)}
-.ticker{background:#003e08;color:#fff;font-size:14px;display:flex;align-items:stretch;overflow:hidden;white-space:nowrap}
+.ticker{background:var(--deep);color:#fff;font-size:14px;display:flex;align-items:stretch;overflow:hidden;white-space:nowrap}
 .ticker b.lbl{flex:none;background:var(--accent);color:#1a1a1a;padding:8px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;display:flex;align-items:center}
 .ticker .trk{overflow:hidden;flex:1}
 .ticker .trk>div{display:inline-flex;gap:0;padding:8px 0;animation:tk 90s linear infinite}
@@ -69,15 +69,15 @@ nav.main>a.on{background:var(--brand);color:#fff}
 .tgl button{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--mute);display:grid;place-items:center}
 .tgl button[aria-pressed=true]{background:var(--accent);color:#1a1a1a}
 .tgl svg{width:18px;height:18px}
-.cta2{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:#003e08;color:#fff;font-weight:700;text-decoration:none;box-shadow:inset 0 0 0 2px var(--accent)}
-:root[data-theme=dark] .cta2{background:#0a4a14}
+.cta2{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--deep);color:#fff;font-weight:700;text-decoration:none;box-shadow:inset 0 0 0 2px var(--accent)}
+:root[data-theme=dark] .cta2{background:var(--brand)}
 .cta2 em{display:none}
 .inv{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--accent);color:#1a1a1a;font-weight:800;text-decoration:none;cursor:pointer}
 .inv:hover{filter:brightness(1.05)}
 .inv.sm{min-height:34px;padding:0 12px;font-size:13px}
 dialog#invd{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 dialog#invd::backdrop{background:rgba(0,20,6,.55)}
-#invd .hd{background:#003e08;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#invd .hd{background:var(--deep);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 #invd .hd h3{font-size:20px}
 #invd .hd button{background:none;border:0;color:#fff;font-size:26px;width:44px;height:44px}
 #invd form{padding:18px 22px 22px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -86,7 +86,7 @@ dialog#invd::backdrop{background:rgba(0,20,6,.55)}
 #invd .err{color:var(--down);font-size:14px;min-height:1em}
 #invd .ok{font-size:13px;color:var(--mute)}
 #invd label.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute);font-weight:500}
-#invd label.chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#0a4a14}
+#invd label.chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--brand)}
 .more summary{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;cursor:pointer;list-style:none}
 .more summary::-webkit-details-marker{display:none}
 .more summary:hover{background:var(--panel)}
@@ -231,7 +231,7 @@ table.lab td.sep,table.lab th.sep{border-left:2px solid var(--line)}
 .lvl{display:inline-flex;gap:3px;align-items:center}
 .lvl i{width:10px;height:18px;border-radius:3px;background:var(--line)}
 .lvl small{margin-left:6px;font-size:12px;color:var(--mute);font-weight:700}
-footer{background:#03260a;color:#e9efe9;padding-top:48px;font-size:15px}
+footer{background:var(--foot);color:#e9efe9;padding-top:48px;font-size:15px}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:32px}
 @media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
@@ -270,7 +270,7 @@ footer .brand .n{color:#fff}
     <details class="dd"><summary>SIF Tracker</summary><div class="menu">
       <a href="#funds">All SIF strategies<small>NAVs, returns, risk and score</small></a>
       <a href="#lab">Category Lab<small>Returns and volatility, category by category</small></a>
-      <a href="#finder">SIF Finder<small>A shortlist in 3 questions</small></a>
+      <a href="#finder">SIF Finder<small>A shortlist in 4 questions</small></a>
       <a href="#amcs">Fund houses<small>Every AMC and its strategies</small></a>
       <a href="#home" data-go="heat">Month by month<small>Returns heatmap</small></a>
     </div></details>
@@ -409,18 +409,28 @@ footer .brand .n{color:#fff}
 <!-- FINDER -->
 <div class="view" id="v-finder" hidden><section><div class="w">
   <h2>SIF Finder</h2>
-  <p class="lede">Answer three questions and get a shortlist of SIF strategies that match, ranked by SIFIntel Score. It's a starting point to discuss with your distributor, not a recommendation.</p>
+  <p class="lede">Answer four quick questions and get a shortlist of SIF strategies that match, ranked by SIFIntel Score. It's a starting point to discuss with your distributor, not a recommendation.</p>
   <div class="q"><h3>1. What matters most to you?</h3><div class="opts" data-q="goal">
+    <button class="opt" data-v="preserve"><b>Protect what I have</b><span>The calmest ride, modest returns</span></button>
     <button class="opt" data-v="steady"><b>A steady ride</b><span>Smaller swings, even if returns are lower</span></button>
     <button class="opt" data-v="balance"><b>A balance</b><span>Some growth with some cushioning</span></button>
-    <button class="opt" data-v="growth"><b>Maximum growth</b><span>Higher returns, accepting bigger falls</span></button></div></div>
+    <button class="opt" data-v="growth"><b>Growth</b><span>Higher returns, accepting bigger falls</span></button>
+    <button class="opt" data-v="max"><b>Maximum growth</b><span>Highest returns, with the biggest swings</span></button></div></div>
   <div class="q"><h3>2. How long can you stay invested?</h3><div class="opts" data-q="time">
     <button class="opt" data-v="1"><b>Up to 1 year</b><span>Money needed soon</span></button>
-    <button class="opt" data-v="3"><b>1 to 3 years</b><span>Medium term</span></button>
-    <button class="opt" data-v="5"><b>3 years or more</b><span>Long term</span></button></div></div>
-  <div class="q"><h3>3. Might you need to withdraw at short notice?</h3><div class="opts" data-q="liq">
-    <button class="opt" data-v="yes"><b>Yes</b><span>Only strategies with daily redemption</span></button>
-    <button class="opt" data-v="no"><b>No</b><span>Interval strategies are fine</span></button></div></div>
+    <button class="opt" data-v="3"><b>1 to 3 years</b><span>Short to medium term</span></button>
+    <button class="opt" data-v="5"><b>3 to 5 years</b><span>Medium term</span></button>
+    <button class="opt" data-v="7"><b>5 to 7 years</b><span>Long term</span></button>
+    <button class="opt" data-v="9"><b>Beyond 7 years</b><span>Very long term</span></button></div></div>
+  <div class="q"><h3>3. What is the biggest fall you could sit through?</h3><div class="opts" data-q="fall">
+    <button class="opt" data-v="5"><b>Up to 5%</b><span>I'd worry at small dips</span></button>
+    <button class="opt" data-v="10"><b>5 to 10%</b><span>Some ups and downs are fine</span></button>
+    <button class="opt" data-v="20"><b>10 to 20%</b><span>I can wait out a correction</span></button>
+    <button class="opt" data-v="99"><b>More than 20%</b><span>I stay invested through crashes</span></button></div></div>
+  <div class="q"><h3>4. How quickly might you need the money back?</h3><div class="opts" data-q="liq">
+    <button class="opt" data-v="daily"><b>Any day</b><span>Only strategies with daily redemption</span></button>
+    <button class="opt" data-v="some"><b>Within a few weeks is fine</b><span>Prefer daily, but interval strategies are OK</span></button>
+    <button class="opt" data-v="no"><b>I won't need it early</b><span>Interval strategies are fine</span></button></div></div>
   <div id="fres" style="margin-top:30px"></div>
 </div></section></div>
 
@@ -883,16 +893,20 @@ const ans={};
 function renderFinder(){
   for(const g of document.querySelectorAll('#v-finder .opts'))for(const b of g.querySelectorAll('button'))b.setAttribute('aria-pressed',ans[g.dataset.q]===b.dataset.v);
   const el=document.getElementById('fres');
-  if(!ans.goal||!ans.time||!ans.liq){el.innerHTML='<p class="mute">Answer all three to see your shortlist.</p>';return}
-  const cats={steady:['H','A'],balance:['A','H','E'],growth:['E','X','S']}[ans.goal];
-  let pool=F.filter(f=>cats.includes(f.cat)&&(ans.liq==='no'||!f.interval));
-  if(ans.time==='1')pool=pool.filter(f=>f.vol==null||f.vol<10);
-  const val=f=>f.score!=null?f.score:(f.m3!=null&&f.vol?Math.max(0,Math.min(60,50+f.m3/f.vol*20)):-1);
+  if(!ans.goal||!ans.time||!ans.fall||!ans.liq){el.innerHTML='<p class="mute">Answer all four to see your shortlist.</p>';return}
+  // categories by goal; short horizons pull towards calmer categories, long ones allow equity
+  const T=+ans.time;
+  let cats={preserve:['H'],steady:['H','A'],balance:['A','H','E'],growth:['E','X','A'],max:['X','E','S']}[ans.goal];
+  if(T<=1)cats=cats.filter(c=>c==='H'||c==='A').concat(cats.some(c=>c==='H'||c==='A')?[]:['A']);
+  const volCap=T<=1?6:T<=3?10:T<=5?15:99;
+  const fallCap=+ans.fall;
+  let pool=F.filter(f=>cats.includes(f.cat)&&(ans.liq!=='daily'||!f.interval)&&(f.vol==null||f.vol<volCap)&&(f.mdd==null||Math.abs(f.mdd)<=fallCap));
+  const val=f=>(f.score!=null?f.score:(f.m3!=null&&f.vol?Math.max(0,Math.min(60,50+f.m3/f.vol*20)):-1))+(ans.liq==='some'&&!f.interval?8:0)+(T>=7&&(f.cat==='E'||f.cat==='X')?5:0);
   const list=pool.filter(f=>f.days>=60).sort((a,b)=>val(b)-val(a)).slice(0,5);
   const why=f=>[f.score!=null?`SIFIntel Score ${f.score}`:'Newer strategy, under 6 months of data',f.interval?'Interval: redeem on set days':'Daily redemption',`Max fall ${f.mdd.toFixed(1)}%`,f.vol!=null?`Volatility ${f.vol.toFixed(1)}%`:''].filter(Boolean).join(' · ');
   el.innerHTML=list.length?`<h3>Your shortlist</h3><div class="res">${list.map((f,i)=>`<a class="card" href="#fund-${f.key}"><span class="ring" style="--v:${f.score??0}">${f.score??'–'}</span><div><span class="tag">${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(f.name)}</h3><div class="sm mute">${esc(why(f))}</div></div><div style="text-align:right"><div class="sm mute">6 months</div><b>${pct(f.m6??f.m3)}</b><div><span class="inv sm" style="margin-top:6px" data-inv="${f.key}">Invest</span></div></div></a>`).join('')}</div>
   <div class="card" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><h3>Want a second opinion?</h3><p class="mute" style="margin:4px 0 0">Talk it through with our SIF desk. AMFI-registered Mutual Fund Distributor, ARN-349123.</p></div><a class="btn" href="https://wa.me/919925005898">Chat on WhatsApp</a></div>
-  <p class="note">This shortlist ranks past data only and does not consider your full finances. SIFs need at least ₹10 lakh per fund house. Not investment advice.</p>`:'<p class="mute">No strategy matches all three answers yet. Try changing one.</p>';
+  <p class="note">This shortlist ranks past data only and does not consider your full finances. SIFs need at least ₹10 lakh per fund house. Not investment advice.</p>`:'<p class="mute">No strategy matches all four answers yet. Try a longer horizon or a bigger acceptable fall.</p>';
 }
 document.getElementById('v-finder').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;ans[b.parentElement.dataset.q]=b.dataset.v;renderFinder()});
 
