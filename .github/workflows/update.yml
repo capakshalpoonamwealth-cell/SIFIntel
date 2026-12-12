@@ -66,6 +66,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "NAV update $(date -u +%F)"
+          git pull --rebase -X theirs origin main || true
           git push
 
       - uses: actions/configure-pages@v5
