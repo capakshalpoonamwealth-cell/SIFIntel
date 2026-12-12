@@ -44,16 +44,27 @@ def parse(xml_text):
             if out.get(k):
                 out[k] = mdy(out[k])
         return out
+    norm = lambda t: re.sub(r"\s+", " ", t).strip().lower()
+    fields = {norm(k): v for k, v in FIELDS.items()}
+    mgr = []
     for row in root.iter("{urn:schemas-microsoft-com:office:spreadsheet}Row"):
-        cells = row.findall("ss:Cell", NS)
         texts = []
-        for c in cells:
+        for c in row.findall("ss:Cell", NS):
             d = c.find("ss:Data", NS)
             texts.append(" ".join((d.text or "").split()) if d is not None else "")
         for i, t in enumerate(texts):
-            if t in FIELDS and i + 1 < len(texts):
-                out[FIELDS[t]] = texts[i + 1]
+            if i + 1 >= len(texts):
                 break
+            n = norm(t)
+            if re.match(r"fund manager\s*\d+\s*-\s*name$", n):
+                if texts[i + 1] and texts[i + 1] not in ("--", "NA", "N.A."):
+                    mgr.append(texts[i + 1])
+                break
+            if n in fields:
+                out[fields[n]] = texts[i + 1]
+                break
+    if mgr and not out.get("managers"):
+        out["managers"] = "; ".join(mgr)
     return out
 
 def clean(m):
