@@ -24,6 +24,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 HIST = ROOT / "data" / "history.json"
 OUT = ROOT / "data" / "navs.json"
 SERIES = ROOT / "data" / "series.json"
+INDEX = ROOT / "data" / "index.json"
 
 # SEBI category in AMFI's section header -> short code used by the site
 CATS = [
@@ -55,7 +56,7 @@ def brand_of(heading):
 
 def parse(text):
     """Return {key: {name, brand, cat, nav, date}} for the Direct plan, growth option."""
-    out, cat, brand = {}, "", ""
+    out, cat, brand, interval = {}, "", "", False
     for raw in text.splitlines():
         line = raw.strip()
         if not line or line.startswith("Scheme Code"):
@@ -65,6 +66,7 @@ def parse(text):
             if "(" in line and "Schemes" in line:
                 low = line.lower()
                 cat = next((c for t, c in CATS if t in low), "")
+                interval = low.startswith("interval")
             else:
                 brand = brand_of(line)
             continue
@@ -80,7 +82,7 @@ def parse(text):
             continue
         k = key(parts[3])
         if direct_growth or k not in out or (not out[k]["dg"] and nav > out[k]["nav"]):
-            out[k] = {"code": parts[0].strip(), "name": pretty(parts[3]), "brand": brand, "cat": cat, "nav": nav, "date": date, "dg": direct_growth}
+            out[k] = {"code": parts[0].strip(), "name": pretty(parts[3]), "brand": brand, "cat": cat, "interval": interval, "nav": nav, "date": date, "dg": direct_growth}
     return out
 
 
@@ -135,9 +137,57 @@ def metrics(hist, k, asof):
         out["vol"] = None
     year = [v for d, v in pts if d >= (asof - dt.timedelta(days=365)).isoformat()]
     out["hi"], out["lo"] = max(year), min(year)
+    out["day"] = round((pts[-1][1] / pts[-2][1] - 1) * 100, 3) if len(pts) > 1 else None
+    # monthly returns, from the last NAV of one month to the last NAV of the next
+    month_end = {}
+    for d, v in pts:
+        month_end[d[:7]] = v
+    ms = sorted(month_end)
+    out["monthly"] = {ms[i]: round((month_end[ms[i]] / month_end[ms[i - 1]] - 1) * 100, 2) for i in range(1, len(ms))}
+    if pts[0][0][:7] == ms[0] and ms:  # first (part) month measured from the first NAV
+        out["monthly"][ms[0]] = round((month_end[ms[0]] / pts[0][1] - 1) * 100, 2)
+    # weekly win rate: share of 5-trading-day steps that were positive
+    wk = [pts[i][1] / pts[i - 5][1] - 1 for i in range(5, len(pts), 5)]
+    out["win"] = round(sum(1 for r in wk if r > 0) / len(wk) * 100, 1) if len(wk) >= 6 else None
     out["launch"] = pts[0][0]
     out["days"] = len(pts)
     return out, pts
+
+
+def build_index(series, cats):
+    """Equal-weight SIFIntel index: each day, the average daily return of every strategy with a NAV on both days."""
+    navs = {k: dict(v) for k, v in series.items()}
+    days = sorted({d for v in series.values() for d, _ in v})
+    out = {}
+    for name, keys in [("ALL", list(series))] + [(c, [k for k in series if cats.get(k) == c]) for c in sorted(set(cats.values()))]:
+        level, pts, prev = 100.0, [], None
+        for d in days:
+            if prev is not None:
+                rs = [navs[k][d] / navs[k][prev] - 1 for k in keys if d in navs[k] and prev in navs[k]]
+                if rs:
+                    level *= 1 + sum(rs) / len(rs)
+            if any(d in navs[k] for k in keys):
+                pts.append([d, round(level, 3)])
+                prev = d
+        out[name] = pts
+    return out
+
+
+def score(funds):
+    """SIFIntel Score, 0-100: average percentile of return, max fall, volatility and weekly win rate.
+    Only for strategies with at least 120 trading days."""
+    pool = [f for f in funds if f.get("days", 0) >= 120 and f.get("vol") is not None and f.get("win") is not None]
+    def pr(vals, v, higher=True):
+        below = sum(1 for x in vals if (x < v if higher else x > v))
+        return below / max(1, len(vals) - 1)
+    for f in funds:
+        f["score"] = None
+    for f in pool:
+        ret = f["m6"] if f["m6"] is not None else f["m3"]
+        rets = [(g["m6"] if g["m6"] is not None else g["m3"]) for g in pool]
+        parts = [pr(rets, ret), pr([g["mdd"] for g in pool], f["mdd"]), pr([g["vol"] for g in pool], f["vol"], higher=False),
+                 pr([g["win"] for g in pool], f["win"])]
+        f["score"] = round(sum(parts) / len(parts) * 100)
 
 
 def main():
@@ -184,9 +234,11 @@ def main():
         p3, d3 = nav_on_or_before(hist, k, (asof - dt.timedelta(days=91)).isoformat())
         m, pts = metrics(hist, k, asof)
         series[k] = pts
-        funds.append({"key": k, "code": r["code"], "brand": r["brand"], "name": r["name"], "cat": r["cat"],
+        funds.append({"key": k, "code": r["code"], "brand": r["brand"], "name": r["name"], "cat": r["cat"], "interval": r["interval"],
                       "nav": r["nav"], "date": r["date"], "p1": p1, "d1": d1, "p3": p3, "d3": d3, **m})
     SERIES.write_text(json.dumps(series, separators=(",", ":")) + "\n")
+    score(funds)
+    INDEX.write_text(json.dumps(build_index(series, {f["key"]: f["cat"] for f in funds}), separators=(",", ":")) + "\n")
     latest = max(r["date"] for r in today.values())
     OUT.write_text(json.dumps({"asof": latest, "source": URL,
                                "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),

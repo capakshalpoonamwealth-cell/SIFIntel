@@ -126,6 +126,31 @@ details p{margin:8px 0 0;color:var(--mute)}
 label.f{display:grid;gap:4px;font-size:14px;font-weight:600}
 label.f select,label.f input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px}
 .view[hidden]{display:none}
+.ixh{display:flex;gap:28px;flex-wrap:wrap;align-items:end}
+.ixh b{display:block;font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.ixh span{font-size:13px;color:var(--mute)}
+.breadth{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--panel);margin:8px 0 4px}
+.breadth i{display:block}
+.mv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px;margin-top:10px}
+.mv a{text-decoration:none;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heat{border-collapse:separate;border-spacing:3px;font-size:13px}
+.heat th,.heat td{border:0;padding:0}
+.heat th{font-weight:700;padding:4px 6px;white-space:nowrap}
+.heat td.c{width:58px;height:34px;text-align:center;border-radius:6px;font-weight:700;font-variant-numeric:tabular-nums}
+.heat td.n{padding-right:10px;white-space:nowrap;text-align:left;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.heat td.n a{text-decoration:none;font-weight:600}
+.ring{--v:0;width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:20px;background:radial-gradient(closest-side,var(--bg) 78%,transparent 80%),conic-gradient(var(--accent) calc(var(--v)*1%),var(--panel) 0)}
+.ring.lg{width:96px;height:96px;font-size:30px}
+.sc{display:flex;gap:14px;align-items:center;text-decoration:none}
+.q{margin-top:22px}
+.q h3{margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{text-align:left;padding:16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.opt b{display:block}.opt span{font-size:14px;color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--brand);background:var(--tint)}
+.res{display:grid;gap:12px;margin-top:14px}
+.res a.card{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;text-decoration:none}
+@media(max-width:560px){.res a.card{grid-template-columns:auto 1fr}.res a.card>div:last-child{grid-column:1/-1}}
 footer{background:#0c1410;color:#e9efe9;padding-top:48px;font-size:15px}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:32px}
 @media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -156,7 +181,7 @@ footer .brand .n{color:#fff}
 
 <header><div class="w">
   <a class="brand" href="#home"><span id="mk1"></span><span class="n">SIF<i>Intel</i></span></a>
-  <nav id="nav"><a href="#home">Home</a><a href="#funds">Funds</a><a href="#performance">Performance</a><a href="#compare">Compare</a><a href="#amcs">Fund houses</a><a href="#tools">Tools</a><a href="#learn">Learn</a><a class="btn" style="min-height:40px;margin-left:6px" href="https://wa.me/919925005898">Talk to us</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#funds">Funds</a><a href="#performance">Performance</a><a href="#compare">Compare</a><a href="#amcs">Fund houses</a><a href="#finder">SIF Finder</a><a href="#tools">Tools</a><a href="#learn">Learn</a><a class="btn" style="min-height:40px;margin-left:6px" href="https://wa.me/919925005898">Talk to us</a></nav>
 </div></header>
 <div class="ticker" aria-label="Latest NAVs"><div id="tick"></div></div>
 
@@ -182,6 +207,29 @@ footer .brand .n{color:#fff}
       <p class="note" style="margin-top:10px">Direct plan, growth option. Absolute returns.</p>
     </div>
   </div></div>
+
+  <section><div class="w">
+    <div class="head"><div><h2 id="ixt">The SIFIntel SIF Index</h2><p class="lede">Our own index of the whole SIF market: every strategy weighted equally, starting at 100 on the first SIF NAV. Pick a category to see its own index.</p></div><div class="tabs" id="ixc"></div></div>
+    <div class="g2" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+      <div class="card"><div class="ixh" id="ixh"></div><svg class="chart" id="ixchart" style="margin-top:10px" role="img" aria-label="SIFIntel SIF Index chart"></svg></div>
+      <div class="card">
+        <h3>Market breadth</h3>
+        <div id="breadth"></div>
+        <h3 style="margin-top:20px">Today's movers</h3>
+        <div class="mv" id="movers"></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="alt"><div class="w">
+    <div class="head"><div><h2>SIFIntel Score leaders</h2><p class="lede">One number from 0 to 100 for strategies with at least 6 months of NAVs. It blends recent return, the biggest fall, how much the NAV swings, and how often it rises week to week, each ranked against all other SIFs.</p></div><a class="btn" href="#finder">Find SIFs for you</a></div>
+    <div class="g3" id="scores"></div>
+  </div></section>
+
+  <section><div class="w">
+    <div class="head"><div><h2>Month by month</h2><p class="lede">Every strategy's return in each calendar month. Green months rose, red months fell, and darker means bigger.</p></div><div class="tabs" id="heatc"></div></div>
+    <div class="scroll"><table class="heat" id="heat"></table></div>
+  </div></section>
 
   <section><div class="w">
     <div class="head"><div><h2 id="cath">Strategy types this month</h2><p class="lede">Average 1-month return by SEBI category. Click a category to see its funds.</p></div></div>
@@ -220,13 +268,31 @@ footer .brand .n{color:#fff}
   </div></section>
 </div>
 
+<!-- FINDER -->
+<div class="view" id="v-finder" hidden><section><div class="w">
+  <h2>SIF Finder</h2>
+  <p class="lede">Answer three questions and get a shortlist of SIF strategies that match, ranked by SIFIntel Score. It's a starting point to discuss with your distributor, not a recommendation.</p>
+  <div class="q"><h3>1. What matters most to you?</h3><div class="opts" data-q="goal">
+    <button class="opt" data-v="steady"><b>A steady ride</b><span>Smaller swings, even if returns are lower</span></button>
+    <button class="opt" data-v="balance"><b>A balance</b><span>Some growth with some cushioning</span></button>
+    <button class="opt" data-v="growth"><b>Maximum growth</b><span>Higher returns, accepting bigger falls</span></button></div></div>
+  <div class="q"><h3>2. How long can you stay invested?</h3><div class="opts" data-q="time">
+    <button class="opt" data-v="1"><b>Up to 1 year</b><span>Money needed soon</span></button>
+    <button class="opt" data-v="3"><b>1 to 3 years</b><span>Medium term</span></button>
+    <button class="opt" data-v="5"><b>3 years or more</b><span>Long term</span></button></div></div>
+  <div class="q"><h3>3. Might you need to withdraw at short notice?</h3><div class="opts" data-q="liq">
+    <button class="opt" data-v="yes"><b>Yes</b><span>Only strategies with daily redemption</span></button>
+    <button class="opt" data-v="no"><b>No</b><span>Interval strategies are fine</span></button></div></div>
+  <div id="fres" style="margin-top:30px"></div>
+</div></section></div>
+
 <!-- FUNDS -->
 <div class="view" id="v-funds" hidden><section><div class="w">
   <div class="head"><div><h2>All SIF strategies</h2><p class="lede">Every live strategy, Direct plan, growth option. Tick up to four to compare.</p></div><a class="btn" id="gocmp" href="#compare">Compare selected (0)</a></div>
   <div class="ctrl" id="cats"></div>
   <div class="ctrl"><input id="q" type="search" placeholder="Search a strategy or fund house" aria-label="Search"><select id="amcf" aria-label="Fund house"></select></div>
   <div class="scroll"><table class="stack" id="tbl">
-    <thead><tr><th>Strategy</th><th><button data-k="nav">NAV ₹</button></th><th><button data-k="w1">1W</button></th><th><button data-k="m1">1M</button></th><th><button data-k="m3">3M</button></th><th><button data-k="m6">6M</button></th><th><button data-k="ytd">YTD</button></th><th><button data-k="rl">Since launch</button></th><th><button data-k="mdd">Max fall</button></th><th>Compare</th></tr></thead>
+    <thead><tr><th>Strategy</th><th><button data-k="nav">NAV ₹</button></th><th><button data-k="w1">1W</button></th><th><button data-k="m1">1M</button></th><th><button data-k="m3">3M</button></th><th><button data-k="m6">6M</button></th><th><button data-k="ytd">YTD</button></th><th><button data-k="rl">Since launch</button></th><th><button data-k="mdd">Max fall</button></th><th><button data-k="score">Score</button></th><th>Compare</th></tr></thead>
     <tbody></tbody>
   </table></div>
   <p class="note">Since launch is measured from the NFO price of ₹10 (₹1,000 for Diviniti and Sapphire). Max fall is the largest drop from a previous high since launch. A dash means the strategy is younger than that period. Source: AMFI. Past performance does not guarantee future returns.</p>
@@ -388,7 +454,7 @@ const AMC={Altiva:"Edelweiss MF",Apex:"Aditya Birla Sun Life MF",DynaSIF:"360 ON
 const PER=[["w1","1W"],["m1","1M"],["m3","3M"],["m6","6M"],["ytd","YTD"],["y1","1Y"],["rl","Since launch"]];
 const PERL=Object.fromEntries(PER);
 const COL=['var(--brand)','var(--accent)','#3b82f6','#e11d48'];
-let F=[],S=null,asof='';
+let F=[],S=null,IX=null,asof='';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=v=>v==null?'<span class="na">–</span>':`<span class="${v>=0?'up':'down'}">${v>=0?'+':''}${v.toFixed(2)}%</span>`;
 const pt=v=>v==null?'–':(v>=0?'+':'')+v.toFixed(2)+'%';
@@ -408,6 +474,8 @@ async function load(){
   route();
   S=await fetch('data/series.json',{cache:'no-store'}).then(r=>r.json());
   renderHomeCharts();route();
+  IX=await fetch('data/index.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
+  renderIndex();
 }
 async function ensureSeries(){if(!S)S=await fetch('data/series.json').then(r=>r.json())}
 
@@ -468,6 +536,7 @@ function renderHome(){
     newest&&[`Newest strategy: ${short(newest.name)}, first NAV on ${fmtD(newest.launch)}`,'#fund-'+newest.key]
   ].filter(Boolean).slice(0,2).map(([t,h])=>`<a class="ins" href="${h}"><b>${esc(t)}</b><span>SIFIntel data · ${fmtD(asof)}</span></a>`).join('');
   document.getElementById('yr').textContent=new Date().getFullYear();
+  renderPulse();renderScores();renderHeat();
   // amc mini
   const A=amcGroups().slice(0,6);
   document.getElementById('amcmini').innerHTML=A.map(a=>`<a class="card amc" href="#amcs"><span class="tag">${esc(a.brand)} SIF</span><h3 style="margin-top:8px">${esc(a.amc||a.brand)}</h3><div class="mute sm">${a.list.length} strategies · average 1M ${pt(a.avg)}</div></a>`).join('');
@@ -503,7 +572,7 @@ function renderFunds(){
   if(!sel.options.length)sel.innerHTML='<option value="">All fund houses</option>'+am.map(b=>`<option value="${esc(b)}">${esc(b)}${AMC[b]?' ('+esc(AMC[b])+')':''}</option>`).join('');
   let rows=F.filter(f=>(catSel==='all'||f.cat===catSel)&&(!amcSel||f.brand===amcSel)&&(!q||(f.name+' '+amcOf(f)).toLowerCase().includes(q)));
   rows.sort((a,b)=>{const x=a[sortK],y=b[sortK];if(x==null)return 1;if(y==null)return -1;return(x-y)*sortDir});
-  document.querySelector('#tbl tbody').innerHTML=rows.map(f=>`<tr><td><a class="nm" href="#fund-${f.key}">${esc(f.name)}</a><div class="am">${esc(amcOf(f)||f.brand+' SIF')} · ${CAT[f.cat]||''}</div></td><td>${fmtN(f.nav)}</td><td>${pct(f.w1)}</td><td>${pct(f.m1)}</td><td>${pct(f.m3)}</td><td>${pct(f.m6)}</td><td>${pct(f.ytd)}</td><td>${pct(f.rl)}</td><td>${f.mdd!=null?`<span class="down">${f.mdd.toFixed(2)}%</span>`:'–'}</td><td><input type="checkbox" data-k="${f.key}" aria-label="Compare ${esc(f.name)}" ${picked.has(f.key)?'checked':''} ${!picked.has(f.key)&&picked.size>=4?'disabled':''}></td></tr>`).join('')||'<tr><td colspan="10" style="text-align:center" class="mute">No strategy matches.</td></tr>';
+  document.querySelector('#tbl tbody').innerHTML=rows.map(f=>`<tr><td><a class="nm" href="#fund-${f.key}">${esc(f.name)}</a><div class="am">${esc(amcOf(f)||f.brand+' SIF')} · ${CAT[f.cat]||''}</div></td><td>${fmtN(f.nav)}</td><td>${pct(f.w1)}</td><td>${pct(f.m1)}</td><td>${pct(f.m3)}</td><td>${pct(f.m6)}</td><td>${pct(f.ytd)}</td><td>${pct(f.rl)}</td><td>${f.mdd!=null?`<span class="down">${f.mdd.toFixed(2)}%</span>`:'–'}</td><td>${f.score!=null?`<b>${f.score}</b>`:'<span class="na">–</span>'}</td><td><input type="checkbox" data-k="${f.key}" aria-label="Compare ${esc(f.name)}" ${picked.has(f.key)?'checked':''} ${!picked.has(f.key)&&picked.size>=4?'disabled':''}></td></tr>`).join('')||'<tr><td colspan="11" style="text-align:center" class="mute">No strategy matches.</td></tr>';
   for(const b of document.querySelectorAll('#tbl th button')){b.classList.toggle('on',b.dataset.k===sortK);b.textContent=b.textContent.replace(/ [↑↓]$/,'')+(b.dataset.k===sortK?(sortDir<0?' ↓':' ↑'):'')}
   document.getElementById('gocmp').textContent=`Compare selected (${picked.size})`;
 }
@@ -567,6 +636,8 @@ async function renderFund(k){
   <div class="g2" style="margin-top:20px">
     <div class="card"><h3>Returns</h3><div class="scroll"><table style="margin-top:8px"><thead><tr><th>Period</th><th>This strategy</th><th>Category average</th><th>Rank in category</th></tr></thead><tbody>${PER.map(([k,l])=>`<tr><td>${l}</td><td>${pct(f[k])}</td><td>${pct(pavg(k))}</td><td>${rank(k)}</td></tr>`).join('')}</tbody></table></div></div>
     <div class="card"><h3>Risk and facts</h3><dl class="kv" style="margin-top:12px">
+      <dt>SIFIntel Score</dt><dd>${f.score!=null?f.score+' / 100':'Needs 6 months of data'}</dd>
+      <dt>Weeks with a gain</dt><dd>${f.win!=null?f.win.toFixed(0)+'%':'–'}</dd>
       <dt>Max fall since launch</dt><dd>${f.mdd!=null?f.mdd.toFixed(2)+'%':'–'}</dd>
       <dt>Volatility (annualised)</dt><dd>${f.vol!=null?f.vol.toFixed(2)+'%':'Needs more data'}</dd>
       <dt>Category average volatility</dt><dd>${pavg('vol')!=null?pavg('vol').toFixed(2)+'%':'–'}</dd>
@@ -577,6 +648,10 @@ async function renderFund(k){
       <dt>Fund house</dt><dd>${esc(amcOf(f)||f.brand)}</dd>
     </dl><p style="margin-top:16px"><button class="btn" id="addcmp">Add to compare</button></p></div>
   </div>
+  <div class="g2" style="margin-top:20px">
+    <div class="card"><h3>Falls from peak</h3><p class="sm mute" style="margin:4px 0 0">How far the NAV stood below its previous high on each day.</p><svg class="chart" id="ddchart" style="height:200px" role="img" aria-label="Drawdown chart"></svg></div>
+    <div class="card"><h3>Monthly returns</h3><div class="scroll" style="margin-top:10px"><table class="heat"><tbody id="fmon"></tbody></table></div></div>
+  </div>
   <h3 style="margin-top:28px">Other ${CAT[f.cat]} strategies</h3>
   <div class="bars" style="margin-top:10px" id="peerbars"></div>`;
   bars(document.getElementById('peerbars'),peers.filter(x=>x.m1!=null).sort((a,b)=>b.m1-a.m1),'m1');
@@ -586,6 +661,11 @@ async function renderFund(k){
   let s=S[k]||[];
   if(fundRange!=='all'){const d=new Date(f.date);d.setDate(d.getDate()-({m1:30,m3:91,m6:182})[fundRange]);const c=d.toISOString().slice(0,10);s=s.filter(p=>p[0]>=c)}
   line(document.getElementById('fchart'),[{c:'var(--brand)',pts:s}],{fmt:v=>v>=100?v.toFixed(0):v.toFixed(2)});
+  let pk=0;const dd=(S[k]||[]).map(p=>{pk=Math.max(pk,p[1]);return[p[0],(p[1]/pk-1)*100]});
+  line(document.getElementById('ddchart'),[{c:'var(--down)',pts:dd}],{base:0,fmt:v=>v.toFixed(1)+'%'});
+  const ms=Object.entries(f.monthly||{}).sort().slice(-12);
+  const cl=v=>{const a=Math.min(1,Math.abs(v)/4);const c=v>=0?'var(--up)':'var(--down)';return`background:color-mix(in srgb,${c} ${Math.round(12+a*70)}%,var(--bg));color:${a>.55?'#fff':'var(--ink)'}`};
+  document.getElementById('fmon').innerHTML=`<tr>${ms.map(([m])=>`<th>${new Date(m+'-01T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'2-digit'})}</th>`).join('')}</tr><tr>${ms.map(([,v])=>`<td class="c" style="${cl(v)}">${Math.abs(v)<0.05?'0.0':(v>0?'+':'')+v.toFixed(1)}</td>`).join('')}</tr>`;
 }
 
 // ---------- tools ----------
@@ -608,8 +688,63 @@ async function calc(){
 }
 ['cs','ca','cd'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
 
+// ---------- index, breadth, movers ----------
+let ixCat='ALL';
+function renderIndex(){
+  if(!IX)return;
+  const cats=[['ALL','All SIFs']].concat(Object.entries(CAT).filter(([k])=>IX[k]));
+  document.getElementById('ixc').innerHTML=cats.map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${k===ixCat}">${v}</button>`).join('');
+  const s=IX[ixCat],last=s[s.length-1][1];
+  const back=n=>{const d=new Date(s[s.length-1][0]);d.setDate(d.getDate()-n);const c=d.toISOString().slice(0,10);const p=[...s].reverse().find(x=>x[0]<=c);return p?(last/p[1]-1)*100:null};
+  document.getElementById('ixt').textContent=`The SIFIntel SIF Index is ${last>=100?'up':'down'} ${Math.abs(last-100).toFixed(1)}% since ${fmtD(s[0][0])}`;
+  document.getElementById('ixh').innerHTML=`<div><b>${last.toFixed(2)}</b><span>index level</span></div><div><b>${pct(back(30))}</b><span>1 month</span></div><div><b>${pct(back(91))}</b><span>3 months</span></div><div><b>${pct(back(182))}</b><span>6 months</span></div>`;
+  line(document.getElementById('ixchart'),[{c:'var(--brand)',pts:s}],{base:100});
+}
+document.getElementById('ixc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ixCat=b.dataset.c;renderIndex()}});
+function renderPulse(){
+  const today=F.filter(f=>f.day!=null&&f.date===asof);
+  const up=today.filter(f=>f.day>0).length,dn=today.filter(f=>f.day<0).length,fl=today.length-up-dn;
+  const wk=F.filter(f=>f.w1!=null),wu=wk.filter(f=>f.w1>0).length;
+  const bar=(u,d,n)=>`<div class="breadth"><i style="width:${u/n*100}%;background:var(--up)"></i><i style="width:${(n-u-d)/n*100}%;background:var(--line)"></i><i style="width:${d/n*100}%;background:var(--down)"></i></div>`;
+  document.getElementById('breadth').innerHTML=`<p class="sm" style="margin:8px 0 0"><b>${fmtD(asof)}:</b> ${up} rose, ${dn} fell${fl?', '+fl+' flat':''}</p>${bar(up,dn,today.length||1)}<p class="sm" style="margin:12px 0 0"><b>Past week:</b> ${wu} of ${wk.length} rose</p>${bar(wu,wk.length-wu,wk.length||1)}`;
+  const srt=[...today].sort((a,b)=>b.day-a.day);
+  const row=f=>`<a href="#fund-${f.key}">${esc(short(f.name))}</a>${pct(f.day)}`;
+  document.getElementById('movers').innerHTML=srt.slice(0,3).map(row).join('')+'<span style="grid-column:1/-1;border-top:1px solid var(--line)"></span>'+srt.slice(-3).reverse().map(row).join('');
+}
+function renderScores(){
+  const top=F.filter(f=>f.score!=null).sort((a,b)=>b.score-a.score).slice(0,6);
+  document.getElementById('scores').innerHTML=top.map((f,i)=>`<a class="card sc" href="#fund-${f.key}"><span class="ring" style="--v:${f.score}">${f.score}</span><span><span class="tag">#${i+1} · ${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(short(f.name))}</h3><span class="sm mute">6M ${pt(f.m6)} · max fall ${f.mdd.toFixed(1)}% · up ${f.win.toFixed(0)}% of weeks</span></span></a>`).join('');
+}
+let heatC='all';
+function renderHeat(){
+  document.getElementById('heatc').innerHTML=[['all','All']].concat(Object.entries(CAT).filter(([k])=>F.some(f=>f.cat===k))).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${k===heatC}">${v}</button>`).join('');
+  const months=[...new Set(F.flatMap(f=>Object.keys(f.monthly||{})))].sort().slice(-12);
+  const rows=F.filter(f=>heatC==='all'||f.cat===heatC).sort((a,b)=>(a.cat+a.name).localeCompare(b.cat+b.name));
+  const cell=v=>{if(v==null)return'<td class="c" style="background:var(--panel)"></td>';const a=Math.min(1,Math.abs(v)/4);const c=v>=0?'var(--up)':'var(--down)';return`<td class="c" style="background:color-mix(in srgb,${c} ${Math.round(12+a*70)}%,var(--bg));color:${a>.55?'#fff':'var(--ink)'}">${Math.abs(v)<0.05?'0.0':(v>0?'+':'')+v.toFixed(1)}</td>`};
+  document.getElementById('heat').innerHTML=`<thead><tr><th></th>${months.map(m=>`<th>${new Date(m+'-01T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'2-digit'})}</th>`).join('')}</tr></thead><tbody>${rows.map(f=>`<tr><td class="n"><a href="#fund-${f.key}" title="${esc(f.name)}">${esc(short(f.name))}</a></td>${months.map(m=>cell(f.monthly?.[m])).join('')}</tr>`).join('')}</tbody>`;
+}
+document.getElementById('heatc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){heatC=b.dataset.c;renderHeat()}});
+
+// ---------- finder ----------
+const ans={};
+function renderFinder(){
+  for(const g of document.querySelectorAll('#v-finder .opts'))for(const b of g.querySelectorAll('button'))b.setAttribute('aria-pressed',ans[g.dataset.q]===b.dataset.v);
+  const el=document.getElementById('fres');
+  if(!ans.goal||!ans.time||!ans.liq){el.innerHTML='<p class="mute">Answer all three to see your shortlist.</p>';return}
+  const cats={steady:['H','A'],balance:['A','H','E'],growth:['E','X','S']}[ans.goal];
+  let pool=F.filter(f=>cats.includes(f.cat)&&(ans.liq==='no'||!f.interval));
+  if(ans.time==='1')pool=pool.filter(f=>f.vol==null||f.vol<10);
+  const val=f=>f.score!=null?f.score:(f.m3!=null&&f.vol?Math.max(0,Math.min(60,50+f.m3/f.vol*20)):-1);
+  const list=pool.filter(f=>f.days>=60).sort((a,b)=>val(b)-val(a)).slice(0,5);
+  const why=f=>[f.score!=null?`SIFIntel Score ${f.score}`:'Newer strategy, under 6 months of data',f.interval?'Interval: redeem on set days':'Daily redemption',`Max fall ${f.mdd.toFixed(1)}%`,f.vol!=null?`Volatility ${f.vol.toFixed(1)}%`:''].filter(Boolean).join(' · ');
+  el.innerHTML=list.length?`<h3>Your shortlist</h3><div class="res">${list.map((f,i)=>`<a class="card" href="#fund-${f.key}"><span class="ring" style="--v:${f.score??0}">${f.score??'–'}</span><div><span class="tag">${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(f.name)}</h3><div class="sm mute">${esc(why(f))}</div></div><div style="text-align:right"><div class="sm mute">6 months</div><b>${pct(f.m6??f.m3)}</b></div></a>`).join('')}</div>
+  <div class="card" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><h3>Want a second opinion?</h3><p class="mute" style="margin:4px 0 0">Talk it through with CA Pakshal Shah, AMFI-registered distributor, ARN-349123.</p></div><a class="btn" href="https://wa.me/919925005898">Chat on WhatsApp</a></div>
+  <p class="note">This shortlist ranks past data only and does not consider your full finances. SIFs need at least ₹10 lakh per fund house. Not investment advice.</p>`:'<p class="mute">No strategy matches all three answers yet. Try changing one.</p>';
+}
+document.getElementById('v-finder').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;ans[b.parentElement.dataset.q]=b.dataset.v;renderFinder()});
+
 // ---------- router ----------
-const VIEWS=['home','funds','performance','compare','amcs','tools','learn','fund'];
+const VIEWS=['finder','home','funds','performance','compare','amcs','tools','learn','fund'];
 function route(){
   if(!F.length)return;
   const h=location.hash.slice(1)||'home';
@@ -617,6 +752,7 @@ function route(){
   for(const x of VIEWS)document.getElementById('v-'+x).hidden=x!==v;
   for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+v);
   if(v==='funds')renderFunds();
+  if(v==='finder')renderFinder();
   if(v==='performance')renderPerf();
   if(v==='compare')renderCompare();
   if(v==='amcs')renderAmcs();
