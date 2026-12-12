@@ -161,6 +161,24 @@ def metrics(hist, k, asof):
     # weekly win rate: share of 5-trading-day steps that were positive
     wk = [pts[i][1] / pts[i - 5][1] - 1 for i in range(5, len(pts), 5)]
     out["win"] = round(sum(1 for r in wk if r > 0) / len(wk) * 100, 1) if len(wk) >= 6 else None
+    # risk-adjusted measures, only once a strategy has about six months of NAVs
+    out["cdd"] = round((last / max(v for _, v in pts) - 1) * 100, 3)  # current fall from the highest NAV
+    mv = [v for v in out["monthly"].values()]
+    out["bestm"], out["worstm"] = (max(mv), min(mv)) if mv else (None, None)
+    out["posm"] = round(sum(1 for v in mv if v > 0) / len(mv) * 100) if len(mv) >= 3 else None
+    out["sharpe"] = out["sortino"] = out["calmar"] = out["ann"] = out["dvol"] = None
+    if len(pts) >= 120 and out["vol"]:
+        yrs = (dt.date.fromisoformat(pts[-1][0]) - dt.date.fromisoformat(pts[0][0])).days / 365.25
+        ann = (last / pts[0][1]) ** (1 / yrs) - 1
+        rf = 0.065  # assumed risk-free rate, about the 1-year T-bill
+        downs = [min(0.0, r) for r in rets]
+        dvol = (sum(r * r for r in downs) / len(downs)) ** 0.5 * (252 ** 0.5)
+        out["ann"] = round(ann * 100, 2)
+        out["dvol"] = round(dvol * 100, 3)
+        out["sharpe"] = round((ann - rf) / (out["vol"] / 100), 2)
+        out["sortino"] = round((ann - rf) / dvol, 2) if dvol > 0 else None
+        out["calmar"] = round(ann / abs(mdd), 2) if mdd < 0 else None
+    out["rl"] = round((last / (1000 if last > 500 else 10) - 1) * 100, 3)  # since launch, from the NFO price
     out["launch"] = pts[0][0]
     out["days"] = len(pts)
     return out, pts
@@ -186,20 +204,23 @@ def build_index(series, cats):
 
 
 def score(funds):
-    """SIFIntel Score, 0-100: average percentile of return, max fall, volatility and weekly win rate.
-    Only for strategies with at least 120 trading days."""
-    pool = [f for f in funds if f.get("days", 0) >= 120 and f.get("vol") is not None and f.get("win") is not None]
+    """SIFIntel Score, 0-100, for strategies with at least 120 trading days. Weighted percentiles against all such SIFs:
+    Sharpe ratio 35%, max fall 25%, share of positive months 20%, return since launch 20%."""
+    pool = [f for f in funds if f.get("days", 0) >= 120 and f.get("sharpe") is not None]
     def pr(vals, v, higher=True):
+        vals = [x for x in vals if x is not None]
+        if v is None or len(vals) < 2:
+            return 0.5
         below = sum(1 for x in vals if (x < v if higher else x > v))
-        return below / max(1, len(vals) - 1)
+        return below / (len(vals) - 1)
     for f in funds:
         f["score"] = None
     for f in pool:
-        ret = f["m6"] if f["m6"] is not None else f["m3"]
-        rets = [(g["m6"] if g["m6"] is not None else g["m3"]) for g in pool]
-        parts = [pr(rets, ret), pr([g["mdd"] for g in pool], f["mdd"]), pr([g["vol"] for g in pool], f["vol"], higher=False),
-                 pr([g["win"] for g in pool], f["win"])]
-        f["score"] = round(sum(parts) / len(parts) * 100)
+        parts = [(0.35, pr([g["sharpe"] for g in pool], f["sharpe"])),
+                 (0.25, pr([g["mdd"] for g in pool], f["mdd"])),
+                 (0.20, pr([g.get("posm") for g in pool], f.get("posm"))),
+                 (0.20, pr([g.get("rl") for g in pool], f.get("rl")))]
+        f["score"] = round(sum(w * x for w, x in parts) * 100)
 
 
 def main():
