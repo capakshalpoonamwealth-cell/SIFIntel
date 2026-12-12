@@ -137,7 +137,7 @@ footer .disc{border-top:1px solid #33383d;margin-top:32px;padding-top:20px;font-
   <h2>Every category, next to its benchmark</h2>
   <p class="lede" style="margin-left:0">Typical 6-month return of each category, with its benchmark over exactly the same dates. Listed in a fixed order; this is not a ranking.</p>
   <div class="rows" id="rows"></div>
-  <div class="key"><span><i></i>Category, median of strategies with a full 6 months</span><span><u></u>Benchmark proxy, same window</span></div>
+  <div class="key"><span><i></i>Category, median of strategies with a full 6 months</span><span><u></u>Benchmark, same window</span></div>
 </div></section>
 
 <section class="band"><div class="w sec ctr">
@@ -217,7 +217,7 @@ Promise.all([J('data/navs.json'),J('data/index.json'),J('data/bench.json'),J('da
   document.getElementById('rows').innerHTML=rows.map(r=>`<div class="row"><div class="t">${r.n}<small>${r.c} strateg${r.c>1?'ies':'y'} · vs ${r.bl.replace(/\b(\w)(\w*)/g,(m,a,b)=>m.length>3&&m===m.toUpperCase()&&!/^(NIFTY|BSE|CRISIL|SENSEX|ICOMDEX)$/.test(m)?a+b.toLowerCase():m)}</small></div><div class="tr"><i style="width:${Math.max(0,r.v)/mx*100}%"></i>${r.b!=null?`<u style="left:${Math.max(0,r.b)/mx*100}%"></u>`:''}</div><div class="v">${pt(r.v)}<small>benchmark ${pt(r.b)}</small></div></div>`).join('');
   if(B){const per=[['1M',30],['3M',91],['6M',182],['1Y',365]];const L=B._clabel||{};
     const mk=['N50','N100','MID150','SMALL250','N500'].filter(k=>B['_C_'+k]).map(k=>`<tr><td>${L[k]||k}</td>${per.map(p=>{const v=back(B['_C_'+k],p[1]);return`<td class="${cls(v)}">${pt(v)}</td>`}).join('')}</tr>`).join('');
-    const sf=IX?Object.entries(CAT).filter(([k])=>IX[k]).map(([k,n])=>{const bk=B._cat[k],ba=cut(B[bk],IX[k]);return`<tr><td><b>${n}</b></td>${per.map(p=>{const v=back(IX[k],p[1]);return`<td class="${cls(v)}">${pt(v)}</td>`}).join('')}</tr><tr class="b"><td>Benchmark proxy</td>${per.map(p=>{const v=back(IX[k],p[1])==null?null:back(ba,p[1]);return`<td>${pt(v)}</td>`}).join('')}</tr>`}).join(''):'';
+    const sf=IX?Object.entries(CAT).filter(([k])=>IX[k]).map(([k,n])=>{const bk=B._cat[k],ba=cut(B[bk],IX[k]);return`<tr><td><b>${n}</b></td>${per.map(p=>{const v=back(IX[k],p[1]);return`<td class="${cls(v)}">${pt(v)}</td>`}).join('')}</tr><tr class="b"><td>Benchmark</td>${per.map(p=>{const v=back(IX[k],p[1])==null?null:back(ba,p[1]);return`<td>${pt(v)}</td>`}).join('')}</tr>`}).join(''):'';
     document.getElementById('mkt').innerHTML=`<thead><tr><th>Index</th>${per.map(p=>`<th>${p[0]}</th>`).join('')}</tr></thead><tbody><tr><td colspan="5" style="font-weight:600;color:var(--sunD)">Market indices</td></tr>${mk}<tr><td colspan="5" style="font-weight:600;color:var(--sunD)">SIF categories</td></tr>${sf}</tbody>`}
 });
 }

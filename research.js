@@ -167,8 +167,8 @@ window.PULSE = {
 // NFO Tracker: optional hand-entered NFOs announced by fund houses before their documents reach AMFI.
 // Each entry: {name, open: 'YYYY-MM-DD', close: 'YYYY-MM-DD', bench, doc (link), src (link)}.
 window.NFO = [
-  {name: 'Numa SIF Equity Long-Short Fund', open: '2026-12-04', close: '2026-12-18', bench: 'NIFTY 500 TRI', managers: 'Sumit Agrawal', src: 'https://www.fmlive.in/nuvama-mutual-fund-launches-numa-sif-with-equity-long-short-fund-as-its-first-offering/'},
-  {name: 'H-SIF Equity Ex-Top 100 Long-Short Fund', open: '2026-12-04', close: '2026-12-18', src: 'https://paisakaudi.com/h-sif-equity-ex-top-100-long-short-fund-nfo-review/'},
-  {name: 'Altiva Active Asset Allocator Long-Short Fund', open: '2026-12-04', close: '2026-12-18', src: 'https://paisakaudi.com/altiva-active-asset-allocator-long-short-sif-nfo-review/'},
-  {name: 'iSIF Sector Rotation Long-Short Fund', open: '2026-12-07', close: '2026-12-21', src: 'https://paisakaudi.com/icici-prudential-isif-sector-rotation-long-short-fund-nfo-review/'}
+  {name: 'Numa SIF Equity Long-Short Fund', open: '2026-12-04', close: '2026-12-18', bench: 'NIFTY 500 TRI', managers: 'Sumit Agrawal'},
+  {name: 'H-SIF Equity Ex-Top 100 Long-Short Fund', open: '2026-12-04', close: '2026-12-18'},
+  {name: 'Altiva Active Asset Allocator Long-Short Fund', open: '2026-12-04', close: '2026-12-18'},
+  {name: 'iSIF Sector Rotation Long-Short Fund', open: '2026-12-07', close: '2026-12-21'}
 ];
