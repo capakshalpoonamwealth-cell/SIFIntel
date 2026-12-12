@@ -190,11 +190,11 @@ footer .brand .n{color:#fff}
 <div class="view" id="v-home">
   <div class="hero"><div class="w">
     <div>
-      <span class="live" id="navdate">Loading AMFI NAVs</span>
-      <h1>India's SIF market, tracked every evening</h1>
-      <p>NAVs, returns, risk and fund house data for every Specialized Investment Fund strategy, updated nightly from AMFI.</p>
+      <span class="live" id="navdate">Independent SIF research by CA Pakshal Shah</span>
+      <h1>Invest in SIFs with clarity, not guesswork</h1>
+      <p>Scores, risk analysis and side-by-side comparisons for every Specialized Investment Fund strategy in India, so you know exactly what you're choosing and why.</p>
       <div class="stats">
-        <div><b id="s1">–</b><span>live strategies</span></div>
+        <div><b id="s1">–</b><span>strategies covered</span></div>
         <div><b id="s2">–</b><span>fund houses</span></div>
         <div><b id="s3">–</b><span>average 1-month return</span></div>
         <div><b id="s4">–</b><span>launched in last 90 days</span></div>
@@ -469,7 +469,6 @@ async function load(){
   asof=d.asof;
   F=d.funds.map(f=>({...f,rl:(f.nav/(f.nav>500?1000:10)-1)*100}));
   document.getElementById('upd').textContent='Last refreshed '+new Date(d.updated).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+'.';
-  document.getElementById('navdate').textContent='Live AMFI NAVs as of '+fmtD(asof);
   renderHome();renderFunds();
   route();
   S=await fetch('data/series.json',{cache:'no-store'}).then(r=>r.json());
