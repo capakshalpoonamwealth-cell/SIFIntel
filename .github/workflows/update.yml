@@ -5,6 +5,11 @@ on:
     - cron: "30 16 * * *"   # 10:00 PM IST, after AMFI posts the day's SIF NAVs
     - cron: "30 1 * * *"    # 7:00 AM IST, catches late postings
   workflow_dispatch:
+    inputs:
+      skip_meta:
+        description: Skip the slow scheme-facts step
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -35,10 +40,24 @@ jobs:
         run: python scripts/update.py
 
       - name: Fetch scheme facts from AMFI summary documents
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && inputs.skip_meta != true
         continue-on-error: true
         timeout-minutes: 25
         run: python scripts/meta.py
+
+      - name: Fetch AUM from AMFI disclosures
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          pip install -q xlrd
+          python scripts/aum.py
+
+      - name: Build benchmark proxies from index fund NAVs
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python scripts/bench.py
 
       - name: Save new NAV history
         if: github.event_name != 'push'
