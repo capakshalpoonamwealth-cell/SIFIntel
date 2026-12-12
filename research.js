@@ -152,7 +152,7 @@ const NOTES = [
 return { SRC, CATR, AMCR, NOTES };
 })();
 
-// SIF Bazaar Pulse: hand-written parts of each monthly issue (the numbers are computed from data).
+// SIFable Pulse: hand-written parts of each monthly issue (the numbers are computed from data).
 window.PULSE = {
   '2026-11': {
     events: [

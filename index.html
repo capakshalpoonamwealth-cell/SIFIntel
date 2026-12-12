@@ -8,14 +8,15 @@
 <meta name="claude:search" content="SIFable is an educational website for Specialized Investment Funds (SIFs) in India. It shows daily NAVs, returns over many periods, risk numbers, NAV charts, fund house and category views, comparisons, calculators and a learning guide, all from AMFI data. Like a fund screener and learning portal, run by an AMFI-registered Mutual Fund Distributor.">
 <link rel="icon" href="assets/sifable-icon-64.png"><link rel="apple-touch-icon" href="assets/sifable-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fbfaf6,#121614);--ink:light-dark(#1e2421,#edf0ee);--mute:light-dark(#5f6a64,#a2aca6);--line:light-dark(#e4e0d5,#28302c);--panel:light-dark(#f3f1ea,#19201d);
---brand:#4a6b5d;--deep:#2f4a40;--foot:#24382f;--on:#ffffff;--accent:#e8914a;--mark:light-dark(#2f4a40,#a9cbb8);--tint:light-dark(#e8efea,#1a2621);--fill:light-dark(#5b8270,#7fa892);--up:light-dark(#2f7d55,#6fd0a0);--down:light-dark(#c2361f,#ff8a72)}
+--bg:light-dark(#ffffff,#131518);--ink:light-dark(#1d2125,#eef0f2);--mute:light-dark(#62686f,#a4aab1);--line:light-dark(#e8e6e1,#2a2e33);--panel:light-dark(#f7f6f3,#1b1e22);
+--brand:light-dark(#2b3036,#3a4047);--deep:#1d2125;--foot:#1d2125;--on:#ffffff;--accent:#f2943a;--accentD:#e2701f;--sunY:#f7c948;--mark:light-dark(#1d2125,#f3f4f5);--tint:light-dark(#fdf3e8,#2a2118);--fill:light-dark(#2b3036,#e6e8ea);--up:light-dark(#1e8a55,#6fd0a0);--down:light-dark(#c8462f,#ff8a72)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 .scroll{overflow-x:auto}html{scroll-padding-top:80px}
 a{color:inherit}
 .w{max-width:1560px;margin:0 auto;padding:0 clamp(16px,3vw,56px)}
@@ -41,7 +42,7 @@ header{position:sticky;top:0;z-index:9;background:var(--bg);box-shadow:0 1px 0 v
 .bar0{display:flex;align-items:center;gap:14px;min-height:70px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .brand img{width:46px;height:auto;display:block}
-.wm{display:flex;align-items:baseline;line-height:1;font:28px/1 Manrope,sans-serif;letter-spacing:-.01em;color:var(--mark)}
+.wm{display:flex;align-items:baseline;line-height:1;font:28px/1 Satoshi,Inter,sans-serif;letter-spacing:-.01em;color:var(--mark)}
 .wm b{font-weight:800}.wm span{font-weight:500;color:var(--fill)}.wm em{font-style:normal;color:var(--accent);font-weight:800}
 footer .wm{color:#fff}footer .wm span{color:#cfe0d6}
 nav.main{display:flex;gap:2px;align-items:center;flex:none}
@@ -155,7 +156,7 @@ tbody tr:hover{background:var(--panel)}
 @media(max-width:760px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
 
 .chart{width:100%;height:280px;display:block}
-.chart text{font:12px Manrope,sans-serif;fill:var(--mute)}
+.chart text{font:12px Inter,sans-serif;fill:var(--mute)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:8px}
 .legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
 dl.kv{display:grid;grid-template-columns:minmax(9.5em,auto) minmax(0,1fr);gap:8px 14px;margin:0;font-size:15px}
@@ -295,6 +296,36 @@ footer .brand .n{color:#fff}
 @media(min-width:1700px){.g3{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}}
 @media(max-width:560px){.bar2{grid-template-columns:minmax(0,8em) minmax(0,1fr) 5.4em;font-size:13px}}
 .brand img.logo{height:42px;width:auto;display:block}.lg-d{display:none!important}:root[data-theme=dark] .lg-l{display:none!important}:root[data-theme=dark] .lg-d{display:block!important}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none!important}:root:not([data-theme=light]) .lg-d{display:block!important}}@media(max-width:560px){.brand img.logo{height:32px}}
+
+/* ---- SIFable look: white, charcoal ink, sun orange; Satoshi headings + Inter body ---- */
+h1,h2,h3,h4,.big,.stats b,.kpis b,.aumk b,.nfok b,.pstat b,.ixh b{font-family:Satoshi,Inter,system-ui,sans-serif;letter-spacing:-.015em}
+h2{font-weight:700}h3{font-weight:700}
+.hero{--on:var(--ink);background:radial-gradient(circle at 88% 12%,rgba(247,201,72,.28),transparent 36%),radial-gradient(circle at 70% 90%,rgba(242,148,58,.14),transparent 40%),var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.hero h1{font-weight:900;font-size:clamp(36px,4.8vw,62px);line-height:1.04}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--sunY),var(--accent) 45%,var(--accentD));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{opacity:1;color:var(--mute)}
+.live{background:var(--tint);color:var(--accentD)}
+.live:before{background:var(--accent)}
+.stats div{border-top:2px solid var(--accent)}
+.board{border:1px solid var(--line);box-shadow:0 18px 44px rgba(29,33,37,.08);border-radius:22px}
+.btn{border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;padding:0 22px}
+.btn:hover{background:var(--accentD);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.inv{background:var(--ink);color:var(--bg);font-weight:600}.inv:hover{background:var(--accentD);color:#fff}
+.cta2{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}:root[data-theme=dark] .cta2{background:transparent}
+.cta2:hover{background:var(--ink);color:var(--bg)}
+nav.main>a.on{background:var(--ink);color:var(--bg)}
+.ticker{background:#1d2125}.ticker b.lbl{background:var(--accent);color:#1d2125}
+.bar .f,.bt .f{background:linear-gradient(90deg,var(--sunY),var(--accent))}
+.bar .f.neg,.bt .f.neg{background:var(--down)}
+.bk{background:var(--ink);box-shadow:0 0 0 1.5px var(--bg)}
+.bar2 .bk{background:var(--ink);box-shadow:0 0 0 1.5px var(--bg)}
+.lk{background:var(--ink)}.lf{background:linear-gradient(90deg,var(--sunY),var(--accent))}
+.card{border-radius:18px}
+.tag{background:var(--tint);color:var(--accentD)}
+section:nth-of-type(even)>.w{}
+footer{background:#1d2125;color:#c9ccd0}
+:focus-visible{outline-color:var(--accentD)}
 </style>
 </head>
 <body>
@@ -352,7 +383,7 @@ footer .brand .n{color:#fff}
   <div class="hero"><div class="w">
     <div>
       <span class="live" id="navdate">Educational SIF insights · AMFI-registered MFD, ARN-349123</span>
-      <h1>Invest in SIFs with clarity, not guesswork</h1>
+      <h1>Understand every SIF <em>before you invest</em></h1>
       <p>In-depth educational insights, risk data and fair, same-period comparisons for every Specialized Investment Fund strategy in India, so you can understand each strategy before you invest.</p>
       <div class="stats">
         <div><b id="s1">–</b><span>strategies covered</span></div>
@@ -549,7 +580,7 @@ footer .brand .n{color:#fff}
 <div class="view" id="v-pulse" hidden>
   <div class="labhd"><div class="w" style="padding-bottom:36px">
     <span class="tag" style="background:rgba(255,255,255,.14);color:#fff">Monthly report</span>
-    <h2 style="margin-top:10px">SIF Bazaar Pulse</h2>
+    <h2 style="margin-top:10px">SIFable Pulse</h2>
     <p class="lede" style="color:rgba(255,255,255,.88)">The month in Specialized Investment Funds: new launches, how each category behaved, risk, regulation and what it means for investors, in plain language. Published on the 10th of every month.</p>
     <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" style="background:var(--accent);border:0" href="https://wa.me/919925005898?text=Please%20send%20me%20SIF%20Bazaar%20Pulse%20every%20month">Get Pulse on WhatsApp</a><a class="btn ghost" href="#pulse-latest">Read the latest issue</a></p>
   </div></div>
@@ -743,7 +774,7 @@ footer .brand .n{color:#fff}
       </ul>
     </div>
     <div><h4>Company</h4><a href="#home">Home</a><a href="#funds">All funds</a><a href="#performance">Performance</a><a href="#compare">Compare</a><a href="#amcs">Fund houses</a><a href="https://www.poonamwealth.com/">About us</a><a href="https://wa.me/919925005898">Contact us</a><a href="https://www.sebi.gov.in/">SEBI website ↗</a></div>
-    <div><h4>Resources</h4><a href="#pulse">SIF Bazaar Pulse</a><a href="#research">Learning notes</a><a href="#method">Methodology</a><a href="#analyst">About us and disclosures</a><a href="#learn">SIF guide</a><a href="#learn">SIF vs mutual fund vs PMS</a><a href="#learn">FAQs</a><a href="#learn">Glossary</a><a href="#tools">Investment calculator</a><a href="#tools">Eligibility</a><a href="https://portal.amfiindia.com/spages/SIF_NAVAll.txt">AMFI SIF NAV data ↗</a></div>
+    <div><h4>Resources</h4><a href="#pulse">SIFable Pulse</a><a href="#research">Learning notes</a><a href="#method">Methodology</a><a href="#analyst">About us and disclosures</a><a href="#learn">SIF guide</a><a href="#learn">SIF vs mutual fund vs PMS</a><a href="#learn">FAQs</a><a href="#learn">Glossary</a><a href="#tools">Investment calculator</a><a href="#tools">Eligibility</a><a href="https://portal.amfiindia.com/spages/SIF_NAVAll.txt">AMFI SIF NAV data ↗</a></div>
     <div>
       <h4>Latest insights</h4>
       <div id="insights"></div>
@@ -878,7 +909,7 @@ function renderHome(){
   for(const c of cr){const ck=Object.keys(CAT).find(k=>CAT[k]===c.name);const x=catB(ck);c._b=x&&x.a?serRet(x.a,topP):null;c._bl=x?x.label:''}
   const tmx=Math.max(...cr.map(x=>Math.abs(x._v)),...cr.map(x=>Math.abs(x._b||0)))||1;
   document.getElementById('topbars').innerHTML=cr.length?cr.map(c=>`<div class="bar bar2"><span class="t">${esc(c.name)}</span><span class="tr"><span class="f${c._v<0?' neg':''}" style="width:${Math.abs(c._v)/tmx*100}%"></span>${c._b!=null?`<span class="bk" style="left:${Math.abs(c._b)/tmx*100}%" title="Benchmark proxy ${pt(c._b)}"></span>`:''}</span><span class="v">${pt(c._v)}<small>bench ${c._b!=null?pt(c._b):'–'}</small></span></div>`).join(''):'<p class="mute">No category has a full record for this period yet.</p>';
-  document.getElementById('topnote').textContent='Median return of strategies with NAVs for the whole period ('+cr.map(c=>c.name.split(' ')[0]+' '+c.n).join(', ')+'). Direct plan, growth. White tick and "bench" = the category\'s benchmark proxy over the same window.';
+  document.getElementById('topnote').textContent='Median return of strategies with NAVs for the whole period ('+cr.map(c=>c.name.split(' ')[0]+' '+c.n).join(', ')+'). Direct plan, growth. The tick and "bench" = the category\'s benchmark proxy over the same window.';
   // categories: medians over seasoned strategies
   const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
   const list=Object.entries(CAT).filter(([k])=>F.some(f=>f.cat===k)).map(([k,v])=>{const all=F.filter(f=>f.cat===k),w=all.filter(f=>f.m6!=null);return{k,v,a:med(w.map(f=>f.m6)),vol:med(w.map(f=>f.vol)),mdd:med(w.map(f=>f.mdd)),n:all.length,s:w.length}});
@@ -1174,17 +1205,17 @@ function renderWeek(){
     if(cv.length>1)C.push(['#5a7391','Smoothest and bumpiest, last month',`${cv[0][1].toFixed(1)}% vs ${cv[cv.length-1][1].toFixed(1)}%`,`${CAT[cv[0][0]]} strategies had the smallest daily swings and ${CAT[cv[cv.length-1][0]]} the largest (annualised volatility of the category index).`,'#lab','See the Category Lab']);
     const d=A?A.slice(-22):[];let wd=null;for(let i=1;i<d.length;i++){const r=(d[i][1]/d[i-1][1]-1)*100;if(!wd||r<wd[1])wd=[d[i][0],r,i]}
     if(wd){const mv=c=>{const a=IX[c];if(!a)return null;const k=a.findIndex(p=>p[0]===wd[0]);return k>0?(a[k][1]/a[k-1][1]-1)*100:null};const e=[mv('E'),mv('X')].filter(x=>x!=null),h=mv('H');
-      if(e.length&&h!=null)C.push(['var(--accent)','Hedging check: worst day of the month',`${pt(h)} vs ${pt(e.reduce((x,y)=>x+y,0)/e.length)}`,`On ${fmtD(wd[0])}, hybrid long-short strategies moved ${pt(h)} on average, against ${pt(e.reduce((x,y)=>x+y,0)/e.length)} for equity-oriented ones.`,'#pulse-latest','More in SIF Bazaar Pulse'])}}
+      if(e.length&&h!=null)C.push(['var(--accent)','Hedging check: worst day of the month',`${pt(h)} vs ${pt(e.reduce((x,y)=>x+y,0)/e.length)}`,`On ${fmtD(wd[0])}, hybrid long-short strategies moved ${pt(h)} on average, against ${pt(e.reduce((x,y)=>x+y,0)/e.length)} for equity-oriented ones.`,'#pulse-latest','More in SIFable Pulse'])}}
   const Q=AU&&AU.quarterly||[];if(Q.length){const c=Q[1]&&Q[1].total_cr?(Q[0].total_cr/Q[1].total_cr-1)*100:null;C.push(['#b8862e','Money in SIFs',crore(Q[0].total_cr),`Average assets in ${Q[0].period}${c!=null?`, ${pt(c)} on the previous quarter`:''}, across ${Q[0].strategies.length} strategies. Source: AMFI.`,'#home','Where the money is'])}
   const nw=[...F].filter(f=>f.launch).sort((a,b)=>b.launch.localeCompare(a.launch))[0];
   if(nw)C.push(['#7a5c9e','Newest strategy',esc(short(nw.name)),`${esc(amcOf(nw)||nw.brand)} · ${CAT[nw.cat]} · first NAV ${fmtD(nw.launch)}. ${F.filter(f=>f.launch&&(Date.now()-new Date(f.launch))/864e5<=90).length} strategies launched in the last 90 days.`,'#fund-'+nw.key,'Strategy facts']);
-  const t=new Date(),nx=new Date(t.getFullYear(),t.getMonth()+(t.getDate()>=10?1:0),10);C.push(['var(--deep,#2f4a40)','Next SIF Bazaar Pulse',nx.toLocaleDateString('en-IN',{day:'numeric',month:'short'}),`The monthly report on launches, category behaviour, risk and regulation, in plain language.`,'#pulse','Read past issues']);
+  const t=new Date(),nx=new Date(t.getFullYear(),t.getMonth()+(t.getDate()>=10?1:0),10);C.push(['var(--deep,#2f4a40)','Next SIFable Pulse',nx.toLocaleDateString('en-IN',{day:'numeric',month:'short'}),`The monthly report on launches, category behaviour, risk and regulation, in plain language.`,'#pulse','Read past issues']);
   el.innerHTML=C.map(([c,h,b,p,href,cta])=>`<a class="wkc" style="--c:${c}" href="${href}"><small>${h}</small><b>${b}</b><p>${p}</p><em>${cta} →</em></a>`).join('');
   document.getElementById('wkdate').textContent='Data as of '+fmtD(asof);
   renderNfo();
   {const bx=document.getElementById('boardx');if(bx){const A=IX&&IX.ALL?IX.ALL.slice(-126):null;let sp='';if(A&&A.length>2){const v=A.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v);sp=`<svg viewBox="0 0 200 34" preserveAspectRatio="none"><path d="${v.map((x,i)=>(i?'L':'M')+(i/(v.length-1)*200).toFixed(1)+' '+(32-(x-lo)/((hi-lo)||1)*30).toFixed(1)).join('')}" fill="none" stroke="var(--fill)" stroke-width="2"/></svg>`}
     const op=(document.querySelector('#nfok b')||{}).textContent||'0';const L=pulseIssues()[0];
-    bx.innerHTML=`<div class="bx"><a href="#home"><small>SIF Index, 6 months</small><b>${A?pt((A[A.length-1][1]/A[0][1]-1)*100):'–'}</b>${sp}</a><a href="#nfo"><small>NFOs open now</small><b>${op}</b><div class="sm mute">See dates in the NFO Tracker →</div></a>${L?`<a href="#pulse-${L.id}" style="grid-column:1/-1"><small>Latest SIF Bazaar Pulse</small><b style="font-size:16px">${monthName(L.id)}: the month in SIFs, in plain language →</b></a>`:''}</div>`}}
+    bx.innerHTML=`<div class="bx"><a href="#home"><small>SIF Index, 6 months</small><b>${A?pt((A[A.length-1][1]/A[0][1]-1)*100):'–'}</b>${sp}</a><a href="#nfo"><small>NFOs open now</small><b>${op}</b><div class="sm mute">See dates in the NFO Tracker →</div></a>${L?`<a href="#pulse-${L.id}" style="grid-column:1/-1"><small>Latest SIFable Pulse</small><b style="font-size:16px">${monthName(L.id)}: the month in SIFs, in plain language →</b></a>`:''}</div>`}}
 }
 function renderMethodBench(){const el=document.getElementById('methbench');if(!el||!B||!B._meta)return;
   const C=B._comp||{};el.innerHTML=`<div class="scroll"><table><thead><tr><th>Benchmark (as named in scheme documents)</th><th>Proxy used</th><th>Funds whose AMFI NAVs we use</th></tr></thead><tbody>${Object.entries(B._meta).map(([k,m])=>`<tr><td>${k==='_ALL'?'All SIFs reference (our own blend)':esc(k)}</td><td>${esc(m.label)}</td><td>${m.parts.map(p=>`${esc(p[2])} (AMFI code ${p[3]})`).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`}
@@ -1413,7 +1444,7 @@ function renderNote(id){
   el.innerHTML=`<a href="#research" class="sm">← All notes</a><br><span class="tag" style="margin-top:14px">${esc(n.tag)}</span><h2 style="margin-top:8px">${esc(n.t)}</h2>${by()}<p class="lede">${esc(n.d)}</p>${body}<p class="src">${DISC} Sources: ${srcLinks(n.src||[])}</p>`;
 }
 
-// ---------- SIF Bazaar Pulse ----------
+// ---------- SIFable Pulse ----------
 const PULSE_FIRST='2026-11';
 function pulseIssues(){
   const out=[];let [y,m]=PULSE_FIRST.split('-').map(Number);const today=new Date();
@@ -1491,7 +1522,7 @@ function renderIssue(id){
   const gl=[['Median','The middle value when results are sorted. Half the strategies did better, half did worse. Less distorted by one extreme result than an average.'],['Range','The lowest to the highest monthly return within a category.'],['Volatility','How much a NAV moves up and down, annualised. Higher volatility means a bumpier ride.'],['Dip in the month','The largest fall from a high point to a later low point during the month.'],['Up day / down day','A day on which the SIFable Index (the equal-weighted average of all SIFs) rose or fell.'],['Long-short','A strategy that can bet on some stocks falling (short) as well as rising (long), usually to cushion falls.'],['Interval strategy','A SIF that allows redemptions only on set days, often with a notice period.'],['NAV','Net asset value per unit, published daily by each fund house and collected by AMFI.']];
   const comment=P.comment||`In ${monthName(id)}, ${up} of ${full.length} strategies with a full month of NAVs ended the month higher${ich!=null?`, and the SIFable Index moved ${pt(ich)}`:''}.`;
   el.innerHTML=`<div class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><a href="#pulse" class="sm">← All issues</a><button class="btn ghost" type="button" onclick="window.print()">Download PDF</button></div>
-  <div class="issue-cover"><span class="tag" style="background:rgba(255,255,255,.16);color:#fff">SIF Bazaar Pulse</span><h2 style="margin-top:8px">${monthName(id)}</h2><p>The month in Specialized Investment Funds, in plain language · Published ${it.pub.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</p></div>
+  <div class="issue-cover"><span class="tag" style="background:rgba(255,255,255,.16);color:#fff">SIFable Pulse</span><h2 style="margin-top:8px">${monthName(id)}</h2><p>The month in Specialized Investment Funds, in plain language · Published ${it.pub.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</p></div>
   <div class="iss"><div>
   <div class="glance"><h3>Month at a glance</h3><ul>${G.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <div class="pstat"><div><b>${live.length}</b><span>strategies live at month end</span></div><div><b>${fresh.length}</b><span>new strategies started NAVs</span></div><div><b>${full.length?up+' of '+full.length:'–'}</b><span>ended the month higher</span></div><div><b>${ich!=null?pt(ich):'–'}</b><span>SIFable Index in the month</span></div></div>
