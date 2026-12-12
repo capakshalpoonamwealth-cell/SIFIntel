@@ -1,0 +1,155 @@
+"""Fetch AMFI's daily SIF NAV file, add it to data/history.json and rebuild data/navs.json.
+
+Strategies with under 40 days of history are backfilled from AMFI's NAV history service.
+
+Run: python scripts/update.py            (fetch from AMFI)
+     python scripts/update.py FILE.txt   (use a saved copy of SIF_NAVAll.txt)
+"""
+import datetime as dt
+import json
+import pathlib
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+URL = "https://portal.amfiindia.com/spages/SIF_NAVAll.txt"
+# AMFI's NAV history service behind amfiindia.com/sif/latest-nav/nav-history; sd_id is the scheme code (e.g. SIF-120)
+HIST_API = "https://www.amfiindia.com/api/sif-nav-history"
+UA = {"User-Agent": "Mozilla/5.0 (SIFIntel NAV updater)"}
+BACKFILL_FROM = "2025-01-01"  # before the first SIF launch
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+HIST = ROOT / "data" / "history.json"
+OUT = ROOT / "data" / "navs.json"
+
+# SEBI category in AMFI's section header -> short code used by the site
+CATS = [
+    ("equity ex-top 100", "X"), ("sector rotation", "S"), ("equity long-short", "E"),
+    ("active asset allocator", "A"), ("hybrid long-short", "H"),
+    ("sectoral debt", "Q"), ("debt long-short", "D"),
+]
+
+
+def key(name):
+    k = re.sub(r"[^a-z0-9]", "", name.lower())
+    return re.sub(r"(fund|sif)$", "", k)
+
+
+def pretty(name):
+    n = re.sub(r"\s+", " ", name).strip()
+    if n.isupper():
+        n = n.title()
+    n = re.sub(r"Long\s*-?\s*Short", "Long-Short", n, flags=re.I)
+    n = re.sub(r"Ex-?\s*Top", "Ex-Top", n, flags=re.I)
+    n = re.sub(r"\s+(Fund|SIF)$", "", n, flags=re.I)
+    return n
+
+
+def brand_of(heading):
+    b = re.sub(r"\s+SIF$", "", heading.strip(), flags=re.I) or heading.strip()
+    return b.title() if b.isupper() and len(b) > 5 else b
+
+
+def parse(text):
+    """Return {key: {name, brand, cat, nav, date}} for the Direct plan, growth option."""
+    out, cat, brand = {}, "", ""
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("Scheme Code"):
+            continue
+        parts = line.split(";")
+        if len(parts) < 8:
+            if "(" in line and "Schemes" in line:
+                low = line.lower()
+                cat = next((c for t, c in CATS if t in low), "")
+            else:
+                brand = brand_of(line)
+            continue
+        plan, opt = parts[4].strip(), parts[5].strip()
+        try:
+            nav = float(parts[6])
+            date = dt.datetime.strptime(parts[7].strip(), "%d-%b-%Y").date().isoformat()
+        except ValueError:
+            continue
+        direct_growth = "direct" in plan.lower() and "growth" in opt.lower()
+        unlabeled = not plan and not opt  # some fund houses leave plan and option blank; the higher NAV is the Direct plan
+        if not (direct_growth or unlabeled):
+            continue
+        k = key(parts[3])
+        if direct_growth or k not in out or (not out[k]["dg"] and nav > out[k]["nav"]):
+            out[k] = {"code": parts[0].strip(), "name": pretty(parts[3]), "brand": brand, "cat": cat, "nav": nav, "date": date, "dg": direct_growth}
+    return out
+
+
+def backfill(hist, k, code, to_date):
+    """Load every past NAV of one scheme from AMFI's history service."""
+    q = urllib.parse.urlencode({"query_type": "historical_period", "from_date": BACKFILL_FROM, "to_date": to_date, "sd_id": code})
+    req = urllib.request.Request(f"{HIST_API}?{q}", headers=UA)
+    data = json.loads(urllib.request.urlopen(req, timeout=60).read())["data"]
+    n = 0
+    for group in data.get("nav_groups", []):
+        for rec in group.get("historical_records", []):
+            try:
+                hist["navs"].setdefault(rec["date"][:10], {})[k] = float(rec["nav"])
+                n += 1
+            except (KeyError, TypeError, ValueError):
+                pass
+    return n
+
+
+def nav_on_or_before(hist, k, day, tolerance=7):
+    for d in sorted((d for d in hist["navs"] if d <= day), reverse=True):
+        if (dt.date.fromisoformat(day) - dt.date.fromisoformat(d)).days > tolerance:
+            return None, None
+        if k in hist["navs"][d]:
+            return hist["navs"][d][k], d
+    return None, None
+
+
+def main():
+    if len(sys.argv) > 1:
+        text = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
+    else:
+        req = urllib.request.Request(URL, headers=UA)
+        text = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", errors="replace")
+    today = parse(text)
+    if len(today) < 10:
+        sys.exit(f"Only {len(today)} SIF strategies parsed; AMFI file looks wrong, not updating.")
+
+    hist = json.loads(HIST.read_text()) if HIST.exists() else {"meta": {}, "navs": {}}
+    for k, r in today.items():
+        hist["navs"].setdefault(r["date"], {})[k] = r["nav"]
+        hist["meta"][k] = {"name": r["name"], "brand": r["brand"], "cat": r["cat"]}
+
+    # fill in history for any strategy with little of it (new strategies, or the first run)
+    for k, r in today.items():
+        have = sum(1 for d in hist["navs"] if k in hist["navs"][d])
+        if have < 40 and "--no-backfill" not in sys.argv:
+            try:
+                print(f"backfill {r['name']}: {backfill(hist, k, r['code'], r['date'])} NAVs")
+            except Exception as e:  # keep going; the daily file still updates
+                print(f"backfill {r['name']} failed: {e}")
+            time.sleep(0.5)
+    HIST.write_text(json.dumps(hist, indent=0, sort_keys=True) + "\n")
+
+    funds = []
+    for k, r in sorted(today.items(), key=lambda kv: kv[1]["name"].lower()):
+        asof = dt.date.fromisoformat(r["date"])
+        p1, d1 = nav_on_or_before(hist, k, (asof - dt.timedelta(days=30)).isoformat())
+        p3, d3 = nav_on_or_before(hist, k, (asof - dt.timedelta(days=91)).isoformat())
+        py, dy = nav_on_or_before(hist, k, f"{asof.year - 1}-12-31", tolerance=10)
+        dates = sorted(d for d in hist["navs"] if k in hist["navs"][d])
+        first = hist["navs"][dates[0]][k] if dates else None
+        funds.append({"key": k, "code": r["code"], "brand": r["brand"], "name": r["name"], "cat": r["cat"],
+                      "nav": r["nav"], "date": r["date"], "p1": p1, "d1": d1, "p3": p3, "d3": d3,
+                      "pytd": py, "first": first, "since": dates[0] if dates else None})
+    latest = max(r["date"] for r in today.values())
+    OUT.write_text(json.dumps({"asof": latest, "source": URL,
+                               "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
+                               "funds": funds}, indent=1) + "\n")
+    print(f"{len(funds)} strategies, NAV date {latest}")
+
+
+if __name__ == "__main__":
+    main()

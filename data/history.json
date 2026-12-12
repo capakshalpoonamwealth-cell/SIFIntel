@@ -1,0 +1,330 @@
+{
+"meta": {
+"altivaequityextop100longshort": {
+"brand": "Altiva",
+"cat": "X",
+"name": "Altiva Equity Ex-Top 100 Long-Short"
+},
+"altivaequitylongshort": {
+"brand": "Altiva",
+"cat": "E",
+"name": "Altiva Equity Long-Short"
+},
+"altivahybridlongshort": {
+"brand": "Altiva",
+"cat": "H",
+"name": "Altiva Hybrid Long-Short"
+},
+"apexequityextop100longshort": {
+"brand": "Apex",
+"cat": "X",
+"name": "Apex Equity Ex-Top 100 Long-Short"
+},
+"apexequitylongshort": {
+"brand": "Apex",
+"cat": "E",
+"name": "Apex Equity Long-Short"
+},
+"apexhybridlongshort": {
+"brand": "Apex",
+"cat": "H",
+"name": "Apex Hybrid Long-Short"
+},
+"arthayaequitylongshort": {
+"brand": "Arthaya",
+"cat": "E",
+"name": "Arthaya Equity Long-Short"
+},
+"arudhaequitylongshort": {
+"brand": "Arudha",
+"cat": "E",
+"name": "Arudha Equity Long-Short"
+},
+"arudhahybridlongshort": {
+"brand": "Arudha",
+"cat": "H",
+"name": "Arudha Hybrid Long-Short"
+},
+"divinitiequitylongshort": {
+"brand": "Diviniti",
+"cat": "E",
+"name": "Diviniti Equity Long-Short"
+},
+"dynasifactiveassetallocatorlongshort": {
+"brand": "DynaSIF",
+"cat": "A",
+"name": "DynaSIF Active Asset Allocator Long-Short"
+},
+"dynasifequityextop100longshort": {
+"brand": "DynaSIF",
+"cat": "X",
+"name": "DynaSIF Equity Ex-Top 100 Long-Short"
+},
+"dynasifequitylongshort": {
+"brand": "DynaSIF",
+"cat": "E",
+"name": "DynaSIF Equity Long-Short"
+},
+"eminencehybridlongshort": {
+"brand": "Eminence",
+"cat": "H",
+"name": "Eminence Hybrid Long-Short"
+},
+"hsifhybridlongshort": {
+"brand": "H-SIF",
+"cat": "H",
+"name": "H-SIF Hybrid Long-Short"
+},
+"infinityequitylongshort": {
+"brand": "Infinity",
+"cat": "E",
+"name": "Infinity Equity Long-Short"
+},
+"infinityhybridlongshort": {
+"brand": "Infinity",
+"cat": "H",
+"name": "Infinity Hybrid Long-Short"
+},
+"isifactiveassetallocatorlongshort": {
+"brand": "iSIF",
+"cat": "A",
+"name": "iSIF Active Asset Allocator Long-Short"
+},
+"isifequityextop100longshort": {
+"brand": "iSIF",
+"cat": "X",
+"name": "iSIF Equity Ex-Top 100 Long-Short"
+},
+"isifequitylongshort": {
+"brand": "iSIF",
+"cat": "E",
+"name": "iSIF Equity Long-Short"
+},
+"isifhybridlongshort": {
+"brand": "iSIF",
+"cat": "H",
+"name": "iSIF Hybrid Long-Short"
+},
+"magnumequityextop100longshort": {
+"brand": "Magnum",
+"cat": "X",
+"name": "Magnum Equity Ex-Top 100 Long-Short"
+},
+"magnumhybridlongshort": {
+"brand": "Magnum",
+"cat": "H",
+"name": "Magnum Hybrid Long-Short"
+},
+"msifequitylongshort": {
+"brand": "MSIF",
+"cat": "E",
+"name": "MSIF Equity Long-Short"
+},
+"platinumhybridlongshort": {
+"brand": "Platinum",
+"cat": "H",
+"name": "Platinum Hybrid Long-Short"
+},
+"prismhybridlongshort": {
+"brand": "Prism",
+"cat": "H",
+"name": "Prism Hybrid Long-Short"
+},
+"qsifactiveassetallocatorlongshort": {
+"brand": "qsif",
+"cat": "A",
+"name": "qsif Active Asset Allocator Long-Short"
+},
+"qsifequityextop100longshort": {
+"brand": "qsif",
+"cat": "X",
+"name": "qsif Equity Ex-Top 100 Long-Short"
+},
+"qsifequitylongshort": {
+"brand": "qsif",
+"cat": "E",
+"name": "qsif Equity Long-Short"
+},
+"qsifhybridlongshort": {
+"brand": "qsif",
+"cat": "H",
+"name": "qsif Hybrid Long-Short"
+},
+"qsifsectorrotationlongshort": {
+"brand": "qsif",
+"cat": "S",
+"name": "qsif Sector Rotation Long-Short"
+},
+"redhexhybridlongshort": {
+"brand": "RedHex",
+"cat": "H",
+"name": "RedHex Hybrid Long-Short"
+},
+"sapphireequitylongshort": {
+"brand": "Sapphire",
+"cat": "E",
+"name": "Sapphire Equity Long-Short"
+},
+"selectequityextop100longshort": {
+"brand": "Select",
+"cat": "X",
+"name": "Select Equity Ex-Top 100 Long-Short"
+},
+"summitactiveassetallocatorlongshort": {
+"brand": "Summit",
+"cat": "A",
+"name": "Summit Active Asset Allocator Long-Short"
+},
+"summitequitylongshort": {
+"brand": "Summit",
+"cat": "E",
+"name": "Summit Equity Long-Short"
+},
+"titaniumactiveassetallocatorlongshort": {
+"brand": "Titanium",
+"cat": "A",
+"name": "Titanium Active Asset Allocator Long-Short"
+},
+"titaniumequitylongshort": {
+"brand": "Titanium",
+"cat": "E",
+"name": "Titanium Equity Long-Short"
+},
+"titaniumhybridlongshort": {
+"brand": "Titanium",
+"cat": "H",
+"name": "Titanium Hybrid Long-Short"
+},
+"wsifequityextop100longshort": {
+"brand": "WSIF",
+"cat": "X",
+"name": "WSIF Equity Ex-Top 100 Long-Short"
+},
+"wsifequitylongshort": {
+"brand": "WSIF",
+"cat": "E",
+"name": "WSIF Equity Long-Short"
+}
+},
+"navs": {
+"2026-09-11": {
+"altivaequityextop100longshort": 11.049,
+"altivahybridlongshort": 11.1329,
+"apexequityextop100longshort": 9.99,
+"apexequitylongshort": 9.96,
+"apexhybridlongshort": 10.7597,
+"arthayaequitylongshort": 9.8735,
+"arudhaequitylongshort": 10.423,
+"arudhahybridlongshort": 10.403,
+"divinitiequitylongshort": 916.2867,
+"dynasifactiveassetallocatorlongshort": 10.5507,
+"dynasifequityextop100longshort": 11.3877,
+"dynasifequitylongshort": 10.4858,
+"infinityhybridlongshort": 10.363,
+"isifactiveassetallocatorlongshort": 10.3628,
+"isifequityextop100longshort": 10.36,
+"isifequitylongshort": 10.81,
+"isifhybridlongshort": 10.5768,
+"magnumequityextop100longshort": 9.8765,
+"magnumhybridlongshort": 10.5291,
+"platinumhybridlongshort": 10.169,
+"prismhybridlongshort": 10.2054,
+"qsifactiveassetallocatorlongshort": 13.2706,
+"qsifequityextop100longshort": 11.4874,
+"qsifequitylongshort": 11.0546,
+"qsifhybridlongshort": 13.2152,
+"qsifsectorrotationlongshort": 10.3797,
+"redhexhybridlongshort": 10.2205,
+"sapphireequitylongshort": 994.1722,
+"summitequitylongshort": 10.44,
+"titaniumequitylongshort": 10.4193,
+"titaniumhybridlongshort": 10.1942,
+"wsifequityextop100longshort": 10.6644,
+"wsifequitylongshort": 10.4135
+},
+"2026-11-11": {
+"altivaequityextop100longshort": 10.608,
+"altivaequitylongshort": 10.9468,
+"altivahybridlongshort": 11.1142,
+"apexequityextop100longshort": 10.03,
+"apexequitylongshort": 10.49,
+"apexhybridlongshort": 11.0075,
+"arthayaequitylongshort": 10.4571,
+"arudhaequitylongshort": 10.617,
+"arudhahybridlongshort": 10.488,
+"divinitiequitylongshort": 926.9275,
+"dynasifactiveassetallocatorlongshort": 10.5298,
+"dynasifequityextop100longshort": 11.348,
+"dynasifequitylongshort": 10.6145,
+"eminencehybridlongshort": 10.0203,
+"infinityhybridlongshort": 10.562,
+"isifactiveassetallocatorlongshort": 10.4915,
+"isifequityextop100longshort": 10.32,
+"isifequitylongshort": 10.83,
+"isifhybridlongshort": 10.9071,
+"magnumequityextop100longshort": 10.0272,
+"magnumhybridlongshort": 10.5583,
+"msifequitylongshort": 10.3721,
+"platinumhybridlongshort": 10.297,
+"prismhybridlongshort": 10.3268,
+"qsifactiveassetallocatorlongshort": 13.141,
+"qsifequityextop100longshort": 11.8583,
+"qsifequitylongshort": 11.4803,
+"qsifhybridlongshort": 13.1003,
+"qsifsectorrotationlongshort": 10.8397,
+"redhexhybridlongshort": 10.3198,
+"sapphireequitylongshort": 1029.896,
+"selectequityextop100longshort": 10.0409,
+"summitactiveassetallocatorlongshort": 10.05,
+"summitequitylongshort": 10.95,
+"titaniumactiveassetallocatorlongshort": 10.1092,
+"titaniumequitylongshort": 10.8199,
+"titaniumhybridlongshort": 10.6554,
+"wsifequityextop100longshort": 10.7422,
+"wsifequitylongshort": 10.7631
+},
+"2026-12-11": {
+"altivaequityextop100longshort": 10.9046,
+"altivaequitylongshort": 11.3744,
+"altivahybridlongshort": 11.188,
+"apexequityextop100longshort": 10.3,
+"apexequitylongshort": 10.73,
+"apexhybridlongshort": 11.0878,
+"arthayaequitylongshort": 10.78,
+"arudhaequitylongshort": 10.746,
+"arudhahybridlongshort": 10.512,
+"divinitiequitylongshort": 952.8709,
+"dynasifactiveassetallocatorlongshort": 10.511,
+"dynasifequityextop100longshort": 11.3624,
+"dynasifequitylongshort": 10.6651,
+"eminencehybridlongshort": 10.0301,
+"hsifhybridlongshort": 10.0106,
+"infinityequitylongshort": 10.019,
+"infinityhybridlongshort": 10.668,
+"isifactiveassetallocatorlongshort": 10.5546,
+"isifequityextop100longshort": 10.41,
+"isifequitylongshort": 11.04,
+"isifhybridlongshort": 11.1299,
+"magnumequityextop100longshort": 10.2529,
+"magnumhybridlongshort": 10.6829,
+"msifequitylongshort": 10.5208,
+"platinumhybridlongshort": 10.383,
+"prismhybridlongshort": 10.3864,
+"qsifactiveassetallocatorlongshort": 12.9515,
+"qsifequityextop100longshort": 11.5692,
+"qsifequitylongshort": 11.2435,
+"qsifhybridlongshort": 12.9682,
+"qsifsectorrotationlongshort": 10.5746,
+"redhexhybridlongshort": 10.3683,
+"sapphireequitylongshort": 1045.9201,
+"selectequityextop100longshort": 10.3682,
+"summitactiveassetallocatorlongshort": 10.1156,
+"summitequitylongshort": 11.37,
+"titaniumactiveassetallocatorlongshort": 10.2112,
+"titaniumequitylongshort": 10.9344,
+"titaniumhybridlongshort": 10.776,
+"wsifequityextop100longshort": 11.0608,
+"wsifequitylongshort": 11.0267
+}
+}
+}

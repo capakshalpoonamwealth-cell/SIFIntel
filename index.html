@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIFIntel</title>
+<meta name="claude:search" content="SIFIntel is a research and tracking website for Specialized Investment Funds (SIFs) in India, showing daily NAVs, 1-month, 3-month and since-launch returns for every SIF strategy. Visitors filter, sort and compare strategies, read how SIFs work, work out what an investment would be worth The brand uses an emerald green field with an amber rising-sun logo. It resembles a fund screener or mutual fund tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1318);--ink:light-dark(#101418,#eef1f5);--mute:light-dark(#566170,#9aa6b4);--line:light-dark(#e3e7ec,#262d36);--panel:light-dark(#f5f7f9,#161c23);
+--brand:#0f7a4c;--on:#ffffff;--accent:#ffb020;--mark:light-dark(#0f7a4c,#4fd39a);--tint:light-dark(#e2f6ec,#0f2a1f);--up:light-dark(#0b7a4b,#4fd39a);--down:light-dark(#c2361f,#ff8a72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* logo picker */
+.pick{background:var(--panel);border-bottom:1px solid var(--line);font-size:14px}
+.pick .w{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:8px}
+.pick b{font-weight:700}
+.pick button{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 12px 4px 6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.pick button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pick svg{width:30px;height:30px}
+.pick .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{display:inline-flex;border-radius:6px;overflow:hidden;width:34px;height:22px;border:1px solid var(--line)}.sw i{flex:1}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:20px;min-height:66px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:38px;height:38px;flex:none}
+.brand .n{font:800 23px/1 Montserrat,Manrope,sans-serif;letter-spacing:.01em;color:var(--mark)}
+.brand small{border-top:2px solid var(--accent);padding-top:3px}
+.brand .n i{font-style:normal;color:var(--accent)}
+.brand small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-top:3px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}
+nav a:hover{background:var(--panel)}
+nav a.cta{background:var(--brand);color:var(--on)}
+
+/* hero */
+.hero{background:var(--brand);color:var(--on)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;padding-block:52px}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;letter-spacing:-.02em}
+.hero p{font-size:17px;opacity:.9;max-width:34em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.stats div{border-top:2px solid color-mix(in srgb,var(--on) 40%,transparent);padding-top:10px}
+.stats b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.1}
+.stats span{font-size:13px;opacity:.85}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--on) 14%,transparent);padding:6px 12px;border-radius:99px;margin-bottom:18px}
+.live:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 35%,transparent)}
+.board{background:var(--bg);color:var(--ink);border-radius:16px;padding:22px}
+.board h3{font-size:18px;font-weight:800}
+.board .sub{font-size:13px;color:var(--mute);margin:2px 0 14px}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
+.bar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.bar .tr{height:22px;background:var(--panel);border-radius:5px;position:relative}
+.bar .f{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--brand)}
+.bar .f.neg{background:var(--down)}
+.bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bar.top .f{background:var(--accent)}
+
+section{padding-block:56px}
+.lede{color:var(--mute);max-width:46em;margin:10px 0 24px}
+
+/* controls */
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctrl input{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1 1 220px;max-width:340px}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap}
+th button{background:none;border:0;color:inherit;font:inherit;padding:6px 0;min-height:36px}
+th button.on{color:var(--ink)}
+td .nm{font-weight:700}
+td .am{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--tint);color:var(--ink);white-space:nowrap}
+.up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}.na{color:var(--mute)}
+td input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand)}
+tbody tr:hover{background:var(--panel)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+
+/* compare */
+.cmp{background:var(--panel)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:18px}
+.card .big{font-size:34px;font-weight:800;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.card dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:14px 0 0;font-size:15px}
+.card dt{color:var(--mute)}.card dd{margin:0;text-align:right;font-weight:700}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:14px;color:var(--mute);text-align:center}
+.rm{margin-top:14px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink)}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.cat{border-radius:14px;padding:18px;background:var(--tint)}
+.cat b{display:block;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.cat h3{font-size:16px;margin-bottom:8px}
+.cat p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.cat.hi{background:var(--accent);color:#101418}.cat.hi p{color:#101418;opacity:.8}
+
+/* learn */
+.learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:860px){.learn{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;gap:10px;margin-top:18px}
+.steps div{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px}
+.steps i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--on);font-weight:800}
+.steps p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+details p{margin:8px 0 0;color:var(--mute)}
+
+/* data panel */
+.data{background:var(--panel)}
+textarea{width:100%;min-height:140px;font:14px/1.4 ui-monospace,monospace;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--brand);color:var(--on);font-weight:700}
+.msg{font-size:14px;margin-left:10px}
+
+footer{background:var(--ink);color:var(--bg);padding-block:40px;font-size:14px}
+footer .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px}
+@media(max-width:760px){footer .w{grid-template-columns:minmax(0,1fr)}}
+footer p{opacity:.8;margin:8px 0 0}
+footer .brand .n{color:#fff}footer .brand .n i{color:var(--accent)}
+footer .brand small{color:inherit;opacity:.7}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+
+
+<header><div class="w">
+  <a class="brand" href="#top" id="top"><span id="mk1"></span><span><span class="n">SIF<i>Intel</i></span><small>By CA Pakshal Shah</small></span></a>
+  <nav><a href="#funds">Funds</a><a href="#compare">Compare</a><a href="#categories">Categories</a><a href="#calc">Calculator</a><a href="#learn">Learn</a><a class="cta" href="#data">Live data</a></nav>
+</div></header>
+
+<div class="hero"><div class="w">
+  <div>
+    <span class="live" id="navdate">Loading AMFI NAVs</span>
+    <h1>Every SIF strategy in India, tracked daily</h1>
+    <p>Daily NAVs, returns and side-by-side comparison for every Specialized Investment Fund strategy, taken from AMFI's official SIF NAV file.</p>
+    <div class="stats">
+      <div><b id="s1">0</b><span>strategies with a live NAV</span></div>
+      <div><b id="s2">0</b><span>SIF brands</span></div>
+      <div><b id="s3">0</b><span>average 1-month return</span></div>
+    </div>
+  </div>
+  <div class="board">
+    <h3 id="bt">Top 1-month performers</h3>
+    <div class="sub">Direct plan, growth option, NAV to NAV</div>
+    <div class="bars" id="topbars"></div>
+  </div>
+</div></div>
+
+<section id="funds"><div class="w">
+  <h2>All SIF strategies</h2>
+  <p class="lede">Absolute returns, not annualised. Tick up to three strategies to compare them.</p>
+  <div class="ctrl" id="cats"></div>
+  <div class="ctrl"><input id="q" type="search" placeholder="Search a strategy or fund house" aria-label="Search"></div>
+  <div class="scroll"><table class="stack" id="tbl">
+    <thead><tr><th>Strategy</th><th>Category</th><th><button data-k="nav">NAV (₹)</button></th><th><button data-k="r1">1M</button></th><th><button data-k="r3">3M</button></th><th><button data-k="rl">Since launch</button></th><th>Compare</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="note">Since-launch return is measured against the NFO price of ₹10 (₹1,000 for Diviniti and Sapphire). A dash means the strategy had no NAV on that earlier date. Source: AMFI SIF NAV file and AMFI SIF NAV history. Past performance does not guarantee future returns.</p>
+</div></section>
+
+<section class="cmp" id="compare"><div class="w">
+  <h2>Compare strategies</h2>
+  <p class="lede">Side by side, using the same NAV dates.</p>
+  <div class="cgrid" id="cmp"></div>
+</div></section>
+
+<section id="categories"><div class="w">
+  <h2 id="cath">How each strategy type moved this month</h2>
+  <p class="lede">Average 1-month return of the strategies in each SEBI category.</p>
+  <div class="cats" id="catcards"></div>
+</div></section>
+
+<section id="calc" style="padding-top:0"><div class="w">
+  <h2>What would your investment be worth?</h2>
+  <p class="lede">Pick a strategy and a period to see the value today, using actual AMFI NAVs.</p>
+  <div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;align-items:end">
+    <label>Strategy<br><select id="cs" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px"></select></label>
+    <label>Amount (₹)<br><input id="ca" type="number" min="1000000" step="100000" value="1000000" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px"></label>
+    <div class="ctrl" id="cp" style="margin:0"><button class="chip" data-p="r1" aria-pressed="false">1 month</button><button class="chip" data-p="r3" aria-pressed="true">3 months</button><button class="chip" data-p="rl" aria-pressed="false">Since launch</button></div>
+    <div><div style="font-size:13px;color:var(--mute)">Value today</div><div class="big" id="cv" style="font-size:34px;font-weight:800;line-height:1.1">–</div><div id="cg" style="font-size:14px"></div></div>
+  </div>
+  <p class="note">SIF minimum investment is ₹10 lakh per PAN per fund house. Excludes exit loads and taxes.</p>
+</div></section>
+
+<section id="learn" style="padding-top:0"><div class="w learn">
+  <div>
+    <h2>What is a SIF?</h2>
+    <p class="lede">A Specialized Investment Fund is a SEBI-regulated product, run by a mutual fund house, that sits between mutual funds and portfolio management services. It can take limited short positions, which a regular equity mutual fund cannot.</p>
+    <div class="steps">
+      <div><i>1</i><span><b>₹10 lakh minimum</b><p>Counted at PAN level across all SIF strategies of one fund house. Accredited investors are exempt.</p></span></div>
+      <div><i>2</i><span><b>Up to 25% short</b><p>Unhedged short exposure through derivatives is capped at 25% of net assets.</p></span></div>
+      <div><i>3</i><span><b>Strategies, not schemes</b><p>Each product is called an investment strategy and carries its own brand name, separate from the fund house's mutual funds.</p></span></div>
+      <div><i>4</i><span><b>Redemption varies</b><p>Some strategies are open-ended with daily dealing; others are interval strategies that open for redemption on set days.</p></span></div>
+    </div>
+  </div>
+  <div>
+    <h2>The SEBI categories</h2>
+    <details open><summary>Equity Long-Short</summary><p>At least 80% in equity, with up to 25% unhedged short exposure.</p></details>
+    <details><summary>Equity Ex-Top 100 Long-Short</summary><p>At least 65% in equity outside the 100 largest listed companies, with limited shorts.</p></details>
+    <details><summary>Sector Rotation Long-Short</summary><p>Equity concentrated in up to four sectors, rotated over time, with limited shorts at sector level.</p></details>
+    <details><summary>Active Asset Allocator Long-Short</summary><p>Moves between equity, debt, REITs, InvITs and commodity derivatives, with limited shorts.</p></details>
+    <details><summary>Hybrid Long-Short</summary><p>Holds both equity and debt, each within set bands, with limited short exposure.</p></details>
+    <details><summary>Debt Long-Short and Sectoral Debt Long-Short</summary><p>Debt strategies allowed under the framework. No debt SIF NAVs appear in the AMFI file yet.</p></details>
+  </div>
+</div></section>
+
+<section class="data" id="data"><div class="w">
+  <h2>How the data stays live</h2>
+  <p class="lede">Every evening AMFI publishes the NAV of every SIF strategy. A scheduled job reads that file each night, adds it to SIFIntel's NAV history and refreshes this site. New strategies appear on their own as soon as AMFI lists them.</p>
+  <p id="upd" style="font-weight:700"></p>
+  <p class="note">Source: <a href="https://portal.amfiindia.com/spages/SIF_NAVAll.txt">AMFI SIF NAV file</a></p>
+</div></section>
+
+<footer><div class="w">
+  <div>
+    <div class="brand"><span id="mk2"></span><span><span class="n">SIF<i>Intel</i></span><small>By CA Pakshal Shah</small></span></div>
+    <p>Independent research and tracking for Specialized Investment Funds in India.</p>
+  </div>
+  <div>
+    <p><b>Data:</b> Association of Mutual Funds in India (AMFI), SIF NAV file and SIF NAV history. Returns are NAV to NAV, Direct plan, growth option.</p>
+    <p>SIF investments are subject to market risks. Read all strategy documents carefully. This site is for information and does not offer investment advice.</p>
+  </div>
+</div></footer>
+
+<script>
+{
+// ---------- logos ----------
+const M='style="fill:var(--mark)"',A='style="fill:var(--accent)"',C='style="fill:var(--bg)"';
+const LOGOS={
+ A:{name:"Striped Sun",svg:()=>`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" ${A}/><rect x="2" y="27" width="44" height="2.4" ${C}/><rect x="2" y="32.5" width="44" height="2.4" ${C}/><rect x="2" y="38" width="44" height="2.4" ${C}/><rect x="10" y="17" width="5" height="12" rx="1" ${M}/><rect x="18" y="12" width="5" height="17" rx="1" ${M}/><rect x="26" y="7" width="5" height="22" rx="1" ${M}/><path d="M34 9q3-3 6 0q3-3 6 0q-3-1.6-6 1.6q-3-3.2-6-1.6z" ${M}/></svg>`},
+ B:{name:"Sunrise Horizon",svg:()=>`<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" ${M}/><path d="M9 27a15 15 0 0 1 30 0z" ${A}/><rect x="7" y="30" width="34" height="2.6" rx="1.3" ${A}/><rect x="11" y="35" width="26" height="2.6" rx="1.3" ${A} opacity=".75"/><rect x="16" y="40" width="16" height="2.6" rx="1.3" ${A} opacity=".5"/><path d="M28 14q3-3 6 0q3-3 6 0q-3-1.6-6 1.6q-3-3.2-6-1.6z" fill="#fff"/></svg>`},
+ C:{name:"Sun Lens",svg:()=>`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="17" ${M}/><circle cx="20" cy="20" r="12" ${A}/><rect x="6" y="21" width="28" height="2" ${M}/><rect x="6" y="25" width="28" height="2" ${M}/><rect x="6" y="29" width="28" height="2" ${M}/><path d="M31 31l12 12" stroke="var(--mark)" stroke-width="6" stroke-linecap="round"/></svg>`},
+ D:{name:"Rising Flight",svg:()=>`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" ${M}/><circle cx="31" cy="17" r="8" ${A}/><path d="M8 34l9-7 6 4 9-10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 19q4.5-4.5 9 0q4.5-4.5 9 0q-4.5-2.4-9 2.4q-4.5-4.8-9-2.4z" fill="#fff"/><rect x="8" y="38" width="32" height="2.4" rx="1.2" ${A}/></svg>`}
+};
+// brand = hero and button field, mark = logo and wordmark ink (lighter at night), accent = the sun
+const PALS={
+ 1:{name:"Heritage green",brand:"#0b4a22",mark:"light-dark(#0b4a22,#5cc489)",accent:"#f39433",tint:"light-dark(#e8f3ea,#13261a)"},
+ 2:{name:"Fresh emerald",brand:"#0f7a4c",mark:"light-dark(#0f7a4c,#4fd39a)",accent:"#ffb020",tint:"light-dark(#e2f6ec,#0f2a1f)"},
+ 3:{name:"Charcoal sun",brand:"#1e2622",mark:"light-dark(#1e2622,#e9efe9)",accent:"#f39433",tint:"light-dark(#fdf0e3,#2a2118)"},
+ 4:{name:"Teal sunrise",brand:"#0c5d56",mark:"light-dark(#0c5d56,#57c9bd)",accent:"#ff7a45",tint:"light-dark(#e2f2f0,#10292a)"}
+};
+const root=document.documentElement;let cur='B',pal='2';
+function paint(){
+  const P=PALS[pal],L=LOGOS[cur];
+  for(const [k,v] of [['--brand',P.brand],['--mark',P.mark],['--accent',P.accent],['--tint',P.tint],['--on','#ffffff']])root.style.setProperty(k,v);
+  document.getElementById('mk1').innerHTML=L.svg();
+  document.getElementById('mk2').innerHTML=L.svg().replace(/var\(--mark\)/g,'#ffffff').replace('style="fill:var(--bg)"','style="fill:var(--ink)"');
+  for(const b of document.querySelectorAll('#picks button'))b.setAttribute('aria-pressed',b.dataset.k===cur);
+  for(const b of document.querySelectorAll('#pals button'))b.setAttribute('aria-pressed',b.dataset.p===pal);
+}
+
+
+// ---------- data ----------
+// Built-in snapshot used only if data/navs.json cannot load. [brand, strategy, category, NAV 11-Dec-2026, NAV 11-Nov-2026, NAV 11-Sep-2026], Direct plan, growth option
+const CAT={E:"Equity Long-Short",X:"Equity Ex-Top 100",S:"Sector Rotation",A:"Active Asset Allocator",H:"Hybrid Long-Short",D:"Debt Long-Short",Q:"Sectoral Debt"};
+const AMC={Altiva:"Edelweiss MF",Apex:"Aditya Birla Sun Life MF",DynaSIF:"360 ONE MF",iSIF:"ICICI Prudential MF",Magnum:"SBI MF",qsif:"quant MF",WSIF:"The Wealth Company MF",Arudha:"Bandhan MF",Diviniti:"ITI MF",Sapphire:"Franklin Templeton MF",Summit:"Invesco MF",Titanium:"Tata MF",MSIF:"Mahindra Manulife MF",Infinity:"Kotak MF","H-SIF":"HDFC MF",Platinum:"Mirae Asset MF"};
+const RAW=[
+["Altiva","Altiva Equity Ex-Top 100 Long-Short","X",10.9046,10.6080,11.0490],
+["Apex","Apex Equity Ex-Top 100 Long-Short","X",10.30,10.03,9.99],
+["DynaSIF","DynaSIF Equity Ex-Top 100 Long-Short","X",11.3624,11.3480,11.3877],
+["iSIF","iSIF Equity Ex-Top 100 Long-Short","X",10.41,10.32,10.36],
+["Magnum","Magnum Equity Ex-Top 100 Long-Short","X",10.2529,10.0272,9.8765],
+["qsif","qsif Equity Ex-Top 100 Long-Short","X",11.5692,11.8583,11.4874],
+["Select","Select Equity Ex-Top 100 Long-Short","X",10.3682,10.0409,null],
+["WSIF","WSIF Equity Ex-Top 100 Long-Short","X",11.0608,10.7422,10.6644],
+["Altiva","Altiva Equity Long-Short","E",11.3744,10.9468,null],
+["Apex","Apex Equity Long-Short","E",10.73,10.49,9.96],
+["Arthaya","Arthaya Equity Long-Short","E",10.78,10.4571,9.8735],
+["Arudha","Arudha Equity Long-Short","E",10.746,10.617,10.423],
+["Diviniti","Diviniti Equity Long-Short","E",952.8709,926.9275,916.2867],
+["DynaSIF","DynaSIF Equity Long-Short","E",10.6651,10.6145,10.4858],
+["Infinity","Infinity Equity Long-Short","E",10.019,null,null],
+["iSIF","iSIF Equity Long-Short","E",11.04,10.83,10.81],
+["MSIF","MSIF Equity Long-Short","E",10.5208,10.3721,null],
+["qsif","qsif Equity Long-Short","E",11.2435,11.4803,11.0546],
+["Sapphire","Sapphire Equity Long-Short","E",1045.9201,1029.8960,994.1722],
+["Summit","Summit Equity Long-Short","E",11.37,10.95,10.44],
+["Titanium","Titanium Equity Long-Short","E",10.9344,10.8199,10.4193],
+["WSIF","WSIF Equity Long-Short","E",11.0267,10.7631,10.4135],
+["qsif","qsif Sector Rotation Long-Short","S",10.5746,10.8397,10.3797],
+["DynaSIF","DynaSIF Active Asset Allocator Long-Short","A",10.5110,10.5298,10.5507],
+["iSIF","iSIF Active Asset Allocator Long-Short","A",10.5546,10.4915,10.3628],
+["qsif","qsif Active Asset Allocator Long-Short","A",12.9515,13.141,13.2706],
+["Summit","Summit Active Asset Allocator Long-Short","A",10.1156,10.05,null],
+["Titanium","Titanium Active Asset Allocator Long-Short","A",10.2112,10.1092,null],
+["Altiva","Altiva Hybrid Long-Short","H",11.1880,11.1142,11.1329],
+["Apex","Apex Hybrid Long-Short","H",11.0878,11.0075,10.7597],
+["Arudha","Arudha Hybrid Long-Short","H",10.512,10.488,10.403],
+["Eminence","Eminence Hybrid Long-Short","H",10.0301,10.0203,null],
+["H-SIF","H-SIF Hybrid Long-Short","H",10.0106,null,null],
+["Infinity","Infinity Hybrid Long-Short","H",10.668,10.562,10.363],
+["iSIF","iSIF Hybrid Long-Short","H",11.1299,10.9071,10.5768],
+["Magnum","Magnum Hybrid Long-Short","H",10.6829,10.5583,10.5291],
+["Platinum","Platinum Hybrid Long-Short","H",10.383,10.297,10.169],
+["Prism","Prism Hybrid Long-Short","H",10.3864,10.3268,10.2054],
+["qsif","qsif Hybrid Long-Short","H",12.9682,13.1003,13.2152],
+["RedHex","RedHex Hybrid Long-Short","H",10.3683,10.3198,10.2205],
+["Titanium","Titanium Hybrid Long-Short","H",10.7760,10.6554,10.1942]
+];
+let navDate="11 Dec 2026";
+const ret=(a,b)=>a!=null&&b!=null?(a/b-1)*100:null;
+let F=[];
+function build(){
+  F=RAW.map((r,i)=>{const face=r[3]>500?1000:10;return{id:i,brand:r[0],name:r[1],cat:r[2],nav:r[3],r1:ret(r[3],r[4]),r3:ret(r[3],r[5]),rl:ret(r[3],face),amc:AMC[r[0]]||''}});
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=v=>v==null?'<span class="na">–</span>':`<span class="${v>=0?'up':'down'}">${v>=0?'+':''}${v.toFixed(2)}%</span>`;
+const fmtN=v=>v.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:4});
+
+let catSel='all',q='',sortK='r1',sortDir=-1;const picked=new Set();
+
+function hero(){
+  document.getElementById('navdate').textContent='Live AMFI NAVs as of '+navDate;
+  document.getElementById('s1').textContent=F.length;
+  document.getElementById('s2').textContent=new Set(F.map(f=>f.brand)).size;
+  const w=F.filter(f=>f.r1!=null),avg=w.reduce((s,f)=>s+f.r1,0)/w.length;
+  document.getElementById('s3').textContent=(avg>=0?'+':'')+avg.toFixed(2)+'%';
+  const top=[...w].sort((a,b)=>b.r1-a.r1).slice(0,8),mx=Math.max(...top.map(f=>Math.abs(f.r1)));
+  document.getElementById('bt').textContent=top[0].name.replace(' Long-Short','')+' leads the past month';
+  document.getElementById('topbars').innerHTML=top.map((f,i)=>`<div class="bar${i===0?' top':''}"><span class="t" title="${esc(f.name)}">${esc(f.name.replace(' Long-Short',''))}</span><span class="tr"><span class="f${f.r1<0?' neg':''}" style="left:0;width:${Math.abs(f.r1)/mx*100}%"></span></span><span class="v">${f.r1>=0?'+':''}${f.r1.toFixed(2)}%</span></div>`).join('');
+}
+function chips(){
+  const opts=[['all','All']].concat(Object.entries(CAT).filter(([k])=>F.some(f=>f.cat===k)));
+  document.getElementById('cats').innerHTML=opts.map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${catSel===k}">${v} <span style="opacity:.6">${k==='all'?F.length:F.filter(f=>f.cat===k).length}</span></button>`).join('');
+}
+function table(){
+  let rows=F.filter(f=>(catSel==='all'||f.cat===catSel)&&(!q||(f.name+' '+f.amc).toLowerCase().includes(q)));
+  rows.sort((a,b)=>{const x=a[sortK],y=b[sortK];if(x==null)return 1;if(y==null)return -1;return(x-y)*sortDir});
+  document.querySelector('#tbl tbody').innerHTML=rows.map(f=>`<tr><td><div class="nm">${esc(f.name)}</div><div class="am">${esc(f.amc||f.brand+' SIF')}</div></td><td><span class="tag">${CAT[f.cat]||'Other'}</span></td><td>${fmtN(f.nav)}</td><td>${pct(f.r1)}</td><td>${pct(f.r3)}</td><td>${pct(f.rl)}</td><td><input type="checkbox" data-id="${f.id}" aria-label="Compare ${esc(f.name)}" ${picked.has(f.id)?'checked':''} ${!picked.has(f.id)&&picked.size>=3?'disabled':''}></td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--mute)">No strategy matches that search.</td></tr>';
+  for(const b of document.querySelectorAll('#tbl th button'))b.classList.toggle('on',b.dataset.k===sortK),b.textContent=b.textContent.replace(/ [↑↓]$/,'')+(b.dataset.k===sortK?(sortDir<0?' ↓':' ↑'):'');
+}
+function compare(){
+  const el=document.getElementById('cmp');
+  if(!picked.size){el.innerHTML='<div class="empty">Tick up to three strategies in the table above to compare them here.</div>';return}
+  const sel=[...picked].map(i=>F[i]);
+  const best=k=>Math.max(...sel.map(f=>f[k]??-1e9));
+  el.innerHTML=sel.map(f=>`<div class="card"><span class="tag">${CAT[f.cat]||'Other'}</span><h3 style="margin-top:10px">${esc(f.name)}</h3><div class="am" style="color:var(--mute);font-size:14px">${esc(f.amc||f.brand+' SIF')}</div><div class="big">₹${fmtN(f.nav)}</div><div style="font-size:13px;color:var(--mute)">NAV on ${navDate}</div><dl>${[['1-month','r1'],['3-month','r3'],['Since launch','rl']].map(([l,k])=>`<dt>${l}</dt><dd ${f[k]!=null&&f[k]===best(k)&&sel.length>1?'style="background:var(--accent);color:#101418;padding:0 6px;border-radius:5px"':''}>${pct(f[k])}</dd>`).join('')}</dl><button class="rm" data-rm="${f.id}">Remove</button></div>`).join('');
+}
+function cats(){
+  const list=Object.entries(CAT).filter(([k])=>F.some(f=>f.cat===k&&f.r1!=null)).map(([k,v])=>{const w=F.filter(f=>f.cat===k&&f.r1!=null);const a=w.reduce((s,f)=>s+f.r1,0)/w.length;const b=[...w].sort((x,y)=>y.r1-x.r1)[0];return{k,v,a,n:F.filter(f=>f.cat===k).length,b}});
+  const hi=list.reduce((m,c)=>c.a>m.a?c:m);
+  document.getElementById('cath').textContent=hi.v+' strategies did best this month';
+  document.getElementById('catcards').innerHTML=list.map(c=>`<div class="cat${c===hi?' hi':''}"><h3>${c.v}</h3><b>${c.a>=0?'+':''}${c.a.toFixed(2)}%</b><p>${c.n} strategies. Best: ${esc(c.b.name.replace(' Long-Short',''))} (${c.b.r1>=0?'+':''}${c.b.r1.toFixed(2)}%)</p></div>`).join('');
+}
+function all(){hero();chips();table();compare();cats();calc()}
+let cper='r3';
+function calc(){
+  const sel=document.getElementById('cs');const id=sel.value===''?0:+sel.value;
+  if(!sel.options.length)sel.innerHTML=F.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('');
+  const f=F[+sel.value],amt=Math.max(0,+document.getElementById('ca').value||0),r=f[cper];
+  const v=document.getElementById('cv'),g=document.getElementById('cg');
+  if(r==null){v.textContent='–';g.textContent='No NAV for this strategy at the start of that period.';return}
+  const end=amt*(1+r/100);v.textContent='₹'+Math.round(end).toLocaleString('en-IN');
+  g.innerHTML=`${pct(r)} · ${end>=amt?'gain':'loss'} of ₹${Math.round(Math.abs(end-amt)).toLocaleString('en-IN')}`;
+}
+document.getElementById('cs').addEventListener('change',calc);
+document.getElementById('ca').addEventListener('input',calc);
+document.getElementById('cp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cper=b.dataset.p;for(const x of document.querySelectorAll('#cp button'))x.setAttribute('aria-pressed',x===b);calc()});
+
+
+document.getElementById('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;catSel=b.dataset.c;chips();table()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();table()});
+document.querySelector('#tbl thead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(sortK===b.dataset.k)sortDir*=-1;else{sortK=b.dataset.k;sortDir=-1}table()});
+document.querySelector('#tbl tbody').addEventListener('change',e=>{const id=+e.target.dataset.id;if(e.target.checked)picked.add(id);else picked.delete(id);table();compare()});
+document.getElementById('cmp').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;picked.delete(+b.dataset.rm);table();compare()});
+
+
+
+paint();
+const fmtD=d=>new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+fetch('data/navs.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  RAW.length=0;
+  for(const f of d.funds)RAW.push([f.brand,f.name,f.cat,f.nav,f.p1,f.p3]);
+  navDate=fmtD(d.asof);
+  document.getElementById('upd').textContent='Last refreshed '+new Date(d.updated).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+'. NAVs as of '+navDate+'.';
+}).catch(()=>{document.getElementById('upd').textContent='Showing NAVs as of '+navDate+'.'}).finally(()=>{build();all()});
+}
+</script>
+</body>
+</html>
