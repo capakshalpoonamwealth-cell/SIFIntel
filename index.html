@@ -95,7 +95,7 @@ dialog#invd::backdrop{background:rgba(0,20,6,.55)}
 @keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
 
-.hero{background:var(--brand);color:var(--on)}
+.hero{background:radial-gradient(circle at 92% 8%,rgba(232,145,74,.38),transparent 34%),linear-gradient(135deg,var(--deep) 0%,var(--brand) 62%,#5f8170 100%);color:var(--on)}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;padding-block:44px}
 @media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}}
 .hero h1{font-size:clamp(32px,4.4vw,50px);font-weight:800;letter-spacing:-.02em}
@@ -275,13 +275,14 @@ footer .brand .n{color:#fff}
 @media print{header,footer,.noprint,.tick,#tick{display:none!important}.view[hidden]{display:none!important}.gloss{position:static}.iss{grid-template-columns:1fr}body{background:#fff}.issue-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .aumk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.aumk div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}.aumk b{display:block;font-size:24px;font-weight:800}.aumk span{font-size:13px;color:var(--mute)}
 .hb{display:grid;grid-template-columns:150px 1fr 92px;gap:10px;align-items:center;margin:7px 0;font-size:14px}.hb .t{height:14px;border-radius:7px;background:var(--tint);overflow:hidden}.hb .t i{display:block;height:100%;background:var(--fill);border-radius:7px}.hb b{text-align:right;font-weight:700}
-.wk{padding-top:34px;padding-bottom:10px}.wkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.wk{padding-top:34px;padding-bottom:10px}.wkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
 .wkc{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;background:var(--panel);overflow:hidden;text-decoration:none;color:inherit;display:block}
 .wkc:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c,var(--fill))}.wkc small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
 .wkc b{display:block;font-size:30px;font-weight:800;margin:6px 0 4px;line-height:1.1}.wkc p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}.wkc em{font-style:normal;font-size:12px;color:var(--mute);display:block;margin-top:8px}
 .nfok{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:14px}.nfok div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}.nfok b{display:block;font-size:28px;font-weight:800}.nfok span{font-size:13px;color:var(--mute)}
 .nfol{display:grid;gap:10px}.nfoc{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;border:1px solid var(--line);border-left:5px solid var(--c,var(--fill));border-radius:12px;padding:12px 14px;background:var(--panel)}.nfoc h4{margin:0;font-size:16px}.nfoc .sm{color:var(--mute)}.nfoc .dt{text-align:right;font-size:13px;white-space:nowrap}
 .mkt td:first-child{font-weight:600}.mkt tr.grp td{background:var(--tint);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.bx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.bx a{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;background:var(--panel)}.bx a small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}.bx a b{font-size:20px;font-weight:800}.bx svg{width:100%;height:34px;display:block;margin-top:4px}
 </style>
 </head>
 <body>
@@ -353,6 +354,7 @@ footer .brand .n{color:#fff}
       <div class="head" style="margin-bottom:10px"><h3 id="topt">Typical return by category</h3><div class="tabs" id="topper"></div></div>
       <div class="bars" id="topbars"></div>
       <p class="note" style="margin-top:10px" id="topnote">Strategies with at least six months of NAVs. Direct plan, growth option.</p>
+      <div id="boardx"></div>
     </div>
   </div></div>
 
@@ -1121,6 +1123,9 @@ function renderWeek(){
   el.innerHTML=C.map(([c,h,b,p,href,cta])=>`<a class="wkc" style="--c:${c}" href="${href}"><small>${h}</small><b>${b}</b><p>${p}</p><em>${cta} →</em></a>`).join('');
   document.getElementById('wkdate').textContent='Data as of '+fmtD(asof);
   renderNfo();
+  {const bx=document.getElementById('boardx');if(bx){const A=IX&&IX.ALL?IX.ALL.slice(-126):null;let sp='';if(A&&A.length>2){const v=A.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v);sp=`<svg viewBox="0 0 200 34" preserveAspectRatio="none"><path d="${v.map((x,i)=>(i?'L':'M')+(i/(v.length-1)*200).toFixed(1)+' '+(32-(x-lo)/((hi-lo)||1)*30).toFixed(1)).join('')}" fill="none" stroke="var(--fill)" stroke-width="2"/></svg>`}
+    const op=(document.querySelector('#nfok b')||{}).textContent||'0';const L=pulseIssues()[0];
+    bx.innerHTML=`<div class="bx"><a href="#home"><small>SIF Index, 6 months</small><b>${A?pt((A[A.length-1][1]/A[0][1]-1)*100):'–'}</b>${sp}</a><a href="#nfo"><small>NFOs open now</small><b>${op}</b><div class="sm mute">See dates in the NFO Tracker →</div></a>${L?`<a href="#pulse-${L.id}" style="grid-column:1/-1"><small>Latest SIF Bazaar Pulse</small><b style="font-size:16px">${monthName(L.id)}: the month in SIFs, in plain language →</b></a>`:''}</div>`}}
 }
 function renderMethodBench(){const el=document.getElementById('methbench');if(!el||!B||!B._meta)return;
   const C=B._comp||{};el.innerHTML=`<div class="scroll"><table><thead><tr><th>Benchmark (as named in scheme documents)</th><th>Proxy used</th><th>Funds whose AMFI NAVs we use</th></tr></thead><tbody>${Object.entries(B._meta).map(([k,m])=>`<tr><td>${k==='_ALL'?'All SIFs reference (our own blend)':esc(k)}</td><td>${esc(m.label)}</td><td>${m.parts.map(p=>`${esc(p[2])} (AMFI code ${p[3]})`).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`}
