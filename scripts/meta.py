@@ -1,0 +1,87 @@
+"""Fetch each SIF strategy's Scheme Summary Document (AMFI) and write data/meta.json:
+fund managers, benchmark, risk band, expense ratio, exit load, allotment date, minimum investment.
+Keyed by the AMFI scheme code (SIF-nn) of every plan listed in the document."""
+import json, re, sys, time, urllib.request, urllib.error
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+URL = "https://portal.amfiindia.com/spages/SSD_S-{}.xml"
+NS = {"ss": "urn:schemas-microsoft-com:office:spreadsheet"}
+UA = {"User-Agent": "Mozilla/5.0 (SIF research site; nightly data job)"}
+FIELDS = {
+    "Fund Name": "fund", "Riskometer (as on Date)": "risk", "Riskometer (At the time of Launch)": "risk0",
+    "Benchmark (Tier 1)": "bench", "Benchmark (Tier 2)": "bench2", "Fund Manager Name": "managers",
+    "Fund Manager From Date": "mgr_from", "Annual Expense (Stated maximum)": "ter", "Exit Load (if applicable)": "exit",
+    "Allotment Date": "allot", "NFO Open Date": "nfo_open", "Minimum Application Amount": "min",
+    "Stated Asset Allocation": "alloc", "Description, Objective of the scheme": "objective",
+    "AMFI Codes (To be phased out)": "codes",
+}
+
+def parse(xml_text):
+    root = ET.fromstring(xml_text)
+    out = {}
+    for row in root.iter("{urn:schemas-microsoft-com:office:spreadsheet}Row"):
+        cells = row.findall("ss:Cell", NS)
+        texts = []
+        for c in cells:
+            d = c.find("ss:Data", NS)
+            texts.append(" ".join((d.text or "").split()) if d is not None else "")
+        for i, t in enumerate(texts):
+            if t in FIELDS and i + 1 < len(texts):
+                out[FIELDS[t]] = texts[i + 1]
+                break
+    return out
+
+def clean(m):
+    if m.get("risk"):
+        g = re.search(r"(\d)", m["risk"]); m["risk"] = int(g.group(1)) if g else None
+    if m.get("risk0"):
+        g = re.search(r"(\d)", m["risk0"]); m["risk0"] = int(g.group(1)) if g else None
+    if m.get("managers"):
+        names = re.split(r";|,| and ", m["managers"])
+        m["managers"] = [re.sub(r"^(Mr|Ms|Mrs|Dr)\.?\s*", "", n.strip()) for n in names if n.strip()]
+    if m.get("ter"):
+        g = re.search(r"Direct[^0-9]*([\d.]+)\s*%", m["ter"]); m["ter_direct"] = float(g.group(1)) if g else None
+    for k in ("allot", "nfo_open"):
+        if m.get(k): m[k] = m[k][:10]
+    m["code_list"] = sorted(set(re.findall(r"SIF-\d+", m.get("codes", ""))))
+    m.pop("codes", None)
+    return m
+
+def main(local_dir=None):
+    out, misses = {}, 0
+    for i in range(1, 160):
+        try:
+            if local_dir:
+                p = Path(local_dir) / f"S-{i}.xml"
+                if not p.exists():
+                    continue
+                text = p.read_text()
+            else:
+                req = urllib.request.Request(URL.format(i), headers=UA)
+                text = urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace")
+                time.sleep(0.5)
+            misses = 0
+        except urllib.error.HTTPError as e:
+            misses += 1
+            if misses > 25:
+                break
+            continue
+        except Exception as e:
+            print("S-%d: %s" % (i, e), file=sys.stderr)
+            continue
+        try:
+            m = clean(parse(text))
+        except ET.ParseError as e:
+            print("S-%d: bad xml %s" % (i, e), file=sys.stderr)
+            continue
+        m["sid"] = f"S-{i}"
+        m["doc"] = f"https://portal.amfiindia.com/spages/S-{i}.pdf"
+        for c in m["code_list"]:
+            out[c] = m
+    Path("data").mkdir(exist_ok=True)
+    Path("data/meta.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    print("meta: %d codes from %d documents" % (len(out), len({v["sid"] for v in out.values()})))
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else None)
