@@ -832,7 +832,7 @@ function renderHome(){
   const cut=new Date(asof);cut.setDate(cut.getDate()-90);
   document.getElementById('s1').textContent=F.length;
   document.getElementById('s2').textContent=brands.size;
-  {const Q=AU&&AU.quarterly&&AU.quarterly[0];if(Q){document.getElementById('s3').textContent=crore(Q.total_cr);document.getElementById('s3l').textContent='SIF assets, average AUM '+qShort(Q.period)}}
+  {const LM=AU&&AU.monthly&&AU.monthly[0],lm=LM&&amfiMonth(LM.month),Q=AU&&AU.quarterly&&AU.quarterly[0];if(lm){document.getElementById('s3').textContent=crore(lm.total.aum);document.getElementById('s3l').textContent='SIF assets, end '+new Date(LM.month+'-01T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'})}else if(Q){document.getElementById('s3').textContent=crore(Q.total_cr);document.getElementById('s3l').textContent='SIF assets, average '+qShort(Q.period)}}
   document.getElementById('s4').textContent=F.filter(f=>f.launch&&new Date(f.launch)>=cut).length;
   const tk=F.map(f=>`<a href="#fund-${f.key}"><b>${esc(short(f.name))}</b><span>₹${fmtN(f.nav)}</span>${f.day==null?'':`<span class="${f.day>=0?'u':'d'}">${f.day>=0?'▲':'▼'} ${Math.abs(f.day).toFixed(2)}%</span>`}</a>`).join('');
   document.getElementById('tick').innerHTML=tk+tk;
@@ -905,7 +905,7 @@ document.querySelector('#tbl thead').addEventListener('click',e=>{const b=e.targ
 document.querySelector('#tbl tbody').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)picked.add(k);else picked.delete(k);renderFunds()});
 
 // ---------- performance ----------
-const perfStart=k=>{const d=new Date(asof+'T00:00:00');if(k==='ytd')return `${d.getFullYear()-1}-12-31`;const n={w1:7,m1:30,m3:91,m6:182,y1:365}[k];if(!n)return null;d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
+const perfStart=k=>{const d=new Date(asof+'T00:00:00Z');if(k==='ytd')return `${d.getUTCFullYear()-1}-12-31`;const n={w1:7,m1:30,m3:91,m6:182,y1:365}[k];if(!n)return null;d.setUTCDate(d.getUTCDate()-n);return d.toISOString().slice(0,10)};
 let perfP='m6',perfC='all';
 function renderPerf(){
   document.getElementById('perfper').innerHTML=PER.filter(([k])=>k!=='rl'&&k!=='w1').map(([k,l])=>`<button class="chip" data-p="${k}" aria-pressed="${k===perfP}">${l}</button>`).join('');
@@ -1075,8 +1075,9 @@ function renderBreadth(){
 }
 const catOfName=n=>/hybrid/i.test(n)?'H':/ex-?\s*top\s*100/i.test(n)?'X':/asset allocator/i.test(n)?'A':/sector/i.test(n)?'S':/debt/i.test(n)?(/sector/i.test(n)?'Q':'D'):'E';
 let MALL=null;
+const isoL=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function renderNfo(){
-  const M=MALL||{},today=new Date().toISOString().slice(0,10),addD=(d,n)=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+  const M=MALL||{},today=new Date().toISOString().slice(0,10),addD=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
   const fundOf=m=>F.find(f=>(m.code_list||[]).includes(f.code))||F.find(f=>m.fund&&f.name.toLowerCase().replace(/[^a-z0-9]/g,'')===m.fund.toLowerCase().replace(/\bfund\b/g,'').replace(/[^a-z0-9]/g,''));
   const items=Object.entries(M).filter(([k])=>k.startsWith('n:')).map(([,m])=>({m,f:fundOf(m)}));
   const extra=(window.NFO||[]).map(x=>({m:{fund:x.name,nfo_open:x.open,nfo_close:x.close,bench:x.bench,doc:x.doc,src:x.src,managers:x.managers},f:null,manual:1}));
@@ -1098,7 +1099,7 @@ function renderNfo(){
 }
 function mktRows(){
   const per=[['m1',30,'1M'],['m3',91,'3M'],['m6',182,'6M'],['y1',365,'1Y']];
-  const ret=(a,n)=>{if(!a||a.length<2)return null;const L=a[a.length-1],d=new Date(L[0]+'T00:00:00');d.setDate(d.getDate()-n);const c=d.toISOString().slice(0,10);if(a[0][0]>c)return null;let p=null;for(const x of a){if(x[0]<=c)p=x;else break}return p?(L[1]/p[1]-1)*100:null};
+  const ret=(a,n)=>{if(!a||a.length<2)return null;const L=a[a.length-1],d=new Date(L[0]+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-n);const c=d.toISOString().slice(0,10);if(a[0][0]>c)return null;let p=null;for(const x of a){if(x[0]<=c)p=x;else break}return p?(L[1]/p[1]-1)*100:null};
   const rows=[];if(B)for(const k of ['N50','NEXT50','N100','MID150','SMALL250','N500']){const a=B['_C_'+k];if(a)rows.push({g:'m',n:(B._clabel||{})[k]||k,v:per.map(p=>ret(a,p[1])),sub:(B._comp&&B._comp[k]?B._comp[k][0]:'')})}
   if(IX){rows.push({g:'s',n:'All SIFs (SIFBazaar Index)',v:per.map(p=>ret(IX.ALL,p[1]))});for(const c of Object.keys(CAT))if(IX[c])rows.push({g:'s',n:CAT[c],v:per.map(p=>ret(IX[c],p[1]))})}
   return {per,rows};
@@ -1374,11 +1375,11 @@ function renderIssue(id){
   const ckeys=Object.keys(CAT).filter(c=>IX&&IX[c]&&path(IX[c]));
   const cat=ckeys.map(c=>{const p=path(IX[c]);const vals=p.pts.map(x=>x[1]);let pk=p.base,dd=0;for(const v of vals){pk=Math.max(pk,v);dd=Math.min(dd,(v/pk-1)*100)}
     const last=vals[vals.length-1],hi=Math.max(p.base,...vals);const w=full.filter(f=>f.cat===c).map(f=>f.monthly[id]);
-    const r3=(()=>{const a=IX[c];const d3=new Date(y,m-3,0).toISOString().slice(0,10);let b=null;for(const [d,v] of a)if(d<=d3)b=v;return b?(last/b-1)*100:null})();
+    const r3=(()=>{const a=IX[c];const d3=isoL(new Date(y,m-3,0));let b=null;for(const [d,v] of a)if(d<=d3)b=v;return b?(last/b-1)*100:null})();
     return{c,ret:(last/p.base-1)*100,dd,rec:last>=hi-1e-9,belowHi:(last/hi-1)*100,n:w.length,med:medOf(w),lo:w.length?Math.min(...w):null,hi:w.length?Math.max(...w):null,r3,vol:sd(Object.values(dret(IX[c]))),p}});
   const all=IX&&IX.ALL?path(IX.ALL):null,ich=all?(all.pts[all.pts.length-1][1]/all.base-1)*100:null;
   // swings this month vs the previous three months
-  const allR=IX&&IX.ALL?IX.ALL:[];const prevStart=new Date(y,m-4,1).toISOString().slice(0,10);
+  const allR=IX&&IX.ALL?IX.ALL:[];const prevStart=isoL(new Date(y,m-4,1));
   const prevR=[];for(let i=1;i<allR.length;i++)if(allR[i][0]>=prevStart&&allR[i][0]<start)prevR.push((allR[i][1]/allR[i-1][1]-1)*100);
   const volNow=sd(Object.values(dret(allR))),volPrev=sd(prevR);
   // up days and down days of the overall SIF market (SIFBazaar Index)
