@@ -789,7 +789,7 @@ async function load(){
 }
 let B=null,AU=null;
 const crore=v=>v==null?'–':'₹'+(v>=1000?Math.round(v).toLocaleString('en-IN'):v>=10?v.toFixed(0):v.toFixed(1))+' Cr';
-const qShort=p=>p?p.replace(/ - /,'–').replace(/(\w{3})\w*/g,'$1').replace(/–(\w{3}) (\d{4})/,'–$1 $2'):'';
+const qShort=p=>p?p.replace(/([A-Za-z]{3})[a-z]*/g,'$1').replace(/\s*-\s*/,'–'):'';
 function attachAum(){
   const Q=AU&&AU.quarterly||[];if(!Q.length)return;
   const kn=t=>String(t||'').toLowerCase().replace(/\bfund\b/g,'').replace(/[^a-z0-9]/g,'');
