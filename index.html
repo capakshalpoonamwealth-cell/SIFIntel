@@ -232,7 +232,7 @@ table.lab th,table.lab td{border-bottom:1px solid var(--line);padding:10px 8px;t
 table.lab thead th{position:sticky;top:0;background:var(--panel);font-size:12px}
 table.lab thead tr:first-child th{font-size:13px;color:var(--ink);letter-spacing:.02em}
 table.lab th.g-r{background:color-mix(in srgb,var(--fill) 14%,var(--panel))}
-table.lab th.g-v{background:color-mix(in srgb,var(--accent) 18%,var(--panel))}
+table.lab th.g-v{background:color-mix(in srgb,#5a7391 14%,var(--panel))}
 table.lab td.nm{text-align:left;min-width:220px;background:var(--bg);position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--line)}
 table.lab td.nm a{font-weight:700;text-decoration:none}
 table.lab td.nm a:hover{text-decoration:underline}
@@ -267,6 +267,7 @@ footer .brand .n{color:#fff}
 .social svg{width:20px;height:20px}
 .fbot{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-block:20px;font-size:13px}
 .fbot p{margin:0;opacity:.7}
+.lableg{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:13px;margin:10px 0 12px;padding:10px 14px;border:1px solid var(--line,#e3e0d6);border-radius:12px;background:var(--card,transparent)}.lableg span{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}.lableg .sw{display:inline-block;width:22px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.08)}
 </style>
 </head>
 <body>
@@ -426,7 +427,7 @@ footer .brand .n{color:#fff}
   <div class="labhd"><div class="w">
     <span class="tag" style="background:rgba(255,255,255,.14);color:#fff">Category Lab</span>
     <h2 id="labh" style="margin-top:10px">How each SIF category really behaves</h2>
-    <p class="lede" style="color:rgba(255,255,255,.85)">How the category works, with risk and past returns for every strategy, on one screen. In the table, greener means a higher return or a calmer NAV over that window. Colours describe the past, not a rating.</p>
+    <p class="lede" style="color:rgba(255,255,255,.85)">How the category works, with risk and past returns for every strategy, on one screen. Colours in the table show size, not good or bad. See the key above the table.</p>
     <div class="seg" id="labc" role="tablist"></div>
   </div></div>
   <section style="padding-top:28px"><div class="w">
@@ -436,6 +437,7 @@ footer .brand .n{color:#fff}
       <div class="tabs" id="labv"><button class="chip" data-v="both" aria-pressed="true">Returns and volatility</button><button class="chip" data-v="ret" aria-pressed="false">Returns only</button><button class="chip" data-v="vol" aria-pressed="false">Volatility only</button></div>
       <span class="sm mute" id="labasof"></span>
     </div>
+    <div class="lableg" id="lableg"><span><b>Return columns</b> <i class="sw" style="background:color-mix(in srgb,var(--brand) 8%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,var(--brand) 44%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,var(--brand) 80%,var(--bg))"></i> pale = lower return, deep green = higher return in that period</span><span><b>Volatility columns</b> <i class="sw" style="background:color-mix(in srgb,#5a7391 8%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#5a7391 44%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#5a7391 80%,var(--bg))"></i> pale = smaller ups and downs in the NAV, deep blue = bigger swings</span><span class="mute">Shades compare strategies within this category and column only. They show size, not good or bad, and are not a rating. Volatility level L1 to L5 is our own scale from volatility since launch (more bars = bigger swings), not the fund house's risk band. Volatility is how much the NAV moves up and down, annualised; higher volatility means a bumpier ride, not necessarily a worse fund. Past performance may or may not be sustained in future.</span></div>
     <div class="scroll labw"><table class="lab" id="labt"></table></div>
     <div class="g3" style="margin-top:18px">
       <div class="card"><h3>Reading the table</h3><p class="mute sm">Returns up to 1 year are absolute, NAV to NAV, for the Direct plan, growth option. Since launch is measured from the NFO price. Volatility is the annualised standard deviation of daily NAV changes in that period. A dash means the strategy is younger than the period.</p></div>
@@ -1095,7 +1097,7 @@ document.getElementById('invf').addEventListener('submit',e=>{
 
 // ---------- category lab ----------
 let labC='H',labV='both',labS=null,labD=-1;
-const LVC=['#2e9e4f','#8cc63f','#f4c430','#f49332','#e0442e'];
+const LVC=['#c3cedb','#9fb0c4','#7d93ad','#5a7391','#3d5673'];
 const lvlOf=v=>v==null?null:v<3?1:v<6?2:v<10?3:v<15?4:5;
 const lvlHtml=v=>{const l=lvlOf(v);return l?`<span class="lvl" title="Volatility since launch ${v.toFixed(2)}%">${[1,2,3,4,5].map(i=>`<i style="${i<=l?'background:'+LVC[l-1]:''}"></i>`).join('')}<small>L${l}</small></span>`:'<span class="na">–</span>'};
 function renderLab(){
@@ -1116,13 +1118,13 @@ function renderLab(){
     <div class="g2" style="margin-top:12px"><div><h4>What SEBI allows</h4><p>${esc(R.mandate)}</p><h4>What drives returns</h4><p>${esc(R.engine)}</p><h4>Generally designed for</h4><p>${esc(R.suits)}</p><p class="mute sm">${esc(R.peer)}</p></div>
     <div><h4>Key risks</h4><ul>${R.risks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>What to check before investing</h4><ul>${R.watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>What the data shows</h4><p>${esc(catView(labC))}</p></div></div>
     <p class="src">Sources: ${srcLinks(R.src)}</p>`:'';
-  const RC=[['rl','Since launch'],['y1','1Y'],['m6','6M'],['m3','3M'],['m1','1M']];
-  const VC=[['vol','Since launch'],['v_y1','1Y'],['v_m6','6M'],['v_m3','3M'],['v_m1','1M']];
+  const RC=[['y1','1Y'],['m6','6M'],['m3','3M'],['m1','1M'],['rl','Since launch']];
+  const VC=[['v_y1','1Y'],['v_m6','6M'],['v_m3','3M'],['v_m1','1M'],['vol','Since launch']];
   const cols=[...(labV!=='vol'?RC.map(c=>[...c,'r']):[]),...(labV!=='ret'?VC.map(c=>[...c,'v']):[])];
   const st={};for(const [k,,t] of cols){const v=rows.map(f=>f[k]).filter(x=>x!=null);st[k]={mn:Math.min(...v),mx:Math.max(...v),best:t==='r'?Math.max(...v):Math.min(...v)}}
-  const shade=(k,v,t)=>{if(v==null)return'<span class="na">–</span>';const {mn,mx}=st[k];let q=mx>mn?(v-mn)/(mx-mn):.5;if(t==='v')q=1-q;
-    const c=q>=.5?`color-mix(in srgb,var(--up) ${Math.round(18+(q-.5)*2*62)}%,var(--bg))`:`color-mix(in srgb,var(--accent) ${Math.round(18+(.5-q)*2*55)}%,var(--bg))`;
-    const dark=q>.85;return`<span class="pill" style="background:${c};${dark?'color:#fff':''}">${t==='r'?pt(v):v.toFixed(2)+'%'}</span>`};
+  const shade=(k,v,t)=>{if(v==null)return'<span class="na">–</span>';const {mn,mx}=st[k];let q=mx>mn?(v-mn)/(mx-mn):.5;
+    const c=`color-mix(in srgb,${t==='r'?'var(--brand)':'#5a7391'} ${Math.round(8+q*72)}%,var(--bg))`;
+    const dark=q>.6;return`<span class="pill" style="background:${c};${dark?'color:#fff':''}">${t==='r'?pt(v):v.toFixed(2)+'%'}</span>`};
   let list=[...rows];if(labS){list.sort((a,b)=>{const x=a[labS],y=b[labS];if(x==null)return 1;if(y==null)return -1;return(x-y)*labD})}else list.sort((a,b)=>(a.launch||'').localeCompare(b.launch||''));
   const nr=cols.filter(c=>c[2]==='r').length,nv=cols.filter(c=>c[2]==='v').length;
   document.getElementById('labt').innerHTML=`<thead><tr><th rowspan="2" style="text-align:left">Strategy</th><th rowspan="2">Launched</th><th rowspan="2">Volatility level</th>${nr?`<th class="g-r sep" colspan="${nr}">Absolute return</th>`:''}${nv?`<th class="g-v sep" colspan="${nv}">Volatility, annualised</th>`:''}</tr>
