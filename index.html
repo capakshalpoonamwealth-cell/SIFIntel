@@ -268,6 +268,11 @@ footer .brand .n{color:#fff}
 .fbot{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-block:20px;font-size:13px}
 .fbot p{margin:0;opacity:.7}
 .lableg{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:13px;margin:10px 0 12px;padding:10px 14px;border:1px solid var(--line,#e3e0d6);border-radius:12px;background:var(--card,transparent)}.lableg span{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}.lableg .sw{display:inline-block;width:22px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.08)}
+.iss{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px;align-items:start}@media(max-width:860px){.iss{grid-template-columns:1fr}}
+.gloss{position:sticky;top:150px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel);font-size:13px}.gloss h4{margin:0 0 8px}.gloss dt{font-weight:700;margin-top:8px}.gloss dd{margin:2px 0 0;color:var(--mute);line-height:1.45}
+.glance{background:var(--tint);border-radius:14px;padding:14px 18px}.glance h3{margin:0 0 6px}.glance li{margin:6px 0;line-height:1.5}
+.pchart{width:100%;height:auto;margin:8px 0 10px;color:var(--ink,currentColor)}.take{border-left:3px solid var(--accent);padding:6px 12px;background:var(--panel);border-radius:0 10px 10px 0}.means p{margin:0 0 10px}
+@media print{header,footer,.noprint,.tick,#tick{display:none!important}.view[hidden]{display:none!important}.gloss{position:static}.iss{grid-template-columns:1fr}body{background:#fff}.issue-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -295,9 +300,9 @@ footer .brand .n{color:#fff}
       <a href="#learn" data-go="vs">SIF vs mutual fund vs PMS<small>Key differences</small></a>
     </div></details>
     <details class="dd"><summary>Knowledge Hub</summary><div class="menu">
-      <a href="#research">Learning notes<small>Educational notes by CA Pakshal Shah</small></a>
+      <a href="#research">Learning notes<small>Plain-language notes with sources</small></a>
       <a href="#method">Methodology<small>How every number is calculated</small></a>
-      <a href="#analyst">About the author</a>
+      <a href="#analyst">About us and disclosures</a>
       <a href="#learn">SIF guide<small>SIFs in plain words</small></a>
       <a href="#learn" data-go="types">Strategy types<small>The seven SEBI categories</small></a>
       <a href="#learn" data-go="faq">FAQs</a>
@@ -381,7 +386,7 @@ footer .brand .n{color:#fff}
   </div></section>
 
   <section class="alt"><div class="w">
-    <div class="head"><div><h2>Learning notes</h2><p class="lede">Educational notes on SIF rules, strategies and categories, with sources. By CA Pakshal Shah, AMFI-registered Mutual Fund Distributor.</p></div><a class="btn" href="#research">All notes</a></div>
+    <div class="head"><div><h2>Learning notes</h2><p class="lede">Educational notes on SIF rules, strategies and categories, with sources.</p></div><a class="btn" href="#research">All notes</a></div>
     <div class="g3" id="homenotes"></div>
   </div></section>
 
@@ -477,7 +482,7 @@ footer .brand .n{color:#fff}
 
 <!-- RESEARCH -->
 <div class="view" id="v-research" hidden><section><div class="w">
-  <div class="head"><div><span class="tag">SIFBazaar Insights</span><h2 style="margin-top:8px">Learning notes</h2><p class="lede">Source-backed, educational notes on SIF rules, strategies and categories. Educational insights by <a href="#analyst">CA Pakshal Shah</a>, AMFI-registered Mutual Fund Distributor (ARN-349123). These notes explain products; they are not research reports, ratings or recommendations.</p></div><a class="btn ghost" style="color:var(--mark)" href="#method">Our methodology</a></div>
+  <div class="head"><div><span class="tag">SIFBazaar Insights</span><h2 style="margin-top:8px">Learning notes</h2><p class="lede">Source-backed, educational notes on SIF rules, strategies and categories. These notes explain products; they are not research reports, ratings or recommendations.</p></div><a class="btn ghost" style="color:var(--mark)" href="#method">Our methodology</a></div>
   <div class="g3" id="allnotes"></div>
   <h2 style="margin-top:40px">Category guides</h2>
   <p class="lede">What each SEBI category may do, how it earns, what can go wrong and what to check.</p>
@@ -493,18 +498,18 @@ footer .brand .n{color:#fff}
   <div class="labhd"><div class="w" style="padding-bottom:36px">
     <span class="tag" style="background:rgba(255,255,255,.14);color:#fff">Monthly report</span>
     <h2 style="margin-top:10px">SIF Bazaar Pulse</h2>
-    <p class="lede" style="color:rgba(255,255,255,.88)">The month in Specialized Investment Funds: new launches, how each category behaved, risk, regulation and the author's commentary. Published on the 10th of every month. By CA Pakshal Shah, AMFI-registered Mutual Fund Distributor.</p>
+    <p class="lede" style="color:rgba(255,255,255,.88)">The month in Specialized Investment Funds: new launches, how each category behaved, risk, regulation and what it means for investors, in plain language. Published on the 10th of every month.</p>
     <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" style="background:var(--accent);border:0" href="https://wa.me/919925005898?text=Please%20send%20me%20SIF%20Bazaar%20Pulse%20every%20month">Get Pulse on WhatsApp</a><a class="btn ghost" href="#pulse-latest">Read the latest issue</a></p>
   </div></div>
   <section><div class="w"><h2>All issues</h2><div class="g3" id="pulselist" style="margin-top:16px"></div></div></section>
 </div>
-<div class="view" id="v-issue" hidden><section><div class="w"><article class="art" style="max-width:900px" id="issueart"></article></div></section></div>
+<div class="view" id="v-issue" hidden><section><div class="w"><article class="art" style="max-width:1100px" id="issueart"></article></div></section></div>
 
 <!-- METHOD -->
 <div class="view" id="v-method" hidden><section><div class="w"><article class="art">
   <span class="tag">Methodology</span>
   <h2 style="margin-top:8px">How SIFBazaar calculates every number</h2>
-  <p class="by">Educational insights by <a href="#analyst">CA Pakshal Shah</a>, AMFI-registered Mutual Fund Distributor (ARN-349123)</p>
+  
   <h3>Data</h3><p>All NAVs come from AMFI's daily SIF NAV file and AMFI's NAV history service. We use the Direct plan, growth option for each strategy. Where a strategy publishes only one NAV, we use that. Data refreshes every night at about 10 PM and again at 7 AM IST.</p>
   <h3>Returns</h3><p>Period returns are absolute, from the NAV on or just before the start date to the latest NAV. Since-launch return is measured from the NFO price of ₹10 (or ₹1,000 where the NAV is above ₹500). We do not annualise returns for periods under one year in our tables.</p>
   <h3>Fair comparisons</h3><p>SIF strategies launched at different times, into different markets, so we never rank them. Category medians and side-by-side tables use windows that every compared strategy shares (3, 6 or 12 months), and the compare tool measures every strategy from the same start date. Since-launch figures are shown only for reference, always with the launch date.</p><h3>Scheme facts</h3><p>Fund managers, benchmark, the fund house's risk band, maximum expense ratio and exit load come from each strategy's Scheme Summary Document published on AMFI's website, refreshed nightly.</p>
@@ -519,10 +524,10 @@ footer .brand .n{color:#fff}
 
 <!-- ANALYST -->
 <div class="view" id="v-analyst" hidden><section><div class="w"><article class="art">
-  <span class="tag">About the author</span>
-  <h2 style="margin-top:8px">CA Pakshal Shah</h2>
-  <p class="lede">Chartered Accountant. AMFI-registered Mutual Fund Distributor (ARN-349123) at Poonam Wealth, Bhilad, Gujarat.</p>
-  <p>Pakshal writes SIFBazaar's educational notes. The aim is to help investors and their families understand Specialized Investment Funds in India, using official data, SEBI's rules and plain language.</p>
+  <span class="tag">About us and disclosures</span>
+  <h2 style="margin-top:8px">About SIFBazaar</h2>
+  <p class="lede">SIFBazaar is run by Poonam Wealth (CA Pakshal Shah), AMFI-registered Mutual Fund Distributor, ARN-349123, Bhilad, Gujarat.</p>
+  <p>The aim is to help investors and their families understand Specialized Investment Funds in India, using official data, SEBI's rules and plain language.</p>
   <h3>How the notes are written</h3><ul><li>Every number is calculated from AMFI's published NAVs, using the method set out in our <a href="#method">methodology</a>.</li><li>Rules and facts are taken from SEBI circulars and FAQs, fund house documents and reputable financial news, and every note lists its sources.</li><li>Notes explain how categories and strategies work and how they have behaved. They do not give scores, ratings, rankings, price targets or buy, sell or hold calls on any scheme.</li></ul>
   <h3>Who we are, and who we are not</h3><p>Poonam Wealth is an AMFI-registered Mutual Fund Distributor (ARN-349123), including for Specialized Investment Funds. We are not registered with SEBI as an Investment Adviser or a Research Analyst. SIFBazaar is educational and is not investment advice, a research report or a recommendation to buy, sell or hold any scheme.</p><h3>Commission disclosure</h3><p>As a distributor, Poonam Wealth receives commission from fund houses on investments made through it, including trail commission on Regular plans of SIFs. The commission can differ between fund houses and strategies. Details of the commission we earn on any scheme are available on request, and are also shown in your consolidated account statement. You can also invest in Direct plans, which carry no distributor commission, without us.</p><h3>Before you invest</h3><p>Mutual Fund / SIF investments are subject to market risks, read all scheme and investment strategy related documents carefully. Past performance may or may not be sustained in future. Consider your own situation, or speak to a SEBI-registered Investment Adviser for personalised advice.</p>
   <h3>Contact</h3><p>Email wealthdesk@poonamwealth.com · Phone +91 99250 05898 · <a href="https://wa.me/919925005898">WhatsApp</a></p>
@@ -684,7 +689,7 @@ footer .brand .n{color:#fff}
       </ul>
     </div>
     <div><h4>Company</h4><a href="#home">Home</a><a href="#funds">All funds</a><a href="#performance">Performance</a><a href="#compare">Compare</a><a href="#amcs">Fund houses</a><a href="https://www.poonamwealth.com/">About us</a><a href="https://wa.me/919925005898">Contact us</a><a href="https://www.sebi.gov.in/">SEBI website ↗</a></div>
-    <div><h4>Resources</h4><a href="#pulse">SIF Bazaar Pulse</a><a href="#research">Learning notes</a><a href="#method">Methodology</a><a href="#analyst">About the author</a><a href="#learn">SIF guide</a><a href="#learn">SIF vs mutual fund vs PMS</a><a href="#learn">FAQs</a><a href="#learn">Glossary</a><a href="#tools">Investment calculator</a><a href="#tools">Eligibility</a><a href="https://portal.amfiindia.com/spages/SIF_NAVAll.txt">AMFI SIF NAV data ↗</a></div>
+    <div><h4>Resources</h4><a href="#pulse">SIF Bazaar Pulse</a><a href="#research">Learning notes</a><a href="#method">Methodology</a><a href="#analyst">About us and disclosures</a><a href="#learn">SIF guide</a><a href="#learn">SIF vs mutual fund vs PMS</a><a href="#learn">FAQs</a><a href="#learn">Glossary</a><a href="#tools">Investment calculator</a><a href="#tools">Eligibility</a><a href="https://portal.amfiindia.com/spages/SIF_NAVAll.txt">AMFI SIF NAV data ↗</a></div>
     <div>
       <h4>Latest insights</h4>
       <div id="insights"></div>
@@ -798,7 +803,7 @@ function renderHome(){
   const lead=F.filter(f=>f.sharpe!=null).sort((a,b)=>b.sharpe-a.sharpe)[0];
   const newest=F.filter(f=>f.launch).sort((a,b)=>b.launch.localeCompare(a.launch))[0];
   document.getElementById('insights').innerHTML=[
-    ['SIF market review: notes by CA Pakshal Shah','#note-review'],
+    ['SIF market review','#note-review'],
     newest&&[`Newest strategy: ${short(newest.name)}, first NAV on ${fmtD(newest.launch)}`,'#fund-'+newest.key]
   ].filter(Boolean).slice(0,2).map(([t,h])=>`<a class="ins" href="${h}"><b>${esc(t)}</b><span>SIFBazaar data · ${fmtD(asof)}</span></a>`).join('');
   document.getElementById('yr').textContent=new Date().getFullYear();
@@ -1114,7 +1119,7 @@ function renderLab(){
   const mm=k=>medOf(w6.map(f=>f[k]));
   document.getElementById('labk').innerHTML=w6.length?k4('Median 6-month return',pt(mm('m6')),`${w6.length} of ${rows.length} strategies with a full 6 months`)+k4('Median volatility',mm('vol').toFixed(2)+'%','Since launch, same strategies')+k4('Median worst fall',mm('mdd').toFixed(2)+'%','Since launch, same strategies')+k4('Launched in the last 6 months',rows.length-w6.length,'Too young for a 6-month view'):k4('Strategies',rows.length,'None has 6 months of NAVs yet');
   const R=RES.CATR[labC];
-  document.getElementById('labr').innerHTML=R?`<div class="rhead"><h3>${CAT[labC]}: how this category works</h3><span class="by">Educational insights by <a href="#analyst">CA Pakshal Shah</a>, AMFI-registered Mutual Fund Distributor (ARN-349123) · updated ${fmtD(asof)}</span></div>
+  document.getElementById('labr').innerHTML=R?`<div class="rhead"><h3>${CAT[labC]}: how this category works</h3><span class="by">Updated ${fmtD(asof)}</span></div>
     <div class="g2" style="margin-top:12px"><div><h4>What SEBI allows</h4><p>${esc(R.mandate)}</p><h4>What drives returns</h4><p>${esc(R.engine)}</p><h4>Generally designed for</h4><p>${esc(R.suits)}</p><p class="mute sm">${esc(R.peer)}</p></div>
     <div><h4>Key risks</h4><ul>${R.risks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>What to check before investing</h4><ul>${R.watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>What the data shows</h4><p>${esc(catView(labC))}</p></div></div>
     <p class="src">Sources: ${srcLinks(R.src)}</p>`:'';
@@ -1137,7 +1142,7 @@ document.getElementById('labt').addEventListener('click',e=>{const b=e.target.cl
 
 // ---------- research ----------
 const srcLinks=ks=>ks.map(k=>RES.SRC[k]).filter(Boolean).map(([t,u])=>`<a href="${u}">${esc(t)}</a>`).join(' · ');
-const by=()=>`<p class="by">Educational insights by <a href="#analyst">CA Pakshal Shah</a>, AMFI-registered Mutual Fund Distributor (ARN-349123) · updated ${fmtD(asof)}</p>`;
+const by=()=>`<p class="by">Updated ${fmtD(asof)}</p>`;
 const medOf=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
 function catView(c){
   const all=F.filter(f=>f.cat===c),w=all.filter(f=>f.sharpe!=null);
@@ -1189,10 +1194,10 @@ function reviewNote(){
    <h3>What we are watching</h3><ul><li>Whether equity long-short strategies cushion falls better than regular equity funds over a full market correction.</li><li>How hybrid long-short returns hold up if arbitrage spreads narrow.</li><li>The record of the ${fresh.length} newest strategies as they reach six months.</li></ul>`,src:['amfi','circ']};
 }
 function allNotes(){return [reviewNote(),...RES.NOTES]}
-function noteCards(n){return allNotes().slice(0,n||99).map(x=>`<a class="card ncard" href="#note-${x.id}"><span class="tag" style="align-self:flex-start">${esc(x.tag)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="by" style="margin-top:auto">By CA Pakshal Shah</span></a>`).join('')}
+function noteCards(n){return allNotes().slice(0,n||99).map(x=>`<a class="card ncard" href="#note-${x.id}"><span class="tag" style="align-self:flex-start">${esc(x.tag)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="by" style="margin-top:auto">Educational note</span></a>`).join('')}
 function renderResearch(){
   document.getElementById('allnotes').innerHTML=noteCards();
-  document.getElementById('catnotes').innerHTML=Object.keys(RES.CATR).filter(c=>F.some(f=>f.cat===c)).map(c=>`<a class="card ncard" href="#lab" data-labc="${c}"><span class="tag" style="align-self:flex-start">Category</span><h3>${CAT[c]}</h3><p>${esc(RES.CATR[c].engine.split('. ')[0])}.</p><span class="by" style="margin-top:auto">By CA Pakshal Shah</span></a>`).join('');
+  document.getElementById('catnotes').innerHTML=Object.keys(RES.CATR).filter(c=>F.some(f=>f.cat===c)).map(c=>`<a class="card ncard" href="#lab" data-labc="${c}"><span class="tag" style="align-self:flex-start">Category</span><h3>${CAT[c]}</h3><p>${esc(RES.CATR[c].engine.split('. ')[0])}.</p><span class="by" style="margin-top:auto">Educational note</span></a>`).join('');
 }
 document.getElementById('catnotes').addEventListener('click',e=>{const a=e.target.closest('[data-labc]');if(a){labC=a.dataset.labc;labS=null}});
 function renderNote(id){
@@ -1212,7 +1217,7 @@ function pulseIssues(){
 const monthName=id=>new Date(id+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
 function renderPulse(){
   const L=pulseIssues();
-  document.getElementById('pulselist').innerHTML=L.length?L.map((x,i)=>`<a class="card ncard" href="#pulse-${x.id}"><span class="tag" style="align-self:flex-start">${i===0?'Latest issue':'Issue'}</span><h3>Pulse: ${monthName(x.id)}</h3><p>Published ${x.pub.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}. New launches, category behaviour, risk, regulation and author commentary.</p><span class="by" style="margin-top:auto">By CA Pakshal Shah, AMFI-registered MFD</span></a>`).join(''):'<p class="mute">The first issue arrives on 10 December 2026.</p>';
+  document.getElementById('pulselist').innerHTML=L.length?L.map((x,i)=>`<a class="card ncard" href="#pulse-${x.id}"><span class="tag" style="align-self:flex-start">${i===0?'Latest issue':'Issue'}</span><h3>Pulse: ${monthName(x.id)}</h3><p>Published ${x.pub.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}. New launches, category behaviour, risk, regulation and what it means for investors.</p><span class="by" style="margin-top:auto">Read the issue →</span></a>`).join(''):'<p class="mute">The first issue arrives on 10 December 2026.</p>';
 }
 function renderIssue(id){
   const el=document.getElementById('issueart');const L=pulseIssues();
@@ -1221,24 +1226,83 @@ function renderIssue(id){
   const [y,m]=id.split('-').map(Number),end=`${id}-${String(new Date(y,m,0).getDate()).padStart(2,'0')}`;
   const start=id+'-01',live=F.filter(f=>f.launch&&f.launch<=end),fresh=live.filter(f=>f.launch>=start);
   const full=live.filter(f=>f.launch<start&&f.monthly&&f.monthly[id]!=null);
-  const up=full.filter(f=>f.monthly[id]>0).length;
-  const ix=IX&&IX.ALL;const at=d=>{if(!ix)return null;let v=null;for(const p of ix){if(p[0]<=d)v=p[1];else break}return v};
-  const prevEnd=new Date(y,m-1,0);const pe=`${prevEnd.getFullYear()}-${String(prevEnd.getMonth()+1).padStart(2,'0')}-${String(prevEnd.getDate()).padStart(2,'0')}`;
-  const i0=at(pe),i1=at(end),ich=i0&&i1?(i1/i0-1)*100:null;
-  const cats=Object.keys(CAT).map(c=>{const w=full.filter(f=>f.cat===c),v=w.map(f=>f.monthly[id]);return{c,n:w.length,med:medOf(v),lo:v.length?Math.min(...v):null,hi:v.length?Math.max(...v):null,vol:medOf(w.map(f=>f.vol))}}).filter(x=>x.n);
+  const up=full.filter(f=>f.monthly[id]>0).length,medAll=medOf(full.map(f=>f.monthly[id]));
   const P=(window.PULSE||{})[id]||{};
-  const comment=P.comment||`In ${monthName(id)}, ${up} of ${full.length} strategies with a full month of NAVs ended the month higher${ich!=null?`, and the equal-weighted SIFBazaar Index moved ${pt(ich)}`:''}. ${fresh.length} new strateg${fresh.length===1?'y':'ies'} started publishing NAVs. As always, a single month says little on its own; the 3-month and 6-month windows, volatility and worst falls tell you more about how a strategy is run.`;
-  el.innerHTML=`<a href="#pulse" class="sm">← All issues</a>
-  <div class="issue-cover"><span class="tag" style="background:rgba(255,255,255,.16);color:#fff">SIF Bazaar Pulse</span><h2 style="margin-top:8px">${monthName(id)}</h2><p>Published ${it.pub.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})} · By CA Pakshal Shah, AMFI-registered Mutual Fund Distributor (ARN-349123)</p></div>
-  <div class="pstat"><div><b>${live.length}</b><span>strategies live at month end</span></div><div><b>${fresh.length}</b><span>new strategies started NAVs</span></div><div><b>${full.length?up+' of '+full.length:'–'}</b><span>ended the month higher (full-month strategies)</span></div><div><b>${ich!=null?pt(ich):'–'}</b><span>SIFBazaar Index in the month</span></div></div>
-  <h3>Author's commentary</h3><p>${esc(comment)}</p><p class="by">CA Pakshal Shah, AMFI-registered Mutual Fund Distributor (ARN-349123). Commentary on market and category trends, not a recommendation on any scheme.</p>
-  <h3>How each category behaved</h3><p class="mute sm">Only strategies with NAVs for the whole month, so every figure covers the same dates (${fmtD(start)} to ${fmtD(end)}). We show the median and the range, not individual leaders.</p>
-  <div class="scroll"><table><thead><tr><th>Category</th><th>Strategies</th><th>Median month return</th><th>Range</th><th>Median volatility since launch</th></tr></thead><tbody>${cats.map(x=>`<tr><td><a href="#lab" data-labc="${x.c}">${CAT[x.c]}</a></td><td>${x.n}</td><td>${pct(x.med)}</td><td>${pt(x.lo)} to ${pt(x.hi)}</td><td>${x.vol!=null?x.vol.toFixed(1)+'%':'–'}</td></tr>`).join('')}</tbody></table></div>
-  <h3>New launches</h3>${fresh.length?`<div class="scroll"><table><thead><tr><th>Strategy</th><th>Fund house</th><th>Category</th><th>First NAV</th><th>Fund managers</th><th>Benchmark</th></tr></thead><tbody>${fresh.map(f=>`<tr><td><a href="#fund-${f.key}">${esc(f.name)}</a></td><td>${esc(amcOf(f)||f.brand)}</td><td>${CAT[f.cat]}</td><td>${fmtD(f.launch)}</td><td>${f.meta&&f.meta.managers?esc(f.meta.managers.join(', ')):'–'}</td><td>${f.meta&&f.meta.bench?esc(f.meta.bench):'–'}</td></tr>`).join('')}</tbody></table></div>`:'<p>No new strategy started publishing NAVs this month.</p>'}
-  <h3>Regulation and industry</h3>${P.events&&P.events.length?`<ul>${P.events.map(([h,t,sk])=>`<li><b>${esc(h)}.</b> ${esc(t)}${sk&&RES.SRC[sk]?` <a class="sm" href="${RES.SRC[sk][1]}">Source</a>`:''}</li>`).join('')}</ul>`:'<p class="mute">No notable regulatory change this month.</p>'}
-  <h3>Assets and flows</h3><p class="mute">AMFI's daily NAV data does not include assets under management or flows. We will add them once we can source them reliably from AMFI's monthly disclosures.</p>
-  <div class="card" style="margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><h3 style="margin:0">Get Pulse every month</h3><p class="mute" style="margin:4px 0 0">On WhatsApp, on the 10th. AMFI-registered Mutual Fund Distributor, ARN-349123.</p></div><a class="btn" href="https://wa.me/919925005898?text=Please%20send%20me%20SIF%20Bazaar%20Pulse%20every%20month">Subscribe on WhatsApp</a></div>
-  <p class="src">${DISC} Data: ${srcLinks(['amfi'])}. <a href="#method">Methodology</a></p>`;
+  // daily index paths for the month, rebased to the last value before the month
+  const path=a=>{if(!a)return null;let base=null;const pts=[];for(const [d,v] of a){if(d<start)base=v;else if(d<=end)pts.push([d,v])}if(!pts.length)return null;if(base==null)base=pts[0][1];return{base,pts}};
+  const dret=a=>{const o={};if(!a)return o;for(let i=1;i<a.length;i++)if(a[i][0]>=start&&a[i][0]<=end)o[a[i][0]]=(a[i][1]/a[i-1][1]-1)*100;return o};
+  const sd=v=>{if(v.length<3)return null;const mu=v.reduce((x,y)=>x+y,0)/v.length;return Math.sqrt(v.reduce((x,y)=>x+(y-mu)**2,0)/(v.length-1))*Math.sqrt(252)};
+  const ckeys=Object.keys(CAT).filter(c=>IX&&IX[c]&&path(IX[c]));
+  const cat=ckeys.map(c=>{const p=path(IX[c]);const vals=p.pts.map(x=>x[1]);let pk=p.base,dd=0;for(const v of vals){pk=Math.max(pk,v);dd=Math.min(dd,(v/pk-1)*100)}
+    const last=vals[vals.length-1],hi=Math.max(p.base,...vals);const w=full.filter(f=>f.cat===c).map(f=>f.monthly[id]);
+    const r3=(()=>{const a=IX[c];const d3=new Date(y,m-3,0).toISOString().slice(0,10);let b=null;for(const [d,v] of a)if(d<=d3)b=v;return b?(last/b-1)*100:null})();
+    return{c,ret:(last/p.base-1)*100,dd,rec:last>=hi-1e-9,belowHi:(last/hi-1)*100,n:w.length,med:medOf(w),lo:w.length?Math.min(...w):null,hi:w.length?Math.max(...w):null,r3,vol:sd(Object.values(dret(IX[c]))),p}});
+  const all=IX&&IX.ALL?path(IX.ALL):null,ich=all?(all.pts[all.pts.length-1][1]/all.base-1)*100:null;
+  // swings this month vs the previous three months
+  const allR=IX&&IX.ALL?IX.ALL:[];const prevStart=new Date(y,m-4,1).toISOString().slice(0,10);
+  const prevR=[];for(let i=1;i<allR.length;i++)if(allR[i][0]>=prevStart&&allR[i][0]<start)prevR.push((allR[i][1]/allR[i-1][1]-1)*100);
+  const volNow=sd(Object.values(dret(allR))),volPrev=sd(prevR);
+  // up days and down days of the overall SIF market (SIFBazaar Index)
+  const ref=dret(allR),upD=Object.keys(ref).filter(d=>ref[d]>0),dnD=Object.keys(ref).filter(d=>ref[d]<0);
+  const avg=v=>v.length?v.reduce((a,b)=>a+b,0)/v.length:null;
+  const ud=ckeys.map(c=>{const r=dret(IX[c]);return{c,u:avg(upD.filter(d=>r[d]!=null).map(d=>r[d])),d:avg(dnD.filter(d=>r[d]!=null).map(d=>r[d]))}}).filter(x=>x.u!=null&&x.d!=null);
+  const worstDay=Object.entries(ref).sort((a,b)=>a[1]-b[1])[0];
+  const eq=cat.filter(x=>x.c==='E'||x.c==='X'),hy=cat.find(x=>x.c==='H');
+  const wide=cat.filter(x=>x.n>=2).sort((a,b)=>(b.hi-b.lo)-(a.hi-a.lo))[0];
+  const f2=v=>v==null?'–':Math.abs(v).toFixed(2)+'%';
+  // month at a glance
+  const G=[];
+  if(full.length)G.push(`<b>${up} of ${full.length}</b> strategies with a full month of NAVs ended ${monthName(id).split(' ')[0]} higher. The typical (median) strategy moved <b>${pt(medAll)}</b>.`);
+  if(ich!=null)G.push(`The SIFBazaar Index, an equal-weighted average of all SIFs, moved <b>${pt(ich)}</b> in the month.`);
+  if(volNow!=null&&volPrev!=null)G.push(`Daily swings were <b>${volNow<volPrev*0.85?'calmer than':volNow>volPrev*1.15?'bumpier than':'about the same as'}</b> in the previous three months (${volNow.toFixed(1)}% vs ${volPrev.toFixed(1)}% annualised volatility).`);
+  if(hy&&eq.length&&dnD.length){const e=ud.filter(x=>x.c==='E'||x.c==='X'),h=ud.find(x=>x.c==='H');if(h&&e.length){const ed=avg(e.map(x=>x.d));G.push(`On the <b>${dnD.length} down days</b> for SIFs, hybrid strategies fell ${f2(h.d)} on average, against ${f2(ed)} for equity-oriented strategies.`)}}
+  if(wide)G.push(`Same label, different results: in <b>${CAT[wide.c]}</b>, monthly returns ranged from ${pt(wide.lo)} to ${pt(wide.hi)}.`);
+  G.push(`<b>${fresh.length}</b> new strateg${fresh.length===1?'y':'ies'} started publishing NAVs, taking the total to <b>${live.length}</b>.`);
+  // charts
+  const W=640,H=230,pad=34;
+  const lineChart=()=>{const ser=cat.map(x=>({c:x.c,v:x.p.pts.map(p=>[p[0],(p[1]/x.p.base-1)*100])}));const dates=[...new Set(ser.flatMap(s=>s.v.map(p=>p[0])))].sort();if(dates.length<2)return'';
+    const vs=ser.flatMap(s=>s.v.map(p=>p[1])).concat([0]);const lo=Math.min(...vs),hi=Math.max(...vs),sy=v=>H-pad-(v-lo)/((hi-lo)||1)*(H-2*pad),sx=d=>pad+dates.indexOf(d)/(dates.length-1)*(W-2*pad-90);
+    const cols=['#2f4a40','#e8914a','#5a7391','#9b6b9e','#b8a24a','#7a8a80','#c25e5e'];
+    return `<svg viewBox="0 0 ${W} ${H}" class="pchart" role="img" aria-label="Category index paths in the month"><line x1="${pad}" x2="${W-pad-90}" y1="${sy(0)}" y2="${sy(0)}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 3"/><text x="${pad-4}" y="${sy(0)+4}" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">0%</text><text x="${pad-4}" y="${sy(hi)+4}" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">${hi.toFixed(1)}%</text><text x="${pad-4}" y="${sy(lo)+4}" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">${lo.toFixed(1)}%</text>
+    ${(()=>{const lab=ser.map((s,i)=>({i,y:sy(s.v[s.v.length-1][1])+4})).sort((a,b)=>a.y-b.y);for(let k=1;k<lab.length;k++)if(lab[k].y-lab[k-1].y<13)lab[k].y=lab[k-1].y+13;const LY={};for(const l of lab)LY[l.i]=l.y;return ser.map((s,i)=>{const d=s.v.map((p,j)=>(j?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1)).join('');const lp=s.v[s.v.length-1];return`<path d="${d}" fill="none" stroke="${cols[i%cols.length]}" stroke-width="2"/><text x="${sx(lp[0])+6}" y="${LY[i]}" font-size="11" fill="${cols[i%cols.length]}">${CAT[s.c].replace(' Long-Short','')}</text>`}).join('')})()}
+    <text x="${pad}" y="${H-8}" font-size="10" fill="currentColor" opacity=".6">${fmtD(dates[0])}</text><text x="${W-pad-90}" y="${H-8}" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">${fmtD(dates[dates.length-1])}</text></svg>`};
+  const rangeChart=()=>{const rows=cat.filter(x=>x.n);if(!rows.length)return'';const vs=rows.flatMap(x=>[x.lo,x.hi]).concat([0]);const lo=Math.min(...vs),hi=Math.max(...vs),sx=v=>170+(v-lo)/((hi-lo)||1)*(W-310),rh=34;
+    return `<svg viewBox="0 0 ${W} ${rows.length*rh+30}" class="pchart" role="img" aria-label="Range of monthly returns within each category"><line x1="${sx(0)}" x2="${sx(0)}" y1="4" y2="${rows.length*rh+6}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 3"/>
+    ${rows.map((x,i)=>{const yy=i*rh+20;return`<text x="0" y="${yy+4}" font-size="12" fill="currentColor">${CAT[x.c]} (${x.n})</text><line x1="${sx(x.lo)}" x2="${sx(x.hi)}" y1="${yy}" y2="${yy}" stroke="#5a7391" stroke-opacity=".45" stroke-width="10" stroke-linecap="round"/><circle cx="${sx(x.med)}" cy="${yy}" r="6" fill="#2f4a40"/><text x="${sx(x.hi)+10}" y="${yy+4}" font-size="10" fill="currentColor" opacity=".7">${pt(x.lo)} to ${pt(x.hi)}</text>`}).join('')}
+    <text x="${sx(0)}" y="${rows.length*rh+24}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">0%</text></svg>`};
+  const udChart=()=>{if(!ud.length)return'';const vs=ud.flatMap(x=>[x.u,x.d]);const mx=Math.max(...vs.map(Math.abs))||1,mid=170+(W-240)/2,sc=v=>v/mx*(W-300)/2,rh=34;
+    return `<svg viewBox="0 0 ${W} ${ud.length*rh+30}" class="pchart" role="img" aria-label="Average move on up days and down days"><line x1="${mid}" x2="${mid}" y1="4" y2="${ud.length*rh+6}" stroke="currentColor" stroke-opacity=".3"/>
+    ${ud.map((x,i)=>{const yy=i*rh+20;return`<text x="0" y="${yy+4}" font-size="12" fill="currentColor">${CAT[x.c]}</text><rect x="${mid+sc(x.d)}" y="${yy-8}" width="${-sc(x.d)}" height="16" rx="3" fill="#5a7391"/><rect x="${mid}" y="${yy-8}" width="${sc(x.u)}" height="16" rx="3" fill="#7fa892"/><text x="${mid+sc(x.d)-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="currentColor">${pt(x.d)}</text><text x="${mid+sc(x.u)+6}" y="${yy+4}" font-size="10" fill="currentColor">${pt(x.u)}</text>`}).join('')}
+    <text x="${mid-8}" y="${ud.length*rh+24}" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">← average on down days (${dnD.length})</text><text x="${mid+8}" y="${ud.length*rh+24}" font-size="10" fill="currentColor" opacity=".7">average on up days (${upD.length}) →</text></svg>`};
+  // what it means for investors (educational, general)
+  const M=[];
+  if(wide)M.push(`<b>Look past the category name.</b> Strategies in the same category can be built very differently (how much is hedged, how much is in mid and small caps). This month's spread in ${CAT[wide.c]} shows why each strategy's documents matter more than its label.`);
+  if(ud.length){const h=ud.find(x=>x.c==='H');if(h)M.push(`<b>Know what cushioning looks like.</b> A hybrid long-short strategy that falls much less than equity on bad days is doing what it is designed to do. It will usually also rise less on good days, as the chart above shows.`)}
+  M.push(`<b>One month is a small sample.</b> Most SIFs are less than a year old. Compare strategies over the same 3-month or 6-month window, and look at volatility and worst falls alongside returns.`);
+  M.push(`<b>Check liquidity before you invest.</b> Many SIFs are interval strategies that let you redeem only on set days, with notice periods. Match this to when you may need the money.`);
+  M.push(`<b>Minimum investment is ₹10 lakh per PAN per fund house</b> (accredited investors excepted). SIFs carry more risk than most mutual funds; read the investment strategy information document first.`);
+  const gl=[['Median','The middle value when results are sorted. Half the strategies did better, half did worse. Less distorted by one extreme result than an average.'],['Range','The lowest to the highest monthly return within a category.'],['Volatility','How much a NAV moves up and down, annualised. Higher volatility means a bumpier ride.'],['Dip in the month','The largest fall from a high point to a later low point during the month.'],['Up day / down day','A day on which the SIFBazaar Index (the equal-weighted average of all SIFs) rose or fell.'],['Long-short','A strategy that can bet on some stocks falling (short) as well as rising (long), usually to cushion falls.'],['Interval strategy','A SIF that allows redemptions only on set days, often with a notice period.'],['NAV','Net asset value per unit, published daily by each fund house and collected by AMFI.']];
+  const comment=P.comment||`In ${monthName(id)}, ${up} of ${full.length} strategies with a full month of NAVs ended the month higher${ich!=null?`, and the SIFBazaar Index moved ${pt(ich)}`:''}.`;
+  el.innerHTML=`<div class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><a href="#pulse" class="sm">← All issues</a><button class="btn ghost" type="button" onclick="window.print()">Download PDF</button></div>
+  <div class="issue-cover"><span class="tag" style="background:rgba(255,255,255,.16);color:#fff">SIF Bazaar Pulse</span><h2 style="margin-top:8px">${monthName(id)}</h2><p>The month in Specialized Investment Funds, in plain language · Published ${it.pub.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</p></div>
+  <div class="iss"><div>
+  <div class="glance"><h3>Month at a glance</h3><ul>${G.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="pstat"><div><b>${live.length}</b><span>strategies live at month end</span></div><div><b>${fresh.length}</b><span>new strategies started NAVs</span></div><div><b>${full.length?up+' of '+full.length:'–'}</b><span>ended the month higher</span></div><div><b>${ich!=null?pt(ich):'–'}</b><span>SIFBazaar Index in the month</span></div></div>
+  <h3>The month in brief</h3><p>${esc(comment)}</p>
+  <h3>1. How each category travelled through the month</h3><p class="mute sm">Each line is a category index (equal-weighted average of its strategies), starting at 0% on the last day of the previous month.</p>${lineChart()}
+  <div class="scroll"><table><thead><tr><th>Category</th><th>Index in the month</th><th>Biggest dip in the month</th><th>Ended the month</th><th>Last 3 months</th><th>Volatility in the month</th></tr></thead><tbody>${cat.map(x=>`<tr><td><a href="#lab" data-labc="${x.c}">${CAT[x.c]}</a></td><td>${pct(x.ret)}</td><td>${x.dd<-0.005?`<span class="down">${x.dd.toFixed(2)}%</span>`:'No dip'}</td><td class="sm">${x.rec?'At its high for the month':`${Math.abs(x.belowHi).toFixed(2)}% below its high`}</td><td>${pct(x.r3)}</td><td>${x.vol!=null?x.vol.toFixed(1)+'%':'–'}</td></tr>`).join('')}</tbody></table></div>
+  <p class="take"><b>Takeaway.</b> ${cat.length?`The biggest dip inside the month was ${Math.min(...cat.map(x=>x.dd)).toFixed(2)}%${worstDay?`, and the SIFBazaar Index's worst single day was ${fmtD(worstDay[0])} (${pt(worstDay[1])})`:''}. A month-end number can hide what an investor actually lived through during the month.`:''}</p>
+  <h3>2. Same label, different results</h3><p class="mute sm">Only strategies with NAVs for the whole month (${fmtD(start)} to ${fmtD(end)}). The bar is the range from lowest to highest; the dot is the median. Strategy names are not shown, because this is about spread, not leaders.</p>${rangeChart()}
+  <p class="take"><b>Takeaway.</b> ${wide?`The widest spread was in ${CAT[wide.c]}: ${(wide.hi-wide.lo).toFixed(2)} percentage points between the lowest and highest result in one month. Two strategies with the same category name can behave very differently.`:'There were too few strategies per category to compare spreads this month.'}</p>
+  <h3>3. Up days and down days</h3><p class="mute sm">The average daily move of each category on days when the overall SIF market (SIFBazaar Index) rose, and on days when it fell.</p>${udChart()}
+  <p class="take"><b>Takeaway.</b> A category that falls less on down days usually also rises less on up days. That trade-off is the point of hedged and hybrid strategies; it is not good or bad on its own.</p>
+  <h3>4. New launches</h3>${fresh.length?`<div class="scroll"><table><thead><tr><th>Strategy</th><th>Fund house</th><th>Category</th><th>First NAV</th><th>Fund managers</th><th>Benchmark</th></tr></thead><tbody>${fresh.map(f=>`<tr><td><a href="#fund-${f.key}">${esc(f.name)}</a></td><td>${esc(amcOf(f)||f.brand)}</td><td>${CAT[f.cat]}</td><td>${fmtD(f.launch)}</td><td>${f.meta&&f.meta.managers?esc(f.meta.managers.join(', ')):'–'}</td><td>${f.meta&&f.meta.bench?esc(f.meta.bench):'–'}</td></tr>`).join('')}</tbody></table></div>`:'<p>No new strategy started publishing NAVs this month.</p>'}
+  <h3>5. Regulation and industry</h3>${P.events&&P.events.length?`<ul>${P.events.map(([h,t,sk])=>`<li><b>${esc(h)}.</b> ${esc(t)}${sk&&RES.SRC[sk]?` <a class="sm" href="${RES.SRC[sk][1]}">Source</a>`:''}</li>`).join('')}</ul>`:'<p class="mute">No notable regulatory change this month.</p>'}
+  <p class="mute sm">Assets under management and flows are not in AMFI's daily NAV data. We will add them once AMFI's monthly SIF disclosures can be sourced reliably.</p>
+  <h3>6. What this means for investors</h3><div class="means">${M.map(x=>`<p>${x}</p>`).join('')}</div>
+  </div><aside class="gloss"><h4>Jargon, explained</h4><dl>${gl.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl></aside></div>
+  <div class="card noprint" style="margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><h3 style="margin:0">Get Pulse every month</h3><p class="mute" style="margin:4px 0 0">On WhatsApp, on the 10th. AMFI-registered Mutual Fund Distributor, ARN-349123.</p></div><a class="btn" href="https://wa.me/919925005898?text=Please%20send%20me%20SIF%20Bazaar%20Pulse%20every%20month">Subscribe on WhatsApp</a></div>
+  <p class="src">${DISC} Category and index figures are equal-weighted averages calculated by SIFBazaar and are not a rating or ranking of any scheme. Data: ${srcLinks(['amfi'])}. <a href="#method">Methodology</a></p>`;
 }
 document.getElementById('issueart').addEventListener('click',e=>{const a=e.target.closest('[data-labc]');if(a){labC=a.dataset.labc;labS=null}});
 
