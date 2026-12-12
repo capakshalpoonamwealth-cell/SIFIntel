@@ -23,6 +23,7 @@ BACKFILL_FROM = "2025-01-01"  # before the first SIF launch
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HIST = ROOT / "data" / "history.json"
 OUT = ROOT / "data" / "navs.json"
+SERIES = ROOT / "data" / "series.json"
 
 # SEBI category in AMFI's section header -> short code used by the site
 CATS = [
@@ -108,6 +109,37 @@ def nav_on_or_before(hist, k, day, tolerance=7):
     return None, None
 
 
+def metrics(hist, k, asof):
+    """Returns over standard periods plus risk numbers, from the stored daily NAVs."""
+    pts = [(d, hist["navs"][d][k]) for d in sorted(hist["navs"]) if k in hist["navs"][d] and d <= asof.isoformat()]
+    if not pts:
+        return {}, []
+    last = pts[-1][1]
+    out = {}
+    for label, days in (("w1", 7), ("m1", 30), ("m3", 91), ("m6", 182), ("y1", 365)):
+        p, _ = nav_on_or_before(hist, k, (asof - dt.timedelta(days=days)).isoformat())
+        out[label] = round((last / p - 1) * 100, 3) if p else None
+    p, _ = nav_on_or_before(hist, k, f"{asof.year - 1}-12-31", tolerance=10)
+    out["ytd"] = round((last / p - 1) * 100, 3) if p else None
+    peak, mdd = 0.0, 0.0
+    for _, v in pts:
+        peak = max(peak, v)
+        mdd = min(mdd, v / peak - 1)
+    out["mdd"] = round(mdd * 100, 3)
+    rets = [pts[i][1] / pts[i - 1][1] - 1 for i in range(1, len(pts))]
+    if len(rets) >= 20:
+        mean = sum(rets) / len(rets)
+        var = sum((r - mean) ** 2 for r in rets) / (len(rets) - 1)
+        out["vol"] = round((var ** 0.5) * (252 ** 0.5) * 100, 3)
+    else:
+        out["vol"] = None
+    year = [v for d, v in pts if d >= (asof - dt.timedelta(days=365)).isoformat()]
+    out["hi"], out["lo"] = max(year), min(year)
+    out["launch"] = pts[0][0]
+    out["days"] = len(pts)
+    return out, pts
+
+
 def main():
     if len(sys.argv) > 1:
         text = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
@@ -145,17 +177,16 @@ def main():
     hist["backfilled"] = sorted(done)
     HIST.write_text(json.dumps(hist, indent=0, sort_keys=True) + "\n")
 
-    funds = []
+    funds, series = [], {}
     for k, r in sorted(today.items(), key=lambda kv: kv[1]["name"].lower()):
         asof = dt.date.fromisoformat(r["date"])
         p1, d1 = nav_on_or_before(hist, k, (asof - dt.timedelta(days=30)).isoformat())
         p3, d3 = nav_on_or_before(hist, k, (asof - dt.timedelta(days=91)).isoformat())
-        py, dy = nav_on_or_before(hist, k, f"{asof.year - 1}-12-31", tolerance=10)
-        dates = sorted(d for d in hist["navs"] if k in hist["navs"][d])
-        first = hist["navs"][dates[0]][k] if dates else None
+        m, pts = metrics(hist, k, asof)
+        series[k] = pts
         funds.append({"key": k, "code": r["code"], "brand": r["brand"], "name": r["name"], "cat": r["cat"],
-                      "nav": r["nav"], "date": r["date"], "p1": p1, "d1": d1, "p3": p3, "d3": d3,
-                      "pytd": py, "first": first, "since": dates[0] if dates else None})
+                      "nav": r["nav"], "date": r["date"], "p1": p1, "d1": d1, "p3": p3, "d3": d3, **m})
+    SERIES.write_text(json.dumps(series, separators=(",", ":")) + "\n")
     latest = max(r["date"] for r in today.values())
     OUT.write_text(json.dumps({"asof": latest, "source": URL,
                                "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
