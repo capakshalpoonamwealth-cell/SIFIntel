@@ -72,6 +72,21 @@ nav.main>a.on{background:var(--brand);color:#fff}
 .cta2{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:#003e08;color:#fff;font-weight:700;text-decoration:none;box-shadow:inset 0 0 0 2px var(--accent)}
 :root[data-theme=dark] .cta2{background:#0a4a14}
 .cta2 em{display:none}
+.inv{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--accent);color:#1a1a1a;font-weight:800;text-decoration:none;cursor:pointer}
+.inv:hover{filter:brightness(1.05)}
+.inv.sm{min-height:34px;padding:0 12px;font-size:13px}
+dialog#invd{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog#invd::backdrop{background:rgba(0,20,6,.55)}
+#invd .hd{background:#003e08;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#invd .hd h3{font-size:20px}
+#invd .hd button{background:none;border:0;color:#fff;font-size:26px;width:44px;height:44px}
+#invd form{padding:18px 22px 22px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#invd .full{grid-column:1/-1}
+@media(max-width:520px){#invd form{grid-template-columns:minmax(0,1fr)}}
+#invd .err{color:var(--down);font-size:14px;min-height:1em}
+#invd .ok{font-size:13px;color:var(--mute)}
+#invd label.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute);font-weight:500}
+#invd label.chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#0a4a14}
 .more summary{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;cursor:pointer;list-style:none}
 .more summary::-webkit-details-marker{display:none}
 .more summary:hover{background:var(--panel)}
@@ -242,6 +257,7 @@ footer .brand .n{color:#fff}
   </nav>
   <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="sq" type="search" placeholder="Search SIFs, fund houses…" aria-label="Search SIFs and fund houses" autocomplete="off"><ul id="sres" hidden></ul></div>
   <div class="tgl" role="group" aria-label="Theme"><button id="tl" aria-label="Light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button><button id="td" aria-label="Dark theme"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="currentColor"/></svg></button></div>
+  <button class="inv" data-inv="">Invest Now</button>
   <a class="cta2" href="https://wa.me/919925005898"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Talk to an Expert</span><em>FREE</em></a>
   <details class="dd right more"><summary aria-label="More"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg></summary><div class="menu">
     <a href="https://www.poonamwealth.com/">About Poonam Wealth</a>
@@ -267,7 +283,7 @@ footer .brand .n{color:#fff}
         <div><b id="s3">–</b><span>average 1-month return</span></div>
         <div><b id="s4">–</b><span>launched in last 90 days</span></div>
       </div>
-      <div class="cta"><a class="btn" href="#funds">Explore all funds</a><a class="btn ghost" href="#compare">Compare funds</a></div>
+      <div class="cta"><button class="btn" data-inv="" style="border:0">Invest Now</button><a class="btn ghost" href="#funds">Explore all funds</a><a class="btn ghost" href="#compare">Compare funds</a></div>
     </div>
     <div class="board">
       <div class="head" style="margin-bottom:10px"><h3 id="topt">Top performers</h3><div class="tabs" id="topper"></div></div>
@@ -360,7 +376,7 @@ footer .brand .n{color:#fff}
   <div class="ctrl" id="cats"></div>
   <div class="ctrl"><input id="q" type="search" placeholder="Search a strategy or fund house" aria-label="Search"><select id="amcf" aria-label="Fund house"></select></div>
   <div class="scroll"><table class="stack" id="tbl">
-    <thead><tr><th>Strategy</th><th><button data-k="nav">NAV ₹</button></th><th><button data-k="w1">1W</button></th><th><button data-k="m1">1M</button></th><th><button data-k="m3">3M</button></th><th><button data-k="m6">6M</button></th><th><button data-k="ytd">YTD</button></th><th><button data-k="rl">Since launch</button></th><th><button data-k="mdd">Max fall</button></th><th><button data-k="score">Score</button></th><th>Compare</th></tr></thead>
+    <thead><tr><th>Strategy</th><th><button data-k="nav">NAV ₹</button></th><th><button data-k="w1">1W</button></th><th><button data-k="m1">1M</button></th><th><button data-k="m3">3M</button></th><th><button data-k="m6">6M</button></th><th><button data-k="ytd">YTD</button></th><th><button data-k="rl">Since launch</button></th><th><button data-k="mdd">Max fall</button></th><th><button data-k="score">Score</button></th><th>Compare</th><th></th></tr></thead>
     <tbody></tbody>
   </table></div>
   <p class="note">Since launch is measured from the NFO price of ₹10 (₹1,000 for Diviniti and Sapphire). Max fall is the largest drop from a previous high since launch. A dash means the strategy is younger than that period. Source: AMFI. Past performance does not guarantee future returns.</p>
@@ -478,6 +494,24 @@ footer .brand .n{color:#fff}
   </div></section>
 </div>
 </main>
+
+<dialog id="invd" aria-labelledby="invt">
+  <div class="hd"><div><h3 id="invt">Invest in a SIF</h3><div class="sm" style="opacity:.8">Our SIF desk will call you back to complete KYC and the investment.</div></div><button type="button" id="invx" aria-label="Close">×</button></div>
+  <form id="invf" novalidate>
+    <label class="f full">Strategy<select id="i_f"></select></label>
+    <label class="f">Your name<input id="i_n" autocomplete="name" required></label>
+    <label class="f">Mobile number<input id="i_m" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required></label>
+    <label class="f">Email (optional)<input id="i_e" type="email" autocomplete="email"></label>
+    <label class="f">City<input id="i_c" autocomplete="address-level2"></label>
+    <label class="f">Amount (₹)<input id="i_a" type="number" min="100000" step="100000" value="1000000"></label>
+    <label class="f">Investor type<select id="i_t"><option>Resident individual</option><option>NRI</option><option>HUF</option><option>Company or firm</option><option>Accredited investor</option></select></label>
+    <label class="f full">Is your KYC done?<select id="i_k"><option>Yes, KYC is done</option><option>No, I need help with KYC</option><option>Not sure</option></select></label>
+    <label class="chk full"><input type="checkbox" id="i_ok"><span>I understand SIFs carry market risk and need a minimum of ₹10 lakh per fund house (unless I am an accredited investor). I agree to be contacted about this request.</span></label>
+    <div class="err full" id="i_err" role="alert"></div>
+    <button class="inv full" type="submit" style="justify-content:center">Send request on WhatsApp</button>
+    <p class="ok full" style="margin:0">Your details go only to our WhatsApp (+91 99250 05898). Prefer email? Write to wealthdesk@poonamwealth.com. AMFI-registered Mutual Fund Distributor, ARN-349123.</p>
+  </form>
+</dialog>
 
 <footer>
   <div class="w fgrid">
@@ -637,7 +671,7 @@ function renderFunds(){
   if(!sel.options.length)sel.innerHTML='<option value="">All fund houses</option>'+am.map(b=>`<option value="${esc(b)}">${esc(b)}${AMC[b]?' ('+esc(AMC[b])+')':''}</option>`).join('');
   let rows=F.filter(f=>(catSel==='all'||f.cat===catSel)&&(!amcSel||f.brand===amcSel)&&(!q||(f.name+' '+amcOf(f)).toLowerCase().includes(q)));
   rows.sort((a,b)=>{const x=a[sortK],y=b[sortK];if(x==null)return 1;if(y==null)return -1;return(x-y)*sortDir});
-  document.querySelector('#tbl tbody').innerHTML=rows.map(f=>`<tr><td><a class="nm" href="#fund-${f.key}">${esc(f.name)}</a><div class="am">${esc(amcOf(f)||f.brand+' SIF')} · ${CAT[f.cat]||''}</div></td><td>${fmtN(f.nav)}</td><td>${pct(f.w1)}</td><td>${pct(f.m1)}</td><td>${pct(f.m3)}</td><td>${pct(f.m6)}</td><td>${pct(f.ytd)}</td><td>${pct(f.rl)}</td><td>${f.mdd!=null?`<span class="down">${f.mdd.toFixed(2)}%</span>`:'–'}</td><td>${f.score!=null?`<b>${f.score}</b>`:'<span class="na">–</span>'}</td><td><input type="checkbox" data-k="${f.key}" aria-label="Compare ${esc(f.name)}" ${picked.has(f.key)?'checked':''} ${!picked.has(f.key)&&picked.size>=4?'disabled':''}></td></tr>`).join('')||'<tr><td colspan="11" style="text-align:center" class="mute">No strategy matches.</td></tr>';
+  document.querySelector('#tbl tbody').innerHTML=rows.map(f=>`<tr><td><a class="nm" href="#fund-${f.key}">${esc(f.name)}</a><div class="am">${esc(amcOf(f)||f.brand+' SIF')} · ${CAT[f.cat]||''}</div></td><td>${fmtN(f.nav)}</td><td>${pct(f.w1)}</td><td>${pct(f.m1)}</td><td>${pct(f.m3)}</td><td>${pct(f.m6)}</td><td>${pct(f.ytd)}</td><td>${pct(f.rl)}</td><td>${f.mdd!=null?`<span class="down">${f.mdd.toFixed(2)}%</span>`:'–'}</td><td>${f.score!=null?`<b>${f.score}</b>`:'<span class="na">–</span>'}</td><td><input type="checkbox" data-k="${f.key}" aria-label="Compare ${esc(f.name)}" ${picked.has(f.key)?'checked':''} ${!picked.has(f.key)&&picked.size>=4?'disabled':''}></td><td><button class="inv sm" data-inv="${f.key}">Invest</button></td></tr>`).join('')||'<tr><td colspan="12" style="text-align:center" class="mute">No strategy matches.</td></tr>';
   for(const b of document.querySelectorAll('#tbl th button')){b.classList.toggle('on',b.dataset.k===sortK);b.textContent=b.textContent.replace(/ [↑↓]$/,'')+(b.dataset.k===sortK?(sortDir<0?' ↓':' ↑'):'')}
   document.getElementById('gocmp').textContent=`Compare selected (${picked.size})`;
 }
@@ -696,7 +730,7 @@ async function renderFund(k){
   const rank=key=>{if(f[key]==null)return'–';const w=peers.filter(x=>x[key]!=null).sort((a,b)=>b[key]-a[key]);return(w.indexOf(f)+1)+' of '+w.length};
   el.innerHTML=`
   <div class="head"><div><span class="tag">${CAT[f.cat]||''}</span><h2 style="margin-top:8px">${esc(f.name)}</h2><p class="lede">${esc(amcOf(f)||f.brand+' SIF')} · Direct plan, growth · AMFI code ${esc(f.code)}</p></div>
-  <div style="text-align:right"><div class="big" style="font-size:36px;font-weight:800">₹${fmtN(f.nav)}</div><div class="sm mute">NAV on ${fmtD(f.date)} · ${pct(f.w1)} this week</div></div></div>
+  <div style="text-align:right"><div class="big" style="font-size:36px;font-weight:800">₹${fmtN(f.nav)}</div><div class="sm mute">NAV on ${fmtD(f.date)} · ${pct(f.w1)} this week</div><button class="inv" style="margin-top:10px" data-inv="${f.key}">Invest Now</button></div></div>
   <div class="card"><div class="head" style="margin-bottom:6px"><h3>NAV history</h3><div class="tabs" id="frange">${[['m1','1M'],['m3','3M'],['m6','6M'],['all','Since launch']].map(([r,l])=>`<button class="chip" data-r="${r}" aria-pressed="${r===fundRange}">${l}</button>`).join('')}</div></div><svg class="chart" id="fchart" role="img" aria-label="NAV history chart"></svg></div>
   <div class="g2" style="margin-top:20px">
     <div class="card"><h3>Returns</h3><div class="scroll"><table style="margin-top:8px"><thead><tr><th>Period</th><th>This strategy</th><th>Category average</th><th>Rank in category</th></tr></thead><tbody>${PER.map(([k,l])=>`<tr><td>${l}</td><td>${pct(f[k])}</td><td>${pct(pavg(k))}</td><td>${rank(k)}</td></tr>`).join('')}</tbody></table></div></div>
@@ -711,7 +745,7 @@ async function renderFund(k){
       <dt>First NAV</dt><dd>${f.launch?fmtD(f.launch):'–'}</dd>
       <dt>NFO price</dt><dd>₹${f.nav>500?'1,000':'10'}</dd>
       <dt>Fund house</dt><dd>${esc(amcOf(f)||f.brand)}</dd>
-    </dl><p style="margin-top:16px"><button class="btn" id="addcmp">Add to compare</button></p></div>
+    </dl><p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="inv" data-inv="${f.key}">Invest Now</button><button class="btn ghost" style="color:var(--mark)" id="addcmp">Add to compare</button></p></div>
   </div>
   <div class="g2" style="margin-top:20px">
     <div class="card"><h3>Falls from peak</h3><p class="sm mute" style="margin:4px 0 0">How far the NAV stood below its previous high on each day.</p><svg class="chart" id="ddchart" style="height:200px" role="img" aria-label="Drawdown chart"></svg></div>
@@ -802,7 +836,7 @@ function renderFinder(){
   const val=f=>f.score!=null?f.score:(f.m3!=null&&f.vol?Math.max(0,Math.min(60,50+f.m3/f.vol*20)):-1);
   const list=pool.filter(f=>f.days>=60).sort((a,b)=>val(b)-val(a)).slice(0,5);
   const why=f=>[f.score!=null?`SIFIntel Score ${f.score}`:'Newer strategy, under 6 months of data',f.interval?'Interval: redeem on set days':'Daily redemption',`Max fall ${f.mdd.toFixed(1)}%`,f.vol!=null?`Volatility ${f.vol.toFixed(1)}%`:''].filter(Boolean).join(' · ');
-  el.innerHTML=list.length?`<h3>Your shortlist</h3><div class="res">${list.map((f,i)=>`<a class="card" href="#fund-${f.key}"><span class="ring" style="--v:${f.score??0}">${f.score??'–'}</span><div><span class="tag">${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(f.name)}</h3><div class="sm mute">${esc(why(f))}</div></div><div style="text-align:right"><div class="sm mute">6 months</div><b>${pct(f.m6??f.m3)}</b></div></a>`).join('')}</div>
+  el.innerHTML=list.length?`<h3>Your shortlist</h3><div class="res">${list.map((f,i)=>`<a class="card" href="#fund-${f.key}"><span class="ring" style="--v:${f.score??0}">${f.score??'–'}</span><div><span class="tag">${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(f.name)}</h3><div class="sm mute">${esc(why(f))}</div></div><div style="text-align:right"><div class="sm mute">6 months</div><b>${pct(f.m6??f.m3)}</b><div><span class="inv sm" style="margin-top:6px" data-inv="${f.key}">Invest</span></div></div></a>`).join('')}</div>
   <div class="card" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><h3>Want a second opinion?</h3><p class="mute" style="margin:4px 0 0">Talk it through with our SIF desk. AMFI-registered Mutual Fund Distributor, ARN-349123.</p></div><a class="btn" href="https://wa.me/919925005898">Chat on WhatsApp</a></div>
   <p class="note">This shortlist ranks past data only and does not consider your full finances. SIFs need at least ₹10 lakh per fund house. Not investment advice.</p>`:'<p class="mute">No strategy matches all three answers yet. Try changing one.</p>';
 }
@@ -832,6 +866,33 @@ document.getElementById('tl').onclick=()=>{setTheme('light');try{localStorage.se
 document.getElementById('td').onclick=()=>{setTheme('dark');try{localStorage.setItem('sifintel-theme','dark')}catch(e){}};
 let th=null;try{th=localStorage.getItem('sifintel-theme')}catch(e){}
 setTheme(document.documentElement.dataset.theme||th);
+
+// ---------- invest now ----------
+const invd=document.getElementById('invd');
+function openInvest(k){
+  const sel=document.getElementById('i_f');
+  if(!sel.options.length)sel.innerHTML='<option value="">Not decided yet, please suggest</option>'+F.map(f=>`<option value="${f.key}">${esc(f.name)}</option>`).join('');
+  sel.value=k||'';document.getElementById('i_err').textContent='';
+  if(invd.showModal)invd.showModal();else invd.setAttribute('open','');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-inv]');if(!b)return;e.preventDefault();e.stopPropagation();openInvest(b.dataset.inv)},true);
+document.getElementById('invx').onclick=()=>invd.close();
+invd.addEventListener('click',e=>{if(e.target===invd)invd.close()});
+document.getElementById('invf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const err=document.getElementById('i_err');
+  const mob=v('i_m').replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
+  const amt=+v('i_a')||0,acc=v('i_t')==='Accredited investor';
+  if(!v('i_n'))return err.textContent='Please enter your name.';
+  if(!/^[6-9]\d{9}$/.test(mob))return err.textContent='Please enter a valid 10-digit mobile number.';
+  if(!acc&&amt<1000000)return err.textContent='SIFs need at least ₹10,00,000 per fund house, unless you are an accredited investor.';
+  if(!document.getElementById('i_ok').checked)return err.textContent='Please tick the box to continue.';
+  const f=byKey(v('i_f'));
+  const msg=[`Hello SIFIntel, I would like to invest in a SIF.`,`Strategy: ${f?f.name:'Please suggest'}`,`Amount: ₹${amt.toLocaleString('en-IN')}`,`Name: ${v('i_n')}`,`Mobile: ${mob}`,v('i_e')&&`Email: ${v('i_e')}`,v('i_c')&&`City: ${v('i_c')}`,`Investor type: ${v('i_t')}`,`KYC: ${v('i_k')}`].filter(Boolean).join('\n');
+  location.href='https://wa.me/919925005898?text='+encodeURIComponent(msg);
+  invd.close();
+});
 
 // ---------- router ----------
 const VIEWS=['finder','home','funds','performance','compare','amcs','tools','learn','fund'];
