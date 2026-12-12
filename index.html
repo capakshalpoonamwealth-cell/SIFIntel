@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SIFBazaar</title>
-<meta name="description" content="SIFBazaar tracks every Specialized Investment Fund (SIF) strategy in India daily: NAVs, returns, risk, fund houses and comparisons, from AMFI data.">
-<meta name="claude:search" content="SIFBazaar is an educational website for Specialized Investment Funds (SIFs) in India. It shows daily NAVs, returns over many periods, risk numbers, NAV charts, fund house and category views, comparisons, calculators and a learning guide, all from AMFI data. Like a fund screener and learning portal, run by an AMFI-registered Mutual Fund Distributor.">
-<link rel="icon" href="assets/sun-sif-64.png">
+<title>SIFable</title>
+<meta name="description" content="SIFable tracks every Specialized Investment Fund (SIF) strategy in India daily: NAVs, returns, risk, fund houses and comparisons, from AMFI data.">
+<meta name="claude:search" content="SIFable is an educational website for Specialized Investment Funds (SIFs) in India. It shows daily NAVs, returns over many periods, risk numbers, NAV charts, fund house and category views, comparisons, calculators and a learning guide, all from AMFI data. Like a fund screener and learning portal, run by an AMFI-registered Mutual Fund Distributor.">
+<link rel="icon" href="assets/sifable-icon-64.png"><link rel="apple-touch-icon" href="assets/sifable-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -294,6 +294,7 @@ footer .brand .n{color:#fff}
 .heat td.n{font-size:13px}
 @media(min-width:1700px){.g3{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}}
 @media(max-width:560px){.bar2{grid-template-columns:minmax(0,8em) minmax(0,1fr) 5.4em;font-size:13px}}
+.brand img.logo{height:42px;width:auto;display:block}.lg-d{display:none!important}:root[data-theme=dark] .lg-l{display:none!important}:root[data-theme=dark] .lg-d{display:block!important}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none!important}:root:not([data-theme=light]) .lg-d{display:block!important}}@media(max-width:560px){.brand img.logo{height:32px}}
 </style>
 </head>
 <body>
@@ -301,7 +302,7 @@ footer .brand .n{color:#fff}
 <header>
 <div class="ticker" aria-label="SIF movers"><b class="lbl">SIF MOVERS</b><div class="trk"><div id="tick"></div></div></div>
 <div class="w bar0">
-  <a class="brand" href="#home" aria-label="SIFBazaar home"><img src="assets/sun-sif-160.png" alt="SIF sun"><span class="wm"><b>SIF</b><span>Bazaar</span><em>.</em></span></a>
+  <a class="brand" href="#home" aria-label="SIFable home"><img class="logo lg-l" src="assets/sifable-logo.png" alt="SIFable"><img class="logo lg-d" src="assets/sifable-logo-dark.png" alt="SIFable"></a>
   <nav class="main" id="nav">
     <a href="#home">Home</a>
     <a href="#research">Insights</a>
@@ -378,11 +379,11 @@ footer .brand .n{color:#fff}
     <div class="card"><span class="tag">NFO Tracker</span><h3 style="margin-top:8px">New fund offers at a glance</h3><div id="nfohome"></div><a class="btn ghost" style="margin-top:12px;color:var(--mark)" href="#nfo">Open the NFO Tracker</a></div>
   </div></div></section>
   <section><div class="w">
-    <div class="head"><div><span class="tag">Market thermometer</span><h2 id="ixt" style="margin-top:8px">SIFBazaar Index</h2><p class="lede">One line that shows how SIFs as a group have behaved, overall and by category. Pick a category; every number below follows your choice.</p></div><div class="tabs" id="ixc"></div></div>
+    <div class="head"><div><span class="tag">Market thermometer</span><h2 id="ixt" style="margin-top:8px">SIFable Index</h2><p class="lede">One line that shows how SIFs as a group have behaved, overall and by category. Pick a category; every number below follows your choice.</p></div><div class="tabs" id="ixc"></div></div>
     <div class="g2" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
       <div class="card">
         <div class="ixh" id="ixh"></div>
-        <svg class="chart" id="ixchart" style="margin-top:10px" role="img" aria-label="SIFBazaar Index chart"></svg><div class="legend" id="ixleg"></div>
+        <svg class="chart" id="ixchart" style="margin-top:10px" role="img" aria-label="SIFable Index chart"></svg><div class="legend" id="ixleg"></div>
         <p class="sm mute" id="ixbase" style="margin:6px 0 0"></p>
       </div>
       <div class="card ixread">
@@ -485,7 +486,7 @@ footer .brand .n{color:#fff}
     <div class="scroll labw"><table class="lab" id="labt"></table></div>
     <div class="g3" style="margin-top:18px">
       <div class="card"><h3>Reading the table</h3><p class="mute sm">Returns up to 1 year are absolute, NAV to NAV, for the Direct plan, growth option. Since launch is measured from the NFO price. Volatility is the annualised standard deviation of daily NAV changes in that period. A dash means the strategy is younger than the period.</p></div>
-      <div class="card"><h3>SIFBazaar volatility level</h3><p class="mute sm">Our own 1 to 5 scale from volatility since launch: under 3%, 3 to 6%, 6 to 10%, 10 to 15%, and over 15%. It is not the fund house's risk band; always read the strategy's riskometer in its documents.</p><div id="lvlkey" style="margin-top:8px"></div></div>
+      <div class="card"><h3>SIFable volatility level</h3><p class="mute sm">Our own 1 to 5 scale from volatility since launch: under 3%, 3 to 6%, 6 to 10%, 10 to 15%, and over 15%. It is not the fund house's risk band; always read the strategy's riskometer in its documents.</p><div id="lvlkey" style="margin-top:8px"></div></div>
       <div class="card"><h3>Read with the launch date</h3><p class="mute sm">Strategies launched at different times faced different markets. Compare 3M, 6M and 1Y columns, which cover the same dates for every strategy that has them; since-launch figures are shown for reference, not for ranking.</p></div>
     </div>
   </div></section>
@@ -533,7 +534,7 @@ footer .brand .n{color:#fff}
 
 <!-- RESEARCH -->
 <div class="view" id="v-research" hidden><section><div class="w">
-  <div class="head"><div><span class="tag">SIFBazaar Insights</span><h2 style="margin-top:8px">Learning notes</h2><p class="lede">Source-backed, educational notes on SIF rules, strategies and categories. These notes explain products; they are not research reports, ratings or recommendations.</p></div><a class="btn ghost" style="color:var(--mark)" href="#method">Our methodology</a></div>
+  <div class="head"><div><span class="tag">SIFable Insights</span><h2 style="margin-top:8px">Learning notes</h2><p class="lede">Source-backed, educational notes on SIF rules, strategies and categories. These notes explain products; they are not research reports, ratings or recommendations.</p></div><a class="btn ghost" style="color:var(--mark)" href="#method">Our methodology</a></div>
   <div class="g3" id="allnotes"></div>
   <h2 style="margin-top:40px">Category guides</h2>
   <p class="lede">What each SEBI category may do, how it earns, what can go wrong and what to check.</p>
@@ -559,18 +560,18 @@ footer .brand .n{color:#fff}
 <!-- METHOD -->
 <div class="view" id="v-method" hidden><section><div class="w"><article class="art">
   <span class="tag">Methodology</span>
-  <h2 style="margin-top:8px">How SIFBazaar calculates every number</h2>
+  <h2 style="margin-top:8px">How SIFable calculates every number</h2>
   
   <h3>Data</h3><p>All NAVs come from AMFI's daily SIF NAV file and AMFI's NAV history service. We use the Direct plan, growth option for each strategy. Where a strategy publishes only one NAV, we use that. Data refreshes every night at about 10 PM and again at 7 AM IST.</p>
   <h3>Returns</h3><p>Period returns are absolute, from the NAV on or just before the start date to the latest NAV. Since-launch return is measured from the NFO price of ₹10 (or ₹1,000 where the NAV is above ₹500). We do not annualise returns for periods under one year in our tables.</p>
   <h3>Fair comparisons</h3><p>SIF strategies launched at different times, into different markets, so we never rank them. Category medians and side-by-side tables use windows that every compared strategy shares (3, 6 or 12 months), and the compare tool measures every strategy from the same start date. Since-launch figures are shown only for reference, always with the launch date.</p><h3>Scheme facts</h3><p>Fund managers, benchmark, the fund house's risk band, maximum expense ratio and exit load come from each strategy's Scheme Summary Document published on AMFI's website, refreshed nightly.</p>
   <h3>Risk</h3><p><b>Volatility</b> is the standard deviation of daily NAV changes, annualised by the square root of 252. <b>Max fall</b> is the largest drop from a previous highest NAV since launch. <b>Below its highest NAV</b> is today's distance from that high. <b>Downside volatility</b> uses only the falling days.</p>
   <h3>Risk-adjusted ratios</h3><p>Shown only after about six months (120 NAVs). <b>Sharpe</b> = (annualised return since launch − 6.5%) ÷ volatility. <b>Sortino</b> uses downside volatility in place of volatility. <b>Calmar</b> = annualised return ÷ max fall. The 6.5% risk-free rate is an assumption close to the one-year Treasury bill yield. Because most SIFs are young, these ratios annualise a short record and can change quickly.</p>
-  <h3>Why there is no score, rating or ranking</h3><p>SIFBazaar is run by an AMFI-registered Mutual Fund Distributor. A distributor is not registered with SEBI as a Research Analyst or Investment Adviser, so we do not publish scores, star ratings, buy or sell calls, target returns or rankings of schemes. We show factual NAV-based figures over the same window for every strategy, with launch dates, and explain how each category works.</p>
-  <h3>SIFBazaar volatility level (1 to 5)</h3><p>Our own scale from volatility since launch: under 3%, 3 to 6%, 6 to 10%, 10 to 15%, over 15%. It is not the fund house's official risk band, which you should read in the strategy's documents.</p>
-  <h3>SIFBazaar Index</h3><p>An equal-weighted index that starts at 100 on the first SIF NAV. Each day it moves by the average daily return of all strategies with NAVs on both days. Category indices use the same method.</p>
+  <h3>Why there is no score, rating or ranking</h3><p>SIFable is run by an AMFI-registered Mutual Fund Distributor. A distributor is not registered with SEBI as a Research Analyst or Investment Adviser, so we do not publish scores, star ratings, buy or sell calls, target returns or rankings of schemes. We show factual NAV-based figures over the same window for every strategy, with launch dates, and explain how each category works.</p>
+  <h3>SIFable volatility level (1 to 5)</h3><p>Our own scale from volatility since launch: under 3%, 3 to 6%, 6 to 10%, 10 to 15%, over 15%. It is not the fund house's official risk band, which you should read in the strategy's documents.</p>
+  <h3>SIFable Index</h3><p>An equal-weighted index that starts at 100 on the first SIF NAV. Each day it moves by the average daily return of all strategies with NAVs on both days. Category indices use the same method.</p>
   <h3>Assets under management (AUM)</h3><p>AUM comes from AMFI's official SIF average AUM disclosure (scheme-wise, quarterly). For each strategy we add up every plan and option (Direct and Regular, Growth and IDCW) and show it in ₹ crore. It is the average over the quarter, not the month-end figure. Industry and category totals for each month come from AMFI's SIF monthly report. Size is information, not a measure of quality.</p>
-  <h3>Benchmark proxies</h3><p>Index providers do not offer a free automated data feed, so every benchmark line on SIFBazaar is a <b>proxy</b>: the published AMFI NAV of an index fund or ETF that tracks the same index (Direct plan, growth). Where a benchmark mixes assets, such as 50% Nifty 50 and 50% debt, we combine the matching funds in those proportions and rebalance daily. Fund NAVs are after the fund's own costs, so a proxy usually trails its index by a small margin (typically well under 1% a year). Benchmarks for which no tracking fund exists are approximated as shown below, and labelled as proxies wherever they appear.</p><div id="methbench" class="sm"></div>
+  <h3>Benchmark proxies</h3><p>Index providers do not offer a free automated data feed, so every benchmark line on SIFable is a <b>proxy</b>: the published AMFI NAV of an index fund or ETF that tracks the same index (Direct plan, growth). Where a benchmark mixes assets, such as 50% Nifty 50 and 50% debt, we combine the matching funds in those proportions and rebalance daily. Fund NAVs are after the fund's own costs, so a proxy usually trails its index by a small margin (typically well under 1% a year). Benchmarks for which no tracking fund exists are approximated as shown below, and labelled as proxies wherever they appear.</p><div id="methbench" class="sm"></div>
   <h3>What we cannot show yet</h3><p>Portfolios and holdings are published by fund houses only as documents, so we do not show them yet.</p>
   <p class="src" id="methsrc"></p>
 </article></div></section></div>
@@ -578,11 +579,11 @@ footer .brand .n{color:#fff}
 <!-- ANALYST -->
 <div class="view" id="v-analyst" hidden><section><div class="w"><article class="art">
   <span class="tag">About us and disclosures</span>
-  <h2 style="margin-top:8px">About SIFBazaar</h2>
-  <p class="lede">SIFBazaar is run by Poonam Wealth (CA Pakshal Shah), AMFI-registered Mutual Fund Distributor, ARN-349123, Bhilad, Gujarat.</p>
+  <h2 style="margin-top:8px">About SIFable</h2>
+  <p class="lede">SIFable is run by Poonam Wealth (CA Pakshal Shah), AMFI-registered Mutual Fund Distributor, ARN-349123, Bhilad, Gujarat.</p>
   <p>The aim is to help investors and their families understand Specialized Investment Funds in India, using official data, SEBI's rules and plain language.</p>
   <h3>How the notes are written</h3><ul><li>Every number is calculated from AMFI's published NAVs, using the method set out in our <a href="#method">methodology</a>.</li><li>Rules and facts are taken from SEBI circulars and FAQs, fund house documents and reputable financial news, and every note lists its sources.</li><li>Notes explain how categories and strategies work and how they have behaved. They do not give scores, ratings, rankings, price targets or buy, sell or hold calls on any scheme.</li></ul>
-  <h3>Who we are, and who we are not</h3><p>Poonam Wealth is an AMFI-registered Mutual Fund Distributor (ARN-349123), including for Specialized Investment Funds. We are not registered with SEBI as an Investment Adviser or a Research Analyst. SIFBazaar is educational and is not investment advice, a research report or a recommendation to buy, sell or hold any scheme.</p><h3>Commission disclosure</h3><p>As a distributor, Poonam Wealth receives commission from fund houses on investments made through it, including trail commission on Regular plans of SIFs. The commission can differ between fund houses and strategies. Details of the commission we earn on any scheme are available on request, and are also shown in your consolidated account statement. You can also invest in Direct plans, which carry no distributor commission, without us.</p><h3>Before you invest</h3><p>Mutual Fund / SIF investments are subject to market risks, read all scheme and investment strategy related documents carefully. Past performance may or may not be sustained in future. Consider your own situation, or speak to a SEBI-registered Investment Adviser for personalised advice.</p>
+  <h3>Who we are, and who we are not</h3><p>Poonam Wealth is an AMFI-registered Mutual Fund Distributor (ARN-349123), including for Specialized Investment Funds. We are not registered with SEBI as an Investment Adviser or a Research Analyst. SIFable is educational and is not investment advice, a research report or a recommendation to buy, sell or hold any scheme.</p><h3>Commission disclosure</h3><p>As a distributor, Poonam Wealth receives commission from fund houses on investments made through it, including trail commission on Regular plans of SIFs. The commission can differ between fund houses and strategies. Details of the commission we earn on any scheme are available on request, and are also shown in your consolidated account statement. You can also invest in Direct plans, which carry no distributor commission, without us.</p><h3>Before you invest</h3><p>Mutual Fund / SIF investments are subject to market risks, read all scheme and investment strategy related documents carefully. Past performance may or may not be sustained in future. Consider your own situation, or speak to a SEBI-registered Investment Adviser for personalised advice.</p>
   <h3>Contact</h3><p>Email wealthdesk@poonamwealth.com · Phone +91 99250 05898 · <a href="https://wa.me/919925005898">WhatsApp</a></p>
 </article></div></section></div>
 
@@ -693,8 +694,8 @@ footer .brand .n{color:#fff}
       <details><summary>Is a SIF safer than a mutual fund?</summary><p>Not necessarily. Short positions can cut losses in a falling market, but they can also add losses if the call is wrong. Check the max fall and volatility on each fund page.</p></details>
       <details><summary>Can I start a SIP?</summary><p>Yes, once the ₹10 lakh minimum across that fund house's SIF strategies is met, subject to each strategy's terms.</p></details>
       <details><summary>How are SIFs taxed?</summary><p>Tax generally follows the underlying asset mix, as with mutual funds. Confirm with your tax professional for your case.</p></details>
-      <details><summary>Why do some NAVs start at ₹1,000?</summary><p>A few fund houses set the NFO price at ₹1,000 instead of ₹10. Returns on SIFBazaar are always worked out in percent, so they compare fairly.</p></details>
-      <details><summary>Where does SIFBazaar get its data?</summary><p>From AMFI's official daily SIF NAV file and NAV history. It updates every night.</p></details>
+      <details><summary>Why do some NAVs start at ₹1,000?</summary><p>A few fund houses set the NFO price at ₹1,000 instead of ₹10. Returns on SIFable are always worked out in percent, so they compare fairly.</p></details>
+      <details><summary>Where does SIFable get its data?</summary><p>From AMFI's official daily SIF NAV file and NAV history. It updates every night.</p></details>
     </div>
   </div></section>
   <section><div class="w">
@@ -732,7 +733,7 @@ footer .brand .n{color:#fff}
 <footer>
   <div class="w fgrid">
     <div>
-      <a class="brand" href="#home"><img src="assets/sun-sif-160.png" alt="SIF sun" style="width:54px"><span class="wm"><b>SIF</b><span>Bazaar</span><em>.</em></span></a>
+      <a class="brand" href="#home"><img class="logo" src="assets/sifable-logo-dark.png" alt="SIFable" style="height:46px"></a>
       <div class="arn">ARN-349123</div>
       <p>Clear, daily educational insights on every Specialized Investment Fund in India.</p>
       <ul class="contact">
@@ -755,7 +756,7 @@ footer .brand .n{color:#fff}
     </div>
   </div>
   <div class="w fbot">
-    <p>© <span id="yr"></span> SIFBazaar. AMFI-registered Mutual Fund Distributor, ARN-349123. Mutual Fund / SIF investments are subject to market risks, read all scheme and investment strategy related documents carefully. Past performance may or may not be sustained in future. We are not a SEBI-registered Investment Adviser or Research Analyst; this site is educational and is not investment advice or a recommendation on any scheme. We receive commission from fund houses on investments made through us; <a href="#analyst">see our disclosure</a>. Fund house names are used only to identify schemes. NAV and scheme data from AMFI. <span id="upd"></span></p>
+    <p>© <span id="yr"></span> SIFable. AMFI-registered Mutual Fund Distributor, ARN-349123. Mutual Fund / SIF investments are subject to market risks, read all scheme and investment strategy related documents carefully. Past performance may or may not be sustained in future. We are not a SEBI-registered Investment Adviser or Research Analyst; this site is educational and is not investment advice or a recommendation on any scheme. We receive commission from fund houses on investments made through us; <a href="#analyst">see our disclosure</a>. Fund house names are used only to identify schemes. NAV and scheme data from AMFI. <span id="upd"></span></p>
   </div>
 </footer>
 
@@ -893,7 +894,7 @@ function renderHome(){
   document.getElementById('insights').innerHTML=[
     ['SIF market review','#note-review'],
     newest&&[`Newest strategy: ${short(newest.name)}, first NAV on ${fmtD(newest.launch)}`,'#fund-'+newest.key]
-  ].filter(Boolean).slice(0,2).map(([t,h])=>`<a class="ins" href="${h}"><b>${esc(t)}</b><span>SIFBazaar data · ${fmtD(asof)}</span></a>`).join('');
+  ].filter(Boolean).slice(0,2).map(([t,h])=>`<a class="ins" href="${h}"><b>${esc(t)}</b><span>SIFable data · ${fmtD(asof)}</span></a>`).join('');
   document.getElementById('yr').textContent=new Date().getFullYear();
   renderBreadth();renderScores();renderHeat();renderAum();renderWeek();
   // amc mini
@@ -1099,7 +1100,7 @@ function renderIndex(){
   const rv=[];for(let i=61;i<s.length;i++){const r=[];for(let j=i-59;j<=i;j++)r.push(s[j][1]/s[j-1][1]-1);const m=r.reduce((a,b)=>a+b,0)/r.length;rv.push([s[i][0],Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/(r.length-1))*Math.sqrt(252)*100])}
   const vNow=rv.length?rv[rv.length-1][1]:null;
   const members=F.filter(f=>ixCat==='ALL'||f.cat===ixCat);
-  document.getElementById('ixt').textContent=`SIFBazaar Index: ${nm}`;
+  document.getElementById('ixt').textContent=`SIFable Index: ${nm}`;
   document.getElementById('ixh').innerHTML=`<div><b>${last.toFixed(1)}</b><span>level (start = 100)</span></div><div><b>${pct(back(91))}</b><span>last 3 months</span></div><div><b>${pct(back(182))}</b><span>last 6 months</span></div>${(()=>{const x=catB(ixCat==='ALL'?'ALL':ixCat);if(!x||!x.a)return'';const L=s[s.length-1][0];const bb=n=>{const d=new Date(L+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-n);return s[0][0]>d.toISOString().slice(0,10)?null:bBetween(x.a,d.toISOString().slice(0,10),L)};return`<div class="bmkx"><b>${pct(bb(91))}</b><span>benchmark proxy, 3 months</span></div><div class="bmkx"><b>${pct(bb(182))}</b><span>benchmark proxy, 6 months</span></div><div class="bmkx"><b>${pct(bBetween(x.a,s[0][0],L))}</b><span>benchmark proxy since base date (index ${pct(last-100)})</span></div>`})()}<div><b>${cur>-0.05?'At a high':cur.toFixed(1)+'%'}</b><span>below its high</span></div><div><b>${mdd.toFixed(1)}%</b><span>worst fall so far</span></div><div><b>${vNow!=null?vNow.toFixed(1)+'%':'–'}</b><span>volatility, last 60 days</span></div>`;
   document.getElementById('ixbase').textContent=`Base date ${fmtD(s[0][0])}, when the first ${nm==='All SIFs'?'SIF':nm+' strategy'} published a NAV. Latest ${fmtD(s[s.length-1][0])}.`;
   document.getElementById('ixnow').textContent=`Today the ${nm} index includes ${members.length} strateg${members.length===1?'y':'ies'}. Equal-weighted and rebalanced daily.`;
@@ -1157,18 +1158,18 @@ function mktRows(){
   const rows=[];if(B)for(const k of ['N50','NEXT50','N100','MID150','SMALL250','N500']){const a=B['_C_'+k];if(a)rows.push({g:'m',n:(B._clabel||{})[k]||k,v:per.map(p=>ret(a,p[1])),sub:(B._comp&&B._comp[k]?B._comp[k][0]:'')})}
   const cut=(a,ref)=>a&&ref?a.filter(x=>x[0]<=ref[ref.length-1][0]):a;
   const addB=(c,ref)=>{const x=catB(c);if(x&&x.a){const a=cut(x.a,ref);rows.push({g:'b',n:'Benchmark proxy: '+bShort(x.label),v:per.map(p=>{const r=ret(ref,p[1]);return r==null?null:ret(a,p[1])})})}};
-  if(IX){rows.push({g:'s',n:'All SIFs (SIFBazaar Index)',v:per.map(p=>ret(IX.ALL,p[1]))});addB('ALL',IX.ALL);for(const c of Object.keys(CAT))if(IX[c]){rows.push({g:'s',n:CAT[c],v:per.map(p=>ret(IX[c],p[1]))});addB(c,IX[c])}}
+  if(IX){rows.push({g:'s',n:'All SIFs (SIFable Index)',v:per.map(p=>ret(IX.ALL,p[1]))});addB('ALL',IX.ALL);for(const c of Object.keys(CAT))if(IX[c]){rows.push({g:'s',n:CAT[c],v:per.map(p=>ret(IX[c],p[1]))});addB(c,IX[c])}}
   return {per,rows};
 }
 function renderMkt(){const el=document.getElementById('mkt');if(!el)return;const {per,rows}=mktRows();if(!rows.length){el.innerHTML='';return}
   const cell=v=>`<td>${pct(v)}</td>`;const m=rows.filter(r=>r.g==='m'),sf=rows.filter(r=>r.g!=='m');
-  el.innerHTML=`<div class="scroll"><table class="mkt"><thead><tr><th>Index</th>${per.map(p=>`<th>${p[2]}</th>`).join('')}</tr></thead><tbody>${m.length?`<tr class="grp"><td colspan="5">Market indices (index-fund NAV proxies)</td></tr>${m.map(r=>`<tr><td>${esc(r.n)}<div class="sm mute" style="font-weight:400">via ${esc(r.sub)}</div></td>${r.v.map(cell).join('')}</tr>`).join('')}`:''}<tr class="grp"><td colspan="5">SIF categories (SIFBazaar indices, equal-weighted)</td></tr>${sf.map(r=>r.g==='b'?`<tr class="brt"><td class="sm">${esc(r.n)}</td>${r.v.map(cell).join('')}</tr>`:`<tr><td>${esc(r.n)}</td>${r.v.map(cell).join('')}</tr>`).join('')}</tbody></table></div>`;
+  el.innerHTML=`<div class="scroll"><table class="mkt"><thead><tr><th>Index</th>${per.map(p=>`<th>${p[2]}</th>`).join('')}</tr></thead><tbody>${m.length?`<tr class="grp"><td colspan="5">Market indices (index-fund NAV proxies)</td></tr>${m.map(r=>`<tr><td>${esc(r.n)}<div class="sm mute" style="font-weight:400">via ${esc(r.sub)}</div></td>${r.v.map(cell).join('')}</tr>`).join('')}`:''}<tr class="grp"><td colspan="5">SIF categories (SIFable indices, equal-weighted)</td></tr>${sf.map(r=>r.g==='b'?`<tr class="brt"><td class="sm">${esc(r.n)}</td>${r.v.map(cell).join('')}</tr>`:`<tr><td>${esc(r.n)}</td>${r.v.map(cell).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function renderWeek(){
   const el=document.getElementById('wkg');if(!el||!F.length)return;const C=[];
   const A=IX&&IX.ALL;const ch=(a,n)=>a&&a.length>n?(a[a.length-1][1]/a[a.length-1-n][1]-1)*100:null;
   const w=F.filter(f=>f.w1!=null),upw=w.filter(f=>f.w1>0).length;
-  if(A)C.push(['var(--fill)','SIF market, last 5 trading days',pt(ch(A,5)),`${upw} of ${w.length} strategies rose over the week. The SIFBazaar Index is an equal-weighted average of every SIF.`,'#home','Index explained below']);
+  if(A)C.push(['var(--fill)','SIF market, last 5 trading days',pt(ch(A,5)),`${upw} of ${w.length} strategies rose over the week. The SIFable Index is an equal-weighted average of every SIF.`,'#home','Index explained below']);
   if(IX){const cv=Object.keys(CAT).filter(c=>IX[c]&&IX[c].length>22).map(c=>{const a=IX[c].slice(-21),r=[];for(let i=1;i<a.length;i++)r.push(a[i][1]/a[i-1][1]-1);const m=r.reduce((x,y)=>x+y,0)/r.length;return[c,Math.sqrt(r.reduce((x,y)=>x+(y-m)**2,0)/(r.length-1))*Math.sqrt(252)*100]}).sort((a,b)=>a[1]-b[1]);
     if(cv.length>1)C.push(['#5a7391','Smoothest and bumpiest, last month',`${cv[0][1].toFixed(1)}% vs ${cv[cv.length-1][1].toFixed(1)}%`,`${CAT[cv[0][0]]} strategies had the smallest daily swings and ${CAT[cv[cv.length-1][0]]} the largest (annualised volatility of the category index).`,'#lab','See the Category Lab']);
     const d=A?A.slice(-22):[];let wd=null;for(let i=1;i<d.length;i++){const r=(d[i][1]/d[i-1][1]-1)*100;if(!wd||r<wd[1])wd=[d[i][0],r,i]}
@@ -1300,7 +1301,7 @@ document.getElementById('invf').addEventListener('submit',e=>{
   if(!acc&&amt<1000000)return err.textContent='SIFs need at least ₹10,00,000 per fund house, unless you are an accredited investor.';
   if(!document.getElementById('i_ok').checked)return err.textContent='Please tick the box to continue.';
   const f=byKey(v('i_f'));
-  const msg=[`Hello SIFBazaar, I would like to invest in a SIF.`,`Strategy: ${f?f.name:'Please suggest'}`,`Amount: ₹${amt.toLocaleString('en-IN')}`,`Name: ${v('i_n')}`,`Mobile: ${mob}`,v('i_e')&&`Email: ${v('i_e')}`,v('i_c')&&`City: ${v('i_c')}`,`Investor type: ${v('i_t')}`,`KYC: ${v('i_k')}`].filter(Boolean).join('\n');
+  const msg=[`Hello SIFable, I would like to invest in a SIF.`,`Strategy: ${f?f.name:'Please suggest'}`,`Amount: ₹${amt.toLocaleString('en-IN')}`,`Name: ${v('i_n')}`,`Mobile: ${mob}`,v('i_e')&&`Email: ${v('i_e')}`,v('i_c')&&`City: ${v('i_c')}`,`Investor type: ${v('i_t')}`,`KYC: ${v('i_k')}`].filter(Boolean).join('\n');
   location.href='https://wa.me/919925005898?text='+encodeURIComponent(msg);
   invd.close();
 });
@@ -1393,7 +1394,7 @@ function reviewNote(){
   const cut=new Date(asof);cut.setDate(cut.getDate()-90);const fresh=F.filter(f=>f.launch&&new Date(f.launch)>=cut);
   const cats=Object.keys(CAT).filter(c=>F.some(f=>f.cat===c)).map(c=>`<li><b>${CAT[c]}:</b> ${esc(catView(c))}</li>`).join('');
   return {id:'review',t:`SIF market review, ${new Date(asof+'T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'})}`,d:'Where the SIF market stands: index, categories, risk and new launches.',tag:'Market review',
-   html:`<h3>The market</h3><p>${F.length} SIF strategies from ${new Set(F.map(f=>f.brand)).size} platforms now publish daily NAVs. ${last?`The equal-weighted SIFBazaar Index stands at ${last[1].toFixed(1)}, ${pt(last[1]-100)} since the first SIF NAV on ${fmtD(ix[0][0])}.`:''} ${fresh.length} strategies started in the last 90 days, so a large part of the market still has too short a record to judge.</p>
+   html:`<h3>The market</h3><p>${F.length} SIF strategies from ${new Set(F.map(f=>f.brand)).size} platforms now publish daily NAVs. ${last?`The equal-weighted SIFable Index stands at ${last[1].toFixed(1)}, ${pt(last[1]-100)} since the first SIF NAV on ${fmtD(ix[0][0])}.`:''} ${fresh.length} strategies started in the last 90 days, so a large part of the market still has too short a record to judge.</p>
    <h3>Categories</h3><ul>${cats}</ul>
    <h3>Risk in context</h3><p>Long-short does not mean low risk. Strategies launched at different times have faced different markets, so we compare them only over shared windows, category by category, in the <a href="#lab">Category Lab</a>.</p>
    <h3>What we are watching</h3><ul><li>Whether equity long-short strategies cushion falls better than regular equity funds over a full market correction.</li><li>How hybrid long-short returns hold up if arbitrage spreads narrow.</li><li>The record of the ${fresh.length} newest strategies as they reach six months.</li></ul>`,src:['amfi','circ']};
@@ -1447,7 +1448,7 @@ function renderIssue(id){
   const allR=IX&&IX.ALL?IX.ALL:[];const prevStart=isoL(new Date(y,m-4,1));
   const prevR=[];for(let i=1;i<allR.length;i++)if(allR[i][0]>=prevStart&&allR[i][0]<start)prevR.push((allR[i][1]/allR[i-1][1]-1)*100);
   const volNow=sd(Object.values(dret(allR))),volPrev=sd(prevR);
-  // up days and down days of the overall SIF market (SIFBazaar Index)
+  // up days and down days of the overall SIF market (SIFable Index)
   const ref=dret(allR),upD=Object.keys(ref).filter(d=>ref[d]>0),dnD=Object.keys(ref).filter(d=>ref[d]<0);
   const avg=v=>v.length?v.reduce((a,b)=>a+b,0)/v.length:null;
   const ud=ckeys.map(c=>{const r=dret(IX[c]);return{c,u:avg(upD.filter(d=>r[d]!=null).map(d=>r[d])),d:avg(dnD.filter(d=>r[d]!=null).map(d=>r[d]))}}).filter(x=>x.u!=null&&x.d!=null);
@@ -1458,7 +1459,7 @@ function renderIssue(id){
   // month at a glance
   const G=[];
   if(full.length)G.push(`<b>${up} of ${full.length}</b> strategies with a full month of NAVs ended ${monthName(id).split(' ')[0]} higher. The typical (median) strategy moved <b>${pt(medAll)}</b>.`);
-  if(ich!=null)G.push(`The SIFBazaar Index, an equal-weighted average of all SIFs, moved <b>${pt(ich)}</b> in the month.`);
+  if(ich!=null)G.push(`The SIFable Index, an equal-weighted average of all SIFs, moved <b>${pt(ich)}</b> in the month.`);
   if(volNow!=null&&volPrev!=null)G.push(`Daily swings were <b>${volNow<volPrev*0.85?'calmer than':volNow>volPrev*1.15?'bumpier than':'about the same as'}</b> in the previous three months (${volNow.toFixed(1)}% vs ${volPrev.toFixed(1)}% annualised volatility).`);
   if(hy&&eq.length&&dnD.length){const e=ud.filter(x=>x.c==='E'||x.c==='X'),h=ud.find(x=>x.c==='H');if(h&&e.length){const ed=avg(e.map(x=>x.d));G.push(`On the <b>${dnD.length} down days</b> for SIFs, hybrid strategies fell ${f2(h.d)} on average, against ${f2(ed)} for equity-oriented strategies.`)}}
   if(wide)G.push(`Same label, different results: in <b>${CAT[wide.c]}</b>, monthly returns ranged from ${pt(wide.lo)} to ${pt(wide.hi)}.`);
@@ -1487,20 +1488,20 @@ function renderIssue(id){
   M.push(`<b>One month is a small sample.</b> Most SIFs are less than a year old. Compare strategies over the same 3-month or 6-month window, and look at volatility and worst falls alongside returns.`);
   M.push(`<b>Check liquidity before you invest.</b> Many SIFs are interval strategies that let you redeem only on set days, with notice periods. Match this to when you may need the money.`);
   M.push(`<b>Minimum investment is ₹10 lakh per PAN per fund house</b> (accredited investors excepted). SIFs carry more risk than most mutual funds; read the investment strategy information document first.`);
-  const gl=[['Median','The middle value when results are sorted. Half the strategies did better, half did worse. Less distorted by one extreme result than an average.'],['Range','The lowest to the highest monthly return within a category.'],['Volatility','How much a NAV moves up and down, annualised. Higher volatility means a bumpier ride.'],['Dip in the month','The largest fall from a high point to a later low point during the month.'],['Up day / down day','A day on which the SIFBazaar Index (the equal-weighted average of all SIFs) rose or fell.'],['Long-short','A strategy that can bet on some stocks falling (short) as well as rising (long), usually to cushion falls.'],['Interval strategy','A SIF that allows redemptions only on set days, often with a notice period.'],['NAV','Net asset value per unit, published daily by each fund house and collected by AMFI.']];
-  const comment=P.comment||`In ${monthName(id)}, ${up} of ${full.length} strategies with a full month of NAVs ended the month higher${ich!=null?`, and the SIFBazaar Index moved ${pt(ich)}`:''}.`;
+  const gl=[['Median','The middle value when results are sorted. Half the strategies did better, half did worse. Less distorted by one extreme result than an average.'],['Range','The lowest to the highest monthly return within a category.'],['Volatility','How much a NAV moves up and down, annualised. Higher volatility means a bumpier ride.'],['Dip in the month','The largest fall from a high point to a later low point during the month.'],['Up day / down day','A day on which the SIFable Index (the equal-weighted average of all SIFs) rose or fell.'],['Long-short','A strategy that can bet on some stocks falling (short) as well as rising (long), usually to cushion falls.'],['Interval strategy','A SIF that allows redemptions only on set days, often with a notice period.'],['NAV','Net asset value per unit, published daily by each fund house and collected by AMFI.']];
+  const comment=P.comment||`In ${monthName(id)}, ${up} of ${full.length} strategies with a full month of NAVs ended the month higher${ich!=null?`, and the SIFable Index moved ${pt(ich)}`:''}.`;
   el.innerHTML=`<div class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><a href="#pulse" class="sm">← All issues</a><button class="btn ghost" type="button" onclick="window.print()">Download PDF</button></div>
   <div class="issue-cover"><span class="tag" style="background:rgba(255,255,255,.16);color:#fff">SIF Bazaar Pulse</span><h2 style="margin-top:8px">${monthName(id)}</h2><p>The month in Specialized Investment Funds, in plain language · Published ${it.pub.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</p></div>
   <div class="iss"><div>
   <div class="glance"><h3>Month at a glance</h3><ul>${G.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-  <div class="pstat"><div><b>${live.length}</b><span>strategies live at month end</span></div><div><b>${fresh.length}</b><span>new strategies started NAVs</span></div><div><b>${full.length?up+' of '+full.length:'–'}</b><span>ended the month higher</span></div><div><b>${ich!=null?pt(ich):'–'}</b><span>SIFBazaar Index in the month</span></div></div>
+  <div class="pstat"><div><b>${live.length}</b><span>strategies live at month end</span></div><div><b>${fresh.length}</b><span>new strategies started NAVs</span></div><div><b>${full.length?up+' of '+full.length:'–'}</b><span>ended the month higher</span></div><div><b>${ich!=null?pt(ich):'–'}</b><span>SIFable Index in the month</span></div></div>
   <h3>The month in brief</h3><p>${esc(comment)}</p>
   <h3>1. How each category travelled through the month</h3><p class="mute sm">Each line is a category index (equal-weighted average of its strategies), starting at 0% on the last day of the previous month.</p>${lineChart()}
   <div class="scroll"><table><thead><tr><th style="min-width:13em">Category</th><th>Index in the month</th><th>Benchmark proxy, month</th><th>Difference</th><th>Biggest dip in the month</th><th>Ended the month</th><th>Last 3 months</th><th>Benchmark proxy, 3 months</th><th>Volatility in the month</th></tr></thead><tbody>${cat.map(x=>`<tr><td><a href="#lab" data-labc="${x.c}">${CAT[x.c]}</a><div class="sm mute" style="max-width:16em">vs ${esc(bShort((catB(x.c)||{}).label||'–'))}</div></td><td>${pct(x.ret)}</td><td>${pct(x.bm)}</td><td>${x.bm==null?'–':`<span class="${x.ret-x.bm>=0?'up':'down'}">${(x.ret-x.bm>=0?'+':'')+(x.ret-x.bm).toFixed(2)} pts</span>`}</td><td>${x.dd<-0.005?`<span class="down">${x.dd.toFixed(2)}%</span>`:'No dip'}</td><td class="sm">${x.rec?'At its high for the month':`${Math.abs(x.belowHi).toFixed(2)}% below its high`}</td><td>${pct(x.r3)}</td><td>${pct(x.b3)}</td><td>${x.vol!=null?x.vol.toFixed(1)+'%':'–'}</td></tr>`).join('')}</tbody></table></div>
-  <p class="take"><b>Takeaway.</b> ${cat.length?`The biggest dip inside the month was ${Math.min(...cat.map(x=>x.dd)).toFixed(2)}%${worstDay?`, and the SIFBazaar Index's worst single day was ${fmtD(worstDay[0])} (${pt(worstDay[1])})`:''}. A month-end number can hide what an investor actually lived through during the month.`:''}</p>
+  <p class="take"><b>Takeaway.</b> ${cat.length?`The biggest dip inside the month was ${Math.min(...cat.map(x=>x.dd)).toFixed(2)}%${worstDay?`, and the SIFable Index's worst single day was ${fmtD(worstDay[0])} (${pt(worstDay[1])})`:''}. A month-end number can hide what an investor actually lived through during the month.`:''}</p>
   <h3>2. Same label, different results</h3><p class="mute sm">Only strategies with NAVs for the whole month (${fmtD(start)} to ${fmtD(end)}). The bar is the range from lowest to highest; the dot is the median. Strategy names are not shown, because this is about spread, not leaders.</p>${rangeChart()}
   <p class="take"><b>Takeaway.</b> ${wide?`The widest spread was in ${CAT[wide.c]}: ${(wide.hi-wide.lo).toFixed(2)} percentage points between the lowest and highest result in one month. Two strategies with the same category name can behave very differently.`:'There were too few strategies per category to compare spreads this month.'}</p>
-  <h3>3. Up days and down days</h3><p class="mute sm">The average daily move of each category on days when the overall SIF market (SIFBazaar Index) rose, and on days when it fell.</p>${udChart()}
+  <h3>3. Up days and down days</h3><p class="mute sm">The average daily move of each category on days when the overall SIF market (SIFable Index) rose, and on days when it fell.</p>${udChart()}
   <p class="take"><b>Takeaway.</b> A category that falls less on down days usually also rises less on up days. That trade-off is the point of hedged and hybrid strategies; it is not good or bad on its own.</p>
   <h3>4. New launches</h3>${fresh.length?`<div class="scroll"><table><thead><tr><th>Strategy</th><th>Fund house</th><th>Category</th><th>First NAV</th><th>Fund managers</th><th>Benchmark</th></tr></thead><tbody>${fresh.map(f=>`<tr><td><a href="#fund-${f.key}">${esc(f.name)}</a></td><td>${esc(amcOf(f)||f.brand)}</td><td>${CAT[f.cat]}</td><td>${fmtD(f.launch)}</td><td>${f.meta&&f.meta.managers?esc(f.meta.managers.join(', ')):'–'}</td><td>${f.meta&&f.meta.bench?esc(f.meta.bench):'–'}</td></tr>`).join('')}</tbody></table></div>`:'<p>No new strategy started publishing NAVs this month.</p>'}
   <h3>5. Regulation and industry</h3>${P.events&&P.events.length?`<ul>${P.events.map(([h,t,sk])=>`<li><b>${esc(h)}.</b> ${esc(t)}${sk&&RES.SRC[sk]?` <a class="sm" href="${RES.SRC[sk][1]}">Source</a>`:''}</li>`).join('')}</ul>`:'<p class="mute">No notable regulatory change this month.</p>'}
@@ -1512,7 +1513,7 @@ function renderIssue(id){
   <h3>6. What this means for investors</h3><div class="means">${M.map(x=>`<p>${x}</p>`).join('')}</div>
   </div><aside class="gloss"><h4>Jargon, explained</h4><dl>${gl.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl></aside></div>
   <div class="card noprint" style="margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><h3 style="margin:0">Get Pulse every month</h3><p class="mute" style="margin:4px 0 0">On WhatsApp, on the 10th. AMFI-registered Mutual Fund Distributor, ARN-349123.</p></div><a class="btn" href="https://wa.me/919925005898?text=Please%20send%20me%20SIF%20Bazaar%20Pulse%20every%20month">Subscribe on WhatsApp</a></div>
-  <p class="src">${DISC} Category and index figures are equal-weighted averages calculated by SIFBazaar and are not a rating or ranking of any scheme. Data: ${srcLinks(['amfi'])}. <a href="#method">Methodology</a></p>`;
+  <p class="src">${DISC} Category and index figures are equal-weighted averages calculated by SIFable and are not a rating or ranking of any scheme. Data: ${srcLinks(['amfi'])}. <a href="#method">Methodology</a></p>`;
 }
 document.getElementById('issueart').addEventListener('click',e=>{const a=e.target.closest('[data-labc]');if(a){labC=a.dataset.labc;labS=null}});
 
