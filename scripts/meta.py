@@ -12,14 +12,14 @@ FIELDS = {
     "Fund Name": "fund", "Riskometer (as on Date)": "risk", "Riskometer (At the time of Launch)": "risk0",
     "Benchmark (Tier 1)": "bench", "Benchmark (Tier 2)": "bench2", "Fund Manager Name": "managers",
     "Fund Manager From Date": "mgr_from", "Annual Expense (Stated maximum)": "ter", "Exit Load (if applicable)": "exit",
-    "Allotment Date": "allot", "NFO Open Date": "nfo_open", "Minimum Application Amount": "min",
+    "Allotment Date": "allot", "NFO Open Date": "nfo_open", "NFO Close Date": "nfo_close", "Minimum Application Amount": "min",
     "Stated Asset Allocation": "alloc", "Description, Objective of the scheme": "objective",
     "AMFI Codes (To be phased out)": "codes",
 }
 
 TAGS = {"Fund_Name": "fund", "Riskometer_as_on_Date": "risk", "Riskometer_At_the_time_of_Launch": "risk0",
         "Benchmark_Tier_1": "bench", "Benchmark_Tier_2": "bench2", "Annual_Expense_Stated_maximum": "ter",
-        "Exit_Load_if_applicable": "exit", "Allotment_Date": "allot", "NFO_Open_Date": "nfo_open",
+        "Exit_Load_if_applicable": "exit", "Allotment_Date": "allot", "NFO_Open_Date": "nfo_open", "NFO_Close_Date": "nfo_close",
         "Minimum_Application_Amount": "min", "Stated_Asset_Allocation": "alloc", "AMFI_Codes_To_be_phased_out": "codes"}
 
 def mdy(v):
@@ -40,7 +40,7 @@ def parse(xml_text):
                 mgr.append(t)
         if mgr:
             out["managers"] = "; ".join(mgr)
-        for k in ("allot", "nfo_open"):
+        for k in ("allot", "nfo_open", "nfo_close"):
             if out.get(k):
                 out[k] = mdy(out[k])
         return out
@@ -67,6 +67,28 @@ def parse(xml_text):
         out["managers"] = "; ".join(mgr)
     return out
 
+def pdate(t):
+    """Best-effort ISO date from the many formats in scheme documents; returns '' if none."""
+    import datetime as _dt
+    t = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", str(t)).replace(" ,", ",").strip()
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", t)
+    if m:
+        y, a, b = map(int, m.groups())
+        if a > 12: a, b = b, a  # 2025-24-11 style
+        try: return _dt.date(y, a, b).isoformat()
+        except ValueError: return ""
+    for fmt in ("%d-%m-%Y", "%d/%m/%Y", "%d.%m.%Y", "%B %d, %Y", "%B %d,%Y", "%b %d, %Y", "%d %B %Y", "%d %b %Y", "%d-%b-%Y", "%m/%d/%Y"):
+        for cand in (t, t[:len(_dt.date.today().strftime(fmt)) + 3]):
+            try: return _dt.datetime.strptime(cand.strip(" ,."), fmt).date().isoformat()
+            except ValueError: pass
+    m = re.search(r"([A-Za-z]+)\s+(\d{1,2}),?\s*(\d{4})", t) or re.search(r"(\d{1,2})\s+([A-Za-z]+),?\s*(\d{4})", t)
+    if m:
+        for fmt in ("%B %d %Y", "%b %d %Y", "%d %B %Y", "%d %b %Y"):
+            try: return _dt.datetime.strptime(" ".join(m.groups()), fmt).date().isoformat()
+            except ValueError: pass
+    return ""
+
+
 def clean(m):
     if m.get("risk"):
         g = re.search(r"(\d)", m["risk"]); m["risk"] = int(g.group(1)) if g else None
@@ -77,8 +99,8 @@ def clean(m):
         m["managers"] = [re.sub(r"^(Mr|Ms|Mrs|Dr)\.?\s*", "", n.strip()) for n in names if n.strip()]
     if m.get("ter"):
         g = re.search(r"Direct[^0-9]*([\d.]+)\s*%", m["ter"]); m["ter_direct"] = float(g.group(1)) if g else None
-    for k in ("allot", "nfo_open"):
-        if m.get(k): m[k] = m[k][:10]
+    for k in ("allot", "nfo_open", "nfo_close"):
+        if m.get(k): m[k] = pdate(m[k])
     m["code_list"] = sorted({"SIF-" + n for n in re.findall(r"SIF\s*[-\u2013\u2014]\s*(\d+)", m.get("codes", ""))})
     if m.get("ter_direct") is not None and not 0 < m["ter_direct"] <= 3:
         m["ter_direct"] = None  # obvious typo in the source document

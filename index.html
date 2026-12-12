@@ -273,6 +273,15 @@ footer .brand .n{color:#fff}
 .glance{background:var(--tint);border-radius:14px;padding:14px 18px}.glance h3{margin:0 0 6px}.glance li{margin:6px 0;line-height:1.5}
 .pchart{width:100%;height:auto;margin:8px 0 10px;color:var(--ink,currentColor)}.take{border-left:3px solid var(--accent);padding:6px 12px;background:var(--panel);border-radius:0 10px 10px 0}.means p{margin:0 0 10px}
 @media print{header,footer,.noprint,.tick,#tick{display:none!important}.view[hidden]{display:none!important}.gloss{position:static}.iss{grid-template-columns:1fr}body{background:#fff}.issue-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.aumk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.aumk div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}.aumk b{display:block;font-size:24px;font-weight:800}.aumk span{font-size:13px;color:var(--mute)}
+.hb{display:grid;grid-template-columns:150px 1fr 92px;gap:10px;align-items:center;margin:7px 0;font-size:14px}.hb .t{height:14px;border-radius:7px;background:var(--tint);overflow:hidden}.hb .t i{display:block;height:100%;background:var(--fill);border-radius:7px}.hb b{text-align:right;font-weight:700}
+.wk{padding-top:34px;padding-bottom:10px}.wkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.wkc{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;background:var(--panel);overflow:hidden;text-decoration:none;color:inherit;display:block}
+.wkc:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c,var(--fill))}.wkc small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.wkc b{display:block;font-size:30px;font-weight:800;margin:6px 0 4px;line-height:1.1}.wkc p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}.wkc em{font-style:normal;font-size:12px;color:var(--mute);display:block;margin-top:8px}
+.nfok{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:14px}.nfok div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}.nfok b{display:block;font-size:28px;font-weight:800}.nfok span{font-size:13px;color:var(--mute)}
+.nfol{display:grid;gap:10px}.nfoc{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;border:1px solid var(--line);border-left:5px solid var(--c,var(--fill));border-radius:12px;padding:12px 14px;background:var(--panel)}.nfoc h4{margin:0;font-size:16px}.nfoc .sm{color:var(--mute)}.nfoc .dt{text-align:right;font-size:13px;white-space:nowrap}
+.mkt td:first-child{font-weight:600}.mkt tr.grp td{background:var(--tint);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
 </style>
 </head>
 <body>
@@ -285,6 +294,7 @@ footer .brand .n{color:#fff}
     <a href="#home">Home</a>
     <a href="#research">Insights</a>
     <a href="#pulse">Pulse</a>
+    <a href="#nfo">NFO Tracker</a>
     <a href="#performance">Performance</a>
     <a href="#lab">Category Lab</a>
     <details class="dd"><summary>SIF Tracker</summary><div class="menu">
@@ -334,10 +344,10 @@ footer .brand .n{color:#fff}
       <div class="stats">
         <div><b id="s1">–</b><span>strategies covered</span></div>
         <div><b id="s2">–</b><span>fund houses</span></div>
-        <div><b id="s3">–</b><span id="s3l">SIF Index since start</span></div>
+        <div><b id="s3">–</b><span id="s3l">SIF assets (average AUM)</span></div>
         <div><b id="s4">–</b><span>launched in last 90 days</span></div>
       </div>
-      <div class="cta"><button class="btn" data-inv="" style="border:0">Invest Now</button><a class="btn ghost" href="#funds">Explore all funds</a><a class="btn ghost" href="#research">Read the research</a></div>
+      <div class="cta"><button class="btn" data-inv="" style="border:0">Invest Now</button><a class="btn ghost" href="#funds">Explore all funds</a><a class="btn ghost" href="#research">Read the notes</a></div>
     </div>
     <div class="board">
       <div class="head" style="margin-bottom:10px"><h3 id="topt">Typical return by category</h3><div class="tabs" id="topper"></div></div>
@@ -346,12 +356,20 @@ footer .brand .n{color:#fff}
     </div>
   </div></div>
 
+  <section class="wk"><div class="w">
+    <div class="head" style="margin-bottom:12px"><div><span class="tag">This week in SIFs</span><h2 style="margin-top:8px">What changed, in plain language</h2></div><span class="sm mute" id="wkdate"></span></div>
+    <div class="wkg" id="wkg"></div>
+  </div></section>
+  <section style="padding-top:26px"><div class="w"><div class="g2" style="align-items:start">
+    <div class="card"><span class="tag">SIFs vs the market</span><h3 style="margin-top:8px">Market indices and SIF categories, same periods</h3><p class="sm mute" style="margin:4px 0 10px">Returns to the latest date. Market indices use the NAV of an index fund that tracks each index (after its small costs), so they are labelled as proxies. SIF categories use our equal-weighted indices. Periods a category has not existed for show a dash.</p><div id="mkt"><p class="mute">Loading index data…</p></div></div>
+    <div class="card"><span class="tag">NFO Tracker</span><h3 style="margin-top:8px">New fund offers at a glance</h3><div id="nfohome"></div><a class="btn ghost" style="margin-top:12px;color:var(--mark)" href="#nfo">Open the NFO Tracker</a></div>
+  </div></div></section>
   <section><div class="w">
     <div class="head"><div><span class="tag">Market thermometer</span><h2 id="ixt" style="margin-top:8px">SIFBazaar Index</h2><p class="lede">One line that shows how SIFs as a group have behaved, overall and by category. Pick a category; every number below follows your choice.</p></div><div class="tabs" id="ixc"></div></div>
     <div class="g2" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
       <div class="card">
         <div class="ixh" id="ixh"></div>
-        <svg class="chart" id="ixchart" style="margin-top:10px" role="img" aria-label="SIFBazaar Index chart"></svg>
+        <svg class="chart" id="ixchart" style="margin-top:10px" role="img" aria-label="SIFBazaar Index chart"></svg><div class="legend" id="ixleg"></div>
         <p class="sm mute" id="ixbase" style="margin:6px 0 0"></p>
       </div>
       <div class="card ixread">
@@ -375,6 +393,12 @@ footer .brand .n{color:#fff}
     </div>
   </div></section>
 
+  <section><div class="w">
+    <div class="head"><div><span class="tag">Where the money is</span><h2 style="margin-top:8px" id="aumh">SIF assets under management</h2><p class="lede" id="auml">Average assets under management from AMFI's official quarterly disclosure, all plans and options of each strategy added together.</p></div></div>
+    <div class="aumk" id="aumk"></div>
+    <div class="g2" style="margin-top:16px"><div class="card"><h3>By category</h3><p class="sm mute" style="margin:4px 0 10px">Share of total SIF assets</p><div id="aumcat"></div></div><div class="card"><h3>By fund house</h3><p class="sm mute" style="margin:4px 0 10px">Average AUM across all of a fund house's strategies</p><div id="aumamc"></div></div></div>
+    <p class="sm mute" id="aumsrc" style="margin-top:10px"></p>
+  </div></section>
   <section class="alt"><div class="w">
     <div class="head"><div><h2>Risk snapshot</h2><p class="lede">Every strategy with at least 6 months of NAVs, listed alphabetically, with its launch date, biggest fall and Sharpe ratio (return per unit of risk). Strategies launched at different times faced different markets, so these figures are not a ranking. Past performance may or may not be sustained in future. <a href="#method">How we calculate</a></p></div><a class="btn" href="#finder">Match categories to your needs</a></div>
     <div class="g3" id="scores"></div>
@@ -452,6 +476,18 @@ footer .brand .n{color:#fff}
   </div></section>
 </div>
 
+<!-- NFO -->
+<div class="view" id="v-nfo" hidden><section><div class="w">
+  <span class="tag">NFO Tracker</span><h2 style="margin-top:8px">SIF new fund offers</h2>
+  <p class="lede">Every SIF strategy that is open for subscription, coming up, or recently launched, with dates from each strategy's AMFI documents, or from news reports where marked "Source (news)" until the documents reach AMFI. Updated nightly.</p>
+  <div class="nfok" id="nfok"></div>
+  <h3 style="margin-top:22px">Open now</h3><div id="nfoopen"></div>
+  <h3 style="margin-top:22px">Coming up</h3><div id="nfoup"></div>
+  <h3 style="margin-top:22px">Closed, waiting for the first NAV</h3><div id="nfowait"></div>
+  <h3 style="margin-top:22px">Recently launched (first NAV in the last 120 days)</h3><div id="nforec"></div>
+  <p class="src">Dates are taken from each strategy's Scheme Summary Document on AMFI's website and can change; always confirm with the fund house's NFO documents. An NFO listing is information, not a recommendation. Mutual Fund / SIF investments are subject to market risks, read all scheme and investment strategy related documents carefully.</p>
+</div></section></div>
+
 <!-- FINDER -->
 <div class="view" id="v-finder" hidden><section><div class="w">
   <h2>Category Finder</h2>
@@ -518,7 +554,9 @@ footer .brand .n{color:#fff}
   <h3>Why there is no score, rating or ranking</h3><p>SIFBazaar is run by an AMFI-registered Mutual Fund Distributor. A distributor is not registered with SEBI as a Research Analyst or Investment Adviser, so we do not publish scores, star ratings, buy or sell calls, target returns or rankings of schemes. We show factual NAV-based figures over the same window for every strategy, with launch dates, and explain how each category works.</p>
   <h3>SIFBazaar volatility level (1 to 5)</h3><p>Our own scale from volatility since launch: under 3%, 3 to 6%, 6 to 10%, 10 to 15%, over 15%. It is not the fund house's official risk band, which you should read in the strategy's documents.</p>
   <h3>SIFBazaar Index</h3><p>An equal-weighted index that starts at 100 on the first SIF NAV. Each day it moves by the average daily return of all strategies with NAVs on both days. Category indices use the same method.</p>
-  <h3>What we cannot show yet</h3><p>Assets under management, portfolios, expense ratios and the official risk band are not in AMFI's NAV data. We will add them when we can source them reliably from fund house disclosures.</p>
+  <h3>Assets under management (AUM)</h3><p>AUM comes from AMFI's official SIF average AUM disclosure (scheme-wise, quarterly). For each strategy we add up every plan and option (Direct and Regular, Growth and IDCW) and show it in ₹ crore. It is the average over the quarter, not the month-end figure. Industry and category totals for each month come from AMFI's SIF monthly report. Size is information, not a measure of quality.</p>
+  <h3>Benchmark proxies</h3><p>Index providers do not offer a free automated data feed, so every benchmark line on SIFBazaar is a <b>proxy</b>: the published AMFI NAV of an index fund or ETF that tracks the same index (Direct plan, growth). Where a benchmark mixes assets, such as 50% Nifty 50 and 50% debt, we combine the matching funds in those proportions and rebalance daily. Fund NAVs are after the fund's own costs, so a proxy usually trails its index by a small margin (typically well under 1% a year). Benchmarks for which no tracking fund exists are approximated as shown below, and labelled as proxies wherever they appear.</p><div id="methbench" class="sm"></div>
+  <h3>What we cannot show yet</h3><p>Portfolios and holdings are published by fund houses only as documents, so we do not show them yet.</p>
   <p class="src" id="methsrc"></p>
 </article></div></section></div>
 
@@ -539,7 +577,7 @@ footer .brand .n{color:#fff}
   <div class="ctrl" id="cats"></div>
   <div class="ctrl"><input id="q" type="search" placeholder="Search a strategy or fund house" aria-label="Search"><select id="amcf" aria-label="Fund house"></select></div>
   <div class="scroll"><table class="stack" id="tbl">
-    <thead><tr><th>Strategy</th><th><button data-k="nav">NAV ₹</button></th><th><button data-k="launch">Launched</button></th><th><button data-k="rl">Since launch</button></th><th><button data-k="m6">6M</button></th><th><button data-k="m3">3M</button></th><th><button data-k="m1">1M</button></th><th><button data-k="sharpe">Sharpe</button></th><th><button data-k="vol">Volatility</button></th><th><button data-k="mdd">Max fall</button></th><th>Compare</th><th></th></tr></thead>
+    <thead><tr><th>Strategy</th><th><button data-k="nav">NAV ₹</button></th><th><button data-k="aum" title="Average AUM for the latest quarter, all plans, from AMFI">AUM ₹ Cr</button></th><th><button data-k="launch">Launched</button></th><th><button data-k="rl">Since launch</button></th><th><button data-k="m6">6M</button></th><th><button data-k="m3">3M</button></th><th><button data-k="m1">1M</button></th><th><button data-k="sharpe">Sharpe</button></th><th><button data-k="vol">Volatility</button></th><th><button data-k="mdd">Max fall</button></th><th>Compare</th><th></th></tr></thead>
     <tbody></tbody>
   </table></div>
   <p class="note">Since launch is measured from the NFO price of ₹10 (₹1,000 for Diviniti and Sapphire). Max fall is the largest drop from a previous high since launch. A dash means the strategy is younger than that period. Source: AMFI. Past performance does not guarantee future returns.</p>
@@ -732,19 +770,30 @@ const byKey=k=>F.find(f=>f.key===k);
 async function load(){
   const d=await fetch('data/navs.json',{cache:'no-store'}).then(r=>r.json());
   asof=d.asof;
-  const M=await fetch('data/meta.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+  const M=await fetch('data/meta.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));MALL=M;
+  AU=await fetch('data/aum.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  for(const m of Object.values(M))if(m&&m.managers)m.managers=[].concat(m.managers).flatMap(x=>String(x).split(/\s*,\s*(?=FM\s*\d)/i)).map(x=>x.replace(/^\s*FM\s*\d+\s*[:\-–]\s*/i,'').replace(/^(Mr|Ms|Mrs|Dr)\.?\s+/i,'').trim()).filter(Boolean);
   F=d.funds.map(f=>({...f,rl:(f.nav/(f.nav>500?1000:10)-1)*100,meta:M[f.code]||M['n:'+f.name.toLowerCase().replace(/\bfund\b/g,'').replace(/[^a-z0-9]/g,'')]||null}));
+  attachAum();renderAum();
   document.getElementById('upd').textContent='Last refreshed '+new Date(d.updated).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+'.';
   renderHome();renderFunds();
   route();
   S=await fetch('data/series.json',{cache:'no-store'}).then(r=>r.json());
   renderHomeCharts();route();
   IX=await fetch('data/index.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
-  renderIndex();
+  renderIndex();renderWeek();ensureBench().then(()=>{renderIndex();renderMethodBench();renderMkt()});renderMkt();
   if(/^#pulse-/.test(location.hash))route();
-  if(IX&&IX.ALL&&IX.ALL.length){const L=IX.ALL;document.getElementById('s3').textContent=pt(L[L.length-1][1]-100);document.getElementById('s3l').textContent='SIF Index since '+new Date(L[0][0]+'T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'})}
+  if(false){const L=IX.ALL;document.getElementById('s3').textContent=pt(L[L.length-1][1]-100);document.getElementById('s3l').textContent='SIF Index since '+new Date(L[0][0]+'T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'})}
 }
-let B=null;
+let B=null,AU=null;
+const crore=v=>v==null?'–':'₹'+(v>=1000?Math.round(v).toLocaleString('en-IN'):v>=10?v.toFixed(0):v.toFixed(1))+' Cr';
+const qShort=p=>p?p.replace(/ - /,'–').replace(/(\w{3})\w*/g,'$1').replace(/–(\w{3}) (\d{4})/,'–$1 $2'):'';
+function attachAum(){
+  const Q=AU&&AU.quarterly||[];if(!Q.length)return;
+  const find=(q,f)=>q.strategies.find(x=>x.codes.includes(f.code));
+  for(const f of F){const a=find(Q[0],f),b=Q[1]&&find(Q[1],f);if(a){f.aum=a.cr;f.aumQ=Q[0].period}if(b)f.aumPrev=b.cr;if(a&&b&&b.cr>0)f.aumChg=(a.cr/b.cr-1)*100}
+}
+const benchLabel=f=>{const n=f.meta&&normB(f.meta.bench);const m=B&&B._meta&&B._meta[n];return m?m.label:''};
 const normB=n=>(n||'').replace(/\((?:TRI|Total Return(?: Index)?)\)/ig,'').replace(/\b(TRI|Total Returns? Index)\b/ig,'').replace(/\bIndex\b/ig,'').replace(/\s+/g,' ').trim().replace(/^[ -]+|[ -]+$/g,'').toUpperCase();
 async function ensureBench(){if(!B)B=await fetch('data/bench.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));return B}
 function benchFor(f,from){const b=B&&f.meta&&B[normB(f.meta.bench)];if(!b||!b.length)return null;const s=b.filter(p=>p[0]>=from);return s.length>5?s:null}
@@ -780,6 +829,7 @@ function renderHome(){
   const cut=new Date(asof);cut.setDate(cut.getDate()-90);
   document.getElementById('s1').textContent=F.length;
   document.getElementById('s2').textContent=brands.size;
+  {const Q=AU&&AU.quarterly&&AU.quarterly[0];if(Q){document.getElementById('s3').textContent=crore(Q.total_cr);document.getElementById('s3l').textContent='SIF assets, average AUM '+qShort(Q.period)}}
   document.getElementById('s4').textContent=F.filter(f=>f.launch&&new Date(f.launch)>=cut).length;
   const tk=F.map(f=>`<a href="#fund-${f.key}"><b>${esc(short(f.name))}</b><span>₹${fmtN(f.nav)}</span>${f.day==null?'':`<span class="${f.day>=0?'u':'d'}">${f.day>=0?'▲':'▼'} ${Math.abs(f.day).toFixed(2)}%</span>`}</a>`).join('');
   document.getElementById('tick').innerHTML=tk+tk;
@@ -807,7 +857,7 @@ function renderHome(){
     newest&&[`Newest strategy: ${short(newest.name)}, first NAV on ${fmtD(newest.launch)}`,'#fund-'+newest.key]
   ].filter(Boolean).slice(0,2).map(([t,h])=>`<a class="ins" href="${h}"><b>${esc(t)}</b><span>SIFBazaar data · ${fmtD(asof)}</span></a>`).join('');
   document.getElementById('yr').textContent=new Date().getFullYear();
-  renderBreadth();renderScores();renderHeat();
+  renderBreadth();renderScores();renderHeat();renderAum();renderWeek();
   // amc mini
   const A=amcGroups().slice(0,6);
   document.getElementById('amcmini').innerHTML=A.map(a=>`<a class="card amc" href="#amcs"><span class="tag">${esc(a.brand)} SIF</span><h3 style="margin-top:8px">${esc(a.amc||a.brand)}</h3><div class="mute sm">${a.list.length} strategies · average 1M ${pt(a.avg)}</div></a>`).join('');
@@ -841,7 +891,7 @@ function renderFunds(){
   if(!sel.options.length)sel.innerHTML='<option value="">All fund houses</option>'+am.map(b=>`<option value="${esc(b)}">${esc(b)}${AMC[b]?' ('+esc(AMC[b])+')':''}</option>`).join('');
   let rows=F.filter(f=>(catSel==='all'||f.cat===catSel)&&(!amcSel||f.brand===amcSel)&&(!q||(f.name+' '+amcOf(f)).toLowerCase().includes(q)));
   rows.sort((a,b)=>{const x=a[sortK],y=b[sortK];if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y):x-y)*sortDir});
-  document.querySelector('#tbl tbody').innerHTML=rows.map(f=>`<tr><td><a class="nm" href="#fund-${f.key}">${esc(f.name)}</a><div class="am">${esc(amcOf(f)||f.brand+' SIF')} · ${CAT[f.cat]||''}</div></td><td>${fmtN(f.nav)}</td><td class="sm" style="white-space:nowrap">${f.launch?fmtD(f.launch):'–'}</td><td>${pct(f.rl)}</td><td>${pct(f.m6)}</td><td>${pct(f.m3)}</td><td>${pct(f.m1)}</td><td>${f.sharpe!=null?f.sharpe.toFixed(2):'<span class="na">–</span>'}</td><td>${f.vol!=null?f.vol.toFixed(1)+'%':'<span class="na">–</span>'}</td><td>${f.mdd!=null?`<span class="down">${f.mdd.toFixed(2)}%</span>`:'–'}</td><td><input type="checkbox" data-k="${f.key}" aria-label="Compare ${esc(f.name)}" ${picked.has(f.key)?'checked':''} ${!picked.has(f.key)&&picked.size>=4?'disabled':''}></td><td><button class="inv sm" data-inv="${f.key}">Invest</button></td></tr>`).join('')||'<tr><td colspan="13" style="text-align:center" class="mute">No strategy matches.</td></tr>';
+  document.querySelector('#tbl tbody').innerHTML=rows.map(f=>`<tr><td><a class="nm" href="#fund-${f.key}">${esc(f.name)}</a><div class="am">${esc(amcOf(f)||f.brand+' SIF')} · ${CAT[f.cat]||''}</div></td><td>${fmtN(f.nav)}</td><td>${f.aum!=null?Math.round(f.aum).toLocaleString('en-IN'):'<span class="na">–</span>'}</td><td class="sm" style="white-space:nowrap">${f.launch?fmtD(f.launch):'–'}</td><td>${pct(f.rl)}</td><td>${pct(f.m6)}</td><td>${pct(f.m3)}</td><td>${pct(f.m1)}</td><td>${f.sharpe!=null?f.sharpe.toFixed(2):'<span class="na">–</span>'}</td><td>${f.vol!=null?f.vol.toFixed(1)+'%':'<span class="na">–</span>'}</td><td>${f.mdd!=null?`<span class="down">${f.mdd.toFixed(2)}%</span>`:'–'}</td><td><input type="checkbox" data-k="${f.key}" aria-label="Compare ${esc(f.name)}" ${picked.has(f.key)?'checked':''} ${!picked.has(f.key)&&picked.size>=4?'disabled':''}></td><td><button class="inv sm" data-inv="${f.key}">Invest</button></td></tr>`).join('')||'<tr><td colspan="14" style="text-align:center" class="mute">No strategy matches.</td></tr>';
   for(const b of document.querySelectorAll('#tbl th button')){b.classList.toggle('on',b.dataset.k===sortK);b.textContent=b.textContent.replace(/ [↑↓]$/,'')+(b.dataset.k===sortK?(sortDir<0?' ↓':' ↑'):'')}
   document.getElementById('gocmp').textContent=`Compare selected (${picked.size})`;
 }
@@ -878,9 +928,9 @@ async function renderCompare(){
   await ensureBench();const seen=new Set();
   for(const f of sel){const n=f.meta&&f.meta.bench;if(!n||seen.has(normB(n)))continue;const b=benchFor(f,start);if(!b)continue;seen.add(normB(n));sets.push({c:'var(--mute)',dash:1,pts:b.map(p=>[p[0],p[1]/b[0][1]*100]),name:n})}
   line(document.getElementById('cmpchart'),sets,{base:100,fmt:v=>'₹'+v.toFixed(0)});
-  document.getElementById('cmpleg').innerHTML=sel.map((f,i)=>`<span><i style="background:${COL[i]}"></i>${esc(short(f.name))}</span>`).join('')+sets.filter(x=>x.name).map(x=>`<span><i style="background:var(--mute)"></i>${esc(x.name)} (dashed)</span>`).join('')+(start?`<span class="mute">From ${fmtD(start)}</span>`:'');
+  document.getElementById('cmpleg').innerHTML=sel.map((f,i)=>`<span><i style="background:${COL[i]}"></i>${esc(short(f.name))}</span>`).join('')+sets.filter(x=>x.name).map(x=>`<span><i style="background:var(--mute)"></i>Benchmark proxy: ${esc(x.name)} (dashed)</span>`).join('')+(start?`<span class="mute">From ${fmtD(start)}</span>`:'');
   const cr=(f,fn)=>{const s=(S[f.key]||[]).filter(p=>p[0]>=start);return s.length>20?fn(s):null};const crRet=s=>(s[s.length-1][1]/s[0][1]-1)*100;const crVol=s=>{const r=s.slice(1).map((p,i)=>p[1]/s[i][1]-1);const m=r.reduce((a,b)=>a+b,0)/r.length;return Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/(r.length-1))*Math.sqrt(252)*100};const crDD=s=>{let pk=0,m=0;for(const p of s){pk=Math.max(pk,p[1]);m=Math.min(m,p[1]/pk-1)}return m*100};
-  const rows=[['Fund house',f=>esc(amcOf(f)||f.brand)],['Category',f=>CAT[f.cat]],['Fund manager(s)',f=>f.meta&&f.meta.managers?esc(f.meta.managers.join(', ')):'–'],['Benchmark',f=>f.meta&&f.meta.bench?esc(f.meta.bench):'–'],['Launched',f=>f.launch?fmtD(f.launch):'–'],[`Return, common period from ${start?fmtD(start):'–'}`,f=>pct(cr(f,crRet))],['Volatility, common period',f=>{const v=cr(f,crVol);return v!=null?v.toFixed(2)+'%':'–'}],['Worst fall, common period',f=>{const v=cr(f,crDD);return v!=null?v.toFixed(2)+'%':'–'}],['NAV',f=>'₹'+fmtN(f.nav)],...PER.filter(([k])=>k!=='rl'&&k!=='w1').map(([k,l])=>[l,f=>pct(f[k])]),['Benchmark return, common period',f=>{const b=benchFor(f,start);return b?pct((b[b.length-1][1]/b[0][1]-1)*100):'–'}],['Since launch (own start date)',f=>pct(f.rl)],['Max fall',f=>f.mdd!=null?f.mdd.toFixed(2)+'%':'–'],['Volatility since launch',f=>f.vol!=null?f.vol.toFixed(2)+'%':'–'],['Risk band (fund house)',f=>f.meta&&f.meta.risk?'Level '+f.meta.risk:'–'],['Expense ratio, Direct (max)',f=>f.meta&&f.meta.ter_direct!=null?f.meta.ter_direct.toFixed(2)+'%':'–'],['Exit load',f=>f.meta&&f.meta.exit?`<span class="sm">${esc(f.meta.exit)}</span>`:'–'],['Redemption',f=>f.interval?'Interval':'Open-ended']];
+  const rows=[['Fund house',f=>esc(amcOf(f)||f.brand)],['Category',f=>CAT[f.cat]],['Fund manager(s)',f=>f.meta&&f.meta.managers?esc(f.meta.managers.join(', ')):'–'],['Average AUM (latest quarter)',f=>crore(f.aum)],['Benchmark',f=>f.meta&&f.meta.bench?esc(f.meta.bench):'–'],['Launched',f=>f.launch?fmtD(f.launch):'–'],[`Return, common period from ${start?fmtD(start):'–'}`,f=>pct(cr(f,crRet))],['Volatility, common period',f=>{const v=cr(f,crVol);return v!=null?v.toFixed(2)+'%':'–'}],['Worst fall, common period',f=>{const v=cr(f,crDD);return v!=null?v.toFixed(2)+'%':'–'}],['NAV',f=>'₹'+fmtN(f.nav)],...PER.filter(([k])=>k!=='rl'&&k!=='w1').map(([k,l])=>[l,f=>pct(f[k])]),['Benchmark proxy return, common period',f=>{const b=benchFor(f,start);return b?pct((b[b.length-1][1]/b[0][1]-1)*100):'–'}],['Since launch (own start date)',f=>pct(f.rl)],['Max fall',f=>f.mdd!=null?f.mdd.toFixed(2)+'%':'–'],['Volatility since launch',f=>f.vol!=null?f.vol.toFixed(2)+'%':'–'],['Risk band (fund house)',f=>f.meta&&f.meta.risk?'Level '+f.meta.risk:'–'],['Expense ratio, Direct (max)',f=>f.meta&&f.meta.ter_direct!=null?f.meta.ter_direct.toFixed(2)+'%':'–'],['Exit load',f=>f.meta&&f.meta.exit?`<span class="sm">${esc(f.meta.exit)}</span>`:'–'],['Redemption',f=>f.interval?'Interval':'Open-ended']];
   document.getElementById('cmptbl').innerHTML=`<thead><tr><th></th>${sel.map((f,i)=>`<th style="text-align:right"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${COL[i]};margin-right:6px"></i><a href="#fund-${f.key}">${esc(short(f.name))}</a></th>`).join('')}</tr></thead><tbody>${rows.map(([l,fn])=>`<tr><td><b>${l}</b></td>${sel.map(f=>`<td>${fn(f)}</td>`).join('')}</tr>`).join('')}</tbody>`;
 }
 document.getElementById('cmpsel').addEventListener('change',()=>{picked.clear();document.querySelectorAll('#cmpsel select').forEach(s=>s.value&&picked.add(s.value));renderCompare();renderFunds()});
@@ -888,10 +938,10 @@ document.getElementById('cmpsel').addEventListener('change',()=>{picked.clear();
 // ---------- fund houses ----------
 function amcGroups(){
   const m={};for(const f of F)(m[f.brand]??={brand:f.brand,amc:AMC[f.brand]||'',list:[]}).list.push(f);
-  return Object.values(m).map(a=>{const w=a.list.filter(f=>f.m1!=null);a.avg=a.list.length?a.list.reduce((s,f)=>s+f.rl,0)/a.list.length:null;return a}).sort((a,b)=>b.list.length-a.list.length||a.brand.localeCompare(b.brand));
+  return Object.values(m).map(a=>{const w=a.list.filter(f=>f.aum!=null);a.aum=w.length?w.reduce((s,f)=>s+f.aum,0):null;a.q=w.length?w[0].aumQ:'';return a}).sort((a,b)=>a.brand.localeCompare(b.brand));
 }
 function renderAmcs(){
-  document.getElementById('amcall').innerHTML=amcGroups().map(a=>`<div class="card amc"><span class="tag">${esc(a.brand)} SIF</span><h3 style="margin-top:8px">${esc(a.amc||a.brand)}</h3><div class="mute sm">${a.list.length} strateg${a.list.length>1?'ies':'y'} · average since launch ${pt(a.avg)}</div>${RES.AMCR[a.brand]?`<p class="sm" style="margin:10px 0 0">${esc(RES.AMCR[a.brand])}</p>`:''}<ul>${a.list.map(f=>`<li><a href="#fund-${f.key}">${esc(short(f.name).replace(a.brand+' ',''))}</a>${pct(f.rl)}</li>`).join('')}</ul></div>`).join('');
+  document.getElementById('amcall').innerHTML=amcGroups().map(a=>`<div class="card amc"><span class="tag">${esc(a.brand)} SIF</span><h3 style="margin-top:8px">${esc(a.amc||a.brand)}</h3><div class="mute sm">${a.list.length} strateg${a.list.length>1?'ies':'y'}${a.aum?` · average AUM ${crore(a.aum)} (${esc(qShort(a.q))})`:''}</div>${RES.AMCR[a.brand]?`<p class="sm" style="margin:10px 0 0">${esc(RES.AMCR[a.brand])}</p>`:''}<ul>${a.list.map(f=>`<li><a href="#fund-${f.key}">${esc(short(f.name).replace(a.brand+' ',''))}</a><span class="sm">${f.aum!=null?crore(f.aum):'AUM –'} · since ${f.launch?fmtD(f.launch):'–'}</span></li>`).join('')}</ul></div>`).join('');
 }
 
 // ---------- fund page ----------
@@ -908,7 +958,7 @@ async function renderFund(k){
   <div class="card note-card" id="anote"></div>
   <div class="card" style="margin-top:20px"><div class="head" style="margin-bottom:6px"><h3>NAV history</h3><div class="tabs" id="frange">${[['m1','1M'],['m3','3M'],['m6','6M'],['all','Since launch']].map(([r,l])=>`<button class="chip" data-r="${r}" aria-pressed="${r===fundRange}">${l}</button>`).join('')}</div></div><svg class="chart" id="fchart" role="img" aria-label="NAV history chart"></svg><div class="legend" id="fleg"></div></div>
   <div class="g2" style="margin-top:20px">
-    <div class="card"><h3>Returns</h3><div class="scroll"><table style="margin-top:8px"><thead><tr><th>Period</th><th>This strategy</th><th>Category average</th><th>Rank in category</th></tr></thead><tbody>${PER.map(([k,l])=>`<tr><td>${l}</td><td>${pct(f[k])}</td><td>${pct(pavg(k))}</td><td>${rank(k)}</td></tr>`).join('')}</tbody></table></div></div>
+    <div class="card"><h3>Returns</h3><div class="scroll"><table style="margin-top:8px"><thead><tr><th>Period</th><th>This strategy</th><th>Category median</th><th>Strategies with data</th></tr></thead><tbody>${PER.map(([k,l])=>{const w=peers.filter(x=>x[k]!=null);return`<tr><td>${l}</td><td>${pct(f[k])}</td><td>${pct(medOf(w.map(x=>x[k])))}</td><td>${w.length}</td></tr>`}).join('')}</tbody></table></div></div>
     <div class="card"><h3>Risk and facts</h3><dl class="kv" style="margin-top:12px">
       <dt>Sharpe ratio</dt><dd>${f.sharpe!=null?f.sharpe.toFixed(2):'After 6 months'}</dd>
       <dt>Sortino ratio</dt><dd>${f.sortino!=null?f.sortino.toFixed(2):'After 6 months'}</dd>
@@ -922,6 +972,7 @@ async function renderFund(k){
       <dt>52-week low</dt><dd>₹${f.lo!=null?fmtN(f.lo):'–'}</dd>
       <dt>First NAV</dt><dd>${f.launch?fmtD(f.launch):'–'}</dd>
       <dt>Fund manager${f.meta&&f.meta.managers&&f.meta.managers.length>1?'s':''}</dt><dd style="text-align:right">${f.meta&&f.meta.managers?esc(f.meta.managers.join(', ')):'–'}</dd>
+      <dt>Average AUM${f.aumQ?' ('+esc(qShort(f.aumQ))+')':''}</dt><dd>${f.aum!=null?crore(f.aum)+(f.aumChg!=null?` <span class="sm mute">${pt(f.aumChg)} vs previous quarter</span>`:''):'Not yet reported by AMFI'}</dd>
       <dt>Benchmark</dt><dd>${f.meta&&f.meta.bench?esc(f.meta.bench):'–'}</dd>
       <dt>Risk band (fund house)</dt><dd>${f.meta&&f.meta.risk?'Level '+f.meta.risk+' of 5':'–'}</dd>
       <dt>Expense ratio, Direct (max)</dt><dd>${f.meta&&f.meta.ter_direct!=null?f.meta.ter_direct.toFixed(2)+'%':'–'}</dd>
@@ -948,8 +999,8 @@ async function renderFund(k){
   const bs=s.length?benchFor(f,s[0][0]):null;const sets=[{c:'var(--fill)',pts:s}];
   if(bs){const k0=s[0][1]/bs[0][1];sets.push({c:'var(--accent)',dash:1,pts:bs.map(p=>[p[0],p[1]*k0])});
     const br=(bs[bs.length-1][1]/bs[0][1]-1)*100,fr=(s[s.length-1][1]/s[0][1]-1)*100;
-    document.getElementById('fleg').innerHTML=`<span><i style="background:var(--fill)"></i>${esc(short(f.name))} ${pt(fr)}</span><span><i style="background:var(--accent)"></i>${esc(f.meta.bench)} ${pt(br)}</span><span class="mute">Difference ${pt(fr-br)} · from ${fmtD(s[0][0])}</span>`}
-  else document.getElementById('fleg').innerHTML=f.meta&&f.meta.bench?`<span class="mute">Benchmark: ${esc(f.meta.bench)} (index history not available yet)</span>`:'';
+    document.getElementById('fleg').innerHTML=`<span><i style="background:var(--fill)"></i>${esc(short(f.name))} ${pt(fr)}</span><span><i style="background:var(--accent)"></i>Benchmark proxy: ${esc(f.meta.bench)} ${pt(br)}</span><span class="mute">Difference ${pt(fr-br)} · from ${fmtD(s[0][0])} · proxy built from ${esc(benchLabel(f))} index-fund NAVs, <a href="#method">how</a></span>`}
+  else document.getElementById('fleg').innerHTML=f.meta&&f.meta.bench?`<span class="mute">Benchmark: ${esc(f.meta.bench)} (no index-fund proxy available for this benchmark)</span>`:'';
   line(document.getElementById('fchart'),sets,{fmt:v=>v>=100?v.toFixed(0):v.toFixed(2)});
   let pk=0;const dd=(S[k]||[]).map(p=>{pk=Math.max(pk,p[1]);return[p[0],(p[1]/pk-1)*100]});
   line(document.getElementById('ddchart'),[{c:'var(--down)',pts:dd}],{base:0,fmt:v=>v.toFixed(1)+'%'});
@@ -995,7 +1046,13 @@ function renderIndex(){
   document.getElementById('ixh').innerHTML=`<div><b>${last.toFixed(1)}</b><span>level (start = 100)</span></div><div><b>${pct(back(91))}</b><span>last 3 months</span></div><div><b>${pct(back(182))}</b><span>last 6 months</span></div><div><b>${cur>-0.05?'At a high':cur.toFixed(1)+'%'}</b><span>below its high</span></div><div><b>${mdd.toFixed(1)}%</b><span>worst fall so far</span></div><div><b>${vNow!=null?vNow.toFixed(1)+'%':'–'}</b><span>volatility, last 60 days</span></div>`;
   document.getElementById('ixbase').textContent=`Base date ${fmtD(s[0][0])}, when the first ${nm==='All SIFs'?'SIF':nm+' strategy'} published a NAV. Latest ${fmtD(s[s.length-1][0])}.`;
   document.getElementById('ixnow').textContent=`Today the ${nm} index includes ${members.length} strateg${members.length===1?'y':'ies'}. Equal-weighted and rebalanced daily.`;
-  line(document.getElementById('ixchart'),[{c:'var(--fill)',pts:s}],{base:100});
+  const ixSets=[{c:'var(--fill)',pts:s}];let ixLeg='';
+  if(B&&B._cat&&B._cat[ixCat]&&B[B._cat[ixCat]]){const bk=B._cat[ixCat],bb=B[bk].filter(p=>p[0]>=s[0][0]);if(bb.length>5){const b0=bb[0][1],s0=(s.find(p=>p[0]>=bb[0][0])||s[0])[1];ixSets.push({c:'var(--accent)',dash:1,pts:bb.map(p=>[p[0],p[1]/b0*s0])});
+    const bBack=n=>{const d=new Date(bb[bb.length-1][0]);d.setDate(d.getDate()-n);const c=d.toISOString().slice(0,10);if(bb[0][0]>c)return null;const q=[...bb].reverse().find(x=>x[0]<=c);return q?(bb[bb.length-1][1]/q[1]-1)*100:null};
+    const lab=bk==='_ALL'?B._meta._ALL.label:bk+' ('+(B._meta[bk]||{}).label+')';
+    ixLeg=`<span><i style="background:var(--fill)"></i>${nm} index ${pt(back(182))} in 6 months</span><span><i style="background:var(--accent)"></i>Benchmark proxy: ${esc(lab)} ${pt(bBack(182))} in 6 months</span><span class="mute">${bk==='_ALL'?'A balanced reference, because All SIFs mixes equity and hybrid strategies.':'The benchmark most used by strategies in this category.'} Built from AMFI NAVs of index funds; <a href="#method">how</a>.</span>`}}
+  document.getElementById('ixleg').innerHTML=ixLeg||'<span class="mute">Benchmark proxy line appears once index-fund data has loaded.</span>';
+  line(document.getElementById('ixchart'),ixSets,{base:100});
   line(document.getElementById('ixdd'),[{c:'var(--down)',pts:dd}],{base:0,fmt:v=>v.toFixed(1)+'%'});
   renderBreadth();
   if(rv.length)line(document.getElementById('ixvol'),[{c:'var(--accent)',pts:rv}],{fmt:v=>v.toFixed(1)+'%'});else document.getElementById('ixvol').innerHTML='';
@@ -1012,6 +1069,74 @@ function renderBreadth(){
   const B=[['Fell more than 1%',v=>v<-1],['Fell 0.25% to 1%',v=>v>=-1&&v<-0.25],['Roughly flat (±0.25%)',v=>v>=-0.25&&v<=0.25],['Rose 0.25% to 1%',v=>v>0.25&&v<=1],['Rose more than 1%',v=>v>1]];
   const cnt=B.map(([l,t])=>[l,today.filter(f=>t(f.day)).length]),mx=Math.max(1,...cnt.map(c=>c[1]));
   document.getElementById('movers').innerHTML=cnt.map(([l,n],i)=>`<div class="bar"><span class="t">${l}</span><span class="tr"><span class="f${i<2?' neg':''}" style="width:${n/mx*100}%"></span></span><span class="v">${n}</span></div>`).join('');
+}
+const catOfName=n=>/hybrid/i.test(n)?'H':/ex-?\s*top\s*100/i.test(n)?'X':/asset allocator/i.test(n)?'A':/sector/i.test(n)?'S':/debt/i.test(n)?(/sector/i.test(n)?'Q':'D'):'E';
+let MALL=null;
+function renderNfo(){
+  const M=MALL||{},today=new Date().toISOString().slice(0,10),addD=(d,n)=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+  const fundOf=m=>F.find(f=>(m.code_list||[]).includes(f.code))||F.find(f=>m.fund&&f.name.toLowerCase().replace(/[^a-z0-9]/g,'')===m.fund.toLowerCase().replace(/\bfund\b/g,'').replace(/[^a-z0-9]/g,''));
+  const items=Object.entries(M).filter(([k])=>k.startsWith('n:')).map(([,m])=>({m,f:fundOf(m)}));
+  const extra=(window.NFO||[]).map(x=>({m:{fund:x.name,nfo_open:x.open,nfo_close:x.close,bench:x.bench,doc:x.doc,src:x.src,managers:x.managers},f:null,manual:1}));
+  const kn=n=>(n||'').toLowerCase().replace(/\bfund\b/g,'').replace(/[^a-z0-9]/g,'');const have=new Set(items.map(it=>kn(it.m.fund)));const fk=new Set(F.map(f=>kn(f.name)));
+  const all=items.concat(extra.filter(x=>!have.has(kn(x.m.fund))&&!fk.has(kn(x.m.fund))));
+  const open=[],up=[],wait=[];
+  for(const it of all){if(it.f)continue;const o=/^\d{4}-\d\d-\d\d$/.test(it.m.nfo_open||'')?it.m.nfo_open:'',c=it.m.nfo_close||(o?addD(o,14):'');if(!o)continue;if(o>today)up.push(it);else if(c>=today)open.push(it);else if(c>=addD(today,-60))wait.push(it)}
+  const rec=F.filter(f=>f.launch&&f.launch>=addD(today,-120)).sort((a,b)=>b.launch.localeCompare(a.launch));
+  const nm=m=>(m.fund||'').replace(/\s+-\s+/g,'-');const brand=n=>n.split(' ')[0];
+  const card=(it,c,dt)=>{const m=it.m,n=nm(m),cat=catOfName(n);return`<div class="nfoc" style="--c:${c}"><div><h4>${esc(n)}</h4><div class="sm">${esc(AMC[brand(n)]||brand(n)+' SIF')} · ${CAT[cat]||''}${m.bench?' · Benchmark '+esc(m.bench):''}${m.managers?' · '+esc([].concat(m.managers).join(', ')):''}</div></div><div class="dt">${dt}${m.doc?`<br><a href="${m.doc}">Strategy document</a>`:''}${m.src?`<br><a href="${m.src}">Source (news)</a>`:''}</div></div>`};
+  const fmt=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?fmtD(d):'–';
+  document.getElementById('nfok').innerHTML=`<div><b>${open.length}</b><span>open now</span></div><div><b>${up.length}</b><span>coming up</span></div><div><b>${wait.length}</b><span>closed, awaiting first NAV</span></div><div><b>${rec.length}</b><span>launched in the last 120 days</span></div>`;
+  document.getElementById('nfoopen').innerHTML=open.length?`<div class="nfol">${open.map(it=>card(it,'var(--up)',`Open ${fmt(it.m.nfo_open)}<br><b>Closes ${fmt(it.m.nfo_close)}</b>`)).join('')}</div>`:'<p class="mute">No SIF NFO is open today, based on the documents filed with AMFI.</p>';
+  document.getElementById('nfoup').innerHTML=up.length?`<div class="nfol">${up.sort((a,b)=>a.m.nfo_open.localeCompare(b.m.nfo_open)).map(it=>card(it,'var(--accent)',`<b>Opens ${fmt(it.m.nfo_open)}</b><br>Closes ${fmt(it.m.nfo_close)}`)).join('')}</div>`:'<p class="mute">No upcoming SIF NFO has been filed with AMFI yet. New offers appear here as soon as their documents are published.</p>';
+  document.getElementById('nfowait').innerHTML=wait.length?`<div class="nfol">${wait.map(it=>card(it,'#5a7391',`Closed ${fmt(it.m.nfo_close)}${it.m.allot?'<br>Allotment '+fmt(it.m.allot):''}`)).join('')}</div>`:'<p class="mute">None right now.</p>';
+  const nh=document.getElementById('nfohome');if(nh){const L=[...open.map(it=>['Open now',nm(it.m),'closes '+fmt(it.m.nfo_close),'var(--up)']),...up.map(it=>['Coming up',nm(it.m),'opens '+fmt(it.m.nfo_open),'var(--accent)']),...rec.slice(0,4).map(f=>['Launched',f.name,'first NAV '+fmtD(f.launch),'var(--fill)'])].slice(0,6);
+    nh.innerHTML=`<div class="nfok" style="margin:6px 0 12px"><div><b>${open.length}</b><span>open now</span></div><div><b>${up.length}</b><span>coming up</span></div><div><b>${rec.length}</b><span>launched, last 120 days</span></div></div><div class="nfol">${L.map(([t,n,d,c])=>`<div class="nfoc" style="--c:${c};padding:9px 12px"><div><span class="sm">${t}</span><h4 style="font-size:14px">${esc(n)}</h4></div><div class="dt">${d}</div></div>`).join('')}</div>`}
+  document.getElementById('nforec').innerHTML=rec.length?`<div class="nfol">${rec.map(f=>`<a class="nfoc" style="--c:var(--fill);text-decoration:none;color:inherit" href="#fund-${f.key}"><div><h4>${esc(f.name)}</h4><div class="sm">${esc(amcOf(f)||f.brand)} · ${CAT[f.cat]}${f.meta&&f.meta.bench?' · Benchmark '+esc(f.meta.bench):''}${f.meta&&f.meta.managers?' · '+esc(f.meta.managers.join(', ')):''}</div></div><div class="dt">First NAV ${fmtD(f.launch)}${f.meta&&/^\d{4}-\d\d-\d\d$/.test(f.meta.nfo_open||'')?'<br>NFO opened '+fmtD(f.meta.nfo_open):''}</div></a>`).join('')}</div>`:'<p class="mute">None.</p>';
+}
+function mktRows(){
+  const per=[['m1',30,'1M'],['m3',91,'3M'],['m6',182,'6M'],['y1',365,'1Y']];
+  const ret=(a,n)=>{if(!a||a.length<2)return null;const L=a[a.length-1],d=new Date(L[0]+'T00:00:00');d.setDate(d.getDate()-n);const c=d.toISOString().slice(0,10);if(a[0][0]>c)return null;let p=null;for(const x of a){if(x[0]<=c)p=x;else break}return p?(L[1]/p[1]-1)*100:null};
+  const rows=[];if(B)for(const k of ['N50','NEXT50','N100','MID150','SMALL250','N500']){const a=B['_C_'+k];if(a)rows.push({g:'m',n:(B._clabel||{})[k]||k,v:per.map(p=>ret(a,p[1])),sub:(B._comp&&B._comp[k]?B._comp[k][0]:'')})}
+  if(IX){rows.push({g:'s',n:'All SIFs (SIFBazaar Index)',v:per.map(p=>ret(IX.ALL,p[1]))});for(const c of Object.keys(CAT))if(IX[c])rows.push({g:'s',n:CAT[c],v:per.map(p=>ret(IX[c],p[1]))})}
+  return {per,rows};
+}
+function renderMkt(){const el=document.getElementById('mkt');if(!el)return;const {per,rows}=mktRows();if(!rows.length){el.innerHTML='';return}
+  const cell=v=>`<td>${pct(v)}</td>`;const m=rows.filter(r=>r.g==='m'),sf=rows.filter(r=>r.g==='s');
+  el.innerHTML=`<div class="scroll"><table class="mkt"><thead><tr><th>Index</th>${per.map(p=>`<th>${p[2]}</th>`).join('')}</tr></thead><tbody>${m.length?`<tr class="grp"><td colspan="5">Market indices (index-fund NAV proxies)</td></tr>${m.map(r=>`<tr><td>${esc(r.n)}<div class="sm mute" style="font-weight:400">via ${esc(r.sub)}</div></td>${r.v.map(cell).join('')}</tr>`).join('')}`:''}<tr class="grp"><td colspan="5">SIF categories (SIFBazaar indices, equal-weighted)</td></tr>${sf.map(r=>`<tr><td>${esc(r.n)}</td>${r.v.map(cell).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function renderWeek(){
+  const el=document.getElementById('wkg');if(!el||!F.length)return;const C=[];
+  const A=IX&&IX.ALL;const ch=(a,n)=>a&&a.length>n?(a[a.length-1][1]/a[a.length-1-n][1]-1)*100:null;
+  const w=F.filter(f=>f.w1!=null),upw=w.filter(f=>f.w1>0).length;
+  if(A)C.push(['var(--fill)','SIF market, last 5 trading days',pt(ch(A,5)),`${upw} of ${w.length} strategies rose over the week. The SIFBazaar Index is an equal-weighted average of every SIF.`,'#home','Index explained below']);
+  if(IX){const cv=Object.keys(CAT).filter(c=>IX[c]&&IX[c].length>22).map(c=>{const a=IX[c].slice(-21),r=[];for(let i=1;i<a.length;i++)r.push(a[i][1]/a[i-1][1]-1);const m=r.reduce((x,y)=>x+y,0)/r.length;return[c,Math.sqrt(r.reduce((x,y)=>x+(y-m)**2,0)/(r.length-1))*Math.sqrt(252)*100]}).sort((a,b)=>a[1]-b[1]);
+    if(cv.length>1)C.push(['#5a7391','Smoothest and bumpiest, last month',`${cv[0][1].toFixed(1)}% vs ${cv[cv.length-1][1].toFixed(1)}%`,`${CAT[cv[0][0]]} strategies had the smallest daily swings and ${CAT[cv[cv.length-1][0]]} the largest (annualised volatility of the category index).`,'#lab','See the Category Lab']);
+    const d=A?A.slice(-22):[];let wd=null;for(let i=1;i<d.length;i++){const r=(d[i][1]/d[i-1][1]-1)*100;if(!wd||r<wd[1])wd=[d[i][0],r,i]}
+    if(wd){const mv=c=>{const a=IX[c];if(!a)return null;const k=a.findIndex(p=>p[0]===wd[0]);return k>0?(a[k][1]/a[k-1][1]-1)*100:null};const e=[mv('E'),mv('X')].filter(x=>x!=null),h=mv('H');
+      if(e.length&&h!=null)C.push(['var(--accent)','Hedging check: worst day of the month',`${pt(h)} vs ${pt(e.reduce((x,y)=>x+y,0)/e.length)}`,`On ${fmtD(wd[0])}, hybrid long-short strategies moved ${pt(h)} on average, against ${pt(e.reduce((x,y)=>x+y,0)/e.length)} for equity-oriented ones.`,'#pulse-latest','More in SIF Bazaar Pulse'])}}
+  const Q=AU&&AU.quarterly||[];if(Q.length){const c=Q[1]&&Q[1].total_cr?(Q[0].total_cr/Q[1].total_cr-1)*100:null;C.push(['#b8862e','Money in SIFs',crore(Q[0].total_cr),`Average assets in ${Q[0].period}${c!=null?`, ${pt(c)} on the previous quarter`:''}, across ${Q[0].strategies.length} strategies. Source: AMFI.`,'#home','Where the money is'])}
+  const nw=[...F].filter(f=>f.launch).sort((a,b)=>b.launch.localeCompare(a.launch))[0];
+  if(nw)C.push(['#7a5c9e','Newest strategy',esc(short(nw.name)),`${esc(amcOf(nw)||nw.brand)} · ${CAT[nw.cat]} · first NAV ${fmtD(nw.launch)}. ${F.filter(f=>f.launch&&(Date.now()-new Date(f.launch))/864e5<=90).length} strategies launched in the last 90 days.`,'#fund-'+nw.key,'Strategy facts']);
+  const t=new Date(),nx=new Date(t.getFullYear(),t.getMonth()+(t.getDate()>=10?1:0),10);C.push(['var(--deep,#2f4a40)','Next SIF Bazaar Pulse',nx.toLocaleDateString('en-IN',{day:'numeric',month:'short'}),`The monthly report on launches, category behaviour, risk and regulation, in plain language.`,'#pulse','Read past issues']);
+  el.innerHTML=C.map(([c,h,b,p,href,cta])=>`<a class="wkc" style="--c:${c}" href="${href}"><small>${h}</small><b>${b}</b><p>${p}</p><em>${cta} →</em></a>`).join('');
+  document.getElementById('wkdate').textContent='Data as of '+fmtD(asof);
+  renderNfo();
+}
+function renderMethodBench(){const el=document.getElementById('methbench');if(!el||!B||!B._meta)return;
+  const C=B._comp||{};el.innerHTML=`<div class="scroll"><table><thead><tr><th>Benchmark (as named in scheme documents)</th><th>Proxy used</th><th>Funds whose AMFI NAVs we use</th></tr></thead><tbody>${Object.entries(B._meta).map(([k,m])=>`<tr><td>${k==='_ALL'?'All SIFs reference (our own blend)':esc(k)}</td><td>${esc(m.label)}</td><td>${m.parts.map(p=>`${esc(p[2])} (AMFI code ${p[3]})`).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`}
+function renderAum(){
+  const el=document.getElementById('aumk');if(!el)return;const Q=AU&&AU.quarterly||[];
+  if(!Q.length){el.innerHTML='<p class="mute">AUM data is loading from AMFI and will appear after the next nightly update.</p>';return}
+  const q=Q[0],p=Q[1],chg=p&&p.total_cr?(q.total_cr/p.total_cr-1)*100:null;
+  const bycat={},byamc={};
+  for(const st of q.strategies){const f=F.find(x=>st.codes.includes(x.code));const c=f?f.cat:null;const nm=c?CAT[c]:(st.cat||'').split(' - ').pop();bycat[nm]=(bycat[nm]||0)+st.cr;const a=(st.sif||'').replace(/ SIF$/,'');byamc[a]=(byamc[a]||0)+st.cr}
+  const big=Object.entries(bycat).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('aumh').textContent=`SIF assets under management: ${crore(q.total_cr)}`;
+  el.innerHTML=`<div><b>${crore(q.total_cr)}</b><span>average AUM, ${esc(q.period)}</span></div><div><b>${chg!=null?pt(chg):'–'}</b><span>change vs ${p?esc(p.period):'previous quarter'}</span></div><div><b>${q.strategies.length}</b><span>strategies reporting assets</span></div><div><b>${big[0]?Math.round(big[0][1]/q.total_cr*100)+'%':'–'}</b><span>of assets in ${big[0]?esc(big[0][0]):'–'}</span></div>`;
+  const hb=(rows,tot)=>rows.map(([n,v])=>`<div class="hb"><span>${esc(n)}</span><span class="t"><i style="width:${Math.max(1,v/rows[0][1]*100).toFixed(1)}%"></i></span><b>${crore(v)}</b></div>`).join('');
+  document.getElementById('aumcat').innerHTML=hb(big,q.total_cr)+`<p class="sm mute" style="margin:8px 0 0">${big.map(([n,v])=>`${esc(n)} ${Math.round(v/q.total_cr*100)}%`).join(' · ')}</p>`;
+  document.getElementById('aumamc').innerHTML=hb(Object.entries(byamc).sort((a,b)=>b[1]-a[1]),q.total_cr);
+  document.getElementById('aumsrc').innerHTML=`Source: <a href="https://www.amfiindia.com/sif/average-aum">AMFI, SIF average AUM (scheme-wise)</a>, ${esc(q.period)}. Size is shown for information only; a larger fund is not a better fund. Updated nightly when AMFI publishes a new quarter.`;
 }
 function renderScores(){
   const top=F.filter(f=>f.sharpe!=null).sort((a,b)=>a.name.localeCompare(b.name));
@@ -1132,9 +1257,9 @@ function renderLab(){
     const dark=q>.6;return`<span class="pill" style="background:${c};${dark?'color:#fff':''}">${t==='r'?pt(v):v.toFixed(2)+'%'}</span>`};
   let list=[...rows];if(labS){list.sort((a,b)=>{const x=a[labS],y=b[labS];if(x==null)return 1;if(y==null)return -1;return(x-y)*labD})}else list.sort((a,b)=>(a.launch||'').localeCompare(b.launch||''));
   const nr=cols.filter(c=>c[2]==='r').length,nv=cols.filter(c=>c[2]==='v').length;
-  document.getElementById('labt').innerHTML=`<thead><tr><th rowspan="2" style="text-align:left">Strategy</th><th rowspan="2">Launched</th><th rowspan="2">Volatility level</th>${nr?`<th class="g-r sep" colspan="${nr}">Absolute return</th>`:''}${nv?`<th class="g-v sep" colspan="${nv}">Volatility, annualised</th>`:''}</tr>
+  document.getElementById('labt').innerHTML=`<thead><tr><th rowspan="2" style="text-align:left">Strategy</th><th rowspan="2">Launched</th><th rowspan="2">AUM ₹ Cr</th><th rowspan="2">Volatility level</th>${nr?`<th class="g-r sep" colspan="${nr}">Absolute return</th>`:''}${nv?`<th class="g-v sep" colspan="${nv}">Volatility, annualised</th>`:''}</tr>
     <tr>${cols.map(([k,l,t],i)=>`<th class="${t==='r'?'g-r':'g-v'}${(i===0||(t==='v'&&cols[i-1][2]==='r'))?' sep':''}"><button data-k="${k}" style="background:none;border:0;color:inherit;font:inherit;min-height:32px">${l}${labS===k?(labD<0?' ↓':' ↑'):''}</button></th>`).join('')}</tr></thead>
-    <tbody>${list.map(f=>`<tr><td class="nm"><a href="#fund-${f.key}">${esc(f.brand)} SIF</a><small>${[amcOf(f),f.interval?'interval':''].filter(Boolean).map(esc).join(' · ')}</small>${f.meta&&f.meta.managers?`<small>${esc(f.meta.managers.slice(0,2).join(', '))}${f.meta.managers.length>2?' +'+(f.meta.managers.length-2):''}</small>`:''}</td><td class="sm" style="white-space:nowrap">${f.launch?new Date(f.launch+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'}):'–'}</td><td style="white-space:nowrap">${lvlHtml(f.vol)}</td>${cols.map(([k,,t],i)=>`<td class="${(i===0||(t==='v'&&cols[i-1][2]==='r'))?'sep':''}">${shade(k,f[k],t)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    <tbody>${list.map(f=>`<tr><td class="nm"><a href="#fund-${f.key}">${esc(f.brand)} SIF</a><small>${[amcOf(f),f.interval?'interval':''].filter(Boolean).map(esc).join(' · ')}</small>${f.meta&&f.meta.managers?`<small>${esc(f.meta.managers.slice(0,2).join(', '))}${f.meta.managers.length>2?' +'+(f.meta.managers.length-2):''}</small>`:''}</td><td class="sm" style="white-space:nowrap">${f.launch?new Date(f.launch+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'}):'–'}</td><td class="sm">${f.aum!=null?Math.round(f.aum).toLocaleString('en-IN'):'–'}</td><td style="white-space:nowrap">${lvlHtml(f.vol)}</td>${cols.map(([k,,t],i)=>`<td class="${(i===0||(t==='v'&&cols[i-1][2]==='r'))?'sep':''}">${shade(k,f[k],t)}</td>`).join('')}</tr>`).join('')}</tbody>`;
 }
 document.getElementById('labc').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){labC=b.dataset.c;labS=null;renderLab()}});
 document.getElementById('labv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;labV=b.dataset.v;for(const x of document.querySelectorAll('#labv button'))x.setAttribute('aria-pressed',x===b);renderLab()});
@@ -1298,7 +1423,8 @@ function renderIssue(id){
   <p class="take"><b>Takeaway.</b> A category that falls less on down days usually also rises less on up days. That trade-off is the point of hedged and hybrid strategies; it is not good or bad on its own.</p>
   <h3>4. New launches</h3>${fresh.length?`<div class="scroll"><table><thead><tr><th>Strategy</th><th>Fund house</th><th>Category</th><th>First NAV</th><th>Fund managers</th><th>Benchmark</th></tr></thead><tbody>${fresh.map(f=>`<tr><td><a href="#fund-${f.key}">${esc(f.name)}</a></td><td>${esc(amcOf(f)||f.brand)}</td><td>${CAT[f.cat]}</td><td>${fmtD(f.launch)}</td><td>${f.meta&&f.meta.managers?esc(f.meta.managers.join(', ')):'–'}</td><td>${f.meta&&f.meta.bench?esc(f.meta.bench):'–'}</td></tr>`).join('')}</tbody></table></div>`:'<p>No new strategy started publishing NAVs this month.</p>'}
   <h3>5. Regulation and industry</h3>${P.events&&P.events.length?`<ul>${P.events.map(([h,t,sk])=>`<li><b>${esc(h)}.</b> ${esc(t)}${sk&&RES.SRC[sk]?` <a class="sm" href="${RES.SRC[sk][1]}">Source</a>`:''}</li>`).join('')}</ul>`:'<p class="mute">No notable regulatory change this month.</p>'}
-  <p class="mute sm">Assets under management and flows are not in AMFI's daily NAV data. We will add them once AMFI's monthly SIF disclosures can be sourced reliably.</p>
+  <h3>Assets under management</h3>${(()=>{const Q=AU&&AU.quarterly||[];if(!Q.length)return'<p class="mute sm">AMFI AUM data will appear here after the next nightly update.</p>';const q=Q[0],pq=Q[1];const c=pq&&pq.total_cr?(q.total_cr/pq.total_cr-1)*100:null;const bc={};for(const st of q.strategies){const f=F.find(x=>st.codes.includes(x.code));const n=f?CAT[f.cat]:(st.cat||'').split(' - ').pop();bc[n]=(bc[n]||0)+st.cr}
+    return `<p>SIFs managed an average of <b>${crore(q.total_cr)}</b> in ${esc(q.period)}${c!=null?`, ${pt(c)} on ${esc(pq.period)}`:''}, according to AMFI's latest quarterly disclosure.</p><div class="scroll"><table><thead><tr><th>Category</th><th>Average AUM</th><th>Share</th></tr></thead><tbody>${Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<tr><td>${esc(n)}</td><td>${crore(v)}</td><td>${Math.round(v/q.total_cr*100)}%</td></tr>`).join('')}</tbody></table></div><p class="sm mute">Source: <a href="https://www.amfiindia.com/sif/average-aum">AMFI SIF average AUM</a>. Size is information, not a measure of quality.</p>`})()}
   <h3>6. What this means for investors</h3><div class="means">${M.map(x=>`<p>${x}</p>`).join('')}</div>
   </div><aside class="gloss"><h4>Jargon, explained</h4><dl>${gl.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl></aside></div>
   <div class="card noprint" style="margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><h3 style="margin:0">Get Pulse every month</h3><p class="mute" style="margin:4px 0 0">On WhatsApp, on the 10th. AMFI-registered Mutual Fund Distributor, ARN-349123.</p></div><a class="btn" href="https://wa.me/919925005898?text=Please%20send%20me%20SIF%20Bazaar%20Pulse%20every%20month">Subscribe on WhatsApp</a></div>
@@ -1307,7 +1433,7 @@ function renderIssue(id){
 document.getElementById('issueart').addEventListener('click',e=>{const a=e.target.closest('[data-labc]');if(a){labC=a.dataset.labc;labS=null}});
 
 // ---------- router ----------
-const VIEWS=['pulse','issue','research','note','method','analyst','lab','finder','home','funds','performance','compare','amcs','tools','learn','fund'];
+const VIEWS=['nfo','pulse','issue','research','note','method','analyst','lab','finder','home','funds','performance','compare','amcs','tools','learn','fund'];
 function route(){
   if(!F.length)return;
   const h=location.hash.slice(1)||'home';
@@ -1316,7 +1442,9 @@ function route(){
   for(const a of document.querySelectorAll('#nav>a'))a.classList.toggle('on',a.getAttribute('href')==='#'+v);for(const d of document.querySelectorAll('header details'))d.open=false;
   if(v==='funds')renderFunds();
   if(v==='research')renderResearch();
+  if(v==='method')renderMethodBench();
   if(v==='pulse')renderPulse();
+  if(v==='nfo')renderNfo();
   if(v==='issue')renderIssue(h.slice(6));
   if(v==='note')renderNote(h.slice(5));
   if(v==='method')document.getElementById('methsrc').innerHTML='Sources: '+srcLinks(['amfi','circ','faq']);

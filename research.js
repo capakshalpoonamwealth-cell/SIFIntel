@@ -163,3 +163,12 @@ window.PULSE = {
     comment: 'November brought three new strategies, two of them from fund houses new to SIFs (AlphaGrep\u2019s Eminence and Sundaram\u2019s Select), spread across the hybrid, equity ex-top 100 and active asset allocator categories. With so many young strategies, it helps to weigh the 3-month and 6-month windows, volatility and worst falls far more than any single month’s return. Investors coming from arbitrage or debt funds may want to look first at the hybrid category’s volatility, and equity investors may want to check whether a long-short strategy actually cushioned the falls during the month.'
   }
 };
+
+// NFO Tracker: optional hand-entered NFOs announced by fund houses before their documents reach AMFI.
+// Each entry: {name, open: 'YYYY-MM-DD', close: 'YYYY-MM-DD', bench, doc (link), src (link)}.
+window.NFO = [
+  {name: 'Numa SIF Equity Long-Short Fund', open: '2026-12-04', close: '2026-12-18', bench: 'NIFTY 500 TRI', managers: 'Sumit Agrawal', src: 'https://www.fmlive.in/nuvama-mutual-fund-launches-numa-sif-with-equity-long-short-fund-as-its-first-offering/'},
+  {name: 'H-SIF Equity Ex-Top 100 Long-Short Fund', open: '2026-12-04', close: '2026-12-18', src: 'https://paisakaudi.com/h-sif-equity-ex-top-100-long-short-fund-nfo-review/'},
+  {name: 'Altiva Active Asset Allocator Long-Short Fund', open: '2026-12-04', close: '2026-12-18', src: 'https://paisakaudi.com/altiva-active-asset-allocator-long-short-sif-nfo-review/'},
+  {name: 'iSIF Sector Rotation Long-Short Fund', open: '2026-12-07', close: '2026-12-21', src: 'https://paisakaudi.com/icici-prudential-isif-sector-rotation-long-short-fund-nfo-review/'}
+];
