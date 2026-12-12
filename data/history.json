@@ -1,4 +1,32 @@
 {
+"backfilled": [
+"altivaequityextop100longshort",
+"altivaequitylongshort",
+"apexequityextop100longshort",
+"apexequitylongshort",
+"arthayaequitylongshort",
+"arudhaequitylongshort",
+"divinitiequitylongshort",
+"dynasifactiveassetallocatorlongshort",
+"dynasifequityextop100longshort",
+"dynasifequitylongshort",
+"infinityequitylongshort",
+"infinityhybridlongshort",
+"isifequityextop100longshort",
+"isifequitylongshort",
+"magnumequityextop100longshort",
+"msifequitylongshort",
+"prismhybridlongshort",
+"qsifequityextop100longshort",
+"qsifequitylongshort",
+"sapphireequitylongshort",
+"selectequityextop100longshort",
+"summitequitylongshort",
+"titaniumactiveassetallocatorlongshort",
+"titaniumequitylongshort",
+"wsifequityextop100longshort",
+"wsifequitylongshort"
+],
 "meta": {
 "altivaequityextop100longshort": {
 "brand": "Altiva",

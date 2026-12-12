@@ -1,6 +1,6 @@
 """Fetch AMFI's daily SIF NAV file, add it to data/history.json and rebuild data/navs.json.
 
-Strategies with under 40 days of history are backfilled from AMFI's NAV history service.
+Each strategy's full history is loaded once from AMFI's NAV history service.
 
 Run: python scripts/update.py            (fetch from AMFI)
      python scripts/update.py FILE.txt   (use a saved copy of SIF_NAVAll.txt)
@@ -11,6 +11,7 @@ import pathlib
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -122,15 +123,26 @@ def main():
         hist["navs"].setdefault(r["date"], {})[k] = r["nav"]
         hist["meta"][k] = {"name": r["name"], "brand": r["brand"], "cat": r["cat"]}
 
-    # fill in history for any strategy with little of it (new strategies, or the first run)
+    # load full history once per strategy (new strategies, or the first run); AMFI rate-limits, so go slowly
+    done = set(hist.setdefault("backfilled", []))
     for k, r in today.items():
-        have = sum(1 for d in hist["navs"] if k in hist["navs"][d])
-        if have < 40 and "--no-backfill" not in sys.argv:
+        if k in done or "--no-backfill" in sys.argv:
+            continue
+        for attempt in range(3):
             try:
                 print(f"backfill {r['name']}: {backfill(hist, k, r['code'], r['date'])} NAVs")
+                done.add(k)
+                break
+            except urllib.error.HTTPError as e:
+                if e.code != 429:
+                    print(f"backfill {r['name']} failed: {e}")
+                    break
+                time.sleep(30 * (attempt + 1))
             except Exception as e:  # keep going; the daily file still updates
                 print(f"backfill {r['name']} failed: {e}")
-            time.sleep(0.5)
+                break
+        time.sleep(3)
+    hist["backfilled"] = sorted(done)
     HIST.write_text(json.dumps(hist, indent=0, sort_keys=True) + "\n")
 
     funds = []
