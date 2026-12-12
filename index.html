@@ -176,9 +176,9 @@ details p{margin:8px 0 0;color:var(--mute)}
 label.f{display:grid;gap:4px;font-size:14px;font-weight:600}
 label.f select,label.f input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px}
 .view[hidden]{display:none}
-.ixh{display:flex;gap:28px;flex-wrap:wrap;align-items:end}
-.ixh b{display:block;font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
-.ixh span{font-size:13px;color:var(--mute)}
+.ixh{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:14px 18px;align-items:end}
+.ixh b{display:block;font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.ixh span{font-size:13px;color:var(--mute)}.ixh b span{font-size:inherit;color:inherit}
 .breadth{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--panel);margin:8px 0 4px}
 .breadth i{display:block}
 .mv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px;margin-top:10px}
@@ -213,6 +213,7 @@ a.ncard{text-decoration:none;color:var(--ink);display:flex;flex-direction:column
 .pstat div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}.pstat b{display:block;font-size:26px;font-weight:800}.pstat span{font-size:13px;color:var(--mute)}
 .issue-cover{background:var(--brand);color:#fff;border-radius:18px;padding:26px;margin:10px 0 20px}.issue-cover h2{color:#fff}.issue-cover p{color:rgba(255,255,255,.88);margin:6px 0 0}
 .art table{width:100%;font-size:15px}
+.ixread ol{padding-left:18px;margin:10px 0 0}.ixread li{font-size:15px;line-height:1.55;margin-bottom:8px}
 .labhd{background:var(--brand);color:#fff;padding:36px 0 0}
 .labhd h2{font-size:clamp(28px,3.6vw,42px)}
 .seg{display:flex;gap:4px;margin-top:22px;overflow-x:auto}
@@ -340,15 +341,31 @@ footer .brand .n{color:#fff}
   </div></div>
 
   <section><div class="w">
-    <div class="head"><div><h2 id="ixt">The SIFBazaar Index</h2><p class="lede">Our own index of the whole SIF market: every strategy weighted equally, starting at 100 on the first SIF NAV. Pick a category to see its own index.</p></div><div class="tabs" id="ixc"></div></div>
+    <div class="head"><div><span class="tag">Market thermometer</span><h2 id="ixt" style="margin-top:8px">SIFBazaar Index</h2><p class="lede">One line that shows how SIFs as a group have behaved, overall and by category. Pick a category; every number below follows your choice.</p></div><div class="tabs" id="ixc"></div></div>
     <div class="g2" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
-      <div class="card"><div class="ixh" id="ixh"></div><svg class="chart" id="ixchart" style="margin-top:10px" role="img" aria-label="SIFBazaar Index chart"></svg></div>
       <div class="card">
-        <h3>Market breadth</h3>
-        <div id="breadth"></div>
-        <h3 style="margin-top:20px">Today's movers</h3>
-        <div class="mv" id="movers"></div>
+        <div class="ixh" id="ixh"></div>
+        <svg class="chart" id="ixchart" style="margin-top:10px" role="img" aria-label="SIFBazaar Index chart"></svg>
+        <p class="sm mute" id="ixbase" style="margin:6px 0 0"></p>
       </div>
+      <div class="card ixread">
+        <h3>How to read it</h3>
+        <ol>
+          <li><b>Start at 100.</b> Think of ₹100 spread equally across every strategy on the base date. The dashed line is that starting ₹100.</li>
+          <li><b>New launches join on their first NAV day</b> with the same weight as the rest, so a new fund never jumps the index.</li>
+          <li><b>Above 100</b> means the group is worth more than it was at the start; <b>below 100</b> means less.</li>
+          <li>It is a measure of the market, not a fund you can buy, and it does not include any costs you would pay.</li>
+        </ol>
+        <p class="sm mute" id="ixnow"></p>
+      </div>
+    </div>
+    <div class="g2" style="margin-top:20px">
+      <div class="card"><h3>Falls from the peak</h3><p class="sm mute" style="margin:4px 0 0">How far the index stood below its previous high on each day. Deeper dips mean rougher rides.</p><svg class="chart" id="ixdd" style="height:190px" role="img" aria-label="Index drawdown chart"></svg></div>
+      <div class="card"><h3>How bumpy the ride has been</h3><p class="sm mute" style="margin:4px 0 0">Volatility of the index over the previous 60 trading days, annualised. Higher means bigger daily swings.</p><svg class="chart" id="ixvol" style="height:190px" role="img" aria-label="Rolling volatility chart"></svg></div>
+    </div>
+    <div class="g2" style="margin-top:20px">
+      <div class="card"><h3>Market breadth</h3><div id="breadth"></div></div>
+      <div class="card"><h3>How strategies moved on the latest day</h3><p class="sm mute" style="margin:4px 0 8px">Number of strategies in each range of daily change. One day is news, not a verdict.</p><div class="bars" id="movers"></div></div>
     </div>
   </div></section>
 
@@ -782,7 +799,7 @@ function renderHome(){
     newest&&[`Newest strategy: ${short(newest.name)}, first NAV on ${fmtD(newest.launch)}`,'#fund-'+newest.key]
   ].filter(Boolean).slice(0,2).map(([t,h])=>`<a class="ins" href="${h}"><b>${esc(t)}</b><span>SIFBazaar data · ${fmtD(asof)}</span></a>`).join('');
   document.getElementById('yr').textContent=new Date().getFullYear();
-  renderPulse();renderScores();renderHeat();
+  renderBreadth();renderScores();renderHeat();
   // amc mini
   const A=amcGroups().slice(0,6);
   document.getElementById('amcmini').innerHTML=A.map(a=>`<a class="card amc" href="#amcs"><span class="tag">${esc(a.brand)} SIF</span><h3 style="margin-top:8px">${esc(a.amc||a.brand)}</h3><div class="mute sm">${a.list.length} strategies · average 1M ${pt(a.avg)}</div></a>`).join('');
@@ -960,22 +977,34 @@ function renderIndex(){
   if(!IX)return;
   const cats=[['ALL','All SIFs']].concat(Object.entries(CAT).filter(([k])=>IX[k]));
   document.getElementById('ixc').innerHTML=cats.map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${k===ixCat}">${v}</button>`).join('');
-  const s=IX[ixCat],last=s[s.length-1][1];
-  const back=n=>{const d=new Date(s[s.length-1][0]);d.setDate(d.getDate()-n);const c=d.toISOString().slice(0,10);const p=[...s].reverse().find(x=>x[0]<=c);return p?(last/p[1]-1)*100:null};
-  document.getElementById('ixt').textContent=`The SIFBazaar Index is ${last>=100?'up':'down'} ${Math.abs(last-100).toFixed(1)}% since ${fmtD(s[0][0])}`;
-  document.getElementById('ixh').innerHTML=`<div><b>${last.toFixed(2)}</b><span>index level</span></div><div><b>${pct(back(30))}</b><span>1 month</span></div><div><b>${pct(back(91))}</b><span>3 months</span></div><div><b>${pct(back(182))}</b><span>6 months</span></div>`;
+  const s=IX[ixCat],last=s[s.length-1][1],nm=ixCat==='ALL'?'All SIFs':CAT[ixCat];
+  const back=n=>{const d=new Date(s[s.length-1][0]);d.setDate(d.getDate()-n);const c=d.toISOString().slice(0,10);if(s[0][0]>c)return null;const p=[...s].reverse().find(x=>x[0]<=c);return p?(last/p[1]-1)*100:null};
+  let pk=0,mdd=0;const dd=s.map(p=>{pk=Math.max(pk,p[1]);const v=(p[1]/pk-1)*100;mdd=Math.min(mdd,v);return[p[0],v]});
+  const cur=dd[dd.length-1][1];
+  const rv=[];for(let i=61;i<s.length;i++){const r=[];for(let j=i-59;j<=i;j++)r.push(s[j][1]/s[j-1][1]-1);const m=r.reduce((a,b)=>a+b,0)/r.length;rv.push([s[i][0],Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/(r.length-1))*Math.sqrt(252)*100])}
+  const vNow=rv.length?rv[rv.length-1][1]:null;
+  const members=F.filter(f=>ixCat==='ALL'||f.cat===ixCat);
+  document.getElementById('ixt').textContent=`SIFBazaar Index: ${nm}`;
+  document.getElementById('ixh').innerHTML=`<div><b>${last.toFixed(1)}</b><span>level (start = 100)</span></div><div><b>${pct(back(91))}</b><span>last 3 months</span></div><div><b>${pct(back(182))}</b><span>last 6 months</span></div><div><b>${cur>-0.05?'At a high':cur.toFixed(1)+'%'}</b><span>below its high</span></div><div><b>${mdd.toFixed(1)}%</b><span>worst fall so far</span></div><div><b>${vNow!=null?vNow.toFixed(1)+'%':'–'}</b><span>volatility, last 60 days</span></div>`;
+  document.getElementById('ixbase').textContent=`Base date ${fmtD(s[0][0])}, when the first ${nm==='All SIFs'?'SIF':nm+' strategy'} published a NAV. Latest ${fmtD(s[s.length-1][0])}.`;
+  document.getElementById('ixnow').textContent=`Today the ${nm} index includes ${members.length} strateg${members.length===1?'y':'ies'}. Equal-weighted and rebalanced daily.`;
   line(document.getElementById('ixchart'),[{c:'var(--fill)',pts:s}],{base:100});
+  line(document.getElementById('ixdd'),[{c:'var(--down)',pts:dd}],{base:0,fmt:v=>v.toFixed(1)+'%'});
+  renderBreadth();
+  if(rv.length)line(document.getElementById('ixvol'),[{c:'var(--accent)',pts:rv}],{fmt:v=>v.toFixed(1)+'%'});else document.getElementById('ixvol').innerHTML='';
 }
 document.getElementById('ixc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ixCat=b.dataset.c;renderIndex()}});
-function renderPulse(){
-  const today=F.filter(f=>f.day!=null&&f.date===asof);
+function renderBreadth(){
+  const pool=F.filter(f=>typeof ixCat==='undefined'||ixCat==='ALL'||f.cat===ixCat);
+  const today=pool.filter(f=>f.day!=null&&f.date===asof);
   const up=today.filter(f=>f.day>0).length,dn=today.filter(f=>f.day<0).length,fl=today.length-up-dn;
-  const wk=F.filter(f=>f.w1!=null),wu=wk.filter(f=>f.w1>0).length;
+  const wk=pool.filter(f=>f.w1!=null),wu=wk.filter(f=>f.w1>0).length;
+  const m1=pool.filter(f=>f.m1!=null),mu=m1.filter(f=>f.m1>0).length;
   const bar=(u,d,n)=>`<div class="breadth"><i style="width:${u/n*100}%;background:var(--up)"></i><i style="width:${(n-u-d)/n*100}%;background:var(--line)"></i><i style="width:${d/n*100}%;background:var(--down)"></i></div>`;
-  document.getElementById('breadth').innerHTML=`<p class="sm" style="margin:8px 0 0"><b>${fmtD(asof)}:</b> ${up} rose, ${dn} fell${fl?', '+fl+' flat':''}</p>${bar(up,dn,today.length||1)}<p class="sm" style="margin:12px 0 0"><b>Past week:</b> ${wu} of ${wk.length} rose</p>${bar(wu,wk.length-wu,wk.length||1)}`;
-  const srt=[...today].sort((a,b)=>b.day-a.day);
-  const row=f=>`<a href="#fund-${f.key}">${esc(short(f.name))}</a>${pct(f.day)}`;
-  document.getElementById('movers').innerHTML=srt.slice(0,3).map(row).join('')+'<span style="grid-column:1/-1;border-top:1px solid var(--line)"></span>'+srt.slice(-3).reverse().map(row).join('');
+  document.getElementById('breadth').innerHTML=`<p class="sm mute" style="margin:4px 0 0">Share of ${typeof ixCat==='undefined'||ixCat==='ALL'?'all SIF':CAT[ixCat]} strategies that rose. Green rose, red fell.</p><p class="sm" style="margin:10px 0 0"><b>${fmtD(asof)}:</b> ${up} rose, ${dn} fell${fl?', '+fl+' flat':''}</p>${bar(up,dn,today.length||1)}<p class="sm" style="margin:12px 0 0"><b>Past week:</b> ${wu} of ${wk.length} rose</p>${bar(wu,wk.length-wu,wk.length||1)}<p class="sm" style="margin:12px 0 0"><b>Past month:</b> ${mu} of ${m1.length} rose</p>${bar(mu,m1.length-mu,m1.length||1)}`;
+  const B=[['Fell more than 1%',v=>v<-1],['Fell 0.25% to 1%',v=>v>=-1&&v<-0.25],['Roughly flat (±0.25%)',v=>v>=-0.25&&v<=0.25],['Rose 0.25% to 1%',v=>v>0.25&&v<=1],['Rose more than 1%',v=>v>1]];
+  const cnt=B.map(([l,t])=>[l,today.filter(f=>t(f.day)).length]),mx=Math.max(1,...cnt.map(c=>c[1]));
+  document.getElementById('movers').innerHTML=cnt.map(([l,n],i)=>`<div class="bar"><span class="t">${l}</span><span class="tr"><span class="f${i<2?' neg':''}" style="width:${n/mx*100}%"></span></span><span class="v">${n}</span></div>`).join('');
 }
 function renderScores(){
   const top=F.filter(f=>f.score!=null).sort((a,b)=>a.name.localeCompare(b.name));

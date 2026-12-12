@@ -37,9 +37,7 @@ jobs:
       - name: Fetch scheme facts from AMFI summary documents
         if: github.event_name != 'push'
         continue-on-error: true
-        run: |
-          python scripts/meta.py
-          python scripts/bench.py
+        run: python scripts/meta.py
 
       - name: Save new NAV history
         if: github.event_name != 'push'

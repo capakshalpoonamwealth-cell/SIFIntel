@@ -54,9 +54,27 @@ def namekey(n):
     n = re.sub(r"\bfund\b", "", n, flags=re.I)
     return re.sub(r"[^a-z0-9]", "", n.lower())
 
+LIST = "https://www.amfiindia.com/api/populate-investment-strategy?sif_id={}"
+
+def scheme_ids():
+    """Every investment strategy id AMFI lists, by asking for each SIF platform's strategies."""
+    ids, empty = set(), 0
+    for sid in range(1, 200):
+        try:
+            req = urllib.request.Request(LIST.format(sid), headers=UA)
+            rows = json.loads(urllib.request.urlopen(req, timeout=30).read() or b"[]")
+        except Exception:
+            rows = []
+        got = {int(r["scheme_id"].split("-")[1]) for r in rows if str(r.get("scheme_id", "")).startswith("S-")}
+        ids |= got
+        time.sleep(0.3)
+    return sorted(ids)
+
 def main(local_dir=None):
     out, misses = {}, 0
-    for i in range(1, 160):
+    ids = list(range(1, 160)) if local_dir else (scheme_ids() or list(range(1, 160)))
+    print("strategies listed by AMFI:", len(ids))
+    for i in ids:
         try:
             if local_dir:
                 p = Path(local_dir) / f"S-{i}.xml"
