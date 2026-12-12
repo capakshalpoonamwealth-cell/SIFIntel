@@ -293,6 +293,7 @@ footer .brand .n{color:#fff}
 .bpill{background:transparent;border:1px dashed var(--mute);color:var(--ink)}.bmkx b{color:var(--accent)}
 .heat td.n{font-size:13px}
 @media(min-width:1700px){.g3{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}}
+@media(max-width:560px){.bar2{grid-template-columns:minmax(0,8em) minmax(0,1fr) 5.4em;font-size:13px}}
 </style>
 </head>
 <body>
@@ -1039,10 +1040,10 @@ async function renderFund(k){
     <div class="card"><h3>Falls from peak</h3><p class="sm mute" style="margin:4px 0 0">How far the NAV stood below its previous high on each day.</p><svg class="chart" id="ddchart" style="height:200px" role="img" aria-label="Drawdown chart"></svg></div>
     <div class="card"><h3>Monthly returns</h3><div class="scroll" style="margin-top:10px"><table class="heat"><tbody id="fmon"></tbody></table></div><p class="sm mute" id="fmonn" style="margin-top:6px"></p></div>
   </div>
-  <h3 style="margin-top:28px">${CAT[f.cat]} strategies over the same 6 months</h3><p class="sm mute" style="margin:4px 0 0">Only strategies with NAVs for the whole period, so every bar covers the same dates.</p>
-  <div class="bars" style="margin-top:10px" id="peerbars"></div>`;
+  <h3 style="margin-top:28px">${CAT[f.cat]} strategies over the same 6 months</h3><p class="sm mute" style="margin:4px 0 0">Only strategies with NAVs for the whole period, A to Z, each beside its own benchmark proxy over the same dates.</p>
+  <div style="margin-top:10px" id="peerbars"></div>`;
   document.getElementById('anote').innerHTML=analystNote(f);
-  const p6=peers.filter(x=>x.m6!=null).sort((a,b)=>b.m6-a.m6);document.getElementById('peerbars').innerHTML='';if(p6.length)bars(document.getElementById('peerbars'),p6,'m6');else document.getElementById('peerbars').innerHTML='<p class="mute">No strategy in this category has 6 months of NAVs yet.</p>';
+  const p6=peers.filter(x=>x.m6!=null).sort((a,b)=>a.name.localeCompare(b.name));document.getElementById('peerbars').innerHTML='';if(p6.length)benchTable(document.getElementById('peerbars'),p6,'m6',f.cat);else document.getElementById('peerbars').innerHTML='<p class="mute">No strategy in this category has 6 months of NAVs yet.</p>';
   document.getElementById('frange').onclick=e=>{const b=e.target.closest('button');if(b){fundRange=b.dataset.r;renderFund(k)}};
   document.getElementById('addcmp').onclick=()=>{if(picked.size<4)picked.add(k);location.hash='compare'};
   await ensureSeries();
@@ -1495,7 +1496,7 @@ function renderIssue(id){
   <div class="pstat"><div><b>${live.length}</b><span>strategies live at month end</span></div><div><b>${fresh.length}</b><span>new strategies started NAVs</span></div><div><b>${full.length?up+' of '+full.length:'–'}</b><span>ended the month higher</span></div><div><b>${ich!=null?pt(ich):'–'}</b><span>SIFBazaar Index in the month</span></div></div>
   <h3>The month in brief</h3><p>${esc(comment)}</p>
   <h3>1. How each category travelled through the month</h3><p class="mute sm">Each line is a category index (equal-weighted average of its strategies), starting at 0% on the last day of the previous month.</p>${lineChart()}
-  <div class="scroll"><table><thead><tr><th>Category</th><th>Index in the month</th><th>Biggest dip in the month</th><th>Ended the month</th><th>Benchmark proxy, month</th><th>Difference</th><th>Last 3 months</th><th>Benchmark proxy, 3 months</th><th>Volatility in the month</th></tr></thead><tbody>${cat.map(x=>`<tr><td><a href="#lab" data-labc="${x.c}">${CAT[x.c]}</a><div class="sm mute">vs ${esc(bShort((catB(x.c)||{}).label||'–'))}</div></td><td>${pct(x.ret)}</td><td>${pct(x.bm)}</td><td>${x.bm==null?'–':`<span class="${x.ret-x.bm>=0?'up':'down'}">${(x.ret-x.bm>=0?'+':'')+(x.ret-x.bm).toFixed(2)} pts</span>`}</td><td>${x.dd<-0.005?`<span class="down">${x.dd.toFixed(2)}%</span>`:'No dip'}</td><td class="sm">${x.rec?'At its high for the month':`${Math.abs(x.belowHi).toFixed(2)}% below its high`}</td><td>${pct(x.r3)}</td><td>${pct(x.b3)}</td><td>${x.vol!=null?x.vol.toFixed(1)+'%':'–'}</td></tr>`).join('')}</tbody></table></div>
+  <div class="scroll"><table><thead><tr><th style="min-width:13em">Category</th><th>Index in the month</th><th>Benchmark proxy, month</th><th>Difference</th><th>Biggest dip in the month</th><th>Ended the month</th><th>Last 3 months</th><th>Benchmark proxy, 3 months</th><th>Volatility in the month</th></tr></thead><tbody>${cat.map(x=>`<tr><td><a href="#lab" data-labc="${x.c}">${CAT[x.c]}</a><div class="sm mute" style="max-width:16em">vs ${esc(bShort((catB(x.c)||{}).label||'–'))}</div></td><td>${pct(x.ret)}</td><td>${pct(x.bm)}</td><td>${x.bm==null?'–':`<span class="${x.ret-x.bm>=0?'up':'down'}">${(x.ret-x.bm>=0?'+':'')+(x.ret-x.bm).toFixed(2)} pts</span>`}</td><td>${x.dd<-0.005?`<span class="down">${x.dd.toFixed(2)}%</span>`:'No dip'}</td><td class="sm">${x.rec?'At its high for the month':`${Math.abs(x.belowHi).toFixed(2)}% below its high`}</td><td>${pct(x.r3)}</td><td>${pct(x.b3)}</td><td>${x.vol!=null?x.vol.toFixed(1)+'%':'–'}</td></tr>`).join('')}</tbody></table></div>
   <p class="take"><b>Takeaway.</b> ${cat.length?`The biggest dip inside the month was ${Math.min(...cat.map(x=>x.dd)).toFixed(2)}%${worstDay?`, and the SIFBazaar Index's worst single day was ${fmtD(worstDay[0])} (${pt(worstDay[1])})`:''}. A month-end number can hide what an investor actually lived through during the month.`:''}</p>
   <h3>2. Same label, different results</h3><p class="mute sm">Only strategies with NAVs for the whole month (${fmtD(start)} to ${fmtD(end)}). The bar is the range from lowest to highest; the dot is the median. Strategy names are not shown, because this is about spread, not leaders.</p>${rangeChart()}
   <p class="take"><b>Takeaway.</b> ${wide?`The widest spread was in ${CAT[wide.c]}: ${(wide.hi-wide.lo).toFixed(2)} percentage points between the lowest and highest result in one month. Two strategies with the same category name can behave very differently.`:'There were too few strategies per category to compare spreads this month.'}</p>
