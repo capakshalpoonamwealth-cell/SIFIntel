@@ -174,7 +174,7 @@ window.NFO = [
 ];
 
 // Month-end AUM (Rs crore) from each fund house's own factsheet: [AUM, as-on date, factsheet URL].
-// AMFI publishes scheme-wise AUM only as a quarterly average, so the site shows these where available and the AMFI average otherwise.
+// Month-end AUM from each AMC factsheet [Rs Cr, as-on date, source]. The only AUM source for strategies and fund houses on the site.
 window.AUMME = {
   'Altiva Equity Ex-Top 100 Long-Short Fund': [1804, '2026-11-30', 'https://www.edelweissmf.com/Files/SIF/Downloads/Factsheet/Factsheets/Altiva_Equity_ExTop_100_LongShort_Fund_Portfolio_Update_November26_09122026103146.pdf'],
   'Altiva Equity Long-Short Fund': [720, '2026-11-30', 'https://www.edelweissmf.com/Files/SIF/Downloads/Factsheet/Factsheets/Altiva_Equity_LongShort_Fund_Portfolio_Update_November_2026_08122026095656.pdf'],
@@ -183,6 +183,12 @@ window.AUMME = {
   'iSIF Equity Ex-Top 100 Long-Short Fund': [2878.62, '2026-11-30', 'https://www.icicipruamc.com/blob/downloads/Files/sif%20factsheets/iSIF%20Factsheet%20November%202026.pdf'],
   'iSIF Hybrid Long-Short Fund': [2010.09, '2026-11-30', 'https://www.icicipruamc.com/blob/downloads/Files/sif%20factsheets/iSIF%20Factsheet%20November%202026.pdf'],
   'iSIF Active Asset Allocator Long-Short Fund': [1356.10, '2026-11-30', 'https://www.icicipruamc.com/blob/downloads/Files/sif%20factsheets/iSIF%20Factsheet%20November%202026.pdf'],
-  'Magnum Hybrid Long Short Fund': [3994.80, '2026-10-31', 'https://www.sbimf.com/docs/default-source/pdf/sif_oct-2026.pdf'],
-  'Magnum Equity Ex-Top 100 Long Short Fund': [1642.11, '2026-10-31', 'https://www.sbimf.com/docs/default-source/pdf/sif_oct-2026.pdf']
+  'Magnum Hybrid Long Short Fund': [4039.05, '2026-11-30', 'https://www.sbimf.com/docs/default-source/sif-scheme-facsheets/magnum-sif-factsheet-as-on-november-2026-final.pdf'],
+  'Magnum Equity Ex-Top 100 Long Short Fund': [1874.02, '2026-11-30', 'https://www.sbimf.com/docs/default-source/sif-scheme-facsheets/magnum-sif-factsheet-as-on-november-2026-final.pdf'],
+  'qsif Equity Long-Short Fund': [1098, '2026-10-31', 'https://www.qsif.com/Admin/Factsheet/qsif_Factsheet_-_November_2026.pdf'],
+  'qsif Hybrid Long-Short Fund': [843, '2026-10-31', 'https://www.qsif.com/Admin/Factsheet/qsif_Factsheet_-_November_2026.pdf'],
+  'qsif Equity Ex-Top 100 Long-Short Fund': [1264, '2026-10-31', 'https://www.qsif.com/Admin/Factsheet/qsif_Factsheet_-_November_2026.pdf'],
+  'qsif Active Asset Allocator Long-Short Fund': [1099, '2026-10-31', 'https://www.qsif.com/Admin/Factsheet/qsif_Factsheet_-_November_2026.pdf'],
+  'qsif Sector Rotation Long-Short Fund': [72, '2026-10-31', 'https://www.qsif.com/Admin/Factsheet/qsif_Factsheet_-_November_2026.pdf'],
+  'Prism Hybrid Long-Short Fund': [743.60, '2026-11-30', 'https://cdnstorage-ddh3hqhvg3gyedd9.a02.azurefd.net/brcms/siffactshe-mxh9ed7r-afbc45.pdf']
 };
