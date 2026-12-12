@@ -1,11 +1,11 @@
 {
  "asof": "2026-12-11",
  "source": "https://portal.amfiindia.com/spages/SIF_NAVAll.txt",
- "updated": "2026-12-12T10:25+00:00",
+ "updated": "2026-12-12T10:29+00:00",
  "funds": [
   {
    "key": "altivaequityextop100longshort",
-   "code": "SIF-0",
+   "code": "SIF-120",
    "brand": "Altiva",
    "name": "Altiva Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -30,7 +30,7 @@
   },
   {
    "key": "altivaequitylongshort",
-   "code": "SIF-0",
+   "code": "SIF-163",
    "brand": "Altiva",
    "name": "Altiva Equity Long-Short",
    "cat": "E",
@@ -55,7 +55,7 @@
   },
   {
    "key": "altivahybridlongshort",
-   "code": "SIF-0",
+   "code": "SIF-9",
    "brand": "Altiva",
    "name": "Altiva Hybrid Long-Short",
    "cat": "H",
@@ -80,7 +80,7 @@
   },
   {
    "key": "apexequityextop100longshort",
-   "code": "SIF-0",
+   "code": "SIF-155",
    "brand": "Apex",
    "name": "Apex Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -105,7 +105,7 @@
   },
   {
    "key": "apexequitylongshort",
-   "code": "SIF-0",
+   "code": "SIF-153",
    "brand": "Apex",
    "name": "Apex Equity Long-Short",
    "cat": "E",
@@ -130,7 +130,7 @@
   },
   {
    "key": "apexhybridlongshort",
-   "code": "SIF-0",
+   "code": "SIF-79",
    "brand": "Apex",
    "name": "Apex Hybrid Long-Short",
    "cat": "H",
@@ -155,7 +155,7 @@
   },
   {
    "key": "arthayaequitylongshort",
-   "code": "SIF-0",
+   "code": "SIF-112",
    "brand": "Arthaya",
    "name": "Arthaya Equity Long-Short",
    "cat": "E",
@@ -180,7 +180,7 @@
   },
   {
    "key": "arudhaequitylongshort",
-   "code": "SIF-0",
+   "code": "SIF-61",
    "brand": "Arudha",
    "name": "Arudha Equity Long-Short",
    "cat": "E",
@@ -205,7 +205,7 @@
   },
   {
    "key": "arudhahybridlongshort",
-   "code": "SIF-0",
+   "code": "SIF-54",
    "brand": "Arudha",
    "name": "Arudha Hybrid Long-Short",
    "cat": "H",
@@ -230,7 +230,7 @@
   },
   {
    "key": "divinitiequitylongshort",
-   "code": "SIF-0",
+   "code": "SIF-19",
    "brand": "Diviniti",
    "name": "Diviniti Equity Long-Short",
    "cat": "E",
@@ -255,7 +255,7 @@
   },
   {
    "key": "dynasifactiveassetallocatorlongshort",
-   "code": "SIF-0",
+   "code": "SIF-88",
    "brand": "DynaSIF",
    "name": "DynaSIF Active Asset Allocator Long-Short",
    "cat": "A",
@@ -280,7 +280,7 @@
   },
   {
    "key": "dynasifequityextop100longshort",
-   "code": "SIF-0",
+   "code": "SIF-140",
    "brand": "DynaSIF",
    "name": "DynaSIF Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -305,7 +305,7 @@
   },
   {
    "key": "dynasifequitylongshort",
-   "code": "SIF-0",
+   "code": "SIF-57",
    "brand": "DynaSIF",
    "name": "DynaSIF Equity Long-Short",
    "cat": "E",
@@ -330,7 +330,7 @@
   },
   {
    "key": "eminencehybridlongshort",
-   "code": "SIF-0",
+   "code": "SIF-181",
    "brand": "Eminence",
    "name": "Eminence Hybrid Long-Short",
    "cat": "H",
@@ -355,7 +355,7 @@
   },
   {
    "key": "hsifhybridlongshort",
-   "code": "SIF-0",
+   "code": "SIF-194",
    "brand": "H-SIF",
    "name": "H-SIF Hybrid Long-Short",
    "cat": "H",
@@ -380,7 +380,7 @@
   },
   {
    "key": "infinityequitylongshort",
-   "code": "SIF-0",
+   "code": "SIF-196",
    "brand": "Infinity",
    "name": "Infinity Equity Long-Short",
    "cat": "E",
@@ -405,7 +405,7 @@
   },
   {
    "key": "infinityhybridlongshort",
-   "code": "SIF-0",
+   "code": "SIF-145",
    "brand": "Infinity",
    "name": "Infinity Hybrid Long-Short",
    "cat": "H",
@@ -430,7 +430,7 @@
   },
   {
    "key": "isifactiveassetallocatorlongshort",
-   "code": "SIF-0",
+   "code": "SIF-125",
    "brand": "iSIF",
    "name": "iSIF Active Asset Allocator Long-Short",
    "cat": "A",
@@ -455,7 +455,7 @@
   },
   {
    "key": "isifequityextop100longshort",
-   "code": "SIF-0",
+   "code": "SIF-33",
    "brand": "iSIF",
    "name": "iSIF Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -480,7 +480,7 @@
   },
   {
    "key": "isifequitylongshort",
-   "code": "SIF-0",
+   "code": "SIF-127",
    "brand": "iSIF",
    "name": "iSIF Equity Long-Short",
    "cat": "E",
@@ -505,7 +505,7 @@
   },
   {
    "key": "isifhybridlongshort",
-   "code": "SIF-0",
+   "code": "SIF-36",
    "brand": "iSIF",
    "name": "iSIF Hybrid Long-Short",
    "cat": "H",
@@ -530,7 +530,7 @@
   },
   {
    "key": "magnumequityextop100longshort",
-   "code": "SIF-0",
+   "code": "SIF-159",
    "brand": "Magnum",
    "name": "Magnum Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -555,7 +555,7 @@
   },
   {
    "key": "magnumhybridlongshort",
-   "code": "SIF-0",
+   "code": "SIF-14",
    "brand": "Magnum",
    "name": "Magnum Hybrid Long-Short",
    "cat": "H",
@@ -580,7 +580,7 @@
   },
   {
    "key": "msifequitylongshort",
-   "code": "SIF-0",
+   "code": "SIF-172",
    "brand": "MSIF",
    "name": "MSIF Equity Long-Short",
    "cat": "E",
@@ -605,7 +605,7 @@
   },
   {
    "key": "platinumhybridlongshort",
-   "code": "SIF-0",
+   "code": "SIF-134",
    "brand": "Platinum",
    "name": "Platinum Hybrid Long-Short",
    "cat": "H",
@@ -630,7 +630,7 @@
   },
   {
    "key": "prismhybridlongshort",
-   "code": "SIF-0",
+   "code": "SIF-139",
    "brand": "Prism",
    "name": "Prism Hybrid Long-Short",
    "cat": "H",
@@ -655,7 +655,7 @@
   },
   {
    "key": "qsifactiveassetallocatorlongshort",
-   "code": "SIF-0",
+   "code": "SIF-90",
    "brand": "qsif",
    "name": "qsif Active Asset Allocator Long-Short",
    "cat": "A",
@@ -680,7 +680,7 @@
   },
   {
    "key": "qsifequityextop100longshort",
-   "code": "SIF-0",
+   "code": "SIF-23",
    "brand": "qsif",
    "name": "qsif Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -705,7 +705,7 @@
   },
   {
    "key": "qsifequitylongshort",
-   "code": "SIF-0",
+   "code": "SIF-1",
    "brand": "qsif",
    "name": "qsif Equity Long-Short",
    "cat": "E",
@@ -730,7 +730,7 @@
   },
   {
    "key": "qsifhybridlongshort",
-   "code": "SIF-0",
+   "code": "SIF-5",
    "brand": "qsif",
    "name": "qsif Hybrid Long-Short",
    "cat": "H",
@@ -755,7 +755,7 @@
   },
   {
    "key": "qsifsectorrotationlongshort",
-   "code": "SIF-0",
+   "code": "SIF-116",
    "brand": "qsif",
    "name": "qsif Sector Rotation Long-Short",
    "cat": "S",
@@ -780,7 +780,7 @@
   },
   {
    "key": "redhexhybridlongshort",
-   "code": "SIF-0",
+   "code": "SIF-129",
    "brand": "RedHex",
    "name": "RedHex Hybrid Long-Short",
    "cat": "H",
@@ -805,7 +805,7 @@
   },
   {
    "key": "sapphireequitylongshort",
-   "code": "SIF-0",
+   "code": "SIF-95",
    "brand": "Sapphire",
    "name": "Sapphire Equity Long-Short",
    "cat": "E",
@@ -830,7 +830,7 @@
   },
   {
    "key": "selectequityextop100longshort",
-   "code": "SIF-0",
+   "code": "SIF-186",
    "brand": "Select",
    "name": "Select Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -855,7 +855,7 @@
   },
   {
    "key": "summitactiveassetallocatorlongshort",
-   "code": "SIF-0",
+   "code": "SIF-175",
    "brand": "Summit",
    "name": "Summit Active Asset Allocator Long-Short",
    "cat": "A",
@@ -880,7 +880,7 @@
   },
   {
    "key": "summitequitylongshort",
-   "code": "SIF-0",
+   "code": "SIF-149",
    "brand": "Summit",
    "name": "Summit Equity Long-Short",
    "cat": "E",
@@ -905,7 +905,7 @@
   },
   {
    "key": "titaniumactiveassetallocatorlongshort",
-   "code": "SIF-0",
+   "code": "SIF-167",
    "brand": "Titanium",
    "name": "Titanium Active Asset Allocator Long-Short",
    "cat": "A",
@@ -930,7 +930,7 @@
   },
   {
    "key": "titaniumequitylongshort",
-   "code": "SIF-0",
+   "code": "SIF-99",
    "brand": "Titanium",
    "name": "Titanium Equity Long-Short",
    "cat": "E",
@@ -955,7 +955,7 @@
   },
   {
    "key": "titaniumhybridlongshort",
-   "code": "SIF-0",
+   "code": "SIF-32",
    "brand": "Titanium",
    "name": "Titanium Hybrid Long-Short",
    "cat": "H",
@@ -980,7 +980,7 @@
   },
   {
    "key": "wsifequityextop100longshort",
-   "code": "SIF-0",
+   "code": "SIF-107",
    "brand": "WSIF",
    "name": "WSIF Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -1005,7 +1005,7 @@
   },
   {
    "key": "wsifequitylongshort",
-   "code": "SIF-0",
+   "code": "SIF-108",
    "brand": "WSIF",
    "name": "WSIF Equity Long-Short",
    "cat": "E",
