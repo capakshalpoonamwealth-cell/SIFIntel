@@ -62,9 +62,9 @@ def pick_funds():
             continue
         name = p[3].strip()
         low = name.lower()
-        if "idcw" in low or "dividend" in low or "regular" in low:
-            continue
-        if "etf" not in low and not ("direct" in low and "growth" in low):
+        # AMFI's file lists each plan as its own code, sometimes without the plan in the name; the history
+        # service returns every plan of the scheme, and history() keeps the Direct growth one.
+        if re.search(r"idcw|dividend|elss|tax saver|fund of fund|\bfof\b", low):
             continue
         rows.append((int(p[0]), name))
     chosen = {}
