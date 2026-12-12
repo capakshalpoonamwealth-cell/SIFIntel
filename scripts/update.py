@@ -135,6 +135,18 @@ def metrics(hist, k, asof):
         out["vol"] = round((var ** 0.5) * (252 ** 0.5) * 100, 3)
     else:
         out["vol"] = None
+    def vol_since(days):
+        cut = (asof - dt.timedelta(days=days)).isoformat()
+        if pts[0][0] > cut:
+            return None  # younger than the period
+        sub = [v for d, v in pts if d >= cut]
+        rr = [sub[i] / sub[i - 1] - 1 for i in range(1, len(sub))]
+        if len(rr) < 15:
+            return None
+        mu = sum(rr) / len(rr)
+        return round((sum((r - mu) ** 2 for r in rr) / (len(rr) - 1)) ** 0.5 * (252 ** 0.5) * 100, 3)
+    for label, days in (("v_m1", 30), ("v_m3", 91), ("v_m6", 182), ("v_y1", 365)):
+        out[label] = vol_since(days)
     year = [v for d, v in pts if d >= (asof - dt.timedelta(days=365)).isoformat()]
     out["hi"], out["lo"] = max(year), min(year)
     out["day"] = round((pts[-1][1] / pts[-2][1] - 1) * 100, 3) if len(pts) > 1 else None
