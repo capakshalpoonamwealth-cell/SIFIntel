@@ -1,10 +1,11 @@
 {
  "asof": "2026-12-11",
  "source": "https://portal.amfiindia.com/spages/SIF_NAVAll.txt",
- "updated": "2026-12-12T10:03+00:00",
+ "updated": "2026-12-12T10:15+00:00",
  "funds": [
   {
    "key": "altivaequityextop100longshort",
+   "code": "SIF-120",
    "brand": "Altiva",
    "name": "Altiva Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -13,10 +14,14 @@
    "p1": 10.608,
    "d1": "2026-11-11",
    "p3": 11.049,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 9.9692,
+   "since": "2026-06-10"
   },
   {
    "key": "altivaequitylongshort",
+   "code": "SIF-163",
    "brand": "Altiva",
    "name": "Altiva Equity Long-Short",
    "cat": "E",
@@ -25,10 +30,14 @@
    "p1": 10.9468,
    "d1": "2026-11-11",
    "p3": null,
-   "d3": null
+   "d3": null,
+   "pytd": null,
+   "first": 10.0196,
+   "since": "2026-10-05"
   },
   {
    "key": "altivahybridlongshort",
+   "code": "SIF-9",
    "brand": "Altiva",
    "name": "Altiva Hybrid Long-Short",
    "cat": "H",
@@ -37,10 +46,14 @@
    "p1": 11.1142,
    "d1": "2026-11-11",
    "p3": 11.1329,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 11.1329,
+   "since": "2026-09-11"
   },
   {
    "key": "apexequityextop100longshort",
+   "code": "SIF-155",
    "brand": "Apex",
    "name": "Apex Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -49,10 +62,14 @@
    "p1": 10.03,
    "d1": "2026-11-11",
    "p3": 9.99,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.01,
+   "since": "2026-09-01"
   },
   {
    "key": "apexequitylongshort",
+   "code": "SIF-153",
    "brand": "Apex",
    "name": "Apex Equity Long-Short",
    "cat": "E",
@@ -61,10 +78,14 @@
    "p1": 10.49,
    "d1": "2026-11-11",
    "p3": 9.96,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.01,
+   "since": "2026-09-01"
   },
   {
    "key": "apexhybridlongshort",
+   "code": "SIF-79",
    "brand": "Apex",
    "name": "Apex Hybrid Long-Short",
    "cat": "H",
@@ -73,10 +94,14 @@
    "p1": 11.0075,
    "d1": "2026-11-11",
    "p3": 10.7597,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.7597,
+   "since": "2026-09-11"
   },
   {
    "key": "arthayaequitylongshort",
+   "code": "SIF-112",
    "brand": "Arthaya",
    "name": "Arthaya Equity Long-Short",
    "cat": "E",
@@ -85,10 +110,14 @@
    "p1": 10.4571,
    "d1": "2026-11-11",
    "p3": 9.8735,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 9.9913,
+   "since": "2026-05-29"
   },
   {
    "key": "arudhaequitylongshort",
+   "code": "SIF-61",
    "brand": "Arudha",
    "name": "Arudha Equity Long-Short",
    "cat": "E",
@@ -97,10 +126,14 @@
    "p1": 10.617,
    "d1": "2026-11-11",
    "p3": 10.423,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 9.826,
+   "since": "2026-03-30"
   },
   {
    "key": "arudhahybridlongshort",
+   "code": "SIF-54",
    "brand": "Arudha",
    "name": "Arudha Hybrid Long-Short",
    "cat": "H",
@@ -109,10 +142,14 @@
    "p1": 10.488,
    "d1": "2026-11-11",
    "p3": 10.403,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.403,
+   "since": "2026-09-11"
   },
   {
    "key": "divinitiequitylongshort",
+   "code": "SIF-19",
    "brand": "Diviniti",
    "name": "Diviniti Equity Long-Short",
    "cat": "E",
@@ -121,10 +158,14 @@
    "p1": 926.9275,
    "d1": "2026-11-11",
    "p3": 916.2867,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": 1003.5044,
+   "first": 1000.953,
+   "since": "2025-12-03"
   },
   {
    "key": "dynasifactiveassetallocatorlongshort",
+   "code": "SIF-88",
    "brand": "DynaSIF",
    "name": "DynaSIF Active Asset Allocator Long-Short",
    "cat": "A",
@@ -133,10 +174,14 @@
    "p1": 10.5298,
    "d1": "2026-11-11",
    "p3": 10.5507,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.0209,
+   "since": "2026-03-30"
   },
   {
    "key": "dynasifequityextop100longshort",
+   "code": "SIF-140",
    "brand": "DynaSIF",
    "name": "DynaSIF Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -145,10 +190,14 @@
    "p1": 11.348,
    "d1": "2026-11-11",
    "p3": 11.3877,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 9.9808,
+   "since": "2026-06-29"
   },
   {
    "key": "dynasifequitylongshort",
+   "code": "SIF-57",
    "brand": "DynaSIF",
    "name": "DynaSIF Equity Long-Short",
    "cat": "E",
@@ -157,10 +206,14 @@
    "p1": 10.6145,
    "d1": "2026-11-11",
    "p3": 10.4858,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.0072,
+   "since": "2026-02-27"
   },
   {
    "key": "eminencehybridlongshort",
+   "code": "SIF-181",
    "brand": "Eminence",
    "name": "Eminence Hybrid Long-Short",
    "cat": "H",
@@ -169,10 +222,14 @@
    "p1": 10.0203,
    "d1": "2026-11-11",
    "p3": null,
-   "d3": null
+   "d3": null,
+   "pytd": null,
+   "first": 10.0203,
+   "since": "2026-11-11"
   },
   {
    "key": "hsifhybridlongshort",
+   "code": "SIF-194",
    "brand": "H-SIF",
    "name": "H-SIF Hybrid Long-Short",
    "cat": "H",
@@ -181,10 +238,14 @@
    "p1": null,
    "d1": null,
    "p3": null,
-   "d3": null
+   "d3": null,
+   "pytd": null,
+   "first": 10.0106,
+   "since": "2026-12-11"
   },
   {
    "key": "infinityequitylongshort",
+   "code": "SIF-196",
    "brand": "Infinity",
    "name": "Infinity Equity Long-Short",
    "cat": "E",
@@ -193,10 +254,14 @@
    "p1": null,
    "d1": null,
    "p3": null,
-   "d3": null
+   "d3": null,
+   "pytd": null,
+   "first": 10.015,
+   "since": "2026-12-10"
   },
   {
    "key": "infinityhybridlongshort",
+   "code": "SIF-145",
    "brand": "Infinity",
    "name": "Infinity Hybrid Long-Short",
    "cat": "H",
@@ -205,10 +270,14 @@
    "p1": 10.562,
    "d1": "2026-11-11",
    "p3": 10.363,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.061,
+   "since": "2026-07-09"
   },
   {
    "key": "isifactiveassetallocatorlongshort",
+   "code": "SIF-125",
    "brand": "iSIF",
    "name": "iSIF Active Asset Allocator Long-Short",
    "cat": "A",
@@ -217,10 +286,14 @@
    "p1": 10.4915,
    "d1": "2026-11-11",
    "p3": 10.3628,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.3628,
+   "since": "2026-09-11"
   },
   {
    "key": "isifequityextop100longshort",
+   "code": "SIF-33",
    "brand": "iSIF",
    "name": "iSIF Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -229,10 +302,14 @@
    "p1": 10.32,
    "d1": "2026-11-11",
    "p3": 10.36,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 9.99,
+   "since": "2026-02-05"
   },
   {
    "key": "isifequitylongshort",
+   "code": "SIF-127",
    "brand": "iSIF",
    "name": "iSIF Equity Long-Short",
    "cat": "E",
@@ -241,10 +318,14 @@
    "p1": 10.83,
    "d1": "2026-11-11",
    "p3": 10.81,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.0,
+   "since": "2026-06-08"
   },
   {
    "key": "isifhybridlongshort",
+   "code": "SIF-36",
    "brand": "iSIF",
    "name": "iSIF Hybrid Long-Short",
    "cat": "H",
@@ -253,10 +334,14 @@
    "p1": 10.9071,
    "d1": "2026-11-11",
    "p3": 10.5768,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.5768,
+   "since": "2026-09-11"
   },
   {
    "key": "magnumequityextop100longshort",
+   "code": "SIF-159",
    "brand": "Magnum",
    "name": "Magnum Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -265,10 +350,14 @@
    "p1": 10.0272,
    "d1": "2026-11-11",
    "p3": 9.8765,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 9.9655,
+   "since": "2026-09-02"
   },
   {
    "key": "magnumhybridlongshort",
+   "code": "SIF-14",
    "brand": "Magnum",
    "name": "Magnum Hybrid Long-Short",
    "cat": "H",
@@ -277,10 +366,14 @@
    "p1": 10.5583,
    "d1": "2026-11-11",
    "p3": 10.5291,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.5291,
+   "since": "2026-09-11"
   },
   {
    "key": "msifequitylongshort",
+   "code": "SIF-172",
    "brand": "MSIF",
    "name": "MSIF Equity Long-Short",
    "cat": "E",
@@ -289,10 +382,14 @@
    "p1": 10.3721,
    "d1": "2026-11-11",
    "p3": null,
-   "d3": null
+   "d3": null,
+   "pytd": null,
+   "first": 10.0207,
+   "since": "2026-10-26"
   },
   {
    "key": "platinumhybridlongshort",
+   "code": "SIF-134",
    "brand": "Platinum",
    "name": "Platinum Hybrid Long-Short",
    "cat": "H",
@@ -301,10 +398,14 @@
    "p1": 10.297,
    "d1": "2026-11-11",
    "p3": 10.169,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.169,
+   "since": "2026-09-11"
   },
   {
    "key": "prismhybridlongshort",
+   "code": "SIF-139",
    "brand": "Prism",
    "name": "Prism Hybrid Long-Short",
    "cat": "H",
@@ -313,10 +414,14 @@
    "p1": 10.3268,
    "d1": "2026-11-11",
    "p3": 10.2054,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.0149,
+   "since": "2026-07-23"
   },
   {
    "key": "qsifactiveassetallocatorlongshort",
+   "code": "SIF-90",
    "brand": "qsif",
    "name": "qsif Active Asset Allocator Long-Short",
    "cat": "A",
@@ -325,10 +430,14 @@
    "p1": 13.141,
    "d1": "2026-11-11",
    "p3": 13.2706,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 13.2706,
+   "since": "2026-09-11"
   },
   {
    "key": "qsifequityextop100longshort",
+   "code": "SIF-23",
    "brand": "qsif",
    "name": "qsif Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -337,10 +446,14 @@
    "p1": 11.8583,
    "d1": "2026-11-11",
    "p3": 11.4874,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": 9.8634,
+   "first": 10.0111,
+   "since": "2025-11-13"
   },
   {
    "key": "qsifequitylongshort",
+   "code": "SIF-1",
    "brand": "qsif",
    "name": "qsif Equity Long-Short",
    "cat": "E",
@@ -349,10 +462,14 @@
    "p1": 11.4803,
    "d1": "2026-11-11",
    "p3": 11.0546,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": 10.0599,
+   "first": 10.0054,
+   "since": "2025-10-08"
   },
   {
    "key": "qsifhybridlongshort",
+   "code": "SIF-5",
    "brand": "qsif",
    "name": "qsif Hybrid Long-Short",
    "cat": "H",
@@ -361,10 +478,14 @@
    "p1": 13.1003,
    "d1": "2026-11-11",
    "p3": 13.2152,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 13.2152,
+   "since": "2026-09-11"
   },
   {
    "key": "qsifsectorrotationlongshort",
+   "code": "SIF-116",
    "brand": "qsif",
    "name": "qsif Sector Rotation Long-Short",
    "cat": "S",
@@ -373,10 +494,14 @@
    "p1": 10.8397,
    "d1": "2026-11-11",
    "p3": 10.3797,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.3797,
+   "since": "2026-09-11"
   },
   {
    "key": "redhexhybridlongshort",
+   "code": "SIF-129",
    "brand": "RedHex",
    "name": "RedHex Hybrid Long-Short",
    "cat": "H",
@@ -385,10 +510,14 @@
    "p1": 10.3198,
    "d1": "2026-11-11",
    "p3": 10.2205,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.2205,
+   "since": "2026-09-11"
   },
   {
    "key": "sapphireequitylongshort",
+   "code": "SIF-95",
    "brand": "Sapphire",
    "name": "Sapphire Equity Long-Short",
    "cat": "E",
@@ -397,10 +526,14 @@
    "p1": 1029.896,
    "d1": "2026-11-11",
    "p3": 994.1722,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 1000.0,
+   "since": "2026-04-29"
   },
   {
    "key": "selectequityextop100longshort",
+   "code": "SIF-186",
    "brand": "Select",
    "name": "Select Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -409,10 +542,14 @@
    "p1": 10.0409,
    "d1": "2026-11-11",
    "p3": null,
-   "d3": null
+   "d3": null,
+   "pytd": null,
+   "first": 10.0409,
+   "since": "2026-11-11"
   },
   {
    "key": "summitactiveassetallocatorlongshort",
+   "code": "SIF-175",
    "brand": "Summit",
    "name": "Summit Active Asset Allocator Long-Short",
    "cat": "A",
@@ -421,10 +558,14 @@
    "p1": 10.05,
    "d1": "2026-11-11",
    "p3": null,
-   "d3": null
+   "d3": null,
+   "pytd": null,
+   "first": 10.05,
+   "since": "2026-11-11"
   },
   {
    "key": "summitequitylongshort",
+   "code": "SIF-149",
    "brand": "Summit",
    "name": "Summit Equity Long-Short",
    "cat": "E",
@@ -433,10 +574,14 @@
    "p1": 10.95,
    "d1": "2026-11-11",
    "p3": 10.44,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 9.98,
+   "since": "2026-07-24"
   },
   {
    "key": "titaniumactiveassetallocatorlongshort",
+   "code": "SIF-167",
    "brand": "Titanium",
    "name": "Titanium Active Asset Allocator Long-Short",
    "cat": "A",
@@ -445,10 +590,14 @@
    "p1": 10.1092,
    "d1": "2026-11-11",
    "p3": null,
-   "d3": null
+   "d3": null,
+   "pytd": null,
+   "first": 10.0208,
+   "since": "2026-10-16"
   },
   {
    "key": "titaniumequitylongshort",
+   "code": "SIF-99",
    "brand": "Titanium",
    "name": "Titanium Equity Long-Short",
    "cat": "E",
@@ -457,10 +606,14 @@
    "p1": 10.8199,
    "d1": "2026-11-11",
    "p3": 10.4193,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.0389,
+   "since": "2026-05-20"
   },
   {
    "key": "titaniumhybridlongshort",
+   "code": "SIF-32",
    "brand": "Titanium",
    "name": "Titanium Hybrid Long-Short",
    "cat": "H",
@@ -469,10 +622,14 @@
    "p1": 10.6554,
    "d1": "2026-11-11",
    "p3": 10.1942,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.1942,
+   "since": "2026-09-11"
   },
   {
    "key": "wsifequityextop100longshort",
+   "code": "SIF-107",
    "brand": "WSIF",
    "name": "WSIF Equity Ex-Top 100 Long-Short",
    "cat": "X",
@@ -481,10 +638,14 @@
    "p1": 10.7422,
    "d1": "2026-11-11",
    "p3": 10.6644,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 9.9962,
+   "since": "2026-05-11"
   },
   {
    "key": "wsifequitylongshort",
+   "code": "SIF-108",
    "brand": "WSIF",
    "name": "WSIF Equity Long-Short",
    "cat": "E",
@@ -493,7 +654,10 @@
    "p1": 10.7631,
    "d1": "2026-11-11",
    "p3": 10.4135,
-   "d3": "2026-09-11"
+   "d3": "2026-09-11",
+   "pytd": null,
+   "first": 10.001,
+   "since": "2026-05-11"
   }
  ]
 }
