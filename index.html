@@ -787,7 +787,7 @@ footer{background:#1d2125;color:#c9ccd0}
     </div>
   </div>
   <div class="w fbot">
-    <p>© <span id="yr"></span> SIFable. AMFI-registered Mutual Fund Distributor, ARN-349123. Mutual Fund / SIF investments are subject to market risks, read all scheme and investment strategy related documents carefully. Past performance may or may not be sustained in future. We are not a SEBI-registered Investment Adviser or Research Analyst; this site is educational and is not investment advice or a recommendation on any scheme. We receive commission from fund houses on investments made through us; <a href="#analyst">see our disclosure</a>. Fund house names are used only to identify schemes. NAV and scheme data from AMFI. <span id="upd"></span></p>
+    <p>© <span id="yr"></span> SIFable. AMFI-registered Mutual Fund Distributor, ARN-349123. Mutual Fund / SIF investments are subject to market risks, read all scheme and investment strategy related documents carefully. Past performance may or may not be sustained in future. We are not a SEBI-registered Investment Adviser or Research Analyst; this site is educational and is not investment advice or a recommendation on any scheme. Fund house names are used only to identify schemes. NAV and scheme data from AMFI. <span id="upd"></span></p>
   </div>
 </footer>
 
@@ -1294,7 +1294,7 @@ function renderFinder(){
   const why=f=>[`Launched ${f.launch?fmtD(f.launch):'–'}`,f.interval?'Interval: redeem only on set days':'Daily redemption',f.mdd!=null?`Worst fall so far ${f.mdd.toFixed(1)}%`:'',f.vol!=null?`Volatility ${f.vol.toFixed(1)}%`:''].filter(Boolean).join(' · ');
   el.innerHTML=`<h3>Categories generally designed for these needs</h3><ul>${cats.map(c=>`<li><b>${CAT[c]}</b>${RES.CATR[c]?': '+esc(RES.CATR[c].suits):''} <a href="#lab" data-labc="${c}">How it works</a></li>`).join('')}</ul><p class="note">${amtNote}</p>${fallNote?`<p class="note">${fallNote}</p>`:''}
   ${list.length?`<h3 style="margin-top:18px">Strategies in these categories (A to Z)</h3><div class="res">${list.map(f=>`<a class="card" href="#fund-${f.key}"><div><span class="tag">${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(f.name)}</h3><div class="sm mute">${esc(why(f))}</div></div></a>`).join('')}</div>`:'<p class="mute">No strategy in these categories has launched yet.</p>'}
-  <div class="card" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><h3>Want to talk it through?</h3><p class="mute" style="margin:4px 0 0">Speak to our MFD desk. AMFI-registered Mutual Fund Distributor, ARN-349123. We earn commission from fund houses on investments made through us.</p></div><a class="btn" href="https://wa.me/919925005898">WhatsApp us</a></div>
+  <div class="card" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><h3>Want to talk it through?</h3><p class="mute" style="margin:4px 0 0">Speak to our MFD desk. AMFI-registered Mutual Fund Distributor, ARN-349123.</p></div><a class="btn" href="https://wa.me/919925005898">WhatsApp us</a></div>
   <p class="note">Listed alphabetically, not ranked. Past performance may or may not be sustained in future. SIFs need at least ₹10 lakh per fund house. ${DISC}</p>`;
 }
 document.getElementById('v-finder').addEventListener('click',e=>{const L=e.target.closest('[data-labc]');if(L){labC=L.dataset.labc;labS=null;return}const b=e.target.closest('.opt');if(!b)return;ans[b.parentElement.dataset.q]=b.dataset.v;renderFinder()});
