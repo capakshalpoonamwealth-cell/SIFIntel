@@ -172,3 +172,14 @@ window.NFO = [
   {name: 'Altiva Active Asset Allocator Long-Short Fund', open: '2026-12-04', close: '2026-12-18'},
   {name: 'iSIF Sector Rotation Long-Short Fund', open: '2026-12-07', close: '2026-12-21'}
 ];
+
+// Month-end AUM (Rs crore) from each fund house's own factsheet: [AUM, as-on date, factsheet URL].
+// AMFI publishes scheme-wise AUM only as a quarterly average, so the site shows these where available and the AMFI average otherwise.
+window.AUMME = {
+  'iSIF Equity Long-Short Fund': [1084.23, '2026-11-30', 'https://www.icicipruamc.com/blob/downloads/Files/sif%20factsheets/iSIF%20Factsheet%20November%202026.pdf'],
+  'iSIF Equity Ex-Top 100 Long-Short Fund': [2878.62, '2026-11-30', 'https://www.icicipruamc.com/blob/downloads/Files/sif%20factsheets/iSIF%20Factsheet%20November%202026.pdf'],
+  'iSIF Hybrid Long-Short Fund': [2010.09, '2026-11-30', 'https://www.icicipruamc.com/blob/downloads/Files/sif%20factsheets/iSIF%20Factsheet%20November%202026.pdf'],
+  'iSIF Active Asset Allocator Long-Short Fund': [1356.10, '2026-11-30', 'https://www.icicipruamc.com/blob/downloads/Files/sif%20factsheets/iSIF%20Factsheet%20November%202026.pdf'],
+  'Magnum Hybrid Long Short Fund': [3994.80, '2026-10-31', 'https://www.sbimf.com/docs/default-source/pdf/sif_oct-2026.pdf'],
+  'Magnum Equity Ex-Top 100 Long Short Fund': [1642.11, '2026-10-31', 'https://www.sbimf.com/docs/default-source/pdf/sif_oct-2026.pdf']
+};
