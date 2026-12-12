@@ -1,7 +1,7 @@
 {
  "asof": "2026-12-11",
  "source": "https://portal.amfiindia.com/spages/SIF_NAVAll.txt",
- "updated": "2026-12-12T10:15+00:00",
+ "updated": "2026-12-12T10:19+00:00",
  "funds": [
   {
    "key": "altivaequityextop100longshort",
@@ -47,9 +47,9 @@
    "d1": "2026-11-11",
    "p3": 11.1329,
    "d3": "2026-09-11",
-   "pytd": null,
-   "first": 11.1329,
-   "since": "2026-09-11"
+   "pytd": 10.2931,
+   "first": 10.0102,
+   "since": "2025-10-24"
   },
   {
    "key": "apexequityextop100longshort",
@@ -96,8 +96,8 @@
    "p3": 10.7597,
    "d3": "2026-09-11",
    "pytd": null,
-   "first": 10.7597,
-   "since": "2026-09-11"
+   "first": 10.02,
+   "since": "2026-03-30"
   },
   {
    "key": "arthayaequitylongshort",
@@ -144,8 +144,8 @@
    "p3": 10.403,
    "d3": "2026-09-11",
    "pytd": null,
-   "first": 10.403,
-   "since": "2026-09-11"
+   "first": 10.034,
+   "since": "2026-02-04"
   },
   {
    "key": "divinitiequitylongshort",
@@ -224,8 +224,8 @@
    "p3": null,
    "d3": null,
    "pytd": null,
-   "first": 10.0203,
-   "since": "2026-11-11"
+   "first": 10.0197,
+   "since": "2026-11-09"
   },
   {
    "key": "hsifhybridlongshort",
@@ -240,8 +240,8 @@
    "p3": null,
    "d3": null,
    "pytd": null,
-   "first": 10.0106,
-   "since": "2026-12-11"
+   "first": 10.0021,
+   "since": "2026-12-01"
   },
   {
    "key": "infinityequitylongshort",
@@ -288,8 +288,8 @@
    "p3": 10.3628,
    "d3": "2026-09-11",
    "pytd": null,
-   "first": 10.3628,
-   "since": "2026-09-11"
+   "first": 9.9972,
+   "since": "2026-06-08"
   },
   {
    "key": "isifequityextop100longshort",
@@ -336,8 +336,8 @@
    "p3": 10.5768,
    "d3": "2026-09-11",
    "pytd": null,
-   "first": 10.5768,
-   "since": "2026-09-11"
+   "first": 10.0179,
+   "since": "2026-02-05"
   },
   {
    "key": "magnumequityextop100longshort",
@@ -367,9 +367,9 @@
    "d1": "2026-11-11",
    "p3": 10.5291,
    "d3": "2026-09-11",
-   "pytd": null,
-   "first": 10.5291,
-   "since": "2026-09-11"
+   "pytd": 10.2223,
+   "first": 10.0357,
+   "since": "2025-10-29"
   },
   {
    "key": "msifequitylongshort",
@@ -400,8 +400,8 @@
    "p3": 10.169,
    "d3": "2026-09-11",
    "pytd": null,
-   "first": 10.169,
-   "since": "2026-09-11"
+   "first": 10.001,
+   "since": "2026-06-11"
   },
   {
    "key": "prismhybridlongshort",
@@ -432,8 +432,8 @@
    "p3": 13.2706,
    "d3": "2026-09-11",
    "pytd": null,
-   "first": 13.2706,
-   "since": "2026-09-11"
+   "first": 10.011,
+   "since": "2026-04-24"
   },
   {
    "key": "qsifequityextop100longshort",
@@ -479,9 +479,9 @@
    "d1": "2026-11-11",
    "p3": 13.2152,
    "d3": "2026-09-11",
-   "pytd": null,
-   "first": 13.2152,
-   "since": "2026-09-11"
+   "pytd": 10.0186,
+   "first": 10.0189,
+   "since": "2025-10-20"
   },
   {
    "key": "qsifsectorrotationlongshort",
@@ -496,8 +496,8 @@
    "p3": 10.3797,
    "d3": "2026-09-11",
    "pytd": null,
-   "first": 10.3797,
-   "since": "2026-09-11"
+   "first": 10.0096,
+   "since": "2026-05-18"
   },
   {
    "key": "redhexhybridlongshort",
@@ -512,8 +512,8 @@
    "p3": 10.2205,
    "d3": "2026-09-11",
    "pytd": null,
-   "first": 10.2205,
-   "since": "2026-09-11"
+   "first": 10.0213,
+   "since": "2026-06-25"
   },
   {
    "key": "sapphireequitylongshort",
@@ -560,8 +560,8 @@
    "p3": null,
    "d3": null,
    "pytd": null,
-   "first": 10.05,
-   "since": "2026-11-11"
+   "first": 10.01,
+   "since": "2026-11-04"
   },
   {
    "key": "summitequitylongshort",
@@ -623,9 +623,9 @@
    "d1": "2026-11-11",
    "p3": 10.1942,
    "d3": "2026-09-11",
-   "pytd": null,
-   "first": 10.1942,
-   "since": "2026-09-11"
+   "pytd": 10.0668,
+   "first": 10.0029,
+   "since": "2025-12-17"
   },
   {
    "key": "wsifequityextop100longshort",
