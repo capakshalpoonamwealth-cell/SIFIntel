@@ -205,7 +205,7 @@ def build_index(series, cats):
 
 def score(funds):
     """SIFIntel Score, 0-100, for strategies with at least 120 trading days. Weighted percentiles against all such SIFs:
-    Sharpe ratio 35%, max fall 25%, share of positive months 20%, return since launch 20%."""
+    Sharpe ratio 35%, max fall 25%, share of positive months 20%, 6-month return (same window for all) 20%."""
     pool = [f for f in funds if f.get("days", 0) >= 120 and f.get("sharpe") is not None]
     def pr(vals, v, higher=True):
         vals = [x for x in vals if x is not None]
@@ -219,7 +219,7 @@ def score(funds):
         parts = [(0.35, pr([g["sharpe"] for g in pool], f["sharpe"])),
                  (0.25, pr([g["mdd"] for g in pool], f["mdd"])),
                  (0.20, pr([g.get("posm") for g in pool], f.get("posm"))),
-                 (0.20, pr([g.get("rl") for g in pool], f.get("rl")))]
+                 (0.20, pr([g.get("m6") for g in pool], f.get("m6")))]
         f["score"] = round(sum(w * x for w, x in parts) * 100)
 
 

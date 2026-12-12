@@ -44,9 +44,15 @@ def clean(m):
         g = re.search(r"Direct[^0-9]*([\d.]+)\s*%", m["ter"]); m["ter_direct"] = float(g.group(1)) if g else None
     for k in ("allot", "nfo_open"):
         if m.get(k): m[k] = m[k][:10]
-    m["code_list"] = sorted(set(re.findall(r"SIF-\d+", m.get("codes", ""))))
+    m["code_list"] = sorted({"SIF-" + n for n in re.findall(r"SIF\s*[-\u2013\u2014]\s*(\d+)", m.get("codes", ""))})
+    if m.get("ter_direct") is not None and not 0 < m["ter_direct"] <= 3:
+        m["ter_direct"] = None  # obvious typo in the source document
     m.pop("codes", None)
     return m
+
+def namekey(n):
+    n = re.sub(r"\bfund\b", "", n, flags=re.I)
+    return re.sub(r"[^a-z0-9]", "", n.lower())
 
 def main(local_dir=None):
     out, misses = {}, 0
@@ -64,7 +70,7 @@ def main(local_dir=None):
             misses = 0
         except urllib.error.HTTPError as e:
             misses += 1
-            if misses > 25:
+            if misses > 40:
                 break
             continue
         except Exception as e:
@@ -79,9 +85,11 @@ def main(local_dir=None):
         m["doc"] = f"https://portal.amfiindia.com/spages/S-{i}.pdf"
         for c in m["code_list"]:
             out[c] = m
+        if m.get("fund"):
+            out["n:" + namekey(m["fund"])] = m
     Path("data").mkdir(exist_ok=True)
     Path("data/meta.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-    print("meta: %d codes from %d documents" % (len(out), len({v["sid"] for v in out.values()})))
+    print("meta: %d keys from %d documents" % (len(out), len({v["sid"] for v in out.values()})))
 
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else None)

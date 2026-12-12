@@ -151,3 +151,15 @@ const NOTES = [
 
 return { SRC, CATR, AMCR, NOTES };
 })();
+
+// SIF Bazaar Pulse: hand-written parts of each monthly issue (the numbers are computed from data).
+window.PULSE = {
+  '2026-11': {
+    events: [
+      ['New offers', 'HDFC Mutual Fund’s H-SIF Hybrid Long-Short Fund ran its NFO from 13 to 27 November. Kotak’s Infinity Equity Long-Short Fund opened on 17 November (to 1 December), benchmarked to the Nifty 100 TRI. Sundaram’s Select Equity Ex-Top 100 Long-Short Fund closed its NFO on 4 November.', 'list'],
+      ['Distributor rules', 'From SEBI’s circular of 21 July 2026, NISM Series V-D is the certification for distributing SIFs, with transitional relief for existing Series XIII holders.', 'tax'],
+      ['Investor FAQs', 'SEBI’s FAQs on SIFs set out the ₹10 lakh per-PAN minimum, redemption frequency limits and notice periods of up to 15 working days, and bi-monthly portfolio disclosure.', 'faq']
+    ],
+    comment: 'November brought three new strategies, two of them from fund houses new to SIFs (AlphaGrep\u2019s Eminence and Sundaram\u2019s Select), spread across the hybrid, equity ex-top 100 and active asset allocator categories. With so many young strategies, I would weigh the 3-month and 6-month windows, volatility and worst falls far more than any single month’s return. Investors coming from arbitrage or debt funds should look first at the hybrid category’s volatility, and equity investors should check whether a long-short strategy actually cushioned the falls during the month.'
+  }
+};
