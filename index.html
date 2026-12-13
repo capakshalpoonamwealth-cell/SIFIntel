@@ -16,7 +16,7 @@
 --brand:light-dark(#2b3036,#3a4047);--deep:#1d2125;--foot:#1d2125;--on:#ffffff;--accent:#f2943a;--accentD:#e2701f;--sunY:#f7c948;--mark:light-dark(#1d2125,#f3f4f5);--tint:light-dark(#fdf3e8,#2a2118);--fill:light-dark(#2b3036,#e6e8ea);--up:light-dark(#1e8a55,#6fd0a0);--down:light-dark(#c8462f,#ff8a72)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 .scroll{overflow-x:auto}html{scroll-padding-top:80px}
 a{color:inherit}
 .w{max-width:none;margin:0 auto;padding:0 clamp(16px,3.2vw,64px)}
@@ -28,12 +28,12 @@ button,input,select{font:inherit;font-size:16px}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.mute{color:var(--mute)}.sm{font-size:14px}
+.mute{color:var(--mute)}.sm{font-size:15px}
 .up{color:var(--ink);font-weight:700}.down{color:var(--down);font-weight:700}.na{color:var(--mute)}
 
 header{position:sticky;top:0;z-index:9;background:var(--bg);box-shadow:0 1px 0 var(--line)}
 .ticker{background:var(--deep);color:#fff;font-size:14px;display:flex;align-items:stretch;overflow:hidden;white-space:nowrap}
-.ticker b.lbl{flex:none;background:var(--accent);color:#1a1a1a;padding:8px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;display:flex;align-items:center}
+.ticker b.lbl{flex:none;background:var(--accent);color:#1a1a1a;padding:8px 14px;font-size:13.5px;font-weight:800;letter-spacing:.06em;display:flex;align-items:center}
 .ticker .trk{overflow:hidden;flex:1}
 .ticker .trk>div{display:inline-flex;gap:0;padding:8px 0;animation:tk 90s linear infinite}
 .ticker .trk>div a{text-decoration:none;padding:0 22px;border-right:1px solid rgba(255,255,255,.18);display:inline-flex;gap:10px}
@@ -76,7 +76,7 @@ nav.main>a.on{background:var(--brand);color:#fff}
 .cta2 em{display:none}
 .inv{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--accent);color:#1a1a1a;font-weight:800;text-decoration:none;cursor:pointer}
 .inv:hover{filter:brightness(1.05)}
-.inv.sm{min-height:34px;padding:0 12px;font-size:13px}
+.inv.sm{min-height:34px;padding:0 12px;font-size:14px}
 dialog#invd{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 dialog#invd::backdrop{background:rgba(0,20,6,.55)}
 #invd .hd{background:var(--deep);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -122,7 +122,7 @@ section.alt{background:var(--panel)}
 .chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .bars{display:grid;gap:7px}
-.bar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px}
+.bar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:15px}.bar2{grid-template-columns:minmax(0,12em) minmax(0,1fr) 8.5em!important}.bar2 .v small{white-space:nowrap}
 .bar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;text-decoration:none}
 .bar .tr{height:22px;background:var(--panel);border-radius:5px;position:relative}
 .bar .f{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--fill)}
@@ -132,7 +132,7 @@ section.alt{background:var(--panel)}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
 .card .big{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--tint);color:var(--ink);white-space:nowrap}
+.tag{display:inline-block;font-size:13.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--tint);color:var(--ink);white-space:nowrap}
 .cat{border-radius:14px;padding:18px;background:var(--tint);text-decoration:none;display:block}
 .cat b{display:block;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
 .cat p{margin:6px 0 0;font-size:14px;color:var(--mute)}
@@ -231,20 +231,20 @@ a.ncard{text-decoration:none;color:var(--ink);display:flex;flex-direction:column
 .labw{border:1px solid var(--line);border-radius:16px}
 table.lab{border-collapse:separate;border-spacing:0;min-width:980px}
 table.lab th,table.lab td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:center}
-table.lab thead th{position:sticky;top:0;background:var(--panel);font-size:12px}
+table.lab thead th{position:sticky;top:0;background:var(--panel);font-size:13.5px}
 table.lab thead tr:first-child th{font-size:13px;color:var(--ink);letter-spacing:.02em}
 table.lab th.g-r{background:color-mix(in srgb,var(--fill) 14%,var(--panel))}
 table.lab th.g-v{background:color-mix(in srgb,#5a7391 14%,var(--panel))}
 table.lab td.nm{text-align:left;min-width:220px;background:var(--bg);position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--line)}
 table.lab td.nm a{font-weight:700;text-decoration:none}
 table.lab td.nm a:hover{text-decoration:underline}
-table.lab td.nm small{display:block;color:var(--mute);font-size:12px}
+table.lab td.nm small{display:block;color:var(--mute);font-size:13.5px}
 table.lab td.sep,table.lab th.sep{border-left:2px solid var(--line)}
 .pill{display:inline-block;min-width:66px;padding:6px 8px;border-radius:8px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
 .pill.best{box-shadow:0 0 0 2px var(--accent)}
 .lvl{display:inline-flex;gap:3px;align-items:center}
 .lvl i{width:10px;height:18px;border-radius:3px;background:var(--line)}
-.lvl small{margin-left:6px;font-size:12px;color:var(--mute);font-weight:700}
+.lvl small{margin-left:6px;font-size:13.5px;color:var(--mute);font-weight:700}
 footer{background:var(--foot);color:#e9efe9;padding-top:48px;font-size:15px}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:32px}
 @media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -262,7 +262,7 @@ footer .brand .n{color:#fff}
 .ic svg{width:18px;height:18px}
 .ins{display:block;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;margin-bottom:10px}
 .ins b{display:block;line-height:1.35}
-.ins span{display:block;font-size:12px;opacity:.65;margin-top:6px}
+.ins span{display:block;font-size:13.5px;opacity:.65;margin-top:6px}
 .social{display:flex;gap:10px}
 .social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);color:#fff}
 .social a:hover{background:var(--accent);color:#111}
@@ -279,18 +279,18 @@ footer .brand .n{color:#fff}
 .hb{display:grid;grid-template-columns:150px 1fr 92px;gap:10px;align-items:center;margin:7px 0;font-size:14px}.hb .t{height:14px;border-radius:7px;background:var(--tint);overflow:hidden}.hb .t i{display:block;height:100%;background:var(--fill);border-radius:7px}.hb b{text-align:right;font-weight:700}
 .wk{padding-top:34px;padding-bottom:10px}.wkg{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:640px){.wkg{grid-template-columns:repeat(2,1fr)}}@media(min-width:1000px){.wkg{grid-template-columns:repeat(3,1fr)}}@media(min-width:1700px){.wkg{grid-template-columns:repeat(6,1fr)}}
 .wkc{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;background:var(--panel);overflow:hidden;text-decoration:none;color:inherit;display:block}
-.wkc:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c,var(--fill))}.wkc small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
-.wkc b{display:block;font-size:30px;font-weight:800;margin:6px 0 4px;line-height:1.1}.wkc p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}.wkc em{font-style:normal;font-size:12px;color:var(--mute);display:block;margin-top:8px}
+.wkc:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c,var(--fill))}.wkc small{display:block;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.wkc b{display:block;font-size:30px;font-weight:800;margin:6px 0 4px;line-height:1.1}.wkc p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}.wkc em{font-style:normal;font-size:13.5px;color:var(--mute);display:block;margin-top:8px}
 .nfok{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:14px}.nfok div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}.nfok b{display:block;font-size:28px;font-weight:800}.nfok span{font-size:13px;color:var(--mute)}
 .nfol{display:grid;gap:10px}.nfoc{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;border:1px solid var(--line);border-left:5px solid var(--c,var(--fill));border-radius:12px;padding:12px 14px;background:var(--panel)}.nfoc h4{margin:0;font-size:16px}.nfoc .sm{color:var(--mute)}.nfoc .dt{text-align:right;font-size:13px;white-space:nowrap}
-.mkt td:first-child{font-weight:600}.mkt tr.grp td{background:var(--tint);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
-.bx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.bx a{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;background:var(--panel)}.bx a small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}.bx a b{font-size:20px;font-weight:800}.bx svg{width:100%;height:34px;display:block;margin-top:4px}
-.heat .bn{display:block;font-size:11px;color:var(--mute);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}.heat tr.brow td.n{font-style:italic;color:var(--mark)}.heat tr.bsep td{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding-top:14px;font-weight:700}
-.bmk{display:block;font-size:11px;color:var(--mute);font-weight:500}.brt td{color:var(--mark);font-style:italic}
-.btab{width:100%}td .up,td .down{white-space:nowrap}.btab td,.btab th{text-align:right;white-space:nowrap}.btab td.nm{text-align:left;white-space:normal}.btab td.nm small{display:block;font-size:11.5px;color:var(--mute)}.btab th.bc,.btab td.bc{width:38%;min-width:180px}.btab tr.grp td{text-align:left;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:700;padding-top:14px}
+.mkt td:first-child{font-weight:600}.mkt tr.grp td{background:var(--tint);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.bx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.bx a{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;background:var(--panel)}.bx a small{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}.bx a b{font-size:20px;font-weight:800}.bx svg{width:100%;height:34px;display:block;margin-top:4px}
+.heat .bn{display:block;font-size:13px;color:var(--mute);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}.heat tr.brow td.n{font-style:italic;color:var(--mark)}.heat tr.bsep td{font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding-top:14px;font-weight:700}
+.bmk{display:block;font-size:13px;color:var(--mute);font-weight:500}.brt td{color:var(--mark);font-style:italic}
+.btab{width:100%}td .up,td .down{white-space:nowrap}.btab td,.btab th{text-align:right;white-space:nowrap}.btab td.nm{text-align:left;white-space:normal}.btab td.nm small{display:block;font-size:13px;color:var(--mute)}.btab th.bc,.btab td.bc{width:38%;min-width:180px}.btab tr.grp td{text-align:left;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:700;padding-top:14px}
 .bt{position:relative;display:block;height:14px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:7px}.bt .z{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--mute)}.bt .f{position:absolute;top:0;bottom:0;background:var(--fill,var(--brand));border-radius:7px}.bt .f.neg{background:var(--down)}.bk{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;border-radius:2px;background:var(--accent);box-shadow:0 0 0 1.5px var(--bg)}
-.btab .lg{font-weight:500;font-size:12px;display:inline-flex;gap:6px;align-items:center}.btab .lg i{display:inline-block;width:14px;height:10px;border-radius:3px}.lf{background:var(--fill,var(--brand))}.lk{background:var(--accent);width:4px!important}
-.bar2{grid-template-columns:minmax(0,12em) minmax(0,1fr) 6.4em}.bar2 .tr{position:relative;overflow:visible}.bar2 .bk{background:#fff;box-shadow:0 0 0 1.5px var(--deep)}.bar2 .v small{display:block;font-size:11px;opacity:.75;font-weight:500}
+.btab .lg{font-weight:500;font-size:13.5px;display:inline-flex;gap:6px;align-items:center}.btab .lg i{display:inline-block;width:14px;height:10px;border-radius:3px}.lf{background:var(--fill,var(--brand))}.lk{background:var(--accent);width:4px!important}
+.bar2{grid-template-columns:minmax(0,12em) minmax(0,1fr) 6.4em}.bar2 .tr{position:relative;overflow:visible}.bar2 .bk{background:#fff;box-shadow:0 0 0 1.5px var(--deep)}.bar2 .v small{display:block;font-size:13px;opacity:.75;font-weight:500}
 .bpill{background:transparent;border:1px dashed var(--mute);color:var(--ink)}.bmkx b,.bmkx b .up{color:light-dark(#a24a0b,#f7b26a)}
 .heat td.n{font-size:13px}
 @media(min-width:1700px){.g3{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}}
@@ -326,9 +326,9 @@ nav.main>a.on{background:var(--ink);color:var(--bg)}
 section:nth-of-type(even)>.w{}
 footer{background:#1d2125;color:#c9ccd0}
 :focus-visible{outline-color:var(--accentD)}
-.amcdir{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.amcd h3{margin:2px 0 0;font-size:17px}.cchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.cchips span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft,#f4f1ea);border:1px solid var(--line,#e6e2d8)}
+.amcdir{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.amcd h3{margin:2px 0 0;font-size:17px}.cchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.cchips span{font-size:13.5px;padding:3px 9px;border-radius:999px;background:var(--soft,#f4f1ea);border:1px solid var(--line,#e6e2d8)}
 @media(min-width:1300px){#v-method .art,#v-analyst .art{max-width:none;column-count:2;column-gap:64px}#v-method .art li,#v-analyst .art li{break-inside:avoid-column}#v-method .art h2,#v-analyst .art h2,#v-method .art .tag,#v-analyst .art .tag,#v-method .art .scroll,#v-method .art table{column-span:all}#v-method .art h3,#v-analyst .art h3{break-after:avoid-column}#v-note .art{max-width:1240px}}@media(min-width:2200px){#v-method .art,#v-analyst .art{column-count:3}}
-.rot th,.rot td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rot td:first-child,.rot th:first-child{text-align:left;white-space:normal}.rot tr.me td{font-weight:700}.rot tr.cm td{color:var(--mute)}table td,table th{font-variant-numeric:tabular-nums}.kstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:1px solid var(--line,#e6e2d8);border-radius:14px;margin-top:18px;background:var(--card,#fff)}.kstrip>div{padding:14px 18px;border-left:1px solid var(--line,#e6e2d8)}.kstrip>div:first-child{border-left:0}.kstrip small{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.kstrip b{display:block;font-size:22px;margin-top:4px}.kstrip span{font-size:12.5px;color:var(--mute)}.fsub{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.rot th,.rot td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rot td:first-child,.rot th:first-child{text-align:left;white-space:normal}.rot tr.me td{font-weight:700}.rot tr.cm td{color:var(--mute)}table td,table th{font-variant-numeric:tabular-nums}.kstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:1px solid var(--line,#e6e2d8);border-radius:14px;margin-top:18px;background:var(--card,#fff)}.kstrip>div{padding:14px 18px;border-left:1px solid var(--line,#e6e2d8)}.kstrip>div:first-child{border-left:0}.kstrip small{display:block;font-size:13.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.kstrip b{display:block;font-size:22px;margin-top:4px}.kstrip span{font-size:13.5px;color:var(--mute)}.fsub{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
 @media(max-width:640px){.kstrip>div{border-left:0;border-top:1px solid var(--line,#e6e2d8)}.kstrip>div:first-child{border-top:0}}
 
 /* table colours v2 (13 Dec) */
@@ -347,13 +347,13 @@ tr.dfr td{font-size:13px;border-bottom:2px solid var(--line)}
 .heat td.n{white-space:normal}
 .ixtab{width:100%;border-collapse:collapse;margin-top:4px}
 .ixtab th,.ixtab td{padding:9px 10px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
-.ixtab th{font-size:12.5px;color:var(--mute);font-weight:600;vertical-align:bottom}
-.ixtab th:first-child,.ixtab td:first-child{text-align:left;white-space:normal;min-width:200px}.ixtab td small{display:block;font-size:12px;font-weight:400}
+.ixtab th{font-size:13.5px;color:var(--mute);font-weight:600;vertical-align:bottom}
+.ixtab th:first-child,.ixtab td:first-child{text-align:left;white-space:normal;min-width:200px}.ixtab td small{display:block;font-size:13.5px;font-weight:400}
 .ixtab tr.me td{font-weight:700;font-size:16px}
 .ixtab th.gs{border-left:1px solid var(--line)}.ixtab td.gs{border-left:1px solid var(--line)}
 .cmpt{width:100%;border-collapse:collapse}
 .cmpt th,.cmpt td{padding:9px 12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
-.cmpt th{font-size:12.5px;color:var(--mute);font-weight:600;vertical-align:bottom}
+.cmpt th{font-size:13.5px;color:var(--mute);font-weight:600;vertical-align:bottom}
 .cmpt th:first-child,.cmpt td:first-child{text-align:left;white-space:normal;min-width:220px}
 .cmpt tr.me td{font-weight:700;border-top:2px solid var(--line)}
 .cmpt tr.me td:first-child a{color:inherit}
@@ -364,6 +364,17 @@ tr.dfr td{font-size:13px;border-bottom:2px solid var(--line)}
 @media(min-width:1000px){#allnotes{grid-template-columns:repeat(3,1fr)}}
 .aumt th,.aumt td{padding:8px 8px;font-size:13.5px}.aumt th:first-child,.aumt td:first-child{min-width:150px}
 .cmpt{min-width:680px}.cmpt td:first-child,.cmpt th:first-child{min-width:170px}@media(min-width:900px){.cmpt.facts{table-layout:fixed}.cmpt.facts td.l,.cmpt.facts th:first-child{width:220px;min-width:0}}
+
+/* readability (13 Dec) */
+table{font-size:16px}
+.lede{font-size:17px}
+details.fold{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;break-inside:avoid}
+details.fold>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px;color:var(--ink)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";font-weight:800;color:var(--accentD)}
+details.fold[open]>summary::after{content:"–"}
+.art details.fold>summary{font-size:19px;font-weight:800;padding:6px 0}
+.card.sc>span{display:block;width:100%}.rsn{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.rsn>span{font-size:13px;color:var(--mute)}.rsn b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -447,7 +458,7 @@ tr.dfr td{font-size:13px;border-bottom:2px solid var(--line)}
     <div class="card"><span class="tag">NFO Tracker</span><h3 style="margin-top:8px">New fund offers at a glance</h3><div id="nfohome"></div><a class="btn ghost" style="margin-top:12px;color:var(--mark)" href="#nfo">Open the NFO Tracker</a></div>
   </div></div></section>
   <section><div class="w">
-    <div class="head"><div><span class="tag">Market thermometer</span><h2 id="ixt" style="margin-top:8px">SIFable Index</h2><p class="lede">One line that shows how SIFs as a group have behaved, overall and by category. Pick a category; every number below follows your choice.</p></div><div class="tabs" id="ixc"></div></div>
+    <div class="head"><div><span class="tag">Market thermometer</span><h2 id="ixt" style="margin-top:8px">SIFable Index</h2><p class="lede">How SIFs as a group have moved, against a benchmark. Pick a category.</p></div><div class="tabs" id="ixc"></div></div>
     <div class="g2" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
       <div class="card">
         <div class="ixh" id="ixh"></div>
@@ -487,7 +498,7 @@ tr.dfr td{font-size:13px;border-bottom:2px solid var(--line)}
   </div></section>
 
   <section><div class="w">
-    <div class="head"><div><h2 id="heat-h">Month by month</h2><p class="lede">Every strategy's return in each calendar month. Green months rose, red months fell, and darker means bigger.</p></div><div class="tabs" id="heatc"></div></div>
+    <div class="head"><div><h2 id="heat-h">Month by month</h2><p class="lede">Calendar-month returns · green rose, red fell</p></div><div class="tabs" id="heatc"></div></div>
     <div class="tabs" id="heatm" style="margin:-4px 0 12px"><button class="chip" data-m="abs" aria-pressed="true">Absolute returns</button><button class="chip" data-m="rel" aria-pressed="false">Vs benchmark (strategy minus its benchmark)</button></div>
     <div class="scroll"><table class="heat" id="heat"></table></div>
     <p class="sm mute" id="heatn" style="margin-top:8px"></p>
@@ -550,7 +561,7 @@ tr.dfr td{font-size:13px;border-bottom:2px solid var(--line)}
       <div class="tabs" id="labv"><button class="chip" data-v="both" aria-pressed="true">Returns and volatility</button><button class="chip" data-v="ret" aria-pressed="false">Returns only</button><button class="chip" data-v="vol" aria-pressed="false">Volatility only</button></div>
       <span class="sm mute" id="labasof"></span>
     </div>
-    <div class="lableg" id="lableg"><span><b>Return columns</b> <i class="sw" style="background:color-mix(in srgb,var(--brand) 8%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,var(--brand) 44%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,var(--brand) 80%,var(--bg))"></i> pale = lower return, deep green = higher return in that period</span><span><b>Volatility columns</b> <i class="sw" style="background:color-mix(in srgb,#5a7391 8%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#5a7391 44%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#5a7391 80%,var(--bg))"></i> pale = smaller ups and downs in the NAV, deep blue = bigger swings</span><span class="mute">Shades compare strategies within this category and column only. They show size, not good or bad, and are not a rating. Volatility level L1 (green, calmest) to L5 (red, bumpiest) is our own scale from volatility since inception (more bars = bigger swings), not the fund house's risk band. Volatility is how much the NAV moves up and down, annualised; higher volatility means a bumpier ride, not necessarily a worse fund. Past performance may or may not be sustained in future.</span></div>
+    <div class="lableg" id="lableg"><span><b>Return columns</b> <i class="sw" style="background:color-mix(in srgb,var(--brand) 8%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,var(--brand) 44%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,var(--brand) 80%,var(--bg))"></i> pale = lower return, deep green = higher return in that period</span><span><b>Volatility columns</b> <i class="sw" style="background:color-mix(in srgb,#5a7391 8%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#5a7391 44%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#5a7391 80%,var(--bg))"></i> pale = smaller ups and downs in the NAV, deep blue = bigger swings</span><span class="mute">Shades compare within this column only, not a rating · L1 (calm) to L5 (bumpy) is our volatility scale, not the fund house's risk band · Past performance may or may not be sustained in future.</span></div>
     <div class="scroll labw"><table class="lab" id="labt"></table></div>
     <div class="g3" style="margin-top:18px">
       <div class="card"><h3>Reading the table</h3><p class="mute sm">Returns up to 1 year are absolute, NAV to NAV, for the Direct plan, growth option. Since inception is measured from the inception date. Volatility is the annualised standard deviation of daily NAV changes in that period. A dash means the strategy is younger than the period.</p></div>
@@ -1336,17 +1347,17 @@ function renderWeek(){
   const el=document.getElementById('wkg');if(!el||!F.length)return;const C=[];
   const A=IX&&IX.ALL;const ch=(a,n)=>a&&a.length>n?(a[a.length-1][1]/a[a.length-1-n][1]-1)*100:null;
   const w=F.filter(f=>f.w1!=null),upw=w.filter(f=>f.w1>0).length;
-  if(A){const wb=A.length>5&&B&&B._ALL?bBetween(B._ALL,A[A.length-6][0],A[A.length-1][0]):null,wi=ch(A,5);C.push(['var(--fill)','SIF market, last 5 trading days',pt(wi),`Benchmark ${wb!=null?pt(wb):'–'}${wb!=null&&wi!=null?` (difference ${(wi-wb>=0?'+':'')+(wi-wb).toFixed(2)} pts)`:''}. ${upw} of ${w.length} strategies rose. SIFable Index = equal-weighted average of every SIF.`,'#home','Index explained below'])}
+  if(A){const wb=A.length>5&&B&&B._ALL?bBetween(B._ALL,A[A.length-6][0],A[A.length-1][0]):null,wi=ch(A,5);C.push(['var(--fill)','SIF market, last 5 trading days',pt(wi),`Benchmark ${wb!=null?pt(wb):'–'} · ${upw} of ${w.length} strategies rose`,'#home','Index explained below'])}
   if(IX){const cv=Object.keys(CAT).filter(c=>IX[c]&&IX[c].length>22).map(c=>{const a=IX[c].slice(-21),r=[];for(let i=1;i<a.length;i++)r.push(a[i][1]/a[i-1][1]-1);const m=r.reduce((x,y)=>x+y,0)/r.length;return[c,Math.sqrt(r.reduce((x,y)=>x+(y-m)**2,0)/(r.length-1))*Math.sqrt(252)*100]}).sort((a,b)=>a[1]-b[1]);
     const bv=c=>{const x=catB(c),a=x&&x.a?x.a.filter(p=>p[0]<=asof).slice(-21):null;if(!a||a.length<10)return'–';const r=[];for(let i=1;i<a.length;i++)r.push(a[i][1]/a[i-1][1]-1);const m=r.reduce((p,q)=>p+q,0)/r.length;return(Math.sqrt(r.reduce((p,q)=>p+(q-m)**2,0)/(r.length-1))*Math.sqrt(252)*100).toFixed(1)+'%'};
-    if(cv.length>1)C.push(['#5a7391','Smoothest and bumpiest, last month',`${cv[0][1].toFixed(1)}% vs ${cv[cv.length-1][1].toFixed(1)}%`,`${CAT[cv[0][0]]} had the smallest daily swings, ${CAT[cv[cv.length-1][0]]} the largest. Their benchmarks: ${bv(cv[0][0])} vs ${bv(cv[cv.length-1][0])} (annualised volatility).`,'#lab','See the Category Hub']);
+    if(cv.length>1)C.push(['#5a7391','Calmest vs bumpiest category, last month',`${cv[0][1].toFixed(1)}% vs ${cv[cv.length-1][1].toFixed(1)}%`,`${CAT[cv[0][0]]} vs ${CAT[cv[cv.length-1][0]]} · benchmarks ${bv(cv[0][0])} vs ${bv(cv[cv.length-1][0])}`,'#lab','See the Category Hub']);
     const d=A?A.slice(-22):[];let wd=null;for(let i=1;i<d.length;i++){const r=(d[i][1]/d[i-1][1]-1)*100;if(!wd||r<wd[1])wd=[d[i][0],r,i]}
     if(wd){const mv=c=>{const a=IX[c];if(!a)return null;const k=a.findIndex(p=>p[0]===wd[0]);return k>0?(a[k][1]/a[k-1][1]-1)*100:null};const e=[mv('E'),mv('X')].filter(x=>x!=null),h=mv('H');const bd=c=>{const x=catB(c);if(!x||!x.a)return'–';const a=x.a,k=a.findIndex(p=>p[0]===wd[0]);return k>0?pt((a[k][1]/a[k-1][1]-1)*100):'–'};
-      if(e.length&&h!=null)C.push(['var(--accent)','Hedging check: worst day of the month',`${pt(h)} vs ${pt(e.reduce((x,y)=>x+y,0)/e.length)}`,`On ${fmtD(wd[0])}, hybrid long-short strategies moved ${pt(h)} (benchmark ${bd('H')}), equity-oriented ones ${pt(e.reduce((x,y)=>x+y,0)/e.length)} (benchmark ${bd('E')}).`,'#pulse-latest','More in SIFable Pulse'])}}
-  {const LM=AU&&AU.monthly&&AU.monthly[0],lm=LM&&amfiMonth(LM.month);if(lm)C.push(['#b8862e','Money in SIFs',crore(lm.total.aum),`Month-end assets, ${monthName(LM.month)}. Net inflow ${crore(lm.total.net)}. Source: AMFI.`,'#home','Where the money is'])}
+      if(e.length&&h!=null)C.push(['var(--accent)','Hedging check: worst day of the month',`${pt(h)} vs ${pt(e.reduce((x,y)=>x+y,0)/e.length)}`,`${fmtD(wd[0])} · hybrid vs equity · benchmarks ${bd('H')} vs ${bd('E')}`,'#pulse-latest','More in SIFable Pulse'])}}
+  {const LM=AU&&AU.monthly&&AU.monthly[0],lm=LM&&amfiMonth(LM.month);if(lm)C.push(['#b8862e','Money in SIFs',crore(lm.total.aum),`End ${monthName(LM.month)} · net inflow ${crore(lm.total.net)} · AMFI`,'#home','Where the money is'])}
   const nw=[...F].filter(f=>f.launch).sort((a,b)=>b.launch.localeCompare(a.launch))[0];
-  if(nw)C.push(['#7a5c9e','Newest strategy',esc(short(nw.name)),`${esc(amcOf(nw)||nw.brand)} · ${CAT[nw.cat]} · inception date ${fmtD(nw.launch)}. ${F.filter(f=>f.launch&&(Date.now()-new Date(f.launch))/864e5<=90).length} strategies launched in the last 90 days.`,'#fund-'+nw.key,'Strategy facts']);
-  const t=new Date(),nx=new Date(t.getFullYear(),t.getMonth()+(t.getDate()>=10?1:0),10);C.push(['var(--deep,#2f4a40)','Next SIFable Pulse',nx.toLocaleDateString('en-IN',{day:'numeric',month:'short'}),`The monthly report on launches, category behaviour, risk and regulation, in plain language.`,'#pulse','Read past issues']);
+  if(nw)C.push(['#7a5c9e','Newest strategy',esc(short(nw.name)),`${esc(amcOf(nw)||nw.brand)} · ${CAT[nw.cat]} · inception ${fmtD(nw.launch)}`,'#fund-'+nw.key,'Strategy facts']);
+  const t=new Date(),nx=new Date(t.getFullYear(),t.getMonth()+(t.getDate()>=10?1:0),10);C.push(['var(--deep,#2f4a40)','Next SIFable Pulse',nx.toLocaleDateString('en-IN',{day:'numeric',month:'short'}),`Monthly report on SIFs`,'#pulse','Read past issues']);
   el.innerHTML=C.map(([c,h,b,p,href,cta])=>`<a class="wkc" style="--c:${c}" href="${href}"><small>${h}</small><b>${b}</b><p>${p}</p><em>${cta} →</em></a>`).join('');
   document.getElementById('wkdate').textContent='Data as of '+fmtD(asof);
   renderNfo();
@@ -1365,7 +1376,7 @@ const prevMonth=id=>{const [y,m]=id.split('-').map(Number);const d=new Date(y,m-
 function renderAum(){
   const el=document.getElementById('aumk');if(!el)return;
   const LM=(AU&&AU.monthly||[])[0],lm=LM&&amfiMonth(LM.month),pm=lm&&amfiMonth(prevMonth(LM.month));
-  const hb=(rows,max)=>rows.map(([n,v,sub])=>`<div class="hb"><span>${n}${sub?`<small class="mute" style="display:block;font-size:11px">${sub}</small>`:''}</span><span class="t"><i style="width:${v==null?0:Math.max(1,v/max*100).toFixed(1)}%"></i></span><b>${v==null?'<span class="mute sm" style="font-weight:500">awaited</span>':crore(v)}</b></div>`).join('');
+  const hb=(rows,max)=>rows.map(([n,v,sub])=>`<div class="hb"><span>${n}${sub?`<small class="mute" style="display:block;font-size:13px">${sub}</small>`:''}</span><span class="t"><i style="width:${v==null?0:Math.max(1,v/max*100).toFixed(1)}%"></i></span><b>${v==null?'<span class="mute sm" style="font-weight:500">awaited</span>':crore(v)}</b></div>`).join('');
   if(lm){
     const cats=lm.cats.slice().sort((a,b)=>b.aum-a.aum),top=cats[0];
     document.getElementById('aumh').textContent=`SIF assets under management: ${crore(lm.total.aum)}`;
@@ -1381,7 +1392,7 @@ function renderAum(){
 }
 function renderScores(){
   const top=F.filter(f=>f.sharpe!=null).sort((a,b)=>a.name.localeCompare(b.name));
-  document.getElementById('scores').innerHTML=top.map((f,i)=>`<a class="card sc" href="#fund-${f.key}"><span><span class="tag">${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(short(f.name))}</h3><span class="sm mute">Inception date ${fmtD(f.launch)} · max fall ${f.mdd.toFixed(1)}% (benchmark ${bMdd(f)}) · Sharpe ${f.sharpe!=null?f.sharpe.toFixed(2):'–'}</span></span></a>`).join('');
+  document.getElementById('scores').innerHTML=top.map((f,i)=>`<a class="card sc" href="#fund-${f.key}"><span><span class="tag">${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(short(f.name))}</h3><span class="sm mute" style="display:block">Inception ${fmtD(f.launch)}</span><span class="rsn"><span>Max fall<b>${f.mdd.toFixed(2)}%</b></span><span>Benchmark<b>${bMdd(f)}</b></span><span>Sharpe<b>${f.sharpe!=null?f.sharpe.toFixed(2):'–'}</b></span></span></span></a>`).join('');
 }
 let heatC='all',heatM='abs';
 function renderHeat(){
@@ -1495,11 +1506,11 @@ function renderLab(){
   const w6=rows.filter(f=>f.m6!=null);
   const k4=(l,v,n)=>`<div><span>${l}</span><b>${v}</b><i class="mute">${n}</i></div>`;
   const mm=k=>medOf(w6.map(f=>f[k]));
-  document.getElementById('labk').innerHTML=w6.length?k4('Median 6-month return',pt(mm('m6')),`Benchmark ${(()=>{const x=catB(labC);const v=x&&x.a?serRet(x.a,'m6'):null;return v!=null?pt(v):'–'})()} · ${w6.length} of ${rows.length} strategies with a full 6 months`)+k4('Median volatility',mm('vol').toFixed(2)+'%','Since inception, same strategies')+k4('Median worst fall',mm('mdd').toFixed(2)+'%','Since inception, same strategies')+k4('Launched in the last 6 months',rows.length-w6.length,'Too young for a 6-month view'):k4('Strategies',rows.length,'None has 6 months of NAVs yet');
+  document.getElementById('labk').innerHTML=w6.length?k4('Median 6-month return',pt(mm('m6')),`Benchmark ${(()=>{const x=catB(labC);const v=x&&x.a?serRet(x.a,'m6'):null;return v!=null?pt(v):'–'})()} · ${w6.length} of ${rows.length} strategies with a full 6 months`)+k4('Median volatility',mm('vol').toFixed(2)+'%','Since inception, same strategies')+k4('Median worst fall',mm('mdd').toFixed(2)+'%','Since inception, same strategies')+k4('Inception in the last 6 months',rows.length-w6.length,'Too young for a 6-month view'):k4('Strategies',rows.length,'None has 6 months of NAVs yet');
   const R=RES.CATR[labC];
   document.getElementById('labr').innerHTML=R?`<div class="rhead"><h3>${CAT[labC]}: how this category works</h3><span class="by">Updated ${fmtD(asof)}</span></div>
-    <div class="g2" style="margin-top:12px"><div><h4>What SEBI allows</h4><p>${esc(R.mandate)}</p><h4>What drives returns</h4><p>${esc(R.engine)}</p><h4>Generally designed for</h4><p>${esc(R.suits)}</p><p class="mute sm">${esc(R.peer)}</p></div>
-    <div><h4>Key risks</h4><ul>${R.risks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>What to check before investing</h4><ul>${R.watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>What the data shows</h4><p>${esc(catView(labC))}</p></div></div>
+    <div class="g2" style="margin-top:12px"><div><h4>What SEBI allows</h4><p>${esc(R.mandate)}</p></div><div><h4>Key risks</h4><ul>${R.risks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+    <details class="fold"><summary>More: what drives returns, who it suits, what to check</summary><div class="g2" style="margin-top:8px"><div><h4>What drives returns</h4><p>${esc(R.engine)}</p><h4>Generally designed for</h4><p>${esc(R.suits)}</p><p class="mute sm">${esc(R.peer)}</p></div><div><h4>What to check before investing</h4><ul>${R.watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>What the data shows</h4><p>${esc(catView(labC))}</p></div></div></details>
     <p class="src">Sources: ${srcLinks(R.src)}</p>`:'';
   const RC=[['y1','1Y'],['m6','6M'],['m3','3M'],['m1','1M'],['rl','Since inception']];
   const VC=[['v_y1','1Y'],['v_m6','6M'],['v_m3','3M'],['v_m1','1M'],['vol','Since inception']];
@@ -1559,7 +1570,7 @@ function analystNote(f){
   P.push(`<b>What the numbers show.</b> ${take.join(' ')||'Its record so far is in line with its category.'} ${esc(R.suits?'As described in SEBI’s framework and fund house documents, this category is generally designed for '+R.suits.charAt(0).toLowerCase()+R.suits.slice(1):'')}`);
   if(f.meta&&f.meta.managers&&f.meta.managers.length)P.push(`<b>Managed by</b> ${esc(f.meta.managers.join(', '))}${f.meta.mgr_from?'.':'.'}`);
   if(RES.AMCR[f.brand])P.push(`<b>Fund house.</b> ${esc(RES.AMCR[f.brand])}`);
-  return `<div class="rhead"><h3>Strategy facts and notes</h3></div>${by()}${P.map(x=>`<p>${x}</p>`).join('')}<p class="src">${DISC} Sources: ${srcLinks(['amfi',...(R.src||[])])}${f.meta?` · <a href="${f.meta.doc}">Investment strategy information document</a>`:''}. <a href="#method">Methodology</a></p>`;
+  return `<div class="rhead"><h3>Strategy facts and notes</h3></div>${by()}<p>${P[0]}</p>${P.length>1?`<details class="fold"><summary>Read the full note</summary>${P.slice(1).map(x=>`<p>${x}</p>`).join('')}</details>`:''}<p class="src">${DISC} Sources: ${srcLinks(['amfi',...(R.src||[])])}${f.meta?` · <a href="${f.meta.doc}">Investment strategy information document</a>`:''}. <a href="#method">Methodology</a></p>`;
 }
 function reviewNote(){
   const seas=F.filter(f=>f.sharpe!=null),ix=IX&&IX.ALL,last=ix?ix[ix.length-1]:null;
@@ -1717,6 +1728,9 @@ let lastH='';
 addEventListener('hashchange',()=>{route();if(location.hash!==lastH)scrollTo(0,0);lastH=location.hash});
 load().catch(()=>{document.getElementById('navdate').textContent='Could not load data. Please refresh.'});
 }
+
+function foldArt(sel,open){const a=document.querySelector(sel);if(!a||a.dataset.f)return;a.dataset.f=1;[...a.querySelectorAll(':scope > h3')].forEach((h,i)=>{const d=document.createElement('details');d.className='fold';if(open.includes(h.textContent.trim()))d.open=true;const sm=document.createElement('summary');sm.innerHTML=h.innerHTML;d.appendChild(sm);let n=h.nextSibling;while(n&&!(n.nodeType===1&&/^H[23]$/.test(n.tagName))){const nx=n.nextSibling;d.appendChild(n);n=nx}h.replaceWith(d)})}
+foldArt('#v-method .art',[]);foldArt('#v-analyst .art',['About the founder','Who we are, and who we are not']);
 </script>
 </body>
 </html>
