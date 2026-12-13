@@ -85,27 +85,27 @@ const CATR = {
 
 // Fund house profiles: neutral facts only.
 const AMCR = {
-  qsif: 'quant Mutual Fund opened the SIF market: its qSIF platform ran the first SIF NFO in September 2025 and now offers the widest range of SIF categories. quant is known for an active, data-driven style with high portfolio turnover.',
-  Altiva: 'Edelweiss Mutual Fund launched Altiva SIF in October 2025. Edelweiss MF is known for its hybrid, arbitrage and passive debt products, which fits the hedged style of its hybrid long-short strategy.',
-  Magnum: 'SBI Mutual Fund, India’s largest fund house by assets, launched Magnum SIF in October 2025.',
-  Diviniti: 'ITI Mutual Fund launched Diviniti SIF in November 2025 with an equity long-short strategy.',
-  Titanium: 'Tata Mutual Fund launched Titanium SIF in November 2025 and has since added an active asset allocator strategy.',
-  Arudha: 'Bandhan Mutual Fund (formerly IDFC Mutual Fund) launched Arudha SIF in January 2026.',
-  iSIF: 'ICICI Prudential Mutual Fund, one of India’s largest fund houses, launched iSIF in early 2026 and runs four SIF categories.',
-  DynaSIF: '360 ONE Mutual Fund, part of the 360 ONE wealth and alternates group, launched DynaSIF in February 2026.',
-  Apex: 'Aditya Birla Sun Life Mutual Fund launched Apex SIF in March 2026.',
-  Sapphire: 'Franklin Templeton Mutual Fund launched Sapphire SIF in April 2026 with an equity long-short strategy.',
-  WSIF: 'The Wealth Company Mutual Fund, a newer fund house, launched WSIF in April 2026.',
-  Arthaya: 'Union Mutual Fund launched Arthaya SIF in May 2026, starting with an equity long-short strategy.',
-  Platinum: 'Mirae Asset Mutual Fund launched Platinum SIF in May 2026 with a hybrid long-short strategy.',
-  RedHex: 'HSBC Mutual Fund launched RedHex SIF in 2026. Its hybrid long-short strategy opened for subscription in June 2026.',
-  Infinity: 'Kotak Mahindra Mutual Fund launched Infinity SIF in June 2026 and added an equity long-short strategy in November 2026.',
-  Prism: 'JioBlackRock Mutual Fund, the joint venture of Jio Financial Services and BlackRock, launched Prism SIF in mid-2026.',
-  Summit: 'Invesco Mutual Fund launched Summit SIF in July 2026 and added an active asset allocator strategy in October 2026.',
-  MSIF: 'Mahindra Manulife Mutual Fund launched its equity long-short strategy under MSIF in October 2026.',
-  Eminence: 'AlphaGrep, a quantitative trading group, launched Eminence with a hybrid long-short strategy in October 2026.',
-  Select: 'Sundaram Mutual Fund entered SIFs with Select Equity Ex-Top 100 Long-Short in late 2026.',
-  'H-SIF': 'HDFC Mutual Fund launched H-SIF with a hybrid long-short strategy in November 2026.'
+  qsif: 'quant Mutual Fund opened the SIF market: its qSIF platform ran the first SIF NFO and now offers the widest range of SIF categories. quant is known for an active, data-driven style with high portfolio turnover.',
+  Altiva: 'Edelweiss Mutual Fund launched Altiva SIF. Edelweiss MF is known for its hybrid, arbitrage and passive debt products, which fits the hedged style of its hybrid long-short strategy.',
+  Magnum: 'SBI Mutual Fund, India’s largest fund house by assets, launched Magnum SIF.',
+  Diviniti: 'ITI Mutual Fund launched Diviniti SIF with an equity long-short strategy.',
+  Titanium: 'Tata Mutual Fund launched Titanium SIF and has since added an active asset allocator strategy.',
+  Arudha: 'Bandhan Mutual Fund (formerly IDFC Mutual Fund) launched Arudha SIF.',
+  iSIF: 'ICICI Prudential Mutual Fund, one of India’s largest fund houses, launched iSIF and runs four SIF categories.',
+  DynaSIF: '360 ONE Mutual Fund, part of the 360 ONE wealth and alternates group, launched DynaSIF.',
+  Apex: 'Aditya Birla Sun Life Mutual Fund launched Apex SIF.',
+  Sapphire: 'Franklin Templeton Mutual Fund launched Sapphire SIF with an equity long-short strategy.',
+  WSIF: 'The Wealth Company Mutual Fund, a newer fund house, launched WSIF.',
+  Arthaya: 'Union Mutual Fund launched Arthaya SIF, starting with an equity long-short strategy.',
+  Platinum: 'Mirae Asset Mutual Fund launched Platinum SIF with a hybrid long-short strategy.',
+  RedHex: 'HSBC Mutual Fund launched RedHex SIF. Its hybrid long-short strategy opened for subscription.',
+  Infinity: 'Kotak Mahindra Mutual Fund launched Infinity SIF and added an equity long-short strategy.',
+  Prism: 'JioBlackRock Mutual Fund, the joint venture of Jio Financial Services and BlackRock, launched Prism SIF.',
+  Summit: 'Invesco Mutual Fund launched Summit SIF and added an active asset allocator strategy.',
+  MSIF: 'Mahindra Manulife Mutual Fund launched its equity long-short strategy under MSIF.',
+  Eminence: 'AlphaGrep, a quantitative trading group, launched Eminence with a hybrid long-short strategy.',
+  Select: 'Sundaram Mutual Fund entered SIFs with Select Equity Ex-Top 100 Long-Short.',
+  'H-SIF': 'HDFC Mutual Fund launched H-SIF with a hybrid long-short strategy.'
 };
 
 // Long-form research notes. Each body is an array of [heading, paragraph] pairs.
