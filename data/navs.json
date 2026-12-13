@@ -1,7 +1,7 @@
 {
  "asof": "2026-12-11",
  "source": "https://portal.amfiindia.com/spages/SIF_NAVAll.txt",
- "updated": "2026-12-12T12:35+00:00",
+ "updated": "2026-12-13T06:33+00:00",
  "funds": [
   {
    "key": "altivaequityextop100longshort",
@@ -51,10 +51,10 @@
    "ann": 19.49,
    "dvol": 10.045,
    "rl": 9.046,
+   "rln": 9.383,
    "launch": "2026-06-10",
    "days": 127,
-   "score": 43,
-   "rln": 9.383
+   "score": 43
   },
   {
    "key": "altivaequitylongshort",
@@ -100,10 +100,10 @@
    "ann": null,
    "dvol": null,
    "rl": 13.744,
+   "rln": 13.521,
    "launch": "2026-10-05",
    "days": 47,
-   "score": null,
-   "rln": 13.521
+   "score": null
   },
   {
    "key": "altivahybridlongshort",
@@ -161,10 +161,10 @@
    "ann": 10.34,
    "dvol": 2.316,
    "rl": 11.88,
+   "rln": 11.766,
    "launch": "2025-10-24",
    "days": 280,
-   "score": 73,
-   "rln": 11.766
+   "score": 73
   },
   {
    "key": "apexequityextop100longshort",
@@ -211,10 +211,10 @@
    "ann": null,
    "dvol": null,
    "rl": 3.0,
+   "rln": 2.897,
    "launch": "2026-09-01",
    "days": 69,
-   "score": null,
-   "rln": 2.897
+   "score": null
   },
   {
    "key": "apexequitylongshort",
@@ -261,10 +261,10 @@
    "ann": null,
    "dvol": null,
    "rl": 7.3,
+   "rln": 7.193,
    "launch": "2026-09-01",
    "days": 69,
-   "score": null,
-   "rln": 7.193
+   "score": null
   },
   {
    "key": "apexhybridlongshort",
@@ -317,10 +317,10 @@
    "ann": 15.54,
    "dvol": 1.474,
    "rl": 10.878,
+   "rln": 10.657,
    "launch": "2026-03-30",
    "days": 175,
-   "score": 85,
-   "rln": 10.657
+   "score": 85
   },
   {
    "key": "arthayaequitylongshort",
@@ -371,10 +371,10 @@
    "ann": 15.21,
    "dvol": 5.442,
    "rl": 7.8,
+   "rln": 7.894,
    "launch": "2026-05-29",
    "days": 135,
-   "score": 51,
-   "rln": 7.894
+   "score": 51
   },
   {
    "key": "arudhaequitylongshort",
@@ -427,10 +427,10 @@
    "ann": 13.62,
    "dvol": 5.246,
    "rl": 7.46,
+   "rln": 9.363,
    "launch": "2026-03-30",
    "days": 177,
-   "score": 54,
-   "rln": 9.363
+   "score": 54
   },
   {
    "key": "arudhahybridlongshort",
@@ -484,10 +484,10 @@
    "ann": 5.64,
    "dvol": 0.66,
    "rl": 5.12,
+   "rln": 4.764,
    "launch": "2026-02-04",
    "days": 210,
-   "score": 46,
-   "rln": 4.764
+   "score": 46
   },
   {
    "key": "divinitiequitylongshort",
@@ -543,10 +543,10 @@
    "ann": -4.71,
    "dvol": 6.434,
    "rl": -4.713,
+   "rln": -4.804,
    "launch": "2025-12-03",
    "days": 253,
-   "score": 3,
-   "rln": -4.804
+   "score": 3
   },
   {
    "key": "dynasifactiveassetallocatorlongshort",
@@ -599,10 +599,10 @@
    "ann": 7.05,
    "dvol": 2.955,
    "rl": 5.11,
+   "rln": 4.891,
    "launch": "2026-03-30",
    "days": 173,
-   "score": 49,
-   "rln": 4.891
+   "score": 49
   },
   {
    "key": "dynasifequityextop100longshort",
@@ -652,10 +652,10 @@
    "ann": null,
    "dvol": null,
    "rl": 13.624,
+   "rln": 13.843,
    "launch": "2026-06-29",
    "days": 115,
-   "score": null,
-   "rln": 13.843
+   "score": null
   },
   {
    "key": "dynasifequitylongshort",
@@ -709,10 +709,10 @@
    "ann": 8.44,
    "dvol": 7.646,
    "rl": 6.651,
+   "rln": 6.574,
    "launch": "2026-02-27",
    "days": 194,
-   "score": 29,
-   "rln": 6.574
+   "score": 29
   },
   {
    "key": "eminencehybridlongshort",
@@ -757,10 +757,10 @@
    "ann": null,
    "dvol": null,
    "rl": 0.301,
+   "rln": 0.104,
    "launch": "2026-11-09",
    "days": 23,
-   "score": null,
-   "rln": 0.104
+   "score": null
   },
   {
    "key": "hsifhybridlongshort",
@@ -804,10 +804,10 @@
    "ann": null,
    "dvol": null,
    "rl": 0.106,
+   "rln": 0.085,
    "launch": "2026-12-01",
    "days": 9,
-   "score": null,
-   "rln": 0.085
+   "score": null
   },
   {
    "key": "infinityequitylongshort",
@@ -851,10 +851,10 @@
    "ann": null,
    "dvol": null,
    "rl": 0.19,
+   "rln": 0.04,
    "launch": "2026-12-10",
    "days": 2,
-   "score": null,
-   "rln": 0.04
+   "score": null
   },
   {
    "key": "infinityhybridlongshort",
@@ -903,10 +903,10 @@
    "ann": null,
    "dvol": null,
    "rl": 6.68,
+   "rln": 6.033,
    "launch": "2026-07-09",
    "days": 107,
-   "score": null,
-   "rln": 6.033
+   "score": null
   },
   {
    "key": "isifactiveassetallocatorlongshort",
@@ -956,10 +956,10 @@
    "ann": 11.24,
    "dvol": 2.971,
    "rl": 5.546,
+   "rln": 5.576,
    "launch": "2026-06-08",
    "days": 129,
-   "score": 70,
-   "rln": 5.576
+   "score": 70
   },
   {
    "key": "isifequityextop100longshort",
@@ -1013,10 +1013,10 @@
    "ann": 4.99,
    "dvol": 8.618,
    "rl": 4.1,
+   "rln": 4.204,
    "launch": "2026-02-05",
    "days": 210,
-   "score": 25,
-   "rln": 4.204
+   "score": 25
   },
   {
    "key": "isifequitylongshort",
@@ -1066,10 +1066,10 @@
    "ann": 21.44,
    "dvol": 7.251,
    "rl": 10.4,
+   "rln": 10.4,
    "launch": "2026-06-08",
    "days": 129,
-   "score": 64,
-   "rln": 10.4
+   "score": 64
   },
   {
    "key": "isifhybridlongshort",
@@ -1123,10 +1123,10 @@
    "ann": 13.25,
    "dvol": 8.236,
    "rl": 11.299,
+   "rln": 11.1,
    "launch": "2026-02-05",
    "days": 210,
-   "score": 53,
-   "rln": 11.1
+   "score": 53
   },
   {
    "key": "magnumequityextop100longshort",
@@ -1173,10 +1173,10 @@
    "ann": null,
    "dvol": null,
    "rl": 2.529,
+   "rln": 2.884,
    "launch": "2026-09-02",
    "days": 69,
-   "score": null,
-   "rln": 2.884
+   "score": null
   },
   {
    "key": "magnumhybridlongshort",
@@ -1234,10 +1234,10 @@
    "ann": 5.75,
    "dvol": 2.683,
    "rl": 6.829,
+   "rln": 6.449,
    "launch": "2025-10-29",
    "days": 282,
-   "score": 38,
-   "rln": 6.449
+   "score": 38
   },
   {
    "key": "msifequitylongshort",
@@ -1283,10 +1283,10 @@
    "ann": null,
    "dvol": null,
    "rl": 5.208,
+   "rln": 4.991,
    "launch": "2026-10-26",
    "days": 33,
-   "score": null,
-   "rln": 4.991
+   "score": null
   },
   {
    "key": "platinumhybridlongshort",
@@ -1336,10 +1336,10 @@
    "ann": 7.77,
    "dvol": 2.396,
    "rl": 3.83,
+   "rln": 3.82,
    "launch": "2026-06-11",
    "days": 126,
-   "score": 44,
-   "rln": 3.82
+   "score": 44
   },
   {
    "key": "prismhybridlongshort",
@@ -1388,10 +1388,10 @@
    "ann": null,
    "dvol": null,
    "rl": 3.864,
+   "rln": 3.709,
    "launch": "2026-07-23",
    "days": 97,
-   "score": null,
-   "rln": 3.709
+   "score": null
   },
   {
    "key": "qsifactiveassetallocatorlongshort",
@@ -1443,10 +1443,10 @@
    "ann": 50.26,
    "dvol": 5.262,
    "rl": 29.515,
+   "rln": 29.373,
    "launch": "2026-04-24",
    "days": 158,
-   "score": 81,
-   "rln": 29.373
+   "score": 81
   },
   {
    "key": "qsifequityextop100longshort",
@@ -1503,10 +1503,10 @@
    "ann": 14.39,
    "dvol": 9.079,
    "rl": 15.692,
+   "rln": 15.564,
    "launch": "2025-11-13",
    "days": 267,
-   "score": 41,
-   "rln": 15.564
+   "score": 41
   },
   {
    "key": "qsifequitylongshort",
@@ -1564,10 +1564,10 @@
    "ann": 10.44,
    "dvol": 7.995,
    "rl": 12.435,
+   "rln": 12.374,
    "launch": "2025-10-08",
    "days": 290,
-   "score": 34,
-   "rln": 12.374
+   "score": 34
   },
   {
    "key": "qsifhybridlongshort",
@@ -1625,10 +1625,10 @@
    "ann": 25.36,
    "dvol": 4.935,
    "rl": 29.682,
+   "rln": 29.437,
    "launch": "2025-10-20",
    "days": 282,
-   "score": 72,
-   "rln": 29.437
+   "score": 72
   },
   {
    "key": "qsifsectorrotationlongshort",
@@ -1679,10 +1679,10 @@
    "ann": 10.17,
    "dvol": 5.883,
    "rl": 5.746,
+   "rln": 5.645,
    "launch": "2026-05-18",
    "days": 143,
-   "score": 55,
-   "rln": 5.645
+   "score": 55
   },
   {
    "key": "redhexhybridlongshort",
@@ -1732,10 +1732,10 @@
    "ann": null,
    "dvol": null,
    "rl": 3.683,
+   "rln": 3.463,
    "launch": "2026-06-25",
    "days": 116,
-   "score": null,
-   "rln": 3.463
+   "score": null
   },
   {
    "key": "sapphireequitylongshort",
@@ -1787,10 +1787,10 @@
    "ann": 7.53,
    "dvol": 8.112,
    "rl": 4.592,
+   "rln": 4.592,
    "launch": "2026-04-29",
    "days": 154,
-   "score": 28,
-   "rln": 4.592
+   "score": 28
   },
   {
    "key": "selectequityextop100longshort",
@@ -1835,10 +1835,10 @@
    "ann": null,
    "dvol": null,
    "rl": 3.682,
+   "rln": 3.26,
    "launch": "2026-11-11",
    "days": 22,
-   "score": null,
-   "rln": 3.26
+   "score": null
   },
   {
    "key": "summitactiveassetallocatorlongshort",
@@ -1883,10 +1883,10 @@
    "ann": null,
    "dvol": null,
    "rl": 1.156,
+   "rln": 1.055,
    "launch": "2026-11-04",
    "days": 26,
-   "score": null,
-   "rln": 1.055
+   "score": null
   },
   {
    "key": "summitequitylongshort",
@@ -1935,10 +1935,10 @@
    "ann": null,
    "dvol": null,
    "rl": 13.7,
+   "rln": 13.928,
    "launch": "2026-07-24",
    "days": 96,
-   "score": null,
-   "rln": 13.928
+   "score": null
   },
   {
    "key": "titaniumactiveassetallocatorlongshort",
@@ -1984,10 +1984,10 @@
    "ann": null,
    "dvol": null,
    "rl": 2.112,
+   "rln": 1.9,
    "launch": "2026-10-16",
    "days": 38,
-   "score": null,
-   "rln": 1.9
+   "score": null
   },
   {
    "key": "titaniumequitylongshort",
@@ -2038,10 +2038,10 @@
    "ann": 16.44,
    "dvol": 6.25,
    "rl": 9.344,
+   "rln": 8.92,
    "launch": "2026-05-20",
    "days": 141,
-   "score": 59,
-   "rln": 8.92
+   "score": 59
   },
   {
    "key": "titaniumhybridlongshort",
@@ -2097,10 +2097,10 @@
    "ann": 7.87,
    "dvol": 5.815,
    "rl": 7.76,
+   "rln": 7.729,
    "launch": "2025-12-17",
    "days": 243,
-   "score": 46,
-   "rln": 7.729
+   "score": 46
   },
   {
    "key": "wsifequityextop100longshort",
@@ -2151,10 +2151,10 @@
    "ann": 18.85,
    "dvol": 8.743,
    "rl": 10.608,
+   "rln": 10.65,
    "launch": "2026-05-11",
    "days": 148,
-   "score": 56,
-   "rln": 10.65
+   "score": 56
   },
   {
    "key": "wsifequitylongshort",
@@ -2205,10 +2205,10 @@
    "ann": 18.13,
    "dvol": 8.05,
    "rl": 10.267,
+   "rln": 10.256,
    "launch": "2026-05-11",
    "days": 148,
-   "score": 44,
-   "rln": 10.256
+   "score": 44
   }
  ]
 }
