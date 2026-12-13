@@ -130,7 +130,7 @@ const NOTES = [
   { id: 'one-month', t: 'Why one month of returns says almost nothing', d: 'How to judge a SIF: since-launch, risk-adjusted and drawdown measures first, short periods last.', tag: 'Method',
     body: [
       ['The noise problem', 'Over a single month, most of a fund’s return is the market’s mood, not the manager’s skill. Rankings over one month change almost completely from one month to the next, so we treat them as news, not as evidence.'],
-      ['What we lead with', 'SIFable ranks strategies on return per unit of risk (Sharpe and Sortino ratios), the worst fall since launch, and the share of months with a gain, measured from launch. These change slowly and say more about how a strategy is run.'],
+      ['What we lead with', 'SIFable ranks strategies on return per unit of risk (Sharpe and Sortino ratios), the worst fall since inception, and the share of months with a gain, measured from launch. These change slowly and say more about how a strategy is run.'],
       ['Young funds', 'Most SIFs are less than a year old. Ratios based on a short record can swing a lot, so we only show risk-adjusted numbers after about six months of NAVs, and we never annualise returns for periods under a year in our tables.'],
       ['Compare like with like', 'A hybrid long-short fund and an equity ex-top 100 fund are built for different jobs. Always compare a strategy with its own category first, which is what the Category Hub does.']
     ], src: ['amfi'] },
