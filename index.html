@@ -376,6 +376,15 @@ details.fold[open]>summary::after{content:"–"}
 .art details.fold>summary{font-size:21.5px;font-weight:800;padding:6px 0}
 .card.sc>span{display:block;width:100%}.rsn{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.rsn>span{white-space:nowrap;font-size:14.5px;color:var(--mute)}.rsn b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
 @media(min-width:1700px){#scores{grid-template-columns:repeat(5,1fr)}}.shh{color:var(--accentD);font-weight:800;margin-left:1px;cursor:help}
+
+.ctag{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);white-space:nowrap;text-decoration:none}
+.amc2{position:relative;overflow:hidden;padding-top:22px}.amc2::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--g)}
+.amh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.amb{font-size:14px;font-weight:700;color:var(--mute);letter-spacing:.02em}.amh h3{margin:2px 0 0;font-size:20px}
+.amt-t{text-align:right;white-space:nowrap}.amt-t b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.amt-t small{font-size:14px;color:var(--mute)}.awt{display:inline-block;font-size:14px;color:var(--mute);border:1px dashed var(--line);border-radius:999px;padding:3px 10px}
+.amt{width:100%;margin-top:14px;border-collapse:collapse;font-size:16px}.amt th{font-size:14px;color:var(--mute);font-weight:600;padding:4px 0;text-align:right;border-bottom:1px solid var(--line)}.amt th:first-child,.amt td:first-child{text-align:left}.amt td{padding:7px 0;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.amt td a{text-decoration:none}
+.aml{margin-top:10px;font-size:15px}.amt th+th,.amt td+td{padding-left:16px}
+#amcall,#amcmini{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){#amcall,#amcmini{grid-template-columns:repeat(3,1fr)}#amcall>:last-child:nth-child(3n+1),#amcmini>:last-child:nth-child(3n+1){grid-column:1/-1}#amcall>:last-child:nth-child(3n+2),#amcmini>:last-child:nth-child(3n+2){grid-column:span 2}}
 </style>
 </head>
 <body>
@@ -998,11 +1007,7 @@ function renderHome(){
   renderBreadth();renderScores();renderHeat();renderAum();renderWeek();
   // amc mini
   const CO=Object.keys(CAT),pl=(n,w)=>n+' '+w+(n===1?'':'s');
-  document.getElementById('amcmini').innerHTML=amcGroups().map(a=>{const w=a.list.filter(f=>f.aum!=null),n=a.list.length;
-    const au=a.aum!=null?`<b>${crore(a.aum)}</b> <span class="mute">as on ${fmtD(a.d)}${a.d2!==a.d?' to '+fmtD(a.d2):''}</span>`:w.length?`<b>${crore(w.reduce((t,f)=>t+f.aum,0))}</b> <span class="mute">for ${w.length} of ${n} strategies, as on ${fmtD(a.d)}</span>`:'<span class="mute">Month-end AUM awaited</span>';
-    const cats=[...new Set(a.list.map(f=>f.cat))].sort((x,y)=>CO.indexOf(x)-CO.indexOf(y));
-    const first=a.list.map(f=>f.launch).filter(Boolean).sort()[0];
-    return `<div class="card amcd"><div class="sm mute">${esc(sifB(a.brand))}</div><h3>${esc(a.amc||a.brand)}</h3><div class="sm" style="margin-top:6px">${au}</div><div class="sm mute" style="margin-top:4px">${pl(n,'strategy').replace('strategys','strategies')}${first?' · earliest inception '+fmtD(first):''}</div><div class="cchips">${cats.map(c=>`<span>${esc(CAT[c]||c)}</span>`).join('')}</div><div class="sm" style="margin-top:8px">${amcLink(a.brand)}</div></div>`}).join('');
+  document.getElementById('amcmini').innerHTML=amcGroups().map(amcCard).join('');
 }
 function renderHomeCharts(){
   const svg=document.getElementById('scatter');
@@ -1117,8 +1122,19 @@ function amcGroups(){
   const m={};for(const f of F)(m[f.brand]??={brand:f.brand,amc:AMC[f.brand]||'',list:[]}).list.push(f);
   return Object.values(m).map(a=>{const w=a.list.filter(f=>f.aum!=null);a.aum=w.length===a.list.length?w.reduce((s,f)=>s+f.aum,0):null;a.d=w.map(f=>f.aumD).sort()[0]||'';a.d2=w.map(f=>f.aumD).sort().pop()||'';return a}).sort((a,b)=>a.brand.localeCompare(b.brand));
 }
+const CATC={E:'#2f6db5',X:'#7b4fc4',S:'#0f8a8a',A:'#c47a0c',H:'#2e8a57',D:'#6b7280',Q:'#8a5a3c'};
+const catTag=c=>`<span class="ctag" style="--c:${CATC[c]||'#6b7280'}">${esc(CAT[c]||c)}</span>`;
+const CATS={E:'Equity L-S',X:'Ex-Top 100',S:'Sector Rotation',A:'Asset Allocator',H:'Hybrid L-S',D:'Debt L-S',Q:'Sectoral Debt'};
+const catTagS=c=>`<span class="ctag" title="${esc(CAT[c]||c)}" style="--c:${CATC[c]||'#6b7280'}">${esc(CATS[c]||c)}</span>`;
+const fmtS=d=>{if(!d)return'–';const x=new Date(d+'T00:00:00');return x.toLocaleDateString('en-IN',{month:'short'}).replace('Sept','Sep')+" '"+String(x.getFullYear()).slice(2)};
+const fmtM=d=>{if(!d)return'–';const x=new Date(d+'T00:00:00');return x.getDate()+' '+x.toLocaleDateString('en-IN',{month:'short'}).replace('Sept','Sep')+" '"+String(x.getFullYear()).slice(2)};
+const CKO=Object.keys(CAT);
+function amcCard(a){const w=a.list.filter(f=>f.aum!=null),n=a.list.length,cats=[...new Set(a.list.map(f=>f.cat))].sort((x,y)=>CKO.indexOf(x)-CKO.indexOf(y));
+  const tot=a.aum!=null?`<b>${crore(a.aum)}</b><small>${fmtM(a.d)}${a.d2!==a.d?' – '+fmtM(a.d2):''}</small>`:w.length?`<b>${crore(w.reduce((t,f)=>t+f.aum,0))}</b><small>${w.length} of ${n} reported · ${fmtM(a.d)}</small>`:'<span class="awt">AUM awaited</span>';
+  const rows=a.list.slice().sort((x,y)=>CKO.indexOf(x.cat)-CKO.indexOf(y.cat)).map(f=>`<tr><td><a href="#fund-${f.key}">${catTagS(f.cat)}</a></td><td>${f.aum!=null?crore(f.aum):'<span class="na">–</span>'}</td><td>${fmtS(f.launch)}</td></tr>`).join('');
+  return `<div class="card amc2" style="--g:linear-gradient(90deg,${cats.map(c=>CATC[c]).join(',')}${cats.length===1?','+CATC[cats[0]]:''})"><div class="amh"><div><span class="amb">${esc(sifB(a.brand))}</span><h3>${esc(a.amc||a.brand)}</h3></div><div class="amt-t">${tot}</div></div><table class="amt"><thead><tr><th>Strategy</th><th>AUM</th><th>Inception</th></tr></thead><tbody>${rows}</tbody></table><div class="aml">${amcLink(a.brand)}</div></div>`}
 function renderAmcs(){
-  document.getElementById('amcall').innerHTML=amcGroups().map(a=>`<div class="card amc"><span class="tag">${esc(sifB(a.brand))}</span><h3 style="margin-top:8px">${esc(a.amc||a.brand)}</h3><div class="mute sm">${a.list.length} strateg${a.list.length>1?'ies':'y'}${a.aum!=null?` · total AUM ${crore(a.aum)} (as on ${fmtD(a.d)}${a.d2!==a.d?'–'+fmtD(a.d2):''})`:' · month-end AUM awaited'}</div>${RES.AMCR[a.brand]?`<p class="sm" style="margin:10px 0 0">${esc(RES.AMCR[a.brand])}</p>`:''}<ul>${a.list.map(f=>`<li><a href="#fund-${f.key}">${esc(short(f.name).replace(a.brand+' ',''))}</a><span class="sm">${f.aum!=null?crore(f.aum):'AUM awaited'} · inception ${f.launch?fmtD(f.launch):'–'}</span></li>`).join('')}</ul></div>`).join('');
+  document.getElementById('amcall').innerHTML=amcGroups().map(amcCard).join('');
 }
 
 // strategy vs its benchmark, same dates since inception
@@ -1171,7 +1187,7 @@ async function renderFund(k){
   const pavg=key=>{const w=peers.filter(x=>x[key]!=null);return w.length?w.reduce((s,x)=>s+x[key],0)/w.length:null};
   const rank=key=>{if(f[key]==null)return'–';const w=peers.filter(x=>x[key]!=null).sort((a,b)=>b[key]-a[key]);return(w.indexOf(f)+1)+' of '+w.length};
   el.innerHTML=`
-  <div class="head"><div><span class="tag">${CAT[f.cat]||''}</span><h2 style="margin-top:8px">${esc(f.name)}</h2><p class="lede">${esc(amcOf(f)||sifB(f.brand))} · Direct plan, growth · AMFI code ${esc(f.code)}</p></div>
+  <div class="head"><div><span class="ctag" style="--c:${CATC[f.cat]||'#6b7280'}">${CAT[f.cat]||''}</span><h2 style="margin-top:8px">${esc(f.name)}</h2><p class="lede">${esc(amcOf(f)||sifB(f.brand))} · Direct plan, growth · AMFI code ${esc(f.code)}</p></div>
   <div style="text-align:right"><div class="big" style="font-size:40.5px;font-weight:800">₹${fmtN(f.nav)}</div><div class="sm mute">NAV on ${fmtD(f.date)} · ${pct(f.rl)} since inception</div><button class="inv" style="margin-top:10px" data-inv="${f.key}">Invest Now</button></div></div>
   <div class="kstrip"><div><small>Since inception</small><b>${pt(f.rl)}</b><span>Benchmark <i id="ksb1" style="font-style:normal">–</i> · from ${fmtD(f.launch)}</span></div><div><small>Max fall since inception</small><b>${f.mdd!=null?f.mdd.toFixed(2)+'%':'–'}</b><span>Benchmark <i id="ksb2" style="font-style:normal">–</i></span></div><div><small>Month-end AUM</small><b>${f.aum!=null?crore(f.aum):'Awaited'}</b><span>${f.aumD?'as on '+fmtD(f.aumD)+' · AMC factsheet':'Factsheet not yet published'}</span></div><div><small>Risk band (fund house)</small><b>${f.meta&&f.meta.risk?'Level '+f.meta.risk+' of 5':'–'}</b><span>${f.interval?'Interval redemption':'Open-ended'} · ${CAT[f.cat]}</span></div></div>
   <div class="fsub">${[['anote','Notes'],['fsec-chart','NAV chart'],['fsec-ret','Returns'],['fvb','Against benchmark'],['fsec-risk','Risk and facts'],['fsec-dd','Falls and months'],['peerbars','Same category']].map(([id,l])=>`<button class="chip" data-jump="${id}">${l}</button>`).join('')}</div>
@@ -1402,7 +1418,7 @@ function renderAum(){
 }
 function renderScores(){if(!S||!B)Promise.all([ensureSeries(),ensureBench()]).then(()=>{if(S&&B)renderScores()});
   const top=F.filter(f=>f.sharpe!=null).sort((a,b)=>a.name.localeCompare(b.name));
-  document.getElementById('scores').innerHTML=top.map((f,i)=>`<a class="card sc" href="#fund-${f.key}"><span><span class="tag">${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(short(f.name))}</h3><span class="sm mute" style="display:block">Inception ${fmtD(f.launch)}</span><span class="rsn"><span>Max fall<b>${f.mdd.toFixed(2)}%</b></span><span>Benchmark<b>${bMdd(f)}</b></span><span>Sharpe<b>${f.sharpe!=null?f.sharpe.toFixed(2):'–'}</b></span><span>Jensen's alpha<b>${S&&B?alTxt(jensen(f)):'…'}</b></span></span></span></a>`).join('');
+  document.getElementById('scores').innerHTML=top.map((f,i)=>`<a class="card sc" href="#fund-${f.key}"><span><span class="ctag" style="--c:${CATC[f.cat]||'#6b7280'}">${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(short(f.name))}</h3><span class="sm mute" style="display:block">Inception ${fmtD(f.launch)}</span><span class="rsn"><span>Max fall<b>${f.mdd.toFixed(2)}%</b></span><span>Benchmark<b>${bMdd(f)}</b></span><span>Sharpe<b>${f.sharpe!=null?f.sharpe.toFixed(2):'–'}</b></span><span>Jensen's alpha<b>${S&&B?alTxt(jensen(f)):'…'}</b></span></span></span></a>`).join('');
 }
 let heatC='all',heatM='abs';
 function renderHeat(){
@@ -1441,7 +1457,7 @@ function renderFinder(){
     max:'Above ₹1 crore, PMS (minimum ₹50 lakh) and Category III AIFs (minimum ₹1 crore) are also open to you. SIFs differ from both: they are regulated as mutual fund products, with daily or interval NAVs, mutual fund taxation and published portfolios. Comparing costs, taxation and lock-ins side by side is worth doing before deciding.'}[ans.amt];
   const why=f=>[`Launched ${f.launch?fmtD(f.launch):'–'}`,f.interval?'Interval: redeem only on set days':'Daily redemption',f.mdd!=null?`Worst fall so far ${f.mdd.toFixed(1)}%`:'',f.vol!=null?`Volatility ${f.vol.toFixed(1)}%`:''].filter(Boolean).join(' · ');
   el.innerHTML=`<h3>Categories generally designed for these needs</h3><ul>${cats.map(c=>`<li><b>${CAT[c]}</b>${RES.CATR[c]?': '+esc(RES.CATR[c].suits):''} <a href="#lab" data-labc="${c}">How it works</a></li>`).join('')}</ul><p class="note">${amtNote}</p>${fallNote?`<p class="note">${fallNote}</p>`:''}
-  ${list.length?`<h3 style="margin-top:18px">Strategies in these categories (A to Z)</h3><div class="res">${list.map(f=>`<a class="card" href="#fund-${f.key}"><div><span class="tag">${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(f.name)}</h3><div class="sm mute">${esc(why(f))}</div></div></a>`).join('')}</div>`:'<p class="mute">No strategy in these categories has launched yet.</p>'}
+  ${list.length?`<h3 style="margin-top:18px">Strategies in these categories (A to Z)</h3><div class="res">${list.map(f=>`<a class="card" href="#fund-${f.key}"><div><span class="ctag" style="--c:${CATC[f.cat]||'#6b7280'}">${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(f.name)}</h3><div class="sm mute">${esc(why(f))}</div></div></a>`).join('')}</div>`:'<p class="mute">No strategy in these categories has launched yet.</p>'}
   <div class="card" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><h3>Want to talk it through?</h3><p class="mute" style="margin:4px 0 0">Speak to our MFD desk. AMFI-registered Mutual Fund Distributor, ARN-349123.</p></div><a class="btn" href="https://wa.me/919925005898">WhatsApp us</a></div>
   <p class="note">Listed alphabetically, not ranked. Past performance may or may not be sustained in future. SIFs need at least ₹10 lakh per fund house. ${DISC}</p>`;
 }
@@ -1736,7 +1752,7 @@ function route(){
 }
 let lastH='';
 addEventListener('hashchange',()=>{route();if(location.hash!==lastH)scrollTo(0,0);lastH=location.hash});
-load().catch(()=>{document.getElementById('navdate').textContent='Could not load data. Please refresh.'});
+load().catch(e=>{console.error('load failed',e&&e.stack||e);document.getElementById('navdate').textContent='Could not load data. Please refresh.'});
 }
 
 function foldArt(sel,open){const a=document.querySelector(sel);if(!a||a.dataset.f)return;a.dataset.f=1;[...a.querySelectorAll(':scope > h3')].forEach((h,i)=>{const d=document.createElement('details');d.className='fold';if(open.includes(h.textContent.trim()))d.open=true;const sm=document.createElement('summary');sm.innerHTML=h.innerHTML;d.appendChild(sm);let n=h.nextSibling;while(n&&!(n.nodeType===1&&/^H[23]$/.test(n.tagName))){const nx=n.nextSibling;d.appendChild(n);n=nx}h.replaceWith(d)})}
