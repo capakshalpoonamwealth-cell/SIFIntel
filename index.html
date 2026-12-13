@@ -618,12 +618,11 @@ details.fold[open]>summary::after{content:"–"}
 <!-- NFO -->
 <div class="view" id="v-nfo" hidden><section><div class="w">
   <span class="tag">NFO Tracker</span><h2 style="margin-top:8px">SIF new fund offers</h2>
-  <p class="lede">Open, upcoming and recent SIF launches · dates from AMFI documents · links to each fund house's own page.</p>
+  <p class="lede">Open and upcoming SIF NFOs · dates from AMFI documents · links to each fund house's own page.</p>
   <div class="nfok" id="nfok"></div>
   <h3 style="margin-top:22px">Open now</h3><div id="nfoopen"></div>
   <h3 style="margin-top:22px">Coming up</h3><div id="nfoup"></div>
   <h3 style="margin-top:22px">Closed, awaiting launch</h3><div id="nfowait"></div>
-  <h3 style="margin-top:22px">Recently launched (inception in the last 120 days)</h3><div id="nforec"></div>
   <p class="src">Dates are taken from each strategy's Scheme Summary Document on AMFI's website and can change; always confirm with the fund house's NFO documents. An NFO listing is information, not a recommendation. Mutual Fund / SIF investments are subject to market risks, read all scheme and investment strategy related documents carefully.</p>
 </div></section></div>
 
@@ -1398,13 +1397,12 @@ function renderNfo(){
   const card=(it,c,dt)=>{const m=it.m,n=nm(m),cat=catOfName(n);return`<div class="nfoc" style="--c:${CATC[cat]||c}"><div><div class="nchips">${stChip(it)}${cat?catTagS(cat):''}</div><h4>${esc(n)}</h4><div class="sm">${esc(AMC[brand(n)]||brand(n)+' SIF')}${m.bench?' · Benchmark '+esc(bShort(bNice(m.bench))):''}${m.managers?' · '+esc([].concat(m.managers).join(', ')):''}</div></div><div class="dt">${dt}${m.doc?`<br><a href="${m.doc}">Strategy document</a>`:''}<br>${amcLink(n)}</div></div>`};
   const fmt=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?fmtD(d):'–';
   const NI=(p,c)=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-  document.getElementById('nfok').innerHTML=[[open.length,'Open now','#2e8a57','<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'],[up.length,'Coming up','#2f6db5','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],[wait.length,'Closed, awaiting launch','#e2701f','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],[rec.length,'Inception in last 120 days','#7b4fc4','<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>']].map(([v,l,c,p])=>`<div class="nkt" style="--c:${c}">${NI(p,c)}<b>${v}</b><span>${l}</span></div>`).join('');
+  document.getElementById('nfok').innerHTML=[[open.length,'Open now','#2e8a57','<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'],[up.length,'Coming up','#2f6db5','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],[wait.length,'Closed, awaiting launch','#e2701f','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']].map(([v,l,c,p])=>`<div class="nkt" style="--c:${c}">${NI(p,c)}<b>${v}</b><span>${l}</span></div>`).join('');
   document.getElementById('nfoopen').innerHTML=open.length?`<div class="nfol">${open.map(it=>card(it,'var(--accentD)',`Open ${fmt(it.m.nfo_open)}<br><b>Closes ${fmt(it.m.nfo_close)}</b>`)).join('')}</div>`:'<p class="mute">No SIF NFO is open today, based on the documents filed with AMFI.</p>';
   document.getElementById('nfoup').innerHTML=up.length?`<div class="nfol">${up.sort((a,b)=>a.m.nfo_open.localeCompare(b.m.nfo_open)).map(it=>card(it,'var(--sunY)',`<b>Opens ${fmt(it.m.nfo_open)}</b><br>Closes ${fmt(it.m.nfo_close)}`)).join('')}</div>`:'<p class="mute">No upcoming SIF NFO has been filed with AMFI yet. New offers appear here as soon as their documents are published.</p>';
   document.getElementById('nfowait').innerHTML=wait.length?`<div class="nfol">${wait.map(it=>card(it,'#5a7391',`Closed ${fmt(it.m.nfo_close)}${it.m.allot?'<br>Allotment '+fmt(it.m.allot):''}`)).join('')}</div>`:'<p class="mute">None right now.</p>';
-  const nh=document.getElementById('nfohome');if(nh){const L=[...open.map(it=>['Open now',nm(it.m),'closes '+fmt(it.m.nfo_close),'var(--accentD)']),...up.map(it=>['Coming up',nm(it.m),'opens '+fmt(it.m.nfo_open),'var(--sunY)']),...rec.slice(0,4).map(f=>['New',f.name,'inception '+fmtD(f.launch),'var(--fill)'])].slice(0,6);
-    nh.innerHTML=`<div class="nfok" style="margin:6px 0 12px"><div><b>${open.length}</b><span>open now</span></div><div><b>${up.length}</b><span>coming up</span></div><div><b>${rec.length}</b><span>inception in the last 120 days</span></div></div><div class="nfol">${L.map(([t,n,d,c])=>`<div class="nfoc" style="--c:${c};padding:9px 12px"><div><span class="sm">${t}</span><h4 style="font-size:15.5px">${esc(n)}</h4></div><div class="dt">${d}</div></div>`).join('')}</div>`}
-  document.getElementById('nforec').innerHTML=rec.length?`<div class="nfol">${rec.map(f=>`<a class="nfoc" style="--c:var(--fill);text-decoration:none;color:inherit" href="#fund-${f.key}"><div><h4>${esc(f.name)}</h4><div class="sm">${esc(amcOf(f)||f.brand)} · ${CAT[f.cat]}${f.meta&&f.meta.bench?' · Benchmark '+esc(bShort(bNice(f.meta.bench))):''}${f.meta&&f.meta.managers?' · '+esc(f.meta.managers.join(', ')):''}</div></div><div class="dt">Inception date ${fmtD(f.launch)}${f.meta&&/^\d{4}-\d\d-\d\d$/.test(f.meta.nfo_open||'')?'<br>NFO opened '+fmtD(f.meta.nfo_open):''}</div></a>`).join('')}</div>`:'<p class="mute">None.</p>';
+  const nh=document.getElementById('nfohome');if(nh){const L=[...open.map(it=>['Open now',nm(it.m),'closes '+fmt(it.m.nfo_close),'var(--accentD)']),...up.map(it=>['Coming up',nm(it.m),'opens '+fmt(it.m.nfo_open),'var(--sunY)'])].slice(0,6);
+    nh.innerHTML=`<div class="nfok" style="margin:6px 0 12px"><div><b>${open.length}</b><span>open now</span></div><div><b>${up.length}</b><span>coming up</span></div></div><div class="nfol">${L.map(([t,n,d,c])=>`<div class="nfoc" style="--c:${c};padding:9px 12px"><div><span class="sm">${t}</span><h4 style="font-size:15.5px">${esc(n)}</h4></div><div class="dt">${d}</div></div>`).join('')}</div>`}
 }
 function mktRows(){
   const per=[['m1',30,'1M'],['m3',91,'3M'],['m6',182,'6M'],['y1',365,'1Y']];
