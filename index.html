@@ -122,7 +122,7 @@ section.alt{background:var(--panel)}
 .chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:15.5px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .bars{display:grid;gap:7px}
-.bar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:17px}.bar2{grid-template-columns:minmax(0,12em) minmax(0,1fr) 8.5em!important}.bar2 .v small{white-space:nowrap}
+.bar{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 5.2em;gap:20px;min-height:34px;align-items:center;font-size:17px}.bar2{grid-template-columns:minmax(0,17em) minmax(0,1fr) 8.5em!important}.bar2 .v small{white-space:nowrap}
 .bar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;text-decoration:none}
 .bar .tr{height:22px;background:var(--panel);border-radius:5px;position:relative}
 .bar .f{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--fill)}
@@ -276,7 +276,7 @@ footer .brand .n{color:#fff}
 .pchart{width:100%;height:auto;margin:8px 0 10px;color:var(--ink,currentColor)}.take{border-left:3px solid var(--accent);padding:6px 12px;background:var(--panel);border-radius:0 10px 10px 0}.means p{margin:0 0 10px}
 @media print{header,footer,.noprint,.tick,#tick{display:none!important}.view[hidden]{display:none!important}.gloss{position:static}.iss{grid-template-columns:1fr}body{background:#fff}.issue-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .aumk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.aumk div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}.aumk b{display:block;font-size:27px;font-weight:800}.aumk span{font-size:14.5px;color:var(--mute)}
-.hb{display:grid;grid-template-columns:150px 1fr 92px;gap:10px;align-items:center;margin:7px 0;font-size:15.5px}.hb .t{height:14px;border-radius:7px;background:var(--tint);overflow:hidden}.hb .t i{display:block;height:100%;background:var(--fill);border-radius:7px}.hb b{text-align:right;font-weight:700}
+.hb{display:grid;grid-template-columns:minmax(0,19em) minmax(0,1fr) 6.5em;gap:20px;align-items:center;min-height:54px;padding:6px 0;border-bottom:1px solid var(--line);font-size:17px}.hb>span:first-child{min-width:0}.hb .l{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.hb small{display:block;font-size:14px;color:var(--mute);white-space:nowrap}.hb b{font-variant-numeric:tabular-nums}@media(max-width:700px){.hb{grid-template-columns:minmax(0,1fr) 7em;row-gap:6px}.hb>span:first-child{grid-column:1/-1}}.hb .t{height:14px;border-radius:7px;background:var(--tint);overflow:hidden}.hb .t i{display:block;height:100%;background:var(--fill);border-radius:7px}.hb b{text-align:right;font-weight:700}
 .wk{padding-top:34px;padding-bottom:10px}.wkg{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:640px){.wkg{grid-template-columns:repeat(2,1fr)}}@media(min-width:1000px){.wkg{grid-template-columns:repeat(3,1fr)}}@media(min-width:1700px){.wkg{grid-template-columns:repeat(6,1fr)}}
 .wkc{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;background:var(--panel);overflow:hidden;text-decoration:none;color:inherit;display:block}
 .wkc:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c,var(--fill))}.wkc small{display:block;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
@@ -1422,7 +1422,7 @@ const prevMonth=id=>{const [y,m]=id.split('-').map(Number);const d=new Date(y,m-
 function renderAum(){
   const el=document.getElementById('aumk');if(!el)return;
   const LM=(AU&&AU.monthly||[])[0],lm=LM&&amfiMonth(LM.month),pm=lm&&amfiMonth(prevMonth(LM.month));
-  const hb=(rows,max)=>rows.map(([n,v,sub])=>`<div class="hb"><span>${n}${sub?`<small class="mute" style="display:block;font-size:14.5px">${sub}</small>`:''}</span><span class="t"><i style="width:${v==null?0:Math.max(1,v/max*100).toFixed(1)}%"></i></span><b>${v==null?'<span class="mute sm" style="font-weight:500">awaited</span>':crore(v)}</b></div>`).join('');
+  const hb=(rows,max)=>rows.map(([n,v,sub])=>`<div class="hb"><span><span class="l" title="${n.replace(/<[^>]+>/g,'')}">${n}</span>${sub?`<small>${sub}</small>`:''}</span><span class="t"><i style="width:${v==null?0:Math.max(1,v/max*100).toFixed(1)}%"></i></span><b>${v==null?'<span class="mute sm" style="font-weight:500">awaited</span>':crore(v)}</b></div>`).join('');
   if(lm){
     const cats=lm.cats.slice().sort((a,b)=>b.aum-a.aum),top=cats[0];
     document.getElementById('aumh').textContent=`SIF assets under management: ${crore(lm.total.aum)}`;
@@ -1432,7 +1432,7 @@ function renderAum(){
     document.getElementById('aumcat').innerHTML=hb(cats.map(c=>[esc(c.n),c.aum]),top.aum)+`<div class="scroll" style="margin-top:18px"><table class="cmpt aumt"><thead><tr><th>${monthName(LM.month)}</th><th>Strategies</th><th>Folios</th><th>Net inflow</th><th>AUM</th><th>Share</th><th>AUM change<br>in month</th></tr></thead><tbody>${cats.map(c=>{const q=pc(c.n);return`<tr><td>${esc(c.n)}</td><td>${c.sch}</td><td>${Math.round(c.fol).toLocaleString('en-IN')}</td><td>${crore(c.net)}</td><td>${crore(c.aum)}</td><td>${(c.aum/lm.total.aum*100).toFixed(1)}%</td><td>${q&&q.aum?pct((c.aum/q.aum-1)*100):'<span class="na">–</span>'}</td></tr>`}).join('')}<tr class="me"><td>All SIFs</td><td>${lm.total.sch??''}</td><td>${Math.round(lm.total.fol).toLocaleString('en-IN')}</td><td>${crore(lm.total.net)}</td><td>${crore(lm.total.aum)}</td><td>100%</td><td>${pm&&pm.total.aum?pct((lm.total.aum/pm.total.aum-1)*100):'<span class="na">–</span>'}</td></tr></tbody></table></div><p class="sm mute" style="margin:8px 0 0">AMFI monthly SIF data, end of ${monthName(LM.month)} · ₹ crore</p>`;
   }else{el.innerHTML='<p class="mute">Month-end AUM appears after the next update.</p>';document.getElementById('aumcat').innerHTML=''}
   const G=amcGroups(),ok=G.filter(a=>a.aum!=null).sort((a,b)=>b.aum-a.aum),wait=G.filter(a=>a.aum==null);
-  const lbl=a=>`${esc(a.brand)}${a.amc?' · '+esc(a.amc):''}`,dt=a=>'as on '+fmtD(a.d)+(a.d2!==a.d?' to '+fmtD(a.d2):'');
+  const lbl=a=>`${esc(a.brand)}${a.amc?' · '+esc(a.amc):''}`,dt=a=>a.d2!==a.d?`<span class="tip" tabindex="0" data-tip="Strategies report different month-ends: some ${fmtD(a.d)}, some ${fmtD(a.d2)}">As on ${fmtM(a.d)} / ${fmtM(a.d2)} (mixed)</span>`:'As on '+fmtD(a.d);
   document.getElementById('aumamc').innerHTML=hb(ok.map(a=>[lbl(a),a.aum,dt(a)]),ok[0]?ok[0].aum:1)+(wait.length?`<p class="sm mute" style="margin:8px 0 0">Month-end factsheet awaited: ${wait.map(lbl).join(', ')}</p>`:'');
   document.getElementById('aumsrc').innerHTML=`Sources: <a href="https://www.amfiindia.com/sif/sif-online-center/download-factsheets" target="_blank" rel="noopener">AMC factsheets</a> (fund houses) · AMFI monthly SIF data (totals, categories). Size is not a measure of quality.`;
 }
