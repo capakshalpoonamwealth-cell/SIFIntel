@@ -79,6 +79,7 @@ nav.main>a.on{background:var(--brand);color:#fff}
 .inv.sm{min-height:34px;padding:0 12px;font-size:16.5px}
 dialog#invd{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 dialog#invd::backdrop{background:rgba(0,20,6,.55)}
+.iamh{display:block;font-size:15px;font-weight:600;color:var(--mute);margin-top:4px}.iamh.bad{color:light-dark(#a5301f,#f4a397)}#i_a.bad{border-color:#c0392b;box-shadow:0 0 0 3px color-mix(in srgb,#c0392b 20%,transparent)}
 #invd .hd{background:var(--deep);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 #invd .hd h3{font-size:22.5px}
 #invd .hd button{background:none;border:0;color:#fff;font-size:29px;width:44px;height:44px}
@@ -391,7 +392,7 @@ details.fold>summary::after{content:"+";font-weight:800;color:var(--accentD)}
 details.fold[open]>summary::after{content:"–"}
 .art details.fold>summary{font-size:21.5px;font-weight:800;padding:6px 0}
 .card.sc>span{display:block;width:100%}.sc2{display:flex;flex-direction:column;gap:4px;text-decoration:none;border-top:5px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,var(--card)) 0,var(--card) 110px)}
-.sc2 .s2h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.sc2 h3{margin:8px 0 0;font-size:20px}.s2i{font-size:16px;color:var(--mute)}
+.sc2 .s2h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.sc2 h3{margin:4px 0 0;font-size:20px}.sc2{order:0}.sc2 .s2h{order:2}.sc2 h3{order:1}.sc2 .s2f{order:3}.sc2 .s2k{order:4}.s2i{font-size:16px;color:var(--mute)}
 .s2f{display:grid;gap:7px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.s2l{font-size:16px;font-weight:700;color:var(--mute)}
 .s2b{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center;font-size:16px;color:var(--ink)}.s2b>span{font-weight:600}.s2b.bm{color:var(--mute)}
 .s2b i{grid-column:1/-1;grid-row:2;height:12px;border-radius:6px;background:var(--panel);overflow:hidden}.s2b em{display:block;height:100%;border-radius:6px}.s2b b{text-align:right;font-variant-numeric:tabular-nums;font-size:16px}
@@ -508,7 +509,11 @@ details.fold[open]>summary::after{content:"–"}
 .abf{margin:8px 0}
 .abk{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px;padding:18px 20px;border-radius:18px;background:linear-gradient(100deg,#1d2125,#3a2a1c 60%,#e2701f)}.abk div{flex:1;min-width:220px;color:#fff}.abk b{display:block;font-size:20px}.abk span{opacity:.85;font-size:16px}.abk .btn{background:#f7c948;color:#1d2125}.abk .btn.ghost{background:transparent;color:#fff;border:1px solid #fff8}
 @media(max-width:560px){.abc{grid-template-columns:1fr}.abimg{width:100%;height:300px}}
-#scores,#scores2{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:700px){#scores,#scores2{grid-template-columns:repeat(2,minmax(0,1fr))}#scores>:last-child:nth-child(odd),#scores2>:last-child:nth-child(odd){grid-column:1/-1}}@media(min-width:1100px){#scores,#scores2{grid-template-columns:repeat(5,minmax(0,1fr))}#scores>:last-child:nth-child(odd),#scores2>:last-child:nth-child(odd){grid-column:auto}}
+#scores,#scores2{display:grid;gap:14px;grid-template-columns:1fr!important}.rgrp{border-radius:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);overflow:hidden}
+.rgrp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;background:color-mix(in srgb,var(--c) 7%,var(--card))}.rgrp>summary::-webkit-details-marker{display:none}
+.rgrp .ctag{font-size:17px}.rgn{font-size:17px;font-weight:700}.rgs{font-size:15.5px;font-weight:700;padding:4px 12px;border-radius:999px}.rgs.g{background:light-dark(#e3f3ea,#173d29);color:light-dark(#17693d,#8fdcae)}.rgs.r{background:light-dark(#fbe3df,#47201b);color:light-dark(#a5301f,#f4a397)}
+.rgc{margin-left:auto;font-size:22px;transition:transform .2s;color:var(--mute)}.rgrp[open] .rgc{transform:rotate(180deg)}
+.rgg{display:grid;gap:14px;padding:16px;grid-template-columns:1fr}@media(min-width:700px) and (max-width:1099px){.rgg{grid-template-columns:repeat(2,minmax(0,1fr))}.rgg>:last-child:nth-child(odd){grid-column:1/-1}}@media(min-width:1100px){.rgg{grid-template-columns:repeat(var(--n),minmax(0,1fr))}}
 .rmtr{display:inline-flex;align-items:flex-end;gap:6px;vertical-align:middle;color:var(--ink)}.rmtr svg{display:block}.rmtr em{font-style:normal;font-weight:800;font-size:16px;line-height:1.2}
 .cap{display:grid;gap:12px;margin-top:12px}.caph,.capr{display:grid;grid-template-columns:7.4em 1fr 1fr;gap:14px;align-items:center}.caph span{font-weight:800;font-size:16px}.caph small{display:block;font-weight:500;color:var(--mute);font-size:15px}.capr b{color:color-mix(in srgb,var(--c) 72%,light-dark(#000,#fff));font-size:16.5px}.capr span{display:grid;grid-template-columns:1fr 2.4em;gap:6px;align-items:center;font-weight:800;font-size:17px;text-align:right;font-variant-numeric:tabular-nums}.capr i{height:12px;border-radius:6px;background:var(--panel);overflow:hidden;display:block}.capr em{display:block;height:100%;border-radius:6px}.capr .r em{background:#d0533f}.capr .g em{background:#2e8a57}.capr .r,.caph .r,.anp b.r{color:light-dark(#b3261e,#f2988a)}.capr .g,.caph .g,.anp b.g{color:light-dark(#17804a,#7fd3a0)}
 @media(min-width:1100px){.gl6{grid-template-columns:repeat(6,minmax(0,1fr))!important}}@media(min-width:700px) and (max-width:1099px){.gl6{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
@@ -956,10 +961,10 @@ details.fold[open]>summary::after{content:"–"}
     <label class="f">Mobile number<input id="i_m" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required></label>
     <label class="f">Email (optional)<input id="i_e" type="email" autocomplete="email"></label>
     <label class="f">City<input id="i_c" autocomplete="address-level2"></label>
-    <label class="f">Amount (₹)<input id="i_a" type="number" min="100000" step="100000" value="1000000"></label>
+    <label class="f">Amount (₹), minimum 10 lakh<input id="i_a" type="number" min="1000000" step="100000" value="1000000" inputmode="numeric" required><small class="iamh" id="i_ah">₹10,00,000 (10 lakh)</small></label>
     <label class="f">Investor type<select id="i_t"><option>Resident individual</option><option>NRI</option><option>HUF</option><option>Company or firm</option><option>Accredited investor</option></select></label>
     <label class="f full">Is your KYC done?<select id="i_k"><option>Yes, KYC is done</option><option>No, I need help with KYC</option><option>Not sure</option></select></label>
-    <label class="chk full"><input type="checkbox" id="i_ok"><span>I understand SIFs carry market risk and need a minimum of ₹10 lakh per fund house (unless I am an accredited investor). I agree to be contacted about this request.</span></label>
+    <label class="chk full"><input type="checkbox" id="i_ok"><span>I understand SIFs carry market risk and need a minimum of ₹10 lakh per fund house. I agree to be contacted about this request.</span></label>
     <div class="err full" id="i_err" role="alert"></div>
     <button class="inv full" type="submit" style="justify-content:center">Send request on WhatsApp</button>
     <p class="ok full" style="margin:0">Your details go only to our WhatsApp (+91 99250 05898). Prefer email? Write to wealthdesk@poonamwealth.com. AMFI-registered Mutual Fund Distributor, ARN-349123.</p>
@@ -1582,11 +1587,14 @@ function renderScores(){if(!S||!B)Promise.all([ensureSeries(),ensureBench()]).th
   const bm=f=>{const t=bMdd(f);return t==='–'?null:parseFloat(t)};
   const MX=Math.max(1,...top.map(f=>Math.abs(f.mdd)),...top.map(f=>Math.abs(bm(f)||0)));
   const bar=(l,v,c,cl)=>`<span class="s2b${cl}"><span>${l}</span><i><em style="width:${(Math.abs(v)/MX*100).toFixed(1)}%;background:${c}"></em></i><b>${v.toFixed(2)}%</b></span>`;
-  const _scH=top.map((f,i)=>{const b=bm(f),lv=lvlOf(f.vol),j=S&&B?jensen(f):null,d=b!=null?f.mdd-b:null;
+  const card=f=>{const b=bm(f),lv=lvlOf(f.vol),j=S&&B?jensen(f):null,d=b!=null?f.mdd-b:null;
     const sh=f.sharpe,shc=sh>=1?'g':sh>=0?'a':'r',alc=j?(j.alpha>=0?'g':'r'):'n';
-    return`<a class="card sc2" href="#fund-${f.key}" style="--c:${CATC[f.cat]||'#6b7280'}"><span class="s2h"><span class="ctag" style="--c:${CATC[f.cat]||'#6b7280'}">${CAT[f.cat]||''}</span>${lv?`<span class="h2ride l${lv}">${RD[lv]}</span>`:''}</span><h3>${esc(short(f.name))}</h3><span class="s2i">Inception ${fmtD(f.launch)}</span>
+    return`<a class="card sc2" href="#fund-${f.key}" style="--c:${CATC[f.cat]||'#6b7280'}"><span class="s2h"><span class="s2i">Inception ${fmtD(f.launch)}</span>${lv?`<span class="h2ride l${lv}">${RD[lv]}</span>`:''}</span><h3>${esc(short(f.name))}</h3>
     <span class="s2f"><span class="s2l">Biggest fall${RQ('mdd')}</span>${bar('Strategy',f.mdd,'var(--c)','')}${b!=null?bar('Benchmark',b,'#9aa0a6',' bm'):''}${d!=null?`<span class="s2p ${d>=0?'g':'r'}">${d>=0?'✓ '+d.toFixed(2)+'% smaller fall':'! '+(-d).toFixed(2)+'% bigger fall'}</span>`:''}</span>
-    <span class="s2k"><span class="${shc}">Sharpe${RQ('sharpe')}<b>${sh.toFixed(2)}</b></span><span class="${alc}">Jensen's alpha${RQ('alpha')}<b>${j?alTxt(j):'…'}</b></span></span></a>`}).join('');for(const id of ['scores','scores2']){const e=document.getElementById(id);if(e)e.innerHTML=_scH};
+    <span class="s2k"><span class="${shc}">Sharpe${RQ('sharpe')}<b>${sh.toFixed(2)}</b></span><span class="${alc}">Jensen's alpha${RQ('alpha')}<b>${j?alTxt(j):'…'}</b></span></span></a>`};
+  const _scH=CORD.filter(c=>top.some(f=>f.cat===c)).map(c=>{const g=top.filter(f=>f.cat===c),n=g.length,sm=g.filter(f=>{const x=bm(f);return x!=null&&f.mdd>=x}).length,wb=g.filter(f=>bm(f)!=null).length;
+    const cols=n>=6?([5,4,3].find(k=>n%k===0)||4):Math.max(n,3);
+    return`<details class="rgrp" style="--c:${CATC[c]}"${c===CORD[0]?' open':''}><summary><span class="ctag" style="--c:${CATC[c]}">${CAT[c]}</span><span class="rgn">${n} strateg${n===1?'y':'ies'}</span>${wb?`<span class="rgs ${sm*2>=wb?'g':'r'}">${sm} of ${wb} fell less than benchmark</span>`:''}<span class="rgc">▾</span></summary><div class="rgg" style="--n:${cols}">${g.map(card).join('')}</div></details>`}).join('');for(const id of ['scores','scores2']){const e=document.getElementById(id);if(e)e.innerHTML=_scH};
 }
 let heatC='all',heatM='abs';
 const bTiny=l=>String(l||'').replace(/CRISIL Short Term Bond Fund( Index)?/ig,'CRISIL ST Bond').replace(/i?COMDEX Composite( Index)?/ig,'iCOMDEX').replace(/Nifty 50 Hybrid Composite Debt 50:50( Index)?/ig,'Nifty 50 Hybrid 50:50').replace(/Nifty Composite Debt( Index)?/ig,'Nifty Comp Debt').replace(/Domestic Price of /ig,'').replace(/CRISIL Hybrid (\d+\+\d+)\s*-?\s*/ig,'CRISIL Hybrid $1 ').replace(/\.$/,'').replace(/\s+/g,' ').trim();
@@ -1669,6 +1677,7 @@ function openInvest(k){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-inv]');if(!b)return;e.preventDefault();e.stopPropagation();openInvest(b.dataset.inv)},true);
 document.getElementById('invx').onclick=()=>invd.close();
 invd.addEventListener('click',e=>{if(e.target===invd)invd.close()});
+{const ia=document.getElementById('i_a'),ah=document.getElementById('i_ah');const upd=()=>{const a=+ia.value||0,ok=a>=1000000;ia.classList.toggle('bad',!ok);ah.classList.toggle('bad',!ok);ah.textContent=ok?'₹'+a.toLocaleString('en-IN')+' ('+(a>=1e7?(a/1e7).toFixed(2).replace(/\.?0+$/,'')+' crore':(a/1e5).toFixed(2).replace(/\.?0+$/,'')+' lakh')+')':'Minimum ₹10 lakh per fund house';};ia.addEventListener('input',upd);}
 document.getElementById('invf').addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
@@ -1677,7 +1686,7 @@ document.getElementById('invf').addEventListener('submit',e=>{
   const amt=+v('i_a')||0,acc=v('i_t')==='Accredited investor';
   if(!v('i_n'))return err.textContent='Please enter your name.';
   if(!/^[6-9]\d{9}$/.test(mob))return err.textContent='Please enter a valid 10-digit mobile number.';
-  if(!acc&&amt<1000000)return err.textContent='SIFs need at least ₹10,00,000 per fund house, unless you are an accredited investor.';
+  if(amt<1000000){document.getElementById('i_a').focus();return err.textContent='Minimum ₹10 lakh (₹10,00,000) per fund house. Please enter ₹10,00,000 or more.'}
   if(!document.getElementById('i_ok').checked)return err.textContent='Please tick the box to continue.';
   const f=byKey(v('i_f'));
   const msg=[`Hello SIFable, I would like to invest in a SIF.`,`Strategy: ${f?f.name:'Please suggest'}`,`Amount: ₹${amt.toLocaleString('en-IN')}`,`Name: ${v('i_n')}`,`Mobile: ${mob}`,v('i_e')&&`Email: ${v('i_e')}`,v('i_c')&&`City: ${v('i_c')}`,`Investor type: ${v('i_t')}`,`KYC: ${v('i_k')}`].filter(Boolean).join('\n');
