@@ -629,7 +629,7 @@ details.fold[open]>summary::after{content:"–"}
 .brk{display:none}
 @media(min-width:701px){
  .bar0{flex-wrap:nowrap!important;gap:10px}
- .bar0 .brand{order:1;flex:none}.bar0 nav.main{order:2;width:auto!important;flex:none;flex-wrap:nowrap!important;gap:2px}
+ .bar0 .brand{order:1;flex:none}.bar0 nav.main{order:2;width:auto!important;flex:1 0 auto;justify-content:space-between;flex-wrap:nowrap!important;gap:2px;margin-inline:10px 6px}
  .bar0 .srch{order:3;flex:1 1 300px;min-width:150px;max-width:420px}
  .bar0 .tgl{order:4;margin-left:auto;flex:none}.bar0 .inv{order:5;flex:none}.bar0 .cta2{order:6}.bar0 .more{order:7;flex:none}
  header.hc1 .bar0 .cta2{padding:0 12px}header.hc1 .bar0 .cta2 span{display:none}
@@ -641,7 +641,7 @@ details.fold[open]>summary::after{content:"–"}
  header.hc5 nav.main>a,header.hc5 nav.main summary{font-size:15px;padding:7px 4px}header.hc5 nav.main summary:after{margin-left:4px;width:5px;height:5px}
  header.hc5 .tgl button{width:32px;height:32px}header.hc6 .tgl button{width:29px;height:29px}
  header.hc5 .bar0 .inv{padding-inline:12px;font-size:15px;min-height:40px}header.hc5 .bar0 .cta2{min-height:40px;padding:0 10px}header.hc5 nav.main>a.ptab{padding-inline:9px}
- header.hc6 .bar0 .cta2{display:none!important}header.hc6 nav.main{gap:2px}header.hc6 nav.main>a,header.hc6 nav.main summary{font-size:14px;padding:7px 5px}header.hc6 nav.main>a.on{padding-inline:11px;margin-right:3px}header.hc6 nav.main summary:after{margin-left:3px}header.hc6 .bar0{gap:5px;padding-inline:14px!important}header.hc6 .bar0 .inv .ivn{display:none}header.hc6 nav.main>a.ptab{padding-inline:8px}
+ header.hc6 .bar0 .cta2{display:none!important}header.hc6 nav.main{gap:2px;margin-inline:0}header.hc6 nav.main>a,header.hc6 nav.main summary{font-size:14px;padding:7px 5px}header.hc6 nav.main>a.on{padding-inline:11px;margin-right:3px}.bar0 nav.main>a.on{padding-inline:13px;margin-right:6px}header.hc6 .bar0 nav.main>a.on{padding-inline:11px;margin-right:3px}header.hc6 nav.main summary:after{margin-left:3px}header.hc6 .bar0{gap:5px;padding-inline:14px!important}header.hc6 .bar0 .inv .ivn{display:none}header.hc6 nav.main>a.ptab{padding-inline:8px}
  header.hc4 .bar0{flex-wrap:wrap!important}
  header.hc4 .bar0 .tgl{order:2}header.hc4 .bar0 .inv{order:3}header.hc4 .bar0 .cta2{order:4}header.hc4 .bar0 .more{order:5}
  header.hc4 .brk{display:block;order:6;flex-basis:100%;height:0}
@@ -765,7 +765,7 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
   <span class="brk" aria-hidden="true"></span>
   <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="sq" type="search" placeholder="Search SIFs, fund houses…" aria-label="Search SIFs and fund houses" autocomplete="off"><ul id="sres" hidden></ul></div>
   <div class="tgl" role="group" aria-label="Theme"><button id="tl" aria-label="Light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button><button id="td" aria-label="Dark theme"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="currentColor"/></svg></button></div>
-  <button class="inv" data-inv="">Invest<span class="ivn"> Now</span></button>
+  <button class="inv" data-inv="">Invest<span class="ivn">&nbsp;Now</span></button>
   <a class="cta2" href="https://wa.me/919925005898" title="Talk to our MFD desk" aria-label="Talk to our MFD desk"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Talk to our MFD desk</span></a>
   <details class="dd right more"><summary aria-label="More"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg></summary><div class="menu mx">
     <a href="https://www.poonamwealth.com/" style="--c:#e2701f"><span class="mi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span><span>About Poonam Wealth</span></a>
