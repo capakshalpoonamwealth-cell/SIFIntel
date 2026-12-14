@@ -695,6 +695,8 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
 /* ---------- mobile pass (14 Dec) ---------- */
 @media(max-width:700px){.sc2 .s2l{display:block!important}}
 .rrm,.rrmc{display:none}
+@media(min-width:701px){.tbls{overflow:visible}#tbl thead th{position:sticky;top:var(--hh,0px);z-index:6;background:var(--bg);box-shadow:inset 0 -2px 0 var(--line)}}
+
 #tbl .mf{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums}#tbl .mfg{position:relative;width:46px;height:7px;border-radius:9px;background:color-mix(in srgb,var(--bmc) 12%,transparent);flex:none}#tbl .mfg i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:color-mix(in srgb,#d64545 72%,transparent)}#tbl .mfg b,.mfk{position:absolute;top:-4px;width:3px;height:15px;border-radius:2px;background:var(--bmk);transform:translateX(-50%)}.mfk{position:static;display:inline-block;vertical-align:middle;transform:none}
 
 .rrx{margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1.45fr) auto minmax(0,1fr);column-gap:22px}
@@ -1064,7 +1066,7 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
   <div class="ctrl" id="cats"></div>
   <div class="ctrl"><input id="q" type="search" placeholder="Search a strategy or fund house" aria-label="Search"><select id="amcf" aria-label="Fund house"></select></div>
   <p class="tleg"><span class="g">▲ Green</span> = ahead of its benchmark · <span class="r">▼ Red</span> = behind · Max fall: red bar = strategy, <span class="mfk"></span> = benchmark · hover a figure for the benchmark <button class="chip" id="tbshow" aria-pressed="false" type="button">Show benchmark</button></p>
-  <div class="scroll"><table class="stack" id="tbl">
+  <div class="scroll tbls"><table class="stack" id="tbl">
     <thead><tr><th><button data-k="name" title="Category, then A to Z">Strategy A–Z</button></th><th><button data-k="nav">NAV ₹</button></th><th><button data-k="m1">1M</button></th><th><button data-k="m3">3M</button></th><th><button data-k="m6">6M</button></th><th title="From inception date; benchmark over the same dates. Not sortable: strategies started on different dates.">Since inception</th><th><button data-k="mdd">Max fall</button><span class="rq" role="link" tabindex="0" data-r="r-mdd" title="What does this mean?">i</span></th><th>Compare</th><th></th></tr></thead>
     <tbody></tbody>
   </table></div>
@@ -2441,5 +2443,6 @@ function fit(){const L=['hs','hc1','hc2','hc3','hc5','hc6','hc7','hc8','hc4'];h.
  for(let n=0;n<9&&tops();n++)h.classList.add(L[n]);}
 let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120)});addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit();})();
 </script>
+<script>(()=>{const h=document.querySelector('header');if(!h)return;const f=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');f();new ResizeObserver(f).observe(h)})()</script>
 </body>
 </html>
