@@ -614,6 +614,17 @@ details.fold[open]>summary::after{content:"–"}
 .h2what p{color:var(--mute)}
 @media(max-width:700px){.h2wk{font-size:30px;margin-top:10px}.h2wi{width:46px;height:46px}.h2what>div{padding:16px!important}}
 .plogo{display:block;height:56px;width:auto;margin:0 0 14px}@media(max-width:700px){.plogo{height:42px}}
+/* header: search beside Pulse, actions in the right corner (14 Dec) */
+.brk{display:none}
+@media(min-width:701px){
+ .bar0 .brand{order:1}.bar0 nav.main{order:2}.bar0 .srch{order:3;flex:0 1 380px;min-width:220px}
+ .bar0 .tgl{order:4;margin-left:auto}.bar0 .inv{order:5}.bar0 .cta2{order:6}.bar0 .more{order:7}
+}
+@media(min-width:701px) and (max-width:2100px){
+ .bar0 .brand{order:1}.bar0 .tgl{order:2}.bar0 .inv{order:3}.bar0 .cta2{order:4}.bar0 .more{order:5}
+ .brk{display:block;order:6;flex-basis:100%;height:0}
+ .bar0 nav.main{order:7;width:auto;flex:0 1 auto}.bar0 .srch{order:8;flex:1 1 170px;min-width:170px;max-width:420px}
+}
 /* ---------- mobile pass (14 Dec) ---------- */
 .rrm,.rrmc{display:none}
 .mnb{display:none}
@@ -684,6 +695,7 @@ details.fold[open]>summary::after{content:"–"}
     <a href="#analyst">About us</a>
     <a href="#pulse" class="ptab" data-pdl="latest"><span>★</span> Pulse</a>
   </nav>
+  <span class="brk" aria-hidden="true"></span>
   <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="sq" type="search" placeholder="Search SIFs, fund houses…" aria-label="Search SIFs and fund houses" autocomplete="off"><ul id="sres" hidden></ul></div>
   <div class="tgl" role="group" aria-label="Theme"><button id="tl" aria-label="Light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button><button id="td" aria-label="Dark theme"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="currentColor"/></svg></button></div>
   <button class="inv" data-inv="">Invest Now</button>
