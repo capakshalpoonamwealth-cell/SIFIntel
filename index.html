@@ -613,6 +613,7 @@ details.fold[open]>summary::after{content:"–"}
 .h2what h3{margin:6px 0 4px!important}
 .h2what p{color:var(--mute)}
 @media(max-width:700px){.h2wk{font-size:30px;margin-top:10px}.h2wi{width:46px;height:46px}.h2what>div{padding:16px!important}}
+.plogo{display:block;height:56px;width:auto;margin:0 0 14px}@media(max-width:700px){.plogo{height:42px}}
 /* ---------- mobile pass (14 Dec) ---------- */
 .rrm,.rrmc{display:none}
 .mnb{display:none}
@@ -2224,7 +2225,7 @@ function renderIssue(id){
   const EVC={list:'#0f8a8a',tax:'#7b4fc4',faq:'#2f6db5'};
   const brief=P.brief||`${up} of ${full.length} strategies rose; all SIFs (average) ${pt(ich)} vs benchmark ${pt(ib)}.${mo?` Net inflow ${crore(mo.total.net)}; AUM ${crore(mo.total.aum)}.`:''}`;
   el.innerHTML=`<div class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><a href="#pulse" class="sm">← All issues</a><button class="btn ghost" type="button" data-pdl="${id}" style="color:var(--ink);border-color:var(--ink)">Download PDF</button></div>
-  <div class="pcover"><div><span class="pkick">SIFable Pulse</span><h2>${monthName(id)}</h2><p>${esc(brief)}</p></div><span class="pdate">Published ${it.pub.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span></div>
+  <div class="pcover"><div><img class="plogo" src="assets/sifable-logo-dark.png" alt="SIFable"><span class="pkick">SIFable Pulse</span><h2>${monthName(id)}</h2><p>${esc(brief)}</p></div><span class="pdate">Published ${it.pub.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span></div>
   <div class="ptiles">${T.map(([c,k,l,v,s,m])=>`<div class="ptile" style="--c:${c}"><div class="pth">${ico(k,c)}<span>${l}</span></div>${v}<small>${s}</small>${m}</div>`).join('')}</div>
   <h3 class="psh">Insights</h3><div class="pins">${I.map(([t,x])=>`<div>${t}<p>${x}</p></div>`).join('')}</div>
   <h3 class="psh">Categories this month</h3><p class="sm mute">Category average (equal-weighted) · 3M = last 3 months · Benchmark = most used by its strategies</p><div class="pcats" style="--n:${cat.length}">${catCards}</div>
