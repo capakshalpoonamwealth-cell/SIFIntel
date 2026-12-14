@@ -596,22 +596,22 @@ details.fold[open]>summary::after{content:"–"}
     <div class="wkg" id="wkg"></div>
   </div></section>
   <section style="padding-top:26px"><div class="w"><div class="g2" style="align-items:start">
-    <div class="card"><span class="tag">SIFs vs the market</span><h3 style="margin-top:8px">Market indices and SIF categories, same periods</h3><p class="sm mute" style="margin:4px 0 10px">Returns to the latest date · SIF categories = equal-weighted index · <a href="#method">method</a></p><div id="mkt"><p class="mute">Loading index data…</p></div></div>
+    <div class="card"><span class="tag">SIFs vs the market</span><h3 style="margin-top:8px">Market indices and SIF categories, same periods</h3><p class="sm mute" style="margin:4px 0 10px">Returns to the latest date · SIF categories = equal-weighted average · <a href="#method">method</a></p><div id="mkt"><p class="mute">Loading index data…</p></div></div>
     <div class="card"><span class="tag">NFO Tracker</span><h3 style="margin-top:8px">New fund offers at a glance</h3><div id="nfohome"></div><a class="btn ghost" style="margin-top:12px;color:var(--mark)" href="#nfo">Open the NFO Tracker</a></div>
   </div></div></section>
   <section><div class="w">
-    <div class="head"><div><span class="tag">Market thermometer</span><h2 id="ixt" style="margin-top:8px">SIFable Index</h2><p class="lede">How SIFs as a group have moved, against a benchmark. Pick a category.</p></div><div class="tabs" id="ixc"></div></div>
+    <div class="head"><div><span class="tag">Market thermometer</span><h2 id="ixt" style="margin-top:8px">All SIFs (average)</h2><p class="lede">How SIFs as a group have moved, against a benchmark. Pick a category.</p></div><div class="tabs" id="ixc"></div></div>
     <div class="g2" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
       <div class="card">
         <div class="ixh" id="ixh"></div>
-        <svg class="chart" id="ixchart" style="margin-top:10px" role="img" aria-label="SIFable Index chart"></svg><div class="legend" id="ixleg"></div>
+        <svg class="chart" id="ixchart" style="margin-top:10px" role="img" aria-label="Average of all SIFs chart"></svg><div class="legend" id="ixleg"></div>
         <p class="sm mute" id="ixbase" style="margin:6px 0 0"></p>
       </div>
       <div class="card ixread">
         <h3>How to read it</h3>
         <ol>
           <li><b>Start at 100.</b> Think of ₹100 spread equally across every strategy on the base date. The dashed line is that starting ₹100.</li>
-          <li><b>New launches join on their inception date</b> with the same weight as the rest, so a new fund never jumps the index.</li>
+          <li><b>New launches join on their inception date</b> with the same weight as the rest, so a new fund never jumps the average.</li>
           <li><b>Above 100</b> means the group is worth more than it was at the start; <b>below 100</b> means less.</li>
           <li>It is a measure of the market, not a fund you can buy, and it does not include any costs you would pay.</li>
         </ol>
@@ -619,8 +619,8 @@ details.fold[open]>summary::after{content:"–"}
       </div>
     </div>
     <div class="g2" style="margin-top:20px">
-      <div class="card"><h3>Falls from the peak</h3><p class="sm mute" style="margin:4px 0 0">How far the index stood below its previous high on each day. Deeper dips mean rougher rides.</p><svg class="chart" id="ixdd" style="height:190px" role="img" aria-label="Index drawdown chart"></svg></div>
-      <div class="card"><h3>How bumpy the ride has been</h3><p class="sm mute" style="margin:4px 0 0">Volatility of the index over the previous 60 trading days, annualised. Higher means bigger daily swings.</p><svg class="chart" id="ixvol" style="height:190px" role="img" aria-label="Rolling volatility chart"></svg></div>
+      <div class="card"><h3>Falls from the peak</h3><p class="sm mute" style="margin:4px 0 0">How far the average stood below its previous high on each day. Deeper dips mean rougher rides.</p><svg class="chart" id="ixdd" style="height:190px" role="img" aria-label="Index drawdown chart"></svg></div>
+      <div class="card"><h3>How bumpy the ride has been</h3><p class="sm mute" style="margin:4px 0 0">Volatility of the average over the previous 60 trading days, annualised. Higher means bigger daily swings.</p><svg class="chart" id="ixvol" style="height:190px" role="img" aria-label="Rolling volatility chart"></svg></div>
     </div>
     <div class="g2" style="margin-top:20px">
       <div class="card"><h3>Market breadth</h3><div id="breadth"></div></div>
@@ -784,7 +784,7 @@ details.fold[open]>summary::after{content:"–"}
   <h3>Risk-adjusted ratios</h3><p><a href="#ratios">Ratios explained, with examples</a>. Shown only after about six months (120 NAVs). <b>Sharpe</b> = (annualised return since inception − 6.5%) ÷ volatility. <b>Jensen's alpha</b> = annualised return − [6.5% + beta × (benchmark's annualised return − 6.5%)], since inception, from daily NAVs against the strategy's own benchmark over the same dates; <b>beta</b> = covariance of daily returns with the benchmark ÷ the benchmark's variance. Alpha for strategies under six months old is marked * because annualising a short record exaggerates it. <b>Sortino</b> uses downside volatility in place of volatility. <b>Calmar</b> = annualised return ÷ max fall. The 6.5% risk-free rate is an assumption close to the one-year Treasury bill yield. Because most SIFs are young, these ratios annualise a short record and can change quickly.</p>
   <h3>Why there is no score, rating or ranking</h3><p>SIFable is run by an AMFI-registered Mutual Fund Distributor. A distributor is not registered with SEBI as a Research Analyst or Investment Adviser, so we do not publish scores, star ratings, buy or sell calls, target returns or rankings of schemes. We show factual NAV-based figures over the same window for every strategy, with inception dates, and explain how each category works.</p>
   <h3>SIFable volatility level (1 to 5)</h3><p>Our own scale from volatility since inception: under 3%, 3 to 6%, 6 to 10%, 10 to 15%, over 15%. It is not the fund house's official risk band, which you should read in the strategy's documents.</p>
-  <h3>SIFable Index</h3><p>An equal-weighted index that starts at 100 on the first SIF NAV. Each day it moves by the average daily return of all strategies with NAVs on both days. Category indices use the same method.</p>
+  <h3>All SIFs (average)</h3><p>An equal-weighted average of all SIF strategies that starts at 100 on the first SIF NAV. Each day it moves by the average daily return of all strategies with NAVs on both days. Category indices use the same method.</p>
   <h3>Assets under management (AUM)</h3><p>Strategy and fund-house AUM is the month-end figure from each AMC's own factsheet, with its date and a link. Fund-house totals add up that AMC's strategies. Industry and category totals come from AMFI's monthly SIF data. Size is information, not a measure of quality.</p>
   <h3>How benchmark values are calculated</h3><p>Index providers do not offer an open automated data feed, so every benchmark figure on SIFable is calculated from the published AMFI NAV of an index fund or ETF that tracks the same index (Direct plan, growth). Where a benchmark mixes assets, such as 50% Nifty 50 and 50% debt, we combine the matching funds in those proportions and rebalance daily. Fund NAVs are after the fund's own costs, so the figure shown usually trails the index itself by a small margin (typically well under 1% a year). Benchmarks for which no tracking fund exists are approximated as shown below. Strategies whose benchmark is not yet available are compared with their category benchmark, labelled "(category benchmark)".</p><div id="methbench" class="sm"></div>
   <h3>What we cannot show yet</h3><p>Portfolios and holdings are published by fund houses only as documents, so we do not show them yet.</p>
@@ -1077,7 +1077,7 @@ async function load(){
   IX=await fetch('data/index.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
   renderIndex();renderWeek();ensureBench().then(()=>{renderIndex();renderMethodBench();renderMkt()});renderMkt();
   if(/^#pulse-|^#homenew|^#home$|^$/.test(location.hash))route();
-  if(false){const L=IX.ALL;document.getElementById('s3').textContent=pt(L[L.length-1][1]-100);document.getElementById('s3l').textContent='SIF Index since '+new Date(L[0][0]+'T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'})}
+  if(false){const L=IX.ALL;document.getElementById('s3').textContent=pt(L[L.length-1][1]-100);document.getElementById('s3l').textContent='All SIFs (average) since '+new Date(L[0][0]+'T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'})}
 }
 let B=null,AU=null;
 const crore=v=>v==null?'–':'₹'+(v>=1000?Math.round(v).toLocaleString('en-IN'):v>=10?v.toFixed(0):v.toFixed(1))+' Cr';
@@ -1454,7 +1454,7 @@ function renderIndex(){
   const rv=[];for(let i=61;i<s.length;i++){const r=[];for(let j=i-59;j<=i;j++)r.push(s[j][1]/s[j-1][1]-1);const m=r.reduce((a,b)=>a+b,0)/r.length;rv.push([s[i][0],Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/(r.length-1))*Math.sqrt(252)*100])}
   const vNow=rv.length?rv[rv.length-1][1]:null;
   const members=F.filter(f=>ixCat==='ALL'||f.cat===ixCat);
-  document.getElementById('ixt').textContent=`SIFable Index: ${nm}`;
+  document.getElementById('ixt').textContent=`Average: ${nm}`;
   const rk=a=>{let pk=0,m=0;for(const p of a){pk=Math.max(pk,p[1]);m=Math.min(m,p[1]/pk-1)}const L=a[a.length-1][1];let P=0;for(const p of a)P=Math.max(P,p[1]);const r=[];const t=a.slice(-61);for(let i=1;i<t.length;i++)r.push(t[i][1]/t[i-1][1]-1);const mu=r.reduce((x,y)=>x+y,0)/r.length;return{cur:(L/P-1)*100,mdd:m*100,vol:r.length>=60?Math.sqrt(r.reduce((x,y)=>x+(y-mu)**2,0)/(r.length-1))*Math.sqrt(252)*100:null}};
   const xb=catB(ixCat),L0=s[s.length-1][0],ba=xb&&xb.a?xb.a.filter(p=>p[0]>=s[0][0]&&p[0]<=L0):null,okb=ba&&ba.length>20;
   const bbk=n=>{if(!okb)return null;const c=backISO(L0,n);return s[0][0]>c?null:bBetween(xb.a,c,L0)};
@@ -1464,7 +1464,7 @@ function renderIndex(){
   const iR=[back(91),back(182),last-100],bR=[bbk(91),bbk(182),okb?bBetween(xb.a,s[0][0],L0):null];
   const iK=[sr.cur,sr.mdd,sr.vol],bK=brk?[brk.cur,brk.mdd,brk.vol]:[null,null,null];
   document.getElementById('ixh').innerHTML=`<div class="scroll"><table class="ixtab"><thead><tr><th>As on ${fmtD(L0)}</th><th>3 months</th><th>6 months</th><th>Since ${fmtD(s[0][0])}</th><th class="gs">Below<br>its high</th><th>Worst fall<br>so far</th><th>Volatility<br>(60 days)</th></tr></thead><tbody>
-<tr class="me"><td>SIFable Index: ${esc(nm)}</td>${iR.map(v=>`<td>${pct(v)}</td>`).join('')}${iK.map((v,i)=>`<td${i?'':' class="gs"'}>${f2(v)}</td>`).join('')}</tr>
+<tr class="me"><td>Average: ${esc(nm)}</td>${iR.map(v=>`<td>${pct(v)}</td>`).join('')}${iK.map((v,i)=>`<td${i?'':' class="gs"'}>${f2(v)}</td>`).join('')}</tr>
 <tr class="bmr"><td>Benchmark${xb?`<small>${esc(bShort(bNice(xb.key==='_ALL'?B._meta._ALL.label:xb.label)))}</small>`:''}</td>${bR.map(v=>`<td>${pct(v)}</td>`).join('')}${bK.map((v,i)=>`<td${i?'':' class="gs"'}>${f2(v)}</td>`).join('')}</tr>
 <tr class="dfr"><td>Difference<small>in %</small></td>${iR.map((v,i)=>`<td>${df(v,bR[i])}</td>`).join('')}${iK.map((v,i)=>`<td${i?'':' class="gs"'}>${df(v,bK[i],1)}</td>`).join('')}</tr></tbody></table></div>`;
   document.getElementById('ixbase').textContent=`Base date ${fmtD(s[0][0])}, when the first ${nm==='All SIFs'?'SIF':nm+' strategy'} published a NAV. Latest ${fmtD(s[s.length-1][0])}.`;
@@ -1526,7 +1526,7 @@ function mktRows(){
   const rows=[];if(B)for(const k of ['N50','NEXT50','N100','MID150','SMALL250','N500']){const a=B['_C_'+k];if(a)rows.push({g:'m',n:(B._clabel||{})[k]||k,v:per.map(p=>ret(a,p[1])),sub:(B._comp&&B._comp[k]?B._comp[k][0]:'')})}
   const cut=(a,ref)=>a&&ref?a.filter(x=>x[0]<=ref[ref.length-1][0]):a;
   const addB=(c,ref)=>{const x=catB(c);if(x&&x.a){const a=cut(x.a,ref);rows.push({g:'b',n:'Benchmark: '+bShort(bNice(x.key==='_ALL'&&B._meta._ALL?B._meta._ALL.label:x.label)),v:per.map(p=>{const r=ret(ref,p[1]);return r==null?null:ret(a,p[1])})})}};
-  if(IX){rows.push({g:'s',n:'All SIFs (SIFable Index)',v:per.map(p=>ret(IX.ALL,p[1]))});addB('ALL',IX.ALL);for(const c of Object.keys(CAT))if(IX[c]){rows.push({g:'s',n:CAT[c],v:per.map(p=>ret(IX[c],p[1]))});addB(c,IX[c])}}
+  if(IX){rows.push({g:'s',n:'All SIFs (average)',v:per.map(p=>ret(IX.ALL,p[1]))});addB('ALL',IX.ALL);for(const c of Object.keys(CAT))if(IX[c]){rows.push({g:'s',n:CAT[c],v:per.map(p=>ret(IX[c],p[1]))});addB(c,IX[c])}}
   return {per,rows};
 }
 function renderMkt(){const el=document.getElementById('mkt');if(!el)return;const {per,rows}=mktRows();if(!rows.length){el.innerHTML='';return}
@@ -1537,7 +1537,7 @@ function renderWeek(){
   const el=document.getElementById('wkg');if(!el||!F.length)return;const C=[];
   const A=IX&&IX.ALL;const ch=(a,n)=>a&&a.length>n?(a[a.length-1][1]/a[a.length-1-n][1]-1)*100:null;
   const w=F.filter(f=>f.w1!=null),upw=w.filter(f=>f.w1>0).length;
-  if(A){const wb=A.length>5&&B&&B._ALL?bBetween(B._ALL,A[A.length-6][0],A[A.length-1][0]):null,wi=ch(A,5);C.push(['var(--fill)','SIF market, last 5 trading days',pt(wi),`Benchmark ${wb!=null?pt(wb):'–'} · ${upw} of ${w.length} strategies rose`,'#home','Index explained below'])}
+  if(A){const wb=A.length>5&&B&&B._ALL?bBetween(B._ALL,A[A.length-6][0],A[A.length-1][0]):null,wi=ch(A,5);C.push(['var(--fill)','SIF market, last 5 trading days',pt(wi),`Benchmark ${wb!=null?pt(wb):'–'} · ${upw} of ${w.length} strategies rose`,'#home','Average explained below'])}
   if(IX){const cv=Object.keys(CAT).filter(c=>IX[c]&&IX[c].length>22).map(c=>{const a=IX[c].slice(-21),r=[];for(let i=1;i<a.length;i++)r.push(a[i][1]/a[i-1][1]-1);const m=r.reduce((x,y)=>x+y,0)/r.length;return[c,Math.sqrt(r.reduce((x,y)=>x+(y-m)**2,0)/(r.length-1))*Math.sqrt(252)*100]}).sort((a,b)=>a[1]-b[1]);
     const bv=c=>{const x=catB(c),a=x&&x.a?x.a.filter(p=>p[0]<=asof).slice(-21):null;if(!a||a.length<10)return'–';const r=[];for(let i=1;i<a.length;i++)r.push(a[i][1]/a[i-1][1]-1);const m=r.reduce((p,q)=>p+q,0)/r.length;return(Math.sqrt(r.reduce((p,q)=>p+(q-m)**2,0)/(r.length-1))*Math.sqrt(252)*100).toFixed(1)+'%'};
     if(cv.length>1)C.push(['#5a7391','Calmest vs bumpiest category, last month',`${cv[0][1].toFixed(1)}% vs ${cv[cv.length-1][1].toFixed(1)}%`,`${CAT[cv[0][0]]} vs ${CAT[cv[cv.length-1][0]]} · benchmarks ${bv(cv[0][0])} vs ${bv(cv[cv.length-1][0])}`,'#lab','See the Category Hub']);
@@ -1553,7 +1553,7 @@ function renderWeek(){
   renderNfo();
   {const bx=document.getElementById('boardx');if(bx){const AL=IX&&IX.ALL,st6=AL?backISO(AL[AL.length-1][0],182):null,A=AL?AL.filter(p=>p[0]>=st6):null,ir6=AL?bBetween(AL,st6,AL[AL.length-1][0]):null,br6=AL&&B&&B._ALL?bBetween(B._ALL,st6,AL[AL.length-1][0]):null;let sp='';if(A&&A.length>2){const v=A.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v);sp=`<svg viewBox="0 0 200 34" preserveAspectRatio="none"><path d="${v.map((x,i)=>(i?'L':'M')+(i/(v.length-1)*200).toFixed(1)+' '+(32-(x-lo)/((hi-lo)||1)*30).toFixed(1)).join('')}" fill="none" stroke="var(--fill)" stroke-width="2"/></svg>`}
     const op=(document.querySelector('#nfok b')||{}).textContent||'0';const L=pulseIssues()[0];
-    bx.innerHTML=`<div class="bx"><a href="#home"><small>SIF Index, 6 months</small><b>${ir6!=null?pt(ir6):'–'}</b><div class="sm mute">Benchmark ${br6!=null?pt(br6):'–'}${ir6!=null&&br6!=null?` · difference ${(ir6-br6>=0?'+':'')+(ir6-br6).toFixed(2)}%`:''}</div>${sp}</a><a href="#nfo"><small>NFOs open now</small><b>${op}</b><div class="sm mute">See dates in the NFO Tracker →</div></a>${L?`<a href="#pulse-${L.id}" style="grid-column:1/-1"><small>Latest SIFable Pulse</small><b style="font-size:18px">${monthName(L.id)}: the month in SIFs, in plain language →</b></a>`:''}</div>`}}
+    bx.innerHTML=`<div class="bx"><a href="#home"><small>All SIFs (average), 6 months</small><b>${ir6!=null?pt(ir6):'–'}</b><div class="sm mute">Benchmark ${br6!=null?pt(br6):'–'}${ir6!=null&&br6!=null?` · difference ${(ir6-br6>=0?'+':'')+(ir6-br6).toFixed(2)}%`:''}</div>${sp}</a><a href="#nfo"><small>NFOs open now</small><b>${op}</b><div class="sm mute">See dates in the NFO Tracker →</div></a>${L?`<a href="#pulse-${L.id}" style="grid-column:1/-1"><small>Latest SIFable Pulse</small><b style="font-size:18px">${monthName(L.id)}: the month in SIFs, in plain language →</b></a>`:''}</div>`}}
 }
 function renderMethodBench(){const el=document.getElementById('methbench');if(!el||!B||!B._meta)return;
   const C=B._comp||{};el.innerHTML=`<div class="scroll"><table><thead><tr><th>Benchmark (as named in scheme documents)</th><th>Tracked using</th><th>Funds whose AMFI NAVs we use</th></tr></thead><tbody>${Object.entries(B._meta).map(([k,m])=>`<tr><td>${k==='_ALL'?'All SIFs reference (our own blend)':esc(k)}</td><td>${esc(m.label)}</td><td>${m.parts.map(p=>`${esc(p[2])} (AMFI code ${p[3]})`).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`}
@@ -1780,8 +1780,8 @@ function reviewNote(){
   
   const cut=new Date(asof);cut.setDate(cut.getDate()-90);const fresh=F.filter(f=>f.launch&&new Date(f.launch)>=cut);
   const cats=Object.keys(CAT).filter(c=>F.some(f=>f.cat===c)).map(c=>`<li><b>${CAT[c]}:</b> ${esc(catView(c))}</li>`).join('');
-  return {id:'review',t:`SIF market review, ${new Date(asof+'T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'})}`,d:'Where the SIF market stands: index, categories, risk and new launches.',tag:'Market review',
-   html:`<h3>The market</h3><p>${F.length} SIF strategies from ${new Set(F.map(f=>f.brand)).size} platforms now publish daily NAVs. ${last?`The equal-weighted SIFable Index stands at ${last[1].toFixed(1)}, ${pt(last[1]-100)} since the first SIF NAV on ${fmtD(ix[0][0])}.`:''} ${fresh.length} strategies started in the last 90 days, so a large part of the market still has too short a record to judge.</p>
+  return {id:'review',t:`SIF market review, ${new Date(asof+'T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'})}`,d:'Where the SIF market stands: overall average, categories, risk and new launches.',tag:'Market review',
+   html:`<h3>The market</h3><p>${F.length} SIF strategies from ${new Set(F.map(f=>f.brand)).size} platforms now publish daily NAVs. ${last?`An equal-weighted average of all SIFs, started at 100, stands at ${last[1].toFixed(1)}, ${pt(last[1]-100)} since the first SIF NAV on ${fmtD(ix[0][0])}.`:''} ${fresh.length} strategies started in the last 90 days, so a large part of the market still has too short a record to judge.</p>
    <h3>Categories</h3><ul>${cats}</ul>
    <h3>Risk in context</h3><p>Long-short does not mean low risk. Strategies launched at different times have faced different markets, so we compare them only over shared windows, category by category, in the <a href="#lab">Category Hub</a>.</p>
    <h3>What we are watching</h3><ul><li>Whether equity long-short strategies cushion falls better than regular equity funds over a full market correction.</li><li>How hybrid long-short returns hold up if arbitrage spreads narrow.</li><li>The record of the ${fresh.length} newest strategies as they reach six months.</li></ul>`,src:['amfi','circ']};
@@ -1825,7 +1825,7 @@ function renderHome2(){
   if(lm)H.push(['#f7c948','au',crore(lm.total.aum),`SIF assets, end ${mShort(LMo)}`,first&&first.total.aum?`Up from ${crore(first.total.aum)} in ${mShort(MS[0])}`:'']);
   H.push(['#7fd1a6','st',String(F.length),'Strategies with daily NAVs',`From ${brands} fund houses`]);
   if(lm)H.push(['#9cc3ff','fo',Math.round(lm.total.fol).toLocaleString('en-IN'),'Investor folios',pm?`${pt((lm.total.fol/pm.total.fol-1)*100)} in ${new Date(LMo+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long'})}`:'']);
-  if(ir6!=null)H.push(['#ffb27a','ix',pt(ir6),'SIFable Index, last 6 months',`Benchmark ${pt(br6)} · Difference ${br6!=null?pt(ir6-br6):'–'}`]);
+  if(ir6!=null)H.push(['#ffb27a','ix',pt(ir6),'All SIFs (average), last 6 months',`Benchmark ${pt(br6)} · Difference ${br6!=null?pt(ir6-br6):'–'}`]);
   // categories
   const ORD=CORD.filter(c=>F.some(f=>f.cat===c));
   const DESC={H:'Shares and bonds together (at least 25% each), with limited bets on falls. Aims for a steadier ride.',E:'Mostly shares (at least 80%), and can bet up to 25% on prices falling.',X:'Mostly shares of companies outside the 100 largest, with limited bets on falls.',A:'Moves money between shares, bonds, REITs, InvITs and commodities.',S:'Shares of up to four sectors at a time, switched as views change.'};
@@ -1847,7 +1847,7 @@ function renderHome2(){
     const sI=ser(AL),sB=ser(BA);
     const lc=()=>{const all=sI.concat(sB).map(p=>p[1]),lo=Math.min(...all,100),hi=Math.max(...all,100),W=640,Hh=230,P=34,d0=+new Date(st1),d1=+new Date(last);const x=d=>P+(+new Date(d)-d0)/(d1-d0)*(W-2*P-70),y=v=>Hh-26-(v-lo)/((hi-lo)||1)*(Hh-46);
       const pth=s=>s.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('');const lI=sI[sI.length-1],lB=sB[sB.length-1];
-      return`<svg viewBox="0 0 ${W} ${Hh}" class="anc" role="img" aria-label="SIFable Index against its benchmark"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2701f" stop-opacity=".28"/><stop offset="1" stop-color="#e2701f" stop-opacity="0"/></linearGradient></defs><line x1="${P}" x2="${W-P-70}" y1="${y(100)}" y2="${y(100)}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4"/><path d="${pth(sI)}L${x(lI[0])} ${Hh-26}L${x(sI[0][0])} ${Hh-26}Z" fill="url(#ag)"/><path d="${pth(sB)}" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4"/><path d="${pth(sI)}" fill="none" stroke="#e2701f" stroke-width="3"/>
+      return`<svg viewBox="0 0 ${W} ${Hh}" class="anc" role="img" aria-label="Average of all SIFs against the benchmark"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2701f" stop-opacity=".28"/><stop offset="1" stop-color="#e2701f" stop-opacity="0"/></linearGradient></defs><line x1="${P}" x2="${W-P-70}" y1="${y(100)}" y2="${y(100)}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4"/><path d="${pth(sI)}L${x(lI[0])} ${Hh-26}L${x(sI[0][0])} ${Hh-26}Z" fill="url(#ag)"/><path d="${pth(sB)}" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4"/><path d="${pth(sI)}" fill="none" stroke="#e2701f" stroke-width="3"/>
       <text x="${x(lI[0])+6}" y="${y(lI[1])+(lI[1]>=lB[1]?-2:12)}" font-size="15" font-weight="800" fill="#c0601a">₹${(lI[1]/10).toFixed(2)} L</text><text x="${x(lB[0])+6}" y="${y(lB[1])+(lI[1]>=lB[1]?14:-2)}" font-size="15" font-weight="700" fill="#888">₹${(lB[1]/10).toFixed(2)} L</text><text x="${P}" y="${Hh-6}" font-size="15" fill="currentColor" opacity=".6">${fmtM(st1)}</text><text x="${W-P-70}" y="${Hh-6}" font-size="15" text-anchor="end" fill="currentColor" opacity=".6">${fmtM(last)}</text></svg>`};
     const PER=[['1M',30],['3M',91],['6M',182],['1Y',365]].filter(([,n])=>AL[0][0]<=backISO(last,n));
     const perRow=PER.map(([l,n])=>{const s=backISO(last,n),a=bBetween(AL,s,last),b=bBetween(BA,s,last);return`<div><small>${l}</small><b class="${a>=0?'up':'down'}">${pt(a)}</b><span>Bench ${pt(b)}</span>${dPill(a-b,a-b>=0,2,'%')}</div>`}).join('');
@@ -1882,13 +1882,13 @@ function renderHome2(){
     const dI=mdd(AL,st1,last),dB=mdd(BA,st1,last);
     window._anaCheck={st1,last,st6,ah,tot,cap:cush.map(k=>[k.c,k.v/n5avg*100,(lift.find(x=>x.c===k.c)||{}).v/n5up*100]),dn:dn.length,up:up.length,n5avg,n5up,cush,lift,cats,months:months.map(m=>[m,bMonth(AL,m),bMonth(BA,m)]),dI,dB,per:PER.map(([l,n])=>[l,bBetween(AL,backISO(last,n),last),bBetween(BA,backISO(last,n),last)])};
     return`<section><div class="w">
-    <div class="h2sh"><span class="tag">SIF analytics</span><h2>The SIF market in numbers</h2><p class="lede">All SIFs as one equal-weighted index, always next to its benchmark (${esc(bShort((B._meta._ALL||{}).label||''))}).</p></div>
+    <div class="h2sh"><span class="tag">SIF analytics</span><h2>The SIF market in numbers</h2><p class="lede">All SIFs as one equal-weighted average, always next to its benchmark (${esc(bShort((B._meta._ALL||{}).label||''))}).</p></div>
     <div class="ang">
-      <div class="anp sp2" style="--c:#e2701f"><h3>₹10 lakh in all SIFs vs the benchmark</h3><p class="sm mute">Since ${fmtM(st1)} · orange = SIFable Index · grey dashed = benchmark</p>${lc()}<div class="anper">${perRow}</div></div>
+      <div class="anp sp2" style="--c:#e2701f"><h3>₹10 lakh in all SIFs vs the benchmark</h3><p class="sm mute">Since ${fmtM(st1)} · orange = average of all SIFs · grey dashed = benchmark</p>${lc()}<div class="anper">${perRow}</div></div>
       <div class="anp" style="--c:#2e8a57"><h3>Ahead of their own benchmark</h3><p class="sm mute">Strategies with 6 months of NAVs</p><div class="anring">${ring(ah,tot)}</div><p style="text-align:center;margin:0 0 12px;font-weight:600">${ah} of ${tot} strategies beat their own benchmark over the last 6 months</p><div class="anbc">${byC}</div></div>
       <div class="anp sp2" style="--c:#7b4fc4"><h3>Return vs ride, by category</h3><p class="sm mute">Last 6 months · bubble = category (size = assets) · ◇ = its benchmark</p>${rr()}</div>
       <div class="anp" style="--c:#c0392b"><h3>Bad days and good days</h3><p class="sm mute">Average daily move, last 6 months</p><h4 class="cuh r">▼ On the ${dn.length} days Nifty 500 fell</h4><div class="cus">${cushH()}</div><h4 class="cuh g">▲ On the ${up.length} days Nifty 500 rose</h4><div class="cus up">${liftH()}</div><p class="sm" style="margin-top:10px">Ideal: a small fall on bad days, a good share of the rise on good days.</p></div>
-      <div class="anp sp3" style="--c:#2f6db5"><h3>Month by month: SIFable Index vs benchmark</h3><p class="sm mute">Green = ahead of benchmark (${ahM} of ${months.length} months), red = behind · ${upM} of ${months.length} months up · worst fall in the last year ${dI.toFixed(2)}% (benchmark ${dB.toFixed(2)}%)</p><div class="mstrip">${strip}</div></div>
+      <div class="anp sp3" style="--c:#2f6db5"><h3>Month by month: all SIFs (average) vs benchmark</h3><p class="sm mute">Green = ahead of benchmark (${ahM} of ${months.length} months), red = behind · ${upM} of ${months.length} months up · worst fall in the last year ${dI.toFixed(2)}% (benchmark ${dB.toFixed(2)}%)</p><div class="mstrip">${strip}</div></div>
     </div></div></section>`})();
   // donut
   const donut=()=>{if(!lm)return'';const cs=lm.cats.slice().sort((a,b)=>cRank(amfiCat(a.n))-cRank(amfiCat(b.n)));let acc=0;const R=80,C=2*Math.PI*R;
@@ -1921,7 +1921,7 @@ function renderHome2(){
     </div>
   </div></section>
   <section class="alt"><div class="w">
-    <div class="h2sh"><span class="tag">Five kinds of SIFs</span><h2>Pick a type to see its strategies</h2><p class="lede">Category index (equal-weighted) · same 6 months as its benchmark</p></div>
+    <div class="h2sh"><span class="tag">Five kinds of SIFs</span><h2>Pick a type to see its strategies</h2><p class="lede">Category average (equal-weighted) · same 6 months as its benchmark</p></div>
     <div class="h2cats">${cards}</div>
   </div></section>
   ${ana}
@@ -1974,7 +1974,7 @@ function renderIssue(id){
   const allR=IX&&IX.ALL?IX.ALL:[];const prevStart=isoL(new Date(y,m-4,1));
   const prevR=[];for(let i=1;i<allR.length;i++)if(allR[i][0]>=prevStart&&allR[i][0]<start)prevR.push((allR[i][1]/allR[i-1][1]-1)*100);
   const volNow=sd(Object.values(dret(allR))),volPrev=sd(prevR);
-  // up days and down days of the overall SIF market (SIFable Index)
+  // up days and down days of the overall SIF market (average of all SIFs)
   const ref=dret(allR),upD=Object.keys(ref).filter(d=>ref[d]>0),dnD=Object.keys(ref).filter(d=>ref[d]<0);
   const avg=v=>v.length?v.reduce((a,b)=>a+b,0)/v.length:null;
   const ud=ckeys.map(c=>{const r=dret(IX[c]);return{c,u:avg(upD.filter(d=>r[d]!=null).map(d=>r[d])),d:avg(dnD.filter(d=>r[d]!=null).map(d=>r[d]))}}).filter(x=>x.u!=null&&x.d!=null);
@@ -1985,7 +1985,7 @@ function renderIssue(id){
   // month at a glance
   const G=[];
   if(full.length)G.push(`<b>${up} of ${full.length}</b> strategies with a full month of NAVs ended ${monthName(id).split(' ')[0]} higher. The typical (median) strategy moved <b>${pt(medAll)}</b>.`);
-  if(ich!=null)G.push(`The SIFable Index, an equal-weighted average of all SIFs, moved <b>${pt(ich)}</b> in the month.`);
+  if(ich!=null)G.push(`An equal-weighted average of all SIFs moved <b>${pt(ich)}</b> in the month.`);
   if(volNow!=null&&volPrev!=null)G.push(`Daily swings were <b>${volNow<volPrev*0.85?'calmer than':volNow>volPrev*1.15?'bumpier than':'about the same as'}</b> in the previous three months (${volNow.toFixed(1)}% vs ${volPrev.toFixed(1)}% annualised volatility).`);
   if(hy&&eq.length&&dnD.length){const e=ud.filter(x=>x.c==='E'||x.c==='X'),h=ud.find(x=>x.c==='H');if(h&&e.length){const ed=avg(e.map(x=>x.d));G.push(`On the <b>${dnD.length} down days</b> for SIFs, hybrid strategies fell ${f2(h.d)} on average, against ${f2(ed)} for equity-oriented strategies.`)}}
   if(wide)G.push(`Same label, different results: in <b>${CAT[wide.c]}</b>, monthly returns ranged from ${pt(wide.lo)} to ${pt(wide.hi)}.`);
@@ -1996,7 +1996,7 @@ function renderIssue(id){
   const lineChart=()=>{const ser=cat.map(x=>({c:x.c,v:x.p.pts.map(p=>[p[0],(p[1]/x.p.base-1)*100])}));const dates=[...new Set(ser.flatMap(s=>s.v.map(p=>p[0])))].sort();if(dates.length<2)return'';
     const vs=ser.flatMap(s=>s.v.map(p=>p[1])).concat([0]);const lo=Math.min(...vs),hi=Math.max(...vs),sy=v=>H-pad-(v-lo)/((hi-lo)||1)*(H-2*pad),sx=d=>pad+dates.indexOf(d)/(dates.length-1)*(W-2*pad-90);
     const cols=['#2f4a40','#e8914a','#5a7391','#9b6b9e','#b8a24a','#7a8a80','#c25e5e'];
-    return `<svg viewBox="0 0 ${W} ${H}" class="pchart" role="img" aria-label="Category index paths in the month"><line x1="${pad}" x2="${W-pad-90}" y1="${sy(0)}" y2="${sy(0)}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 3"/><text x="${pad-4}" y="${sy(0)+4}" text-anchor="end" font-size="15" fill="currentColor" opacity=".6">0%</text><text x="${pad-4}" y="${sy(hi)+4}" text-anchor="end" font-size="15" fill="currentColor" opacity=".6">${hi.toFixed(1)}%</text><text x="${pad-4}" y="${sy(lo)+4}" text-anchor="end" font-size="15" fill="currentColor" opacity=".6">${lo.toFixed(1)}%</text>
+    return `<svg viewBox="0 0 ${W} ${H}" class="pchart" role="img" aria-label="Category average paths in the month"><line x1="${pad}" x2="${W-pad-90}" y1="${sy(0)}" y2="${sy(0)}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 3"/><text x="${pad-4}" y="${sy(0)+4}" text-anchor="end" font-size="15" fill="currentColor" opacity=".6">0%</text><text x="${pad-4}" y="${sy(hi)+4}" text-anchor="end" font-size="15" fill="currentColor" opacity=".6">${hi.toFixed(1)}%</text><text x="${pad-4}" y="${sy(lo)+4}" text-anchor="end" font-size="15" fill="currentColor" opacity=".6">${lo.toFixed(1)}%</text>
     ${(()=>{const lab=ser.map((s,i)=>({i,y:sy(s.v[s.v.length-1][1])+4})).sort((a,b)=>a.y-b.y);for(let k=1;k<lab.length;k++)if(lab[k].y-lab[k-1].y<13)lab[k].y=lab[k-1].y+13;const LY={};for(const l of lab)LY[l.i]=l.y;return ser.map((s,i)=>{const d=s.v.map((p,j)=>(j?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1)).join('');const lp=s.v[s.v.length-1];return`<path d="${d}" fill="none" stroke="${cols[i%cols.length]}" stroke-width="2"/><text x="${sx(lp[0])+6}" y="${LY[i]}" font-size="14.5" fill="${cols[i%cols.length]}">${CAT[s.c].replace(' Long-Short','')}</text>`}).join('')})()}
     <text x="${pad}" y="${H-8}" font-size="15" fill="currentColor" opacity=".6">${fmtD(dates[0])}</text><text x="${W-pad-90}" y="${H-8}" text-anchor="end" font-size="15" fill="currentColor" opacity=".6">${fmtD(dates[dates.length-1])}</text></svg>`};
   const rangeChart=()=>{const rows=cat.filter(x=>x.n);if(!rows.length)return'';const vs=rows.flatMap(x=>[x.lo,x.hi]).concat([0]);const lo=Math.min(...vs),hi=Math.max(...vs),sx=v=>170+(v-lo)/((hi-lo)||1)*(W-310),rh=34;
@@ -2020,7 +2020,7 @@ function renderIssue(id){
   const mom=(now,prev,txt)=>now==null||prev==null?`<span class="mom">${txt||''}</span>`:`<span class="mom ${now>=prev?'u':'d'}">${now>=prev?'▲':'▼'} ${txt}</span>`;
   const sgn=v=>(v>=0?'+':'')+v.toFixed(2)+'%';
   const T=[];
-  if(ich!=null)T.push(['#e2701f','ix',tip('SIFable Index','Equal-weighted average of all SIFs with NAVs'),`<b class="${ich>=0?'up':'down'}">${sgn(ich)}</b>`,`Benchmark ${ib!=null?sgn(ib):'–'}${ib!=null?` · Diff <span class="${ich-ib>=0?'up':'down'}">${sgn(ich-ib)}</span>`:''}`,mom(ich,ichP,`${pmn} ${ichP!=null?sgn(ichP):'–'} (bench ${ibP!=null?sgn(ibP):'–'})`)]);
+  if(ich!=null)T.push(['#e2701f','ix',tip('All SIFs (average)','Equal-weighted average of all SIFs with NAVs'),`<b class="${ich>=0?'up':'down'}">${sgn(ich)}</b>`,`Benchmark ${ib!=null?sgn(ib):'–'}${ib!=null?` · Diff <span class="${ich-ib>=0?'up':'down'}">${sgn(ich-ib)}</span>`:''}`,mom(ich,ichP,`${pmn} ${ichP!=null?sgn(ichP):'–'} (bench ${ibP!=null?sgn(ibP):'–'})`)]);
   if(mo){const t=mo.total,p=pmo&&pmo.total;
     T.push(['#2e8a57','fl','Net inflow',`<b>${crore(t.net)}</b>`,`In ${crore(t.in)} · Out ${crore(t.out)}`,mom(t.net,p&&p.net,`${pmn} ${p?crore(p.net):'–'}`)]);
     T.push(['#2f6db5','au','AUM, month end',`<b>${crore(t.aum)}</b>`,p?`${pt((t.aum/p.aum-1)*100)} in the month`:'',mom(t.aum,p&&p.aum,`${pmn} ${p?crore(p.aum):'–'}`)]);
@@ -2030,7 +2030,7 @@ function renderIssue(id){
   const I=[];const tg=(n,c)=>`<span class="itag" style="--c:${c}">${n}</span>`;
   if(mo&&pmo)I.push([tg('Flows','#2e8a57'),`Net inflow ${crore(mo.total.net)}, ${mo.total.net>=pmo.total.net?'up':'down'} from ${crore(pmo.total.net)} in ${pmn}.`]);
   if(mo){const hyb=mo.cats.filter(c=>/hybrid|asset allocator/i.test(c.n)).reduce((a,c)=>a+c.aum,0);if(hyb)I.push([tg('Category','#7b4fc4'),`Hybrid and asset-allocator strategies hold ${Math.round(hyb/mo.total.aum*100)}% of SIF assets.`])}
-  {const e=ud.filter(x=>x.c==='E'||x.c==='X'),h=ud.find(x=>x.c==='H');if(h&&e.length&&dnD.length)I.push([tg('Risk','#c0392b'),`On ${dnD.length} ${tip('down days','Days when the SIFable Index fell')}, Hybrid L-S fell ${f2(h.d)} a day on average vs ${f2(avg(e.map(x=>x.d)))} for equity strategies.`])}
+  {const e=ud.filter(x=>x.c==='E'||x.c==='X'),h=ud.find(x=>x.c==='H');if(h&&e.length&&dnD.length)I.push([tg('Risk','#c0392b'),`On ${dnD.length} ${tip('down days','Days when the average of all SIFs fell')}, Hybrid L-S fell ${f2(h.d)} a day on average vs ${f2(avg(e.map(x=>x.d)))} for equity strategies.`])}
   if(volNow!=null&&volPrev!=null)I.push([tg('Swings','#e2701f'),`Daily swings were ${volNow<volPrev*0.85?'calmer than':volNow>volPrev*1.15?'bumpier than':'similar to'} the past 3 months (${tip('volatility','How much NAVs move up and down, annualised')} ${volNow.toFixed(1)}% vs ${volPrev.toFixed(1)}%).`]);
   if(wide)I.push([tg('Same label','#2f6db5'),`${CAT[wide.c]}: monthly returns ranged ${pt(wide.lo)} to ${pt(wide.hi)}.`]);
   {const br=new Set(live.map(f=>f.brand)).size;I.push([tg('New launches','#0f8a8a'),`${fresh.length} new strateg${fresh.length===1?'y':'ies'} started NAVs; ${live.length} now live from ${br} fund houses.`])}
@@ -2038,7 +2038,7 @@ function renderIssue(id){
   const spark=(x,c)=>{const v=[x.p.base,...x.p.pts.map(p=>p[1])];const lo=Math.min(...v),hi=Math.max(...v);return`<svg viewBox="0 0 200 40" preserveAspectRatio="none" class="csp"><line x1="0" x2="200" y1="${(38-(x.p.base-lo)/((hi-lo)||1)*36).toFixed(1)}" y2="${(38-(x.p.base-lo)/((hi-lo)||1)*36).toFixed(1)}" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="3 3"/><path d="${v.map((y,i)=>(i?'L':'M')+(i/(v.length-1)*200).toFixed(1)+' '+(38-(y-lo)/((hi-lo)||1)*36).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2.2"/></svg>`};
   const dif=(a,b)=>a==null||b==null?'–':`<span class="${a-b>=0?'up':'down'}">${sgn(a-b)}</span>`;
   const catCards=cat.map(x=>{const c=CATC[x.c];const bl=bShort(bNice((catB(x.c)||{}).label||'–'));return`<div class="pcat" style="--c:${c}"><div class="pch">${catTagS(x.c)}<span class="sm mute">${x.n} strateg${x.n===1?'y':'ies'}</span></div>${spark(x,c)}
-    <table class="pct"><thead><tr><th></th><th>Month</th><th>3M</th></tr></thead><tbody><tr><td>Index</td><td>${pct(x.ret)}</td><td>${pct(x.r3)}</td></tr><tr class="bmr"><td>${tip('Benchmark',bl)}</td><td>${pct(x.bm)}</td><td>${pct(x.b3)}</td></tr><tr class="dfr"><td>Difference</td><td>${dif(x.ret,x.bm)}</td><td>${dif(x.r3,x.b3)}</td></tr></tbody></table>
+    <table class="pct"><thead><tr><th></th><th>Month</th><th>3M</th></tr></thead><tbody><tr><td>Category average</td><td>${pct(x.ret)}</td><td>${pct(x.r3)}</td></tr><tr class="bmr"><td>${tip('Benchmark',bl)}</td><td>${pct(x.bm)}</td><td>${pct(x.b3)}</td></tr><tr class="dfr"><td>Difference</td><td>${dif(x.ret,x.bm)}</td><td>${dif(x.r3,x.b3)}</td></tr></tbody></table>
     <div class="pcf"><span>${tip('Dip','Largest fall from a high to a later low within the month')} ${x.dd<-0.005?`<b class="down">${x.dd.toFixed(2)}%</b>`:'<b>none</b>'}</span><span>${tip('Vol','Annualised volatility of daily moves in the month')} <b>${x.vol!=null?x.vol.toFixed(1)+'%':'–'}</b></span></div></div>`}).join('');
   // trends from AMFI monthly report
   const MS=(AU&&AU.monthly||[]).map(x=>x.month).filter(x=>x<=id).sort().slice(-12).map(m=>[m,amfiMonth(m)]).filter(x=>x[1]);
@@ -2050,27 +2050,27 @@ function renderIssue(id){
   // calm vs bumpy gauge
   const gauge=()=>{if(volNow==null||volPrev==null)return'';const r=volNow/volPrev,t=Math.max(0,Math.min(1,(r-0.5)/1)),a=Math.PI*(1-t),cx=110,cy=100,R=80;const arc=(t0,t1,c)=>{const a0=Math.PI*(1-t0),a1=Math.PI*(1-t1);return`<path d="M${(cx+R*Math.cos(a0)).toFixed(1)} ${(cy-R*Math.sin(a0)).toFixed(1)}A${R} ${R} 0 0 1 ${(cx+R*Math.cos(a1)).toFixed(1)} ${(cy-R*Math.sin(a1)).toFixed(1)}" stroke="${c}" stroke-width="16" fill="none"/>`};
     const lab=r<0.85?'Calmer':r>1.15?'Bumpier':'Usual';
-    return`<svg viewBox="0 0 220 128" class="gsv">${arc(0,.35,'#2e8a57')}${arc(.35,.65,'#f7c948')}${arc(.65,1,'#c0392b')}<line x1="${cx}" y1="${cy}" x2="${(cx+(R-14)*Math.cos(a)).toFixed(1)}" y2="${(cy-(R-14)*Math.sin(a)).toFixed(1)}" stroke="#1d2125" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="7" fill="#1d2125"/><text x="${cx}" y="${cy+26}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${lab}</text></svg><div class="sm" style="text-align:center">${tip('Volatility','Annualised volatility of daily SIFable Index moves')} ${volNow.toFixed(1)}% this month · ${volPrev.toFixed(1)}% past 3 months</div>`};
+    return`<svg viewBox="0 0 220 128" class="gsv">${arc(0,.35,'#2e8a57')}${arc(.35,.65,'#f7c948')}${arc(.65,1,'#c0392b')}<line x1="${cx}" y1="${cy}" x2="${(cx+(R-14)*Math.cos(a)).toFixed(1)}" y2="${(cy-(R-14)*Math.sin(a)).toFixed(1)}" stroke="#1d2125" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="7" fill="#1d2125"/><text x="${cx}" y="${cy+26}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${lab}</text></svg><div class="sm" style="text-align:center">${tip('Volatility','Annualised volatility of daily moves of the all-SIF average')} ${volNow.toFixed(1)}% this month · ${volPrev.toFixed(1)}% past 3 months</div>`};
   const catCode=amfiCat;if(mo)mo.cats.sort((a,b)=>cRank(amfiCat(a.n))-cRank(amfiCat(b.n)));
   const share=mo?`<div class="shbar">${mo.cats.map(c=>`<i style="width:${(c.aum/mo.total.aum*100).toFixed(2)}%;background:${CATC[catCode(c.n)]}" title="${esc(c.n)} ${Math.round(c.aum/mo.total.aum*100)}%"></i>`).join('')}</div><div class="shleg">${mo.cats.map(c=>`<span><i style="background:${CATC[catCode(c.n)]}"></i>${CATS[catCode(c.n)]} <b>${c.aum/mo.total.aum<.005?'<1':Math.round(c.aum/mo.total.aum*100)}%</b> · ${crore(c.aum)}</span>`).join('')}</div>`:'';
   const moneyTable=mo?`<details class="fold"><summary>Category-wise flows and folios (AMFI)</summary><div class="scroll"><table><thead><tr><th>Category</th><th>Strategies</th><th>Folios</th><th>Money in</th><th>Money out</th><th>Net flow</th><th>AUM, month end</th></tr></thead><tbody>${mo.cats.map(c=>`<tr><td>${catTagS(catCode(c.n))}</td><td>${c.sch}</td><td>${Math.round(c.fol).toLocaleString('en-IN')}</td><td>${crore(c.in)}</td><td>${crore(c.out)}</td><td>${crore(c.net)}</td><td>${crore(c.aum)}</td></tr>`).join('')}<tr><td><b>All SIFs</b></td><td><b>${mo.total.sch}</b></td><td><b>${Math.round(mo.total.fol).toLocaleString('en-IN')}</b></td><td><b>${crore(mo.total.in)}</b></td><td><b>${crore(mo.total.out)}</b></td><td><b>${crore(mo.total.net)}</b></td><td><b>${crore(mo.total.aum)}</b></td></tr></tbody></table></div></details>`:'';
   const M=[['ey','#2f6db5','Look past the label: same category, very different results.'],['sh','#2e8a57','Hybrids cushion bad days and usually rise less on good days.'],['ca','#7b4fc4','Compare over the same 3M or 6M window, not one month.'],['lk','#c47a0c','Check redemption days and notice periods before investing.'],['au','#e2701f','₹10 lakh minimum per PAN per fund house (accredited investors excepted).']];
   const EVC={list:'#0f8a8a',tax:'#7b4fc4',faq:'#2f6db5'};
-  const brief=P.brief||`${up} of ${full.length} strategies rose; SIFable Index ${pt(ich)} vs benchmark ${pt(ib)}.${mo?` Net inflow ${crore(mo.total.net)}; AUM ${crore(mo.total.aum)}.`:''}`;
+  const brief=P.brief||`${up} of ${full.length} strategies rose; all SIFs (average) ${pt(ich)} vs benchmark ${pt(ib)}.${mo?` Net inflow ${crore(mo.total.net)}; AUM ${crore(mo.total.aum)}.`:''}`;
   el.innerHTML=`<div class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><a href="#pulse" class="sm">← All issues</a><button class="btn ghost" type="button" onclick="window.print()" style="color:var(--ink);border-color:var(--ink)">Download PDF</button></div>
   <div class="pcover"><div><span class="pkick">SIFable Pulse</span><h2>${monthName(id)}</h2><p>${esc(brief)}</p></div><span class="pdate">Published ${it.pub.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span></div>
   <div class="ptiles">${T.map(([c,k,l,v,s,m])=>`<div class="ptile" style="--c:${c}"><div class="pth">${ico(k,c)}<span>${l}</span></div>${v}<small>${s}</small>${m}</div>`).join('')}</div>
   <h3 class="psh">Insights</h3><div class="pins">${I.map(([t,x])=>`<div>${t}<p>${x}</p></div>`).join('')}</div>
-  <h3 class="psh">Categories this month</h3><p class="sm mute">Category index (equal-weighted) · 3M = last 3 months · Benchmark = most used by its strategies</p><div class="pcats" style="--n:${cat.length}">${catCards}</div>
+  <h3 class="psh">Categories this month</h3><p class="sm mute">Category average (equal-weighted) · 3M = last 3 months · Benchmark = most used by its strategies</p><div class="pcats" style="--n:${cat.length}">${catCards}</div>
   <div class="ptri"><div class="pbox"><h4>AUM trend</h4>${trendAum()}<div class="sm">${mo?`<b>${crore(mo.total.aum)}</b> at ${monthName(id).split(' ')[0]} end`:''}</div></div><div class="pbox"><h4>Net inflow by month</h4>${trendNet()}<div class="sm">${mo?`<b>${crore(mo.total.net)}</b> in ${monthName(id).split(' ')[0]}`:''}</div></div><div class="pbox"><h4>Calm or bumpy?</h4>${gauge()}</div></div>
   <h3 class="psh">Where the money sits</h3>${share}${moneyTable}
-  <div class="pduo"><div class="pbox"><h4>Same label, different results</h4><p class="sm mute">Lowest to highest monthly return · dot = ${tip('median','The middle result: half did better, half worse')}</p>${rangeChart()}</div><div class="pbox"><h4>Up days vs down days</h4><p class="sm mute">Average daily move when the SIFable Index rose or fell</p>${udChart()}</div></div>
+  <div class="pduo"><div class="pbox"><h4>Same label, different results</h4><p class="sm mute">Lowest to highest monthly return · dot = ${tip('median','The middle result: half did better, half worse')}</p>${rangeChart()}</div><div class="pbox"><h4>Up days vs down days</h4><p class="sm mute">Average daily move when the average of all SIFs rose or fell</p>${udChart()}</div></div>
   <h3 class="psh">New launches</h3>${fresh.length?`<div class="pnew">${fresh.map(f=>`<a class="pnc" href="#fund-${f.key}" style="--c:${CATC[f.cat]}">${catTagS(f.cat)}<b>${esc(f.name)}</b><span class="sm mute">${esc(amcOf(f)||f.brand)} · Inception ${fmtD(f.launch)}</span>${f.meta&&f.meta.bench?`<span class="sm">Benchmark: ${esc(bShort(bNice(f.meta.bench)))}</span>`:''}</a>`).join('')}</div>`:'<p class="mute">No new strategy started NAVs this month.</p>'}
   <h3 class="psh">Regulation and industry</h3>${P.events&&P.events.length?`<div class="pevs">${P.events.map(([h,t,sk])=>`<div style="--c:${EVC[sk]||'#e2701f'}"><span class="itag" style="--c:${EVC[sk]||'#e2701f'}">${esc(h)}</span><p>${esc(t)}${sk&&RES.SRC[sk]?` <a class="sm" href="${RES.SRC[sk][1]}">Source</a>`:''}</p></div>`).join('')}</div>`:'<p class="mute">No notable regulatory change this month.</p>'}
   <h3 class="psh">What it means for investors</h3><div class="pmean">${M.map(([k,c,t])=>`<div>${ico(k,c)}<p>${t}</p></div>`).join('')}</div>
   ${P.comment?`<details class="fold"><summary>Notes on the month</summary><p>${esc(P.comment)}</p></details>`:''}
   <div class="card noprint" style="margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><h3 style="margin:0">Get Pulse every month</h3><p class="mute" style="margin:4px 0 0">On WhatsApp, on the 10th.</p></div><a class="btn" href="https://wa.me/919925005898?text=Please%20send%20me%20SIFable%20Pulse%20every%20month">Subscribe on WhatsApp</a></div>
-  <p class="src">${DISC} Category and index figures are equal-weighted averages calculated by SIFable and are not a rating or ranking of any scheme. Data: ${srcLinks(['amfi'])}, <a href="https://www.amfiindia.com/sif/sif-monthly">AMFI SIF Monthly Report</a>. <a href="#method">Methodology</a></p>`;
+  <p class="src">${DISC} Category and all-SIF figures are equal-weighted averages calculated by SIFable and are not a rating or ranking of any scheme. Data: ${srcLinks(['amfi'])}, <a href="https://www.amfiindia.com/sif/sif-monthly">AMFI SIF Monthly Report</a>. <a href="#method">Methodology</a></p>`;
 }
 document.getElementById('issueart').addEventListener('click',e=>{const a=e.target.closest('[data-labc]');if(a){labC=a.dataset.labc;labS=null}});
 
