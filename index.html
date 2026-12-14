@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SIFable</title>
 <meta name="description" content="SIFable tracks every Specialized Investment Fund (SIF) strategy in India daily: NAVs, returns, risk, fund houses and comparisons, from AMFI data.">
-<meta name="claude:search" content="SIFable is an information website for Specialized Investment Funds (SIFs) in India. It shows daily NAVs, returns over many periods, risk numbers, NAV charts, fund house and category views, comparisons, calculators and a learning guide, all from AMFI data. Like a fund screener and learning portal, run by an AMFI-registered Mutual Fund Distributor.">
+<meta name="claude:search" content="SIFable is an information website for Specialized Investment Funds (SIFs) in India. It shows NAVs, returns over many periods, risk numbers, NAV charts, fund house and category views, comparisons, calculators and a learning guide, all from AMFI data. Like a fund screener and learning portal, run by an AMFI-registered Mutual Fund Distributor.">
 <link rel="icon" href="assets/sifable-icon-64.png"><link rel="apple-touch-icon" href="assets/sifable-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -181,7 +181,7 @@ details p{margin:8px 0 0;color:var(--mute)}
 .vs td,.vs th{text-align:left}
 label.f{display:grid;gap:4px;font-size:16.5px;font-weight:600}
 label.f select,label.f input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px}
-.view[hidden]{display:none}
+.view[hidden]{display:none}.sc2[hidden],.rgh[hidden]{display:none!important}
 .ixh{display:block}
 .ixh b{display:block;font-size:27px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 .ixh .na{color:var(--mute)}.ixh b span{font-size:inherit;color:inherit}
@@ -455,7 +455,7 @@ details.fold[open]>summary::after{content:"–"}
 .h2facts>div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-top:4px solid var(--c);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}.h2facts b{font-family:Satoshi,Inter,sans-serif;font-size:clamp(30px,3vw,42px);font-weight:800;color:#fff;margin-top:6px;letter-spacing:-.02em}.h2facts span{font-weight:700;color:#fff;font-size:17px}.h2facts small{color:rgba(255,255,255,.72);font-size:16px}
 .h2cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.h2hero .btn{background:linear-gradient(90deg,#f7c948,#f2943a);color:#1d2125;border:0}.h2gh{color:#fff!important;border:1.5px solid rgba(255,255,255,.85)!important;background:transparent!important}
 .h2sh{margin-bottom:18px}.h2sh h2{margin:8px 0 4px}
-.h2what{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:1100px){.h2what{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.h2what{grid-template-columns:1fr}}.h2what>div{border-radius:18px;padding:20px;background:color-mix(in srgb,var(--c) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}.h2what h3{margin:12px 0 6px;color:color-mix(in srgb,var(--c) 72%,light-dark(#000,#fff))}.h2what p{margin:0}
+.h2what{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:1100px){.h2what{grid-template-columns:repeat(2,1fr)}.h2what>div:nth-child(3){grid-column:1/-1}}@media(max-width:560px){.h2what{grid-template-columns:1fr}}.h2what>div{border-radius:18px;padding:20px;background:color-mix(in srgb,var(--c) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}.h2what h3{margin:12px 0 6px;color:color-mix(in srgb,var(--c) 72%,light-dark(#000,#fff))}.h2what p{margin:0}
 .h2cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}@media(max-width:1500px){.h2cats{grid-template-columns:repeat(6,1fr)}.h2cats>*{grid-column:span 2}.h2cats>:nth-child(4):nth-last-child(2),.h2cats>:nth-child(5):last-child{grid-column:span 3}}@media(max-width:900px){.h2cats{grid-template-columns:1fr}.h2cats>*{grid-column:auto!important}}
 .h2c{display:flex;flex-direction:column;gap:10px;border-radius:18px;padding:18px;background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--c);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}.h2c:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08)}.h2ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.h2ch h3{margin:0;color:color-mix(in srgb,var(--c) 72%,light-dark(#000,#fff));font-size:21px}.h2n{font-size:15.5px;color:var(--mute);white-space:nowrap}.h2c p{margin:0;font-size:17px;color:var(--mute);min-height:3em}
 .h2cf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}.h2cf>div{background:color-mix(in srgb,var(--c) 7%,var(--bg));border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}.h2cf small{font-size:15px;color:var(--mute);font-weight:600}.h2cf b{font-size:26px;font-weight:800;font-family:Satoshi,Inter,sans-serif}.h2cf span{font-size:15.5px;color:var(--mute)}
@@ -520,6 +520,40 @@ details.fold[open]>summary::after{content:"–"}
 @media(min-width:1100px){.gl6{grid-template-columns:repeat(6,minmax(0,1fr))!important}}@media(min-width:700px) and (max-width:1099px){.gl6{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 
 .ptab{background:linear-gradient(120deg,#0f1a33,#1c2a4d 55%,#3a2a0c)!important;color:#f7d37a!important;border:1.5px solid #e3b95f;box-shadow:0 4px 14px rgba(227,185,95,.25)}.ptab span{color:#f7c948}.ptab:hover{filter:brightness(1.15)}nav.main>a.ptab.on{background:linear-gradient(120deg,#e3b95f,#f7c948)!important;color:#1d1606!important}
+
+/* ---------- mobile pass (14 Dec) ---------- */
+.rrm,.rrmc{display:none}
+.mnb{display:none}
+@media(max-width:700px){
+ body{font-size:17px;overflow-x:clip}html{overflow-x:clip}
+ .seg{flex-wrap:wrap}.seg button{flex:1 1 calc(50% - 4px)}
+ .ticker{font-size:15px}
+ .bar0{gap:8px;padding-block:8px;min-height:0}
+ .bar0 .brand{order:1;margin-right:auto}.bar0 .brand img.logo{height:30px}
+ .tgl{order:2}.mnb{order:3;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:99px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
+ .srch{order:4;flex:1 1 60%;max-width:none}.bar0 .inv{order:5;min-height:42px;padding:0 16px}
+ .cta2,.more{display:none!important}
+ nav.main{order:6;display:none!important}
+ header.mopen nav.main{display:flex!important;flex-direction:column;align-items:stretch;gap:2px;width:100%;max-height:70vh;overflow-y:auto;padding:6px 0 10px;border-top:1px solid var(--line)}
+ header.mopen nav.main>a,header.mopen nav.main summary{display:block;padding:12px 14px;font-size:18px;border-radius:12px}
+ header.mopen nav.main .dd .menu{position:static;box-shadow:none;border:0;padding:0 0 6px 8px;min-width:0;background:transparent}
+ header.mopen nav.main>a.ptab{text-align:center;margin-top:6px}
+ .w{padding-inline:16px}
+ h2{font-size:26px}
+ .h2hero .w{padding-block:28px 26px}.h2hero h1{font-size:36px}.h2hero p{font-size:17px}
+ .h2facts{grid-template-columns:1fr 1fr!important;gap:10px;margin-top:18px}.h2facts>div{padding:12px 12px;border-radius:14px}.h2facts b{font-size:24px}.h2facts span{font-size:15px}.h2facts small{font-size:14px}.h2facts svg{width:18px;height:18px}
+ .h2what{grid-template-columns:1fr 1fr!important;gap:10px}.h2what>div:nth-child(3){grid-column:1/-1}.h2what>div{padding:14px}.h2what h3{font-size:16.5px}.h2what p{font-size:15px}
+ .h2c{padding:14px}.h2c p{min-height:0;font-size:15.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .anp{padding:14px}.anp svg.rrsv,.rrd{display:none}.rrmc{display:block}
+ .rrm{display:flex;flex-direction:column;gap:10px;margin-top:10px}.rrr{border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 7%,var(--bg));border-radius:12px;padding:10px 12px}
+ .rrr>b{display:block;color:color-mix(in srgb,var(--c) 72%,light-dark(#000,#fff));font-size:17px;margin-bottom:4px}.rrr>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.rrr>div>span:first-child{width:52px;color:var(--mute);font-size:15px}.rrr em{font-style:normal;font-weight:800;font-size:18px;color:var(--pos)}.rrr em.r{color:light-dark(#b3261e,#f2988a)}.rrr>div:last-child em{color:inherit}.rrr small{color:var(--mute);font-size:15px}
+ .sc2 .s2b i,.sc2 .s2l{display:none}.sc2 .s2f{gap:4px;margin-top:8px;padding-top:8px}.sc2 h3{font-size:19px}
+ .rgf{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.rgf .chip{flex:none}
+ .rgh{padding:10px 12px}
+ .chip{min-height:40px}
+ table{font-size:16px}
+}
+@media(max-width:380px){.srch{flex-basis:100%}.h2facts b{font-size:21px}}
 </style>
 <meta name="build" content="__BUILD__">
 <script>(async()=>{try{const B=document.querySelector('meta[name=build]').content;if(B.indexOf('__')===0)return;const t=await fetch(location.pathname,{cache:'reload'}).then(r=>r.text());const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==B&&!sessionStorage.getItem('rb'+m[1])){sessionStorage.setItem('rb'+m[1],1);location.reload()}}catch(e){}})();</script>
@@ -529,7 +563,7 @@ details.fold[open]>summary::after{content:"–"}
 <header>
 <div class="ticker" aria-label="SIF movers"><b class="lbl">SIF MOVERS</b><div class="trk"><div id="tick"></div></div></div>
 <div class="w bar0">
-  <a class="brand" href="#home" aria-label="SIFable home"><img class="logo lg-l" src="assets/sifable-logo.png" alt="SIFable"><img class="logo lg-d" src="assets/sifable-logo-dark.png" alt="SIFable"></a>
+  <a class="brand" href="#home" aria-label="SIFable home"><img class="logo lg-l" src="assets/sifable-logo.png" alt="SIFable"><img class="logo lg-d" src="assets/sifable-logo-dark.png" alt="SIFable"></a><button class="mnb" id="mnb" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
   <nav class="main" id="nav">
     <a href="#home">Home</a>
     <a href="#performance">Performance</a>
@@ -797,7 +831,7 @@ details.fold[open]>summary::after{content:"–"}
   <h3>Returns</h3><p>Period returns are absolute, from the NAV on or just before the start date to the latest NAV. Since-inception return is measured from the inception date, the same start date used for its benchmark. The return from the NFO price is shown separately on each strategy page. We do not annualise returns for periods under one year in our tables.</p>
   <h3>Fair comparisons</h3><p>SIF strategies launched at different times, into different markets, so we never rank them. Category medians and side-by-side tables use windows that every compared strategy shares (3, 6 or 12 months), and the compare tool measures every strategy from the same start date. Since-launch figures are shown only for reference, always with the inception date.</p><h3>Scheme facts</h3><p>Fund managers, benchmark, the fund house's risk band, maximum expense ratio and exit load come from each strategy's Scheme Summary Document published on AMFI's website, refreshed nightly.</p>
   <h3>Risk</h3><p><b>Volatility</b> is the standard deviation of daily NAV changes, annualised by the square root of 252. <b>Max fall</b> is the largest drop from a previous highest NAV since inception. <b>Below its highest NAV</b> is today's distance from that high. <b>Downside volatility</b> uses only the falling days.</p>
-  <h3>Risk-adjusted ratios</h3><p><a href="#ratios">Ratios explained, with examples</a>. Shown only after about six months (120 NAVs). <b>Sharpe</b> = (annualised return since inception − 6.5%) ÷ volatility. <b>Jensen's alpha</b> = annualised return − [6.5% + beta × (benchmark's annualised return − 6.5%)], since inception, from daily NAVs against the strategy's own benchmark over the same dates; <b>beta</b> = covariance of daily returns with the benchmark ÷ the benchmark's variance. Alpha for strategies under six months old is marked * because annualising a short record exaggerates it. <b>Sortino</b> uses downside volatility in place of volatility. <b>Calmar</b> = annualised return ÷ max fall. The 6.5% risk-free rate is an assumption close to the one-year Treasury bill yield. Because most SIFs are young, these ratios annualise a short record and can change quickly.</p>
+  <h3>Risk-adjusted ratios</h3><p><a href="#ratios">Ratios explained, with examples</a>. Shown only after about six months (120 NAVs). <b>Sharpe</b> = (annualised return since inception − 6.5%) ÷ volatility. <b>Jensen's alpha</b> = annualised return − [6.5% + beta × (benchmark's annualised return − 6.5%)], since inception, from daily returns against the strategy's own benchmark over the same dates; <b>beta</b> = covariance of daily returns with the benchmark ÷ the benchmark's variance. Alpha for strategies under six months old is marked * because annualising a short record exaggerates it. <b>Sortino</b> uses downside volatility in place of volatility. <b>Calmar</b> = annualised return ÷ max fall. The 6.5% risk-free rate is an assumption close to the one-year Treasury bill yield. Because most SIFs are young, these ratios annualise a short record and can change quickly.</p>
   <h3>Why there is no score, rating or ranking</h3><p>SIFable is run by an AMFI-registered Mutual Fund Distributor. A distributor is not registered with SEBI as a Research Analyst or Investment Adviser, so we do not publish scores, star ratings, buy or sell calls, target returns or rankings of schemes. We show factual NAV-based figures over the same window for every strategy, with inception dates, and explain how each category works.</p>
   <h3>SIFable volatility level (1 to 5)</h3><p>Our own scale from volatility since inception: under 3%, 3 to 6%, 6 to 10%, 10 to 15%, over 15%. It is not the fund house's official risk band, which you should read in the strategy's documents.</p>
   <h3>All SIFs (average)</h3><p>An equal-weighted average of all SIF strategies that starts at 100 on the first SIF NAV. Each day it moves by the average daily return of all strategies with NAVs on both days. Category indices use the same method.</p>
@@ -880,7 +914,7 @@ details.fold[open]>summary::after{content:"–"}
 <!-- TOOLS -->
 <div class="view" id="v-tools" hidden><section><div class="w">
   <h2>Investment calculator</h2>
-  <p class="lede">See what an amount invested in a strategy would be worth today, using actual daily NAVs.</p>
+  <p class="lede">See what an amount invested in a strategy would be worth today, using actual NAVs.</p>
   <div class="card" style="margin-top:18px">
     <div class="g3" style="align-items:end">
       <label class="f">Strategy<select id="cs"></select></label>
@@ -907,7 +941,7 @@ details.fold[open]>summary::after{content:"–"}
   <span class="tag">Knowledge Hub</span><h2 style="margin-top:8px">Ratios explained</h2>
   <p class="lede">What each ratio on SIFable means, how it is calculated and how to read it.</p>
   <div class="rgrid"><div class="rcard" id="r-alpha" style="--c:#e2701f"><h3>Jensen's alpha</h3><p>Return earned above what the strategy's market risk (beta) would explain.</p><code>Alpha = Return − [6.5% + Beta × (Benchmark return − 6.5%)]</code><span class="rread">Higher is better · above 0 = added value</span><p class="rex"><b>Example</b> Return 14%, benchmark 12%, beta 0.8 → expected 6.5 + 0.8 × 5.5 = 10.9% → alpha +3.1%</p></div><div class="rcard" id="r-beta" style="--c:#7b4fc4"><h3>Beta</h3><p>How strongly the strategy moves with its benchmark.</p><code>Beta = Covariance(strategy, benchmark) ÷ Variance(benchmark), daily returns</code><span class="rread">1 = moves like the benchmark · below 1 = moves less</span><p class="rex"><b>Example</b> Beta 0.8 → benchmark +1% in a day, strategy tends to move +0.8%</p></div><div class="rcard" id="r-sharpe" style="--c:#2f6db5"><h3>Sharpe ratio</h3><p>Return earned for each unit of total ups and downs.</p><code>Sharpe = (Annualised return − 6.5%) ÷ Volatility</code><span class="rread">Higher is better</span><p class="rex"><b>Example</b> Return 14%, volatility 10% → (14 − 6.5) ÷ 10 = 0.75</p></div><div class="rcard" id="r-sortino" style="--c:#0f8a8a"><h3>Sortino ratio</h3><p>Like Sharpe, but counts only the downward moves as risk.</p><code>Sortino = (Annualised return − 6.5%) ÷ Downside volatility</code><span class="rread">Higher is better</span><p class="rex"><b>Example</b> Return 14%, downside volatility 6% → 7.5 ÷ 6 = 1.25</p></div><div class="rcard" id="r-vol" style="--c:#c47a0c"><h3>Volatility</h3><p>How much the NAV swings day to day, expressed per year.</p><code>Volatility = Std. deviation of daily returns × √252</code><span class="rread">Lower = smoother ride</span><p class="rex"><b>Example</b> Volatility 10% → yearly returns typically swing about ±10% around the average</p></div><div class="rcard" id="r-mdd" style="--c:#c0392b"><h3>Max fall</h3><p>The deepest drop from a previous high NAV, before recovery.</p><code>Max fall = (Lowest NAV after a peak ÷ Peak NAV) − 1</code><span class="rread">Smaller fall is better</span><p class="rex"><b>Example</b> NAV 12.00 falls to 10.80 → max fall −10%</p></div><div class="rcard" id="r-capture" style="--c:#2e8a57"><h3>Up / down capture</h3><p>How much of the benchmark's rise and fall the strategy took.</p><code>Capture = Strategy's average daily move ÷ Benchmark's average daily move (up days or down days)</code><span class="rread">Up: higher is better · Down: lower is better</span><p class="rex"><b>Example</b> Benchmark −1.0% on down days, strategy −0.5% → down capture 50%</p></div><div class="rcard" id="r-roll" style="--c:#6b7280"><h3>Rolling 1M ahead</h3><p>Share of all 1-month windows in which the strategy beat its benchmark.</p><code>Ahead % = Windows with strategy return > benchmark return ÷ All 21-day windows</code><span class="rread">Higher = ahead more often</span><p class="rex"><b>Example</b> 60% → ahead of the benchmark in 60 of every 100 one-month windows</p></div></div>
-  <p class="sm mute" style="margin-top:16px">Since inception, daily NAVs (Direct, growth) against the strategy's own benchmark · risk-free rate 6.5% · ratios shown after about 6 months (120 NAVs) · <a href="#method">Methodology</a></p>
+  <p class="sm mute" style="margin-top:16px">Since inception, NAV data (Direct, growth) against the strategy's own benchmark · risk-free rate 6.5% · ratios shown after about 6 months (120 NAVs) · <a href="#method">Methodology</a></p>
 </div></section></div>
 <div class="view" id="v-learn" hidden>
   <section><div class="w g2">
@@ -960,7 +994,7 @@ details.fold[open]>summary::after{content:"–"}
       <div class="card"><h3>NAV</h3><p class="mute">Net asset value per unit, published every business day.</p></div>
       <div class="card"><h3>Long-short</h3><p class="mute">Buying assets expected to rise and selling short those expected to fall.</p></div>
       <div class="card"><h3>Max fall (drawdown)</h3><p class="mute">The biggest drop from a previous high. Shows how bad it got.</p></div>
-      <div class="card"><h3>Volatility</h3><p class="mute">How much daily NAVs swing, scaled to a year. Lower means smoother.</p></div>
+      <div class="card"><h3>Volatility</h3><p class="mute">How much the NAV swings from day to day, scaled to a year. Lower means smoother.</p></div>
       <div class="card"><h3>Interval strategy</h3><p class="mute">Opens for redemption only on set days, not daily.</p></div>
       <div class="card"><h3>Accredited investor</h3><p class="mute">An investor certified as meeting SEBI's income or net-worth tests.</p></div>
     </div>
@@ -1316,7 +1350,7 @@ function renderAmcs(){
 
 // strategy vs its benchmark, same dates since inception
 const JC={};
-// Jensen's alpha and beta since inception vs the strategy's own benchmark; daily NAVs; risk-free 6.5% (same as Sharpe)
+// Jensen's alpha and beta since inception vs the strategy's own benchmark; daily returns; risk-free 6.5% (same as Sharpe)
 function jensen(f){const s=S&&S[f.key],b=bSer(f);if(!s||!b||s.length<40)return null;const ck=f.key+'|'+s.length+'|'+b.length;if(JC[f.key]&&JC[f.key].ck===ck)return JC[f.key];
   const pr=[];for(const p of s){const v=valAt(b,p[0]);if(v)pr.push([p[0],p[1],v])}if(pr.length<40)return null;
   const rf=[],rb=[];for(let i=1;i<pr.length;i++){rf.push(pr[i][1]/pr[i-1][1]-1);rb.push(pr[i][2]/pr[i-1][2]-1)}
@@ -1609,7 +1643,7 @@ function renderScores(){if(!S||!B)Promise.all([ensureSeries(),ensureBench()]).th
     <span class="s2k"><span class="${shc}">Sharpe${RQ('sharpe')}<b>${sh.toFixed(2)}</b></span><span class="${alc}">Jensen's alpha${RQ('alpha')}<b>${j?alTxt(j):'…'}</b></span></span></a>`};
   const cs=CORD.filter(c=>top.some(f=>f.cat===c));
   const _scH=`<div class="rgf"><button class="chip" data-rc="all" aria-pressed="true">All</button>${cs.map(c=>`<button class="chip" data-rc="${c}" aria-pressed="false">${CAT[c]}</button>`).join('')}</div>`+cs.map(c=>{const g=top.filter(f=>f.cat===c),n=g.length,wb=g.filter(f=>bm(f)!=null).length,sm=g.filter(f=>{const x=bm(f);return x!=null&&f.mdd>=x}).length;
-    return`<div class="rgh" data-c="${c}" style="--c:${CATC[c]}"><span class="ctag" style="--c:${CATC[c]}">${CAT[c]}</span><span class="rgn">${n} strateg${n===1?'y':'ies'}</span>${wb?`<span class="rgs ${sm*2>=wb?'g':'r'}">${sm} of ${wb} fell less than benchmark</span>`:''}</div>`+g.map(f=>card(f).replace('<a class="card sc2"',`<a data-c="${c}" class="card sc2"`)).join('')}).join('');for(const id of ['scores','scores2']){const e=document.getElementById(id);if(e)e.innerHTML=_scH};
+    return`<div class="rgh" data-c="${c}" style="--c:${CATC[c]}"><span class="ctag" style="--c:${CATC[c]}">${CAT[c]}</span><span class="rgn">${n} strateg${n===1?'y':'ies'}</span>${wb?`<span class="rgs ${sm*2>=wb?'g':'r'}">${sm} of ${wb} fell less than benchmark</span>`:''}</div>`+g.map(f=>card(f).replace('<a class="card sc2"',`<a data-c="${c}" class="card sc2"`)).join('')}).join('');for(const id of ['scores','scores2']){const e=document.getElementById(id);if(e){e.innerHTML=_scH;if(matchMedia('(max-width:700px)').matches)rcApply(e,cs[0])}};
 }
 let heatC='all',heatM='abs';
 const bTiny=l=>String(l||'').replace(/CRISIL Short Term Bond Fund( Index)?/ig,'CRISIL ST Bond').replace(/i?COMDEX Composite( Index)?/ig,'iCOMDEX').replace(/Nifty 50 Hybrid Composite Debt 50:50( Index)?/ig,'Nifty 50 Hybrid 50:50').replace(/Nifty Composite Debt( Index)?/ig,'Nifty Comp Debt').replace(/Domestic Price of /ig,'').replace(/CRISIL Hybrid (\d+\+\d+)\s*-?\s*/ig,'CRISIL Hybrid $1 ').replace(/\.$/,'').replace(/\s+/g,' ').trim();
@@ -1800,7 +1834,7 @@ function reviewNote(){
   const cut=new Date(asof);cut.setDate(cut.getDate()-90);const fresh=F.filter(f=>f.launch&&new Date(f.launch)>=cut);
   const cats=Object.keys(CAT).filter(c=>F.some(f=>f.cat===c)).map(c=>`<li><b>${CAT[c]}:</b> ${esc(catView(c))}</li>`).join('');
   return {id:'review',t:`SIF market review, ${new Date(asof+'T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'})}`,d:'Where the SIF market stands: overall average, categories, risk and new launches.',tag:'Market review',
-   html:`<h3>The market</h3><p>${F.length} SIF strategies from ${new Set(F.map(f=>f.brand)).size} platforms now publish daily NAVs. ${last?`An equal-weighted average of all SIFs, started at 100, stands at ${last[1].toFixed(1)}, ${pt(last[1]-100)} since the first SIF NAV on ${fmtD(ix[0][0])}.`:''} ${fresh.length} strategies started in the last 90 days, so a large part of the market still has too short a record to judge.</p>
+   html:`<h3>The market</h3><p>${F.length} SIF strategies from ${new Set(F.map(f=>f.brand)).size} fund houses are now live. ${last?`An equal-weighted average of all SIFs, started at 100, stands at ${last[1].toFixed(1)}, ${pt(last[1]-100)} since the first SIF NAV on ${fmtD(ix[0][0])}.`:''} ${fresh.length} strategies started in the last 90 days, so a large part of the market still has too short a record to judge.</p>
    <h3>Categories</h3><ul>${cats}</ul>
    <h3>Risk in context</h3><p>Long-short does not mean low risk. Strategies launched at different times have faced different markets, so we compare them only over shared windows, category by category, in the <a href="#lab">Category Hub</a>.</p>
    <h3>What we are watching</h3><ul><li>Whether equity long-short strategies cushion falls better than regular equity funds over a full market correction.</li><li>How hybrid long-short returns hold up if arbitrage spreads narrow.</li><li>The record of the ${fresh.length} newest strategies as they reach six months.</li></ul>`,src:['amfi','circ']};
@@ -1842,7 +1876,7 @@ function renderHome2(){
   // hero facts
   const H=[];
   if(lm)H.push(['#f7c948','au',crore(lm.total.aum),`SIF assets, end ${mShort(LMo)}`,first&&first.total.aum?`Up from ${crore(first.total.aum)} in ${mShort(MS[0])}`:'']);
-  H.push(['#7fd1a6','st',String(F.length),'Strategies with daily NAVs',`From ${brands} fund houses`]);
+  H.push(['#7fd1a6','st',String(F.length),'Live SIF strategies',`From ${brands} fund houses`]);
   if(lm)H.push(['#9cc3ff','fo',Math.round(lm.total.fol).toLocaleString('en-IN'),'Investor folios',pm?`${pt((lm.total.fol/pm.total.fol-1)*100)} in ${new Date(LMo+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long'})}`:'']);
   if(ir6!=null)H.push(['#ffb27a','ix',pt(ir6),'All SIFs (average), last 6 months',`Benchmark ${pt(br6)} · Difference ${br6!=null?pt(ir6-br6):'–'}`]);
   // categories
@@ -1881,10 +1915,11 @@ function renderHome2(){
       const bm={};for(const k of cats){if(k.bvol==null)continue;const key=(catB(k.c)||{}).key;(bm[key]??={vol:k.bvol,ret:k.bret,cs:[],lab:bShort(bNice(key==='_ALL'?(B._meta._ALL||{}).label:key))}).cs.push(k.c)}
       const ticks=[];for(let t=Math.ceil(y0/5)*5;t<=y1;t+=5)ticks.push(t);
       const lab=cats.map(k=>({k,y:Y(k.ret)})).sort((a,b)=>a.y-b.y);for(let i=1;i<lab.length;i++)if(lab[i].y-lab[i-1].y<20)lab[i].y=lab[i-1].y+20;const LY={};for(const l of lab)LY[l.k.c]=l.y;
-      return`<svg viewBox="0 0 ${W} ${Hh}" class="anc" role="img" aria-label="Return and volatility by category">${ticks.map(t=>`<line x1="${P}" x2="${W-R+20}" y1="${Y(t)}" y2="${Y(t)}" stroke="currentColor" stroke-opacity="${t===0?.35:.1}"/><text x="${P-8}" y="${Y(t)+5}" text-anchor="end" font-size="15" fill="currentColor" opacity=".6">${t}%</text>`).join('')}
+      return`<svg viewBox="0 0 ${W} ${Hh}" class="anc rrsv" role="img" aria-label="Return and volatility by category">${ticks.map(t=>`<line x1="${P}" x2="${W-R+20}" y1="${Y(t)}" y2="${Y(t)}" stroke="currentColor" stroke-opacity="${t===0?.35:.1}"/><text x="${P-8}" y="${Y(t)+5}" text-anchor="end" font-size="15" fill="currentColor" opacity=".6">${t}%</text>`).join('')}
       <text x="${W-R+20}" y="${Hh-8}" text-anchor="end" font-size="15" fill="currentColor" opacity=".65">Bumpier ride →</text><text x="${P}" y="${Hh-8}" font-size="15" fill="currentColor" opacity=".65">← Calmer ride</text>
       ${Object.values(bm).map(m=>`<rect x="${X(m.vol)-7}" y="${Y(m.ret)-7}" width="14" height="14" transform="rotate(45 ${X(m.vol)} ${Y(m.ret)})" fill="#fff" stroke="#1d2125" stroke-width="2.2"/><text x="${X(m.vol)}" y="${Y(m.ret)+26}" text-anchor="middle" font-size="15" fill="currentColor" opacity=".75">${esc(m.cs.length===1&&bTiny(m.lab).length>22?CATS[m.cs[0]]+' benchmark':bTiny(m.lab).replace(/ Index$/,''))}<title>${esc(m.lab)}</title></text>`).join('')}
       ${cats.map(k=>{const r=9+Math.sqrt(k.aum/mx)*22,cx=X(k.vol),cy=Y(k.ret);return`<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="${CATC[k.c]}" fill-opacity=".82" stroke="#fff" stroke-width="2"/><line x1="${cx+r}" y1="${cy}" x2="${W-R+28}" y2="${LY[k.c]-5}" stroke="${CATC[k.c]}" stroke-opacity=".35"/><text x="${W-R+32}" y="${LY[k.c]}" font-size="16" font-weight="800" style="fill:color-mix(in srgb,${CATC[k.c]} 80%,light-dark(#000,#fff))">${CATS[k.c]} ${pt(k.ret)}</text>`}).join('')}</svg>`};
+    const rrm=()=>cats.length?`<div class="rrm">${cats.map(k=>`<div class="rrr" style="--c:${CATC[k.c]}"><b>${esc(CATS[k.c])}</b><div><span>Return</span><em class="${k.ret<0?'r':''}">${pt(k.ret)}</em><small>Bench ${pt(k.bret)}</small>${k.bret!=null?dPill(k.ret-k.bret,k.ret>=k.bret,2,'%'):''}</div><div><span>Ride</span><em>${k.vol!=null?(k.vol/100).toFixed(1)+'%':'–'}</em><small>Bench ${k.bvol!=null?(k.bvol/100).toFixed(1)+'%':'–'}</small>${k.bvol!=null&&k.vol!=null?`<span class="dp ${k.vol<=k.bvol?'g':'r'}">${k.vol<=k.bvol?'Calmer':'Bumpier'}</span>`:''}</div></div>`).join('')}</div>`:'';
     // D. down-day cushion: days Nifty 500 fell in the last 6 months
     const n5=N5?dr(N5,st6,last):{},dn=Object.keys(n5).filter(d=>n5[d]<0),up=Object.keys(n5).filter(d=>n5[d]>0);
     const avgOn=(days)=>ORD.map(c=>{const r=IX[c]?dr(IX[c],st6,last):{};const v=days.filter(d=>r[d]!=null).map(d=>r[d]);return v.length?{c,v:v.reduce((a,b)=>a+b,0)/v.length}:null}).filter(Boolean);
@@ -1905,7 +1940,7 @@ function renderHome2(){
     <div class="ang">
       <div class="anp sp2" style="--c:#e2701f"><h3>₹10 lakh in all SIFs vs the benchmark</h3><p class="sm mute">Since ${fmtM(st1)} · orange = average of all SIFs · grey dashed = benchmark</p>${lc()}<div class="anper">${perRow}</div></div>
       <div class="anp" style="--c:#2e8a57"><h3>Ahead of their own benchmark</h3><p class="sm mute">Strategies with 6 months of NAVs</p><div class="anring">${ring(ah,tot)}</div><p style="text-align:center;margin:0 0 12px;font-weight:600">${ah} of ${tot} strategies beat their own benchmark over the last 6 months</p><div class="anbc">${byC}</div></div>
-      <div class="anp sp2" style="--c:#7b4fc4"><h3>Return vs ride, by category</h3><p class="sm mute">Last 6 months · bubble = category (size = assets) · ◇ = its benchmark</p>${rr()}</div>
+      <div class="anp sp2" style="--c:#7b4fc4"><h3>Return vs ride, by category</h3><p class="sm mute rrd">Last 6 months · bubble = category (size = assets) · ◇ = its benchmark</p><p class="sm mute rrmc">Last 6 months · return and ride (yearly volatility) vs benchmark</p>${rr()}${rrm()}</div>
       <div class="anp" style="--c:#c0392b"><h3>Bad days and good days</h3><p class="sm mute">Average daily move, last 6 months</p><h4 class="cuh r">▼ On the ${dn.length} days Nifty 500 fell</h4><div class="cus">${cushH()}</div><h4 class="cuh g">▲ On the ${up.length} days Nifty 500 rose</h4><div class="cus up">${liftH()}</div><p class="sm" style="margin-top:10px">Ideal: a small fall on bad days, a good share of the rise on good days.</p></div>
       <div class="anp sp3" style="--c:#2f6db5"><h3>Month by month: all SIFs (average) vs benchmark</h3><p class="sm mute">Green = ahead of benchmark (${ahM} of ${months.length} months), red = behind · ${upM} of ${months.length} months up · worst fall in the last year ${dI.toFixed(2)}% (benchmark ${dB.toFixed(2)}%)</p><div class="mstrip">${strip}</div></div>
     </div></div></section>`})();
@@ -1925,8 +1960,8 @@ function renderHome2(){
   el.innerHTML=`
   <section class="h2hero"><div class="w">
     <span class="h2kick">Specialized Investment Funds · India</span>
-    <h1>SIFs, made <em>simple</em>.</h1>
-    <p>Plain facts on every SIF strategy, updated every day from AMFI data. Every return is shown next to its benchmark.</p>
+    <h1>Know your SIF before you invest <em style="white-space:nowrap">₹10 lakh</em>.</h1>
+    <p>Returns, falls and benchmarks for every live strategy.</p>
     <div class="h2facts">${H.map(([c,i,v,l,s])=>`<div style="--c:${c}">${sv(IC[i],c,28)}<b>${v}</b><span>${l}</span><small>${s}</small></div>`).join('')}</div>
     <div class="h2cta"><a class="btn" href="#funds">Explore all strategies</a><a class="btn ghost h2gh" href="https://wa.me/919925005898">Speak to our MFD desk</a></div>
   </div></section>
@@ -1935,8 +1970,7 @@ function renderHome2(){
     <div class="h2what">
       <div style="--c:#2f6db5">${sv(IC.mid,'#2f6db5',34)}<h3>Between a mutual fund and PMS</h3><p>Minimum ₹10 lakh per PAN. PMS needs ₹50 lakh.</p></div>
       <div style="--c:#c0392b">${sv(IC.dn,'#c0392b',34)}<h3>Can also bet on falls</h3><p>Up to 25% of the money can be in unhedged short positions.</p></div>
-      <div style="--c:#2e8a57">${sv(IC.bld,'#2e8a57',34)}<h3>Run by mutual fund houses</h3><p>Regulated by SEBI, with a daily NAV, like a mutual fund.</p></div>
-      <div style="--c:#c47a0c">${sv(IC.cal,'#c47a0c',34)}<h3>Some exit on set days only</h3><p>Interval strategies let you redeem only on fixed days, with notice.</p></div>
+      <div style="--c:#2e8a57">${sv(IC.bld,'#2e8a57',34)}<h3>Run by mutual fund houses</h3><p>Regulated by SEBI, with a NAV like a mutual fund.</p></div>
     </div>
   </div></section>
   <section class="alt"><div class="w">
@@ -2141,7 +2175,10 @@ document.getElementById('pulf').addEventListener('submit',e=>{e.preventDefault()
   if(!document.getElementById('p_ok').checked)return err.textContent='Please tick the box to continue.';
   const me={name:v('p_n'),email:v('p_e'),mobile:mob};try{localStorage.setItem('pulseMe',JSON.stringify(me))}catch(_){}
   sendLead({...me,issue:pdlId,at:new Date().toISOString(),repeat:'no'}).then(()=>{document.getElementById('pulsed').close();pulsePrint(pdlId)})});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const box=b.closest('#scores,#scores2');const c=b.dataset.rc;for(const x of box.querySelectorAll('[data-rc]'))x.setAttribute('aria-pressed',x===b);for(const x of box.querySelectorAll('.rgh,.sc2'))x.hidden=c!=='all'&&x.dataset.c!==c});
+function rcApply(box,c){for(const x of box.querySelectorAll('[data-rc]'))x.setAttribute('aria-pressed',x.dataset.rc===c);for(const x of box.querySelectorAll('.rgh,.sc2'))x.hidden=c!=='all'&&x.dataset.c!==c}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;rcApply(b.closest('#scores,#scores2'),b.dataset.rc)});
+document.getElementById('mnb').addEventListener('click',()=>{const h=document.querySelector('header');const o=h.classList.toggle('mopen');document.getElementById('mnb').setAttribute('aria-expanded',o)});
+addEventListener('hashchange',()=>{document.querySelector('header').classList.remove('mopen');document.getElementById('mnb').setAttribute('aria-expanded','false')});
 let lastH='';
 addEventListener('hashchange',()=>{route();if(location.hash!==lastH)scrollTo(0,0);lastH=location.hash});
 load().catch(e=>{console.error('load failed',e&&e.stack||e);document.getElementById('navdate').textContent='Could not load data. Please refresh.'});
