@@ -666,6 +666,10 @@ details.fold[open]>summary::after{content:"–"}
 /* numbers in tables: regular weight (person 14 Dec); names stay bold */
 table tbody tr:not(.tgrp):not(.hg):not(.bsep) td,table tbody tr:not(.tgrp):not(.hg):not(.bsep) td :is(b,strong,span,em,i,small,div,.pill,.dp){font-weight:400!important}
 table tbody td a,table tbody td a *,table tbody td.nm a,table tbody td.tnm a{font-weight:700!important}
+/* growth chart: own-colour benchmarks, end labels, hover (14 Dec) */
+svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
+#cmpleg i.dsh{display:inline-block;width:28px;height:0;border-top:3px dashed;background:none!important;vertical-align:middle}
+.ltip{display:none;position:absolute;z-index:5;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;box-shadow:0 8px 22px rgba(0,0,0,.12);font-size:14px;min-width:210px}.ltip b{display:block;margin-bottom:4px}.ltip span{display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:center}.ltip i{display:block;width:18px;border-top:2.5px solid}.ltip em{font-style:normal;font-variant-numeric:tabular-nums}
 /* ---------- mobile pass (14 Dec) ---------- */
 @media(max-width:700px){.sc2 .s2l{display:block!important}}
 .rrm,.rrmc{display:none}
@@ -1299,7 +1303,7 @@ async function ensureSeries(){if(!S)S=await fetch('data/series.json').then(r=>r.
 // ---------- line chart ----------
 function line(svg,sets,opts={}){
   const draw=()=>{
-    const W=svg.clientWidth||600,H=svg.clientHeight||260,P={l:52,r:12,t:12,b:26};
+    const W=svg.clientWidth||600,H=svg.clientHeight||260,P={l:opts.ends?64:52,r:opts.ends?Math.min(215,W*.24):12,t:12,b:26};
     const all=sets.flatMap(s=>s.pts);if(!all.length){svg.innerHTML='';return}
     const xs=all.map(p=>+new Date(p[0])),ys=all.map(p=>p[1]);
     const x0=Math.min(...xs),x1=Math.max(...xs);let y0=Math.min(...ys),y1=Math.max(...ys);const pad=(y1-y0)*.08||1;y0-=pad;y1+=pad;
@@ -1308,10 +1312,19 @@ function line(svg,sets,opts={}){
     for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end">${opts.fmt?opts.fmt(v):v.toFixed(1)}</text>`}
     const nt=Math.max(2,Math.min(6,Math.floor((W-P.l)/110)));
     for(let i=0;i<=nt;i++){const t=x0+(x1-x0)*i/nt;g+=`<text x="${X(t)}" y="${H-6}" text-anchor="${i===0?'start':i===nt?'end':'middle'}">${new Date(t).toLocaleDateString('en-IN',{month:'short',year:'2-digit'})}</text>`}
-    if(opts.base!=null)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(opts.base)}" y2="${Y(opts.base)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`;
+    if(opts.base!=null)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(opts.base)}" y2="${Y(opts.base)}" stroke="var(--mute)" stroke-dasharray="2 4" stroke-opacity=".7"/>${opts.baseLabel?`<text x="${W-P.r-6}" y="${Y(opts.base)+15}" text-anchor="end" class="lbase">${opts.baseLabel}</text>`:''}`;
     for(const s of sets)if(s.area&&s.pts.length){const d=s.pts.map((p,i)=>(i?'L':'M')+X(+new Date(p[0])).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');g+=`<path d="${d}L${X(+new Date(s.pts[s.pts.length-1][0])).toFixed(1)},${H-P.b}L${X(+new Date(s.pts[0][0])).toFixed(1)},${H-P.b}Z" fill="${s.c}" fill-opacity=".12" stroke="none"/>`}
-    for(const s of sets)g+=`<path d="${s.pts.map((p,i)=>(i?'L':'M')+X(+new Date(p[0])).toFixed(1)+','+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="${s.dash?1.8:2.4}" ${s.dash?'stroke-dasharray="6 4"':''} stroke-linejoin="round"/>`;
+    for(const s of sets)g+=`<path d="${s.pts.map((p,i)=>(i?'L':'M')+X(+new Date(p[0])).toFixed(1)+','+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="${s.dash?2:2.6}" ${s.dash?'stroke-dasharray="7 5" stroke-opacity=".8"':''} stroke-linejoin="round"/>`;
+    if(opts.ends){const L=sets.filter(x=>x.label&&x.pts.length).map(x=>({x,y:Y(x.pts[x.pts.length-1][1])})).sort((a,b)=>a.y-b.y);for(let i=1;i<L.length;i++)if(L[i].y-L[i-1].y<17)L[i].y=L[i-1].y+17;
+      for(const o of L){const last=o.x.pts[o.x.pts.length-1];g+=`<text x="${W-P.r+8}" y="${o.y+5}" class="lend" fill="${o.x.c}" style="${o.x.dash?'font-weight:500':'font-weight:700'}">${o.x.label} ${opts.fmt?opts.fmt(last[1]):''}</text>`}}
+    if(opts.hover)g+=`<line class="hx" x1="0" x2="0" y1="${P.t}" y2="${H-P.b}" stroke="var(--mute)" stroke-width="1" visibility="hidden"/><rect x="${P.l}" y="${P.t}" width="${W-P.l-P.r}" height="${H-P.t-P.b}" fill="transparent" class="hz"/>`;
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+    if(opts.hover){const tip=svg.parentElement.querySelector('.ltip')||(()=>{const d=document.createElement('div');d.className='ltip';svg.parentElement.style.position='relative';svg.parentElement.appendChild(d);return d})();const hx=svg.querySelector('.hx'),hz=svg.querySelector('.hz');
+      const at=(pts,t)=>{let v=null;for(const p of pts){if(+new Date(p[0])<=t)v=p[1];else break}return v};
+      hz.onmousemove=e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*W/r.width,t=x0+(sx-P.l)/(W-P.l-P.r)*(x1-x0);hx.setAttribute('x1',sx);hx.setAttribute('x2',sx);hx.setAttribute('visibility','visible');
+        tip.innerHTML=`<b>${new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</b>`+sets.filter(x=>x.label).map(x=>{const v=at(x.pts,t);return v==null?'':`<span><i style="border-color:${x.c};${x.dash?'border-top-style:dashed':''}"></i>${x.label}<em>${opts.fmt?opts.fmt(v):v.toFixed(2)}</em></span>`}).join('');
+        tip.style.display='block';const px=(e.clientX-r.left);tip.style.left=Math.max(4,Math.min(px+14,r.width-tip.offsetWidth-4))+'px';tip.style.top='8px'};
+      hz.onmouseleave=()=>{tip.style.display='none';hx.setAttribute('visibility','hidden')}}
   };
   draw();if(!svg._ro){svg._ro=new ResizeObserver(()=>svg._draw&&svg._draw());svg._ro.observe(svg)}svg._draw=draw;
 }
@@ -1448,11 +1461,11 @@ async function renderCompare(){
   await ensureSeries();
   const sel=ks.map(byKey).filter(Boolean);
   const start=sel.reduce((m,f)=>{const s=S[f.key];return s&&s.length&&s[0][0]>m?s[0][0]:m},'');
-  const sets=sel.map((f,i)=>{const s=(S[f.key]||[]).filter(p=>p[0]>=start);const b=s[0]?.[1];return{c:COL[i],pts:s.map(p=>[p[0],p[1]/b*100])}});
+  const sets=sel.map((f,i)=>{const s=(S[f.key]||[]).filter(p=>p[0]>=start);const b=s[0]?.[1];return{c:COL[i],label:esc(short(f.name).split(' ')[0]),pts:s.map(p=>[p[0],p[1]/b*100])}});
   await ensureBench();const seen=new Set();
-  for(const f of sel){const n=bLab(f);if(!n||seen.has(bKey(f)))continue;const b=benchFor(f,start);if(!b)continue;seen.add(bKey(f));sets.push({c:'var(--mute)',dash:1,pts:b.map(p=>[p[0],p[1]/b[0][1]*100]),name:n})}
-  line(document.getElementById('cmpchart'),sets,{base:100,fmt:v=>'₹'+(v/10).toFixed(1)+'L'});
-  document.getElementById('cmpleg').innerHTML=sel.map((f,i)=>`<span><i style="background:${COL[i]}"></i>${esc(short(f.name))}</span>`).join('')+sets.filter(x=>x.name).map(x=>`<span><i style="background:var(--mute)"></i>Benchmark: ${esc(x.name)} (dashed)</span>`).join('')+(start?`<span class="mute">From ${fmtD(start)}</span>`:'');
+  for(const [i,f] of sel.entries()){const n=bLab(f);if(!n||seen.has(bKey(f)))continue;const b=benchFor(f,start);if(!b)continue;seen.add(bKey(f));const who=sel.filter(x=>bKey(x)===bKey(f)).map(x=>short(x.name).split(' ')[0]);sets.push({c:COL[i],dash:1,pts:b.map(p=>[p[0],p[1]/b[0][1]*100]),name:n,who,label:esc(who.join(' + ')+' bench')})}
+  line(document.getElementById('cmpchart'),sets,{base:100,fmt:v=>'₹'+(v/10).toFixed(2)+'L',ends:1,hover:1,baseLabel:'₹10L invested'});
+  document.getElementById('cmpleg').innerHTML=sel.map((f,i)=>`<span><i style="background:${COL[i]}"></i>${esc(short(f.name))}</span>`).join('')+sets.filter(x=>x.name).map(x=>`<span><i class="dsh" style="border-color:${x.c}"></i>${esc(x.who.join(' + '))} benchmark: ${esc(bNice(x.name))}</span>`).join('')+(start?`<span class="mute">From ${fmtD(start)}</span>`:'');
   const cr=(f,fn)=>{const s=(S[f.key]||[]).filter(p=>p[0]>=start);return s.length>20?fn(s):null};const crRet=s=>(s[s.length-1][1]/s[0][1]-1)*100;const crVol=s=>{const r=s.slice(1).map((p,i)=>p[1]/s[i][1]-1);const m=r.reduce((a,b)=>a+b,0)/r.length;return Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/(r.length-1))*Math.sqrt(252)*100};const crDD=s=>{let pk=0,m=0;for(const p of s){pk=Math.max(pk,p[1]);m=Math.min(m,p[1]/pk-1)}return m*100};
   const dif=(a,b)=>a==null||b==null||isNaN(a)||isNaN(b)?'<span class="na">–</span>':dPill(a-b,a-b>=0);
   const dfn=(a,b)=>a==null||b==null||isNaN(a)||isNaN(b)?'<span class="na">–</span>':dPill(a-b,a-b<=0);
