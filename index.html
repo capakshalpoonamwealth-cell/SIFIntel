@@ -637,13 +637,17 @@ details.fold[open]>summary::after{content:"–"}
  header.hs .bar0 .srch{flex:1 1 46px;min-width:46px}header.hs .bar0 .srch input::placeholder{color:transparent}
  header.hc3 nav.main>a,header.hc3 nav.main summary{font-size:15.5px;padding:8px 6px}
  header.hc3 nav.main summary:after{margin-left:5px}header.hc3 .bar0 .brand img.logo{height:44px}header.hc3 .bar0 .inv{padding-inline:14px}
+ header.hc5 .bar0{gap:6px;padding-inline:18px!important}header.hc5 .tagl{font-size:11.5px;letter-spacing:.01em}header.hc5 .bar0 .more summary{padding-inline:2px;min-width:0;width:28px}header.hc5 .bar0 .more{width:28px}header.hc5 .bar0 .srch{flex:0 0 40px;min-width:40px;max-width:40px;overflow:hidden}header.hc5 nav.main{gap:0}header.hc5 .bar0 .brand img.logo{height:40px}
+ header.hc5 nav.main>a,header.hc5 nav.main summary{font-size:15px;padding:7px 4px}header.hc5 nav.main summary:after{margin-left:4px;width:5px;height:5px}
+ header.hc5 .tgl{border:0;padding:0}header.hc5 .tgl button[aria-pressed=true]{display:none}header.hc5 .tgl button{width:40px;height:40px;border:1.5px solid var(--accent)}
+ header.hc5 .bar0 .inv{padding-inline:12px;font-size:15px;min-height:40px}header.hc5 .bar0 .cta2{min-height:40px;padding:0 10px}header.hc5 nav.main>a.ptab{padding-inline:9px}
  header.hc4 .bar0{flex-wrap:wrap!important}
  header.hc4 .bar0 .tgl{order:2}header.hc4 .bar0 .inv{order:3}header.hc4 .bar0 .cta2{order:4}header.hc4 .bar0 .more{order:5}
  header.hc4 .brk{display:block;order:6;flex-basis:100%;height:0}
  header.hc4 .bar0 nav.main{order:7;flex:0 1 auto;flex-wrap:wrap!important}header.hc4 .bar0 .srch{order:8;flex:1 1 170px;min-width:170px;max-width:420px}
 }
-.tagl{font-size:15px;font-weight:600;color:var(--mute);white-space:nowrap;letter-spacing:.01em;padding-left:12px;border-left:2px solid var(--line);line-height:1.3}.tagl b{color:light-dark(#d9651a,#f5a04f);font-weight:800;font-style:italic;padding-right:1px}.tagl .dt{font-style:normal;font-weight:900;font-size:1.55em;line-height:0;color:light-dark(#d9651a,#f5a04f);margin-left:1px}
-header.ht .bar0 .brand{flex-direction:column;align-items:center;gap:2px}header.ht .tagl{padding-left:0;border-left:0;text-align:center}
+.tagl{font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap;letter-spacing:.02em;line-height:1;text-align:center;margin-top:-2px}.tagl b{color:light-dark(#d9651a,#f5a04f);font-weight:800;font-style:italic;padding-right:1px}.tagl .dt{font-style:normal;font-weight:900;font-size:1.35em;line-height:0;color:light-dark(#d9651a,#f5a04f);margin-left:1px}
+@media(min-width:701px){.bar0 .brand{flex-direction:column;align-items:center;gap:0}}
 @media(max-width:700px){.tagl{display:none}}
 /* compact risk cards (14 Dec, person: smaller fonts here only) */
 .sc3{gap:6px;padding:14px 14px 12px}.sc3 h3{order:0!important}.sc3 .s3h{display:flex;justify-content:space-between;align-items:center;gap:6px}.sc3 h3{margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sc3 .h2ride{font-size:13.5px;padding:2px 8px;flex:none}.sc3 .s2i{font-size:14px}
@@ -653,6 +657,15 @@ header.ht .bar0 .brand{flex-direction:column;align-items:center;gap:2px}header.h
 .sc3 .s2b,.sc3 .s2b b{font-size:14px}.sc3 .s2b i{height:7px}.sc3 .s2p{font-size:13.5px;padding:2px 8px;margin-top:0}
 .sc3 .s2k{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}.sc3 .s2k>span{padding:7px 8px;font-size:13.5px;line-height:1.2;display:flex;flex-direction:column}.sc3 .s2k i{font-style:normal;white-space:nowrap;font-weight:700}.sc3 .s2k b{font-size:17px;margin-top:2px}.sc3 .s2k small{font-size:13px;opacity:.85}
 .sc3 .rq{transform:scale(.85)}
+/* simpler SIF Tracker (14 Dec) */
+.rc3{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:help}.rc3 i{font-style:normal;font-size:.7em;margin-left:4px;vertical-align:2px}.rc3.g{color:light-dark(#136b3e,#7fd3a0)}.rc3.r{color:light-dark(#a5301f,#f2988a)}
+.rbv{display:none;font-size:14px;color:var(--mute);white-space:nowrap}#tbl.showb .rbv{display:block}
+.vd3{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--v);margin-left:8px;vertical-align:1px}.vd3::before,.vd3::after{content:none!important}
+.tleg .chip{margin-left:10px;font-size:14px;padding:3px 10px;min-height:0}
+#tbl td{padding-block:11px}
+/* numbers in tables: regular weight (person 14 Dec); names stay bold */
+table tbody tr:not(.tgrp):not(.hg):not(.bsep) td,table tbody tr:not(.tgrp):not(.hg):not(.bsep) td :is(b,strong,span,em,i,small,div,.pill,.dp){font-weight:400!important}
+table tbody td a,table tbody td a *,table tbody td.nm a,table tbody td.tnm a{font-weight:700!important}
 /* ---------- mobile pass (14 Dec) ---------- */
 @media(max-width:700px){.sc2 .s2l{display:block!important}}
 .rrm,.rrmc{display:none}
@@ -1004,9 +1017,9 @@ header.ht .bar0 .brand{flex-direction:column;align-items:center;gap:2px}header.h
   <div class="head"><div><h2>All SIF strategies</h2><p class="lede">Every live strategy, Direct plan, growth option. Tick up to four to compare.</p></div><a class="btn" id="gocmp" href="#compare">Compare selected (0)</a></div>
   <div class="ctrl" id="cats"></div>
   <div class="ctrl"><input id="q" type="search" placeholder="Search a strategy or fund house" aria-label="Search"><select id="amcf" aria-label="Fund house"></select></div>
-  <p class="tleg"><span class="g">Green</span> = ahead of its benchmark · <span class="r">Red</span> = behind · grey = benchmark, same dates · hover for the difference</p>
+  <p class="tleg"><span class="g">▲ Green</span> = ahead of its benchmark · <span class="r">▼ Red</span> = behind · hover a figure for the benchmark <button class="chip" id="tbshow" aria-pressed="false" type="button">Show benchmark</button></p>
   <div class="scroll"><table class="stack" id="tbl">
-    <thead><tr><th>Strategy</th><th><button data-k="nav">NAV ₹</button></th><th><button data-k="aum" title="Month-end AUM from the AMC factsheet (date shown)">AUM ₹ Cr</button></th><th><button data-k="launch" title="Date of the first published NAV">Inception date</button></th><th title="From inception date; benchmark over the same dates"><button data-k="rl">Since inception</button></th><th><button data-k="m6">6M</button></th><th><button data-k="m3">3M</button></th><th><button data-k="m1">1M</button></th><th><button data-k="sharpe">Sharpe</button><span class="rq" role="link" tabindex="0" data-r="r-sharpe" title="What does this mean?">i</span></th><th><button data-k="vol">Volatility</button><span class="rq" role="link" tabindex="0" data-r="r-vol" title="What does this mean?">i</span></th><th><button data-k="mdd">Max fall</button><span class="rq" role="link" tabindex="0" data-r="r-mdd" title="What does this mean?">i</span></th><th>Compare</th><th></th></tr></thead>
+    <thead><tr><th>Strategy</th><th><button data-k="nav">NAV ₹</button></th><th><button data-k="m1">1M</button></th><th><button data-k="m3">3M</button></th><th><button data-k="m6">6M</button></th><th title="From inception date; benchmark over the same dates"><button data-k="rl">Since inception</button></th><th><button data-k="mdd">Max fall</button><span class="rq" role="link" tabindex="0" data-r="r-mdd" title="What does this mean?">i</span></th><th>Compare</th><th></th></tr></thead>
     <tbody></tbody>
   </table></div>
   <p class="note">Source: AMFI · dash = younger than the period · <a href="#method">method</a> · Past performance does not guarantee future returns.</p>
@@ -1371,6 +1384,8 @@ document.getElementById('catcards').addEventListener('click',e=>{const a=e.targe
 // ---------- funds ----------
 let catSel='all',q='',amcSel='',sortK='name',sortDir=1;const picked=new Set();
 const age=d=>{const a=new Date(d+'T00:00:00'),b=new Date(asof+'T00:00:00');let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())m--;if(m<1)return Math.max(1,Math.round((b-a)/864e5))+'D';return((m>=12?Math.floor(m/12)+'Y ':'')+(m%12?m%12+'M':'')).trim()};
+function rc3(f,k){if(f[k]==null)return'<span class="na">–</span>';const v=f[k],b=fundB(f,k);if(b==null)return`<span class="rc3" title="No benchmark data">${pt(v)}</span>`;const d=+v.toFixed(2)-+b.toFixed(2),c=d>=0?'g':'r';
+  return`<span class="rc3 ${c}" title="Benchmark ${pt(b)} · ${d>=0?'ahead':'behind'} by ${Math.abs(d).toFixed(2)}%${k==='rl'&&f.launch?' · since '+fmtD(f.launch):''}">${pt(v)}<i>${d>=0?'▲':'▼'}</i></span><small class="rbv">vs ${pt(b)}</small>`}
 function rcell(f,k){if(f[k]==null)return'<span class="na">–</span>';const v=f[k],b=fundB(f,k);const c=b==null?'':v>=b?'g':'r';
   return`<div class="rc2" title="${b==null?'No benchmark data':`Strategy ${pt(v)} · Benchmark ${pt(b)} · Difference ${(v-b>=0?'+':'')+(v-b).toFixed(2)}%`}"><b class="${c}">${pt(v)}</b><span>vs ${b==null?'–':pt(b)}</span></div>`}
 function renderFunds(){
@@ -1381,13 +1396,14 @@ function renderFunds(){
   if(!sel.options.length)sel.innerHTML='<option value="">All fund houses</option>'+am.map(b=>`<option value="${esc(b)}">${esc(b)}${AMC[b]?' ('+esc(AMC[b])+')':''}</option>`).join('');
   let rows=F.filter(f=>(catSel==='all'||f.cat===catSel)&&(!amcSel||f.brand===amcSel)&&(!q||(f.name+' '+amcOf(f)).toLowerCase().includes(q)));
   rows.sort((a,b)=>{if(sortK==='name')return byCat(a,b)*sortDir;const x=a[sortK],y=b[sortK];if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y):x-y)*sortDir});
-  let lastC='';document.querySelector('#tbl tbody').innerHTML=rows.map(f=>`${sortK==='name'&&f.cat!==lastC?(lastC=f.cat,`<tr class="tgrp" style="--c:${CATC[f.cat]}"><td colspan="14"><span>${CAT[f.cat]}</span> <small>${rows.filter(x=>x.cat===f.cat).length} strategies</small></td></tr>`):''}<tr class="trw" style="--c:${CATC[f.cat]}"><td class="tnm"><a class="nm" href="#fund-${f.key}">${esc(f.name)}</a></td><td data-l="NAV ₹">${fmtN(f.nav)}</td><td data-l="AUM ₹ Cr">${f.aum!=null?`<span title="As on ${fmtD(f.aumD)}, AMC factsheet">${Math.round(f.aum).toLocaleString('en-IN')}</span>`:'<span class="na" title="Month-end factsheet awaited">–</span>'}</td><td class="sm" data-l="Inception" style="white-space:nowrap">${f.launch?fmtD(f.launch).replace(/ 20(\d\d)$/," '$1")+`<span class="agec">${age(f.launch)}</span>`:'–'}</td>${['rl','m6','m3','m1'].map(k=>`<td data-l="${{rl:'Since inception',m6:'6M',m3:'3M',m1:'1M'}[k]}">${rcell(f,k)}</td>`).join('')}<td data-l="Sharpe">${f.sharpe!=null?f.sharpe.toFixed(2):'<span class="na">–</span>'}</td><td data-l="Volatility">${f.vol!=null?`<span class="vdot" style="--v:${LVC[lvlOf(f.vol)-1]}" title="${['Calm','Steady','Moderate','Bumpy','Very bumpy'][lvlOf(f.vol)-1]} ride">${f.vol.toFixed(1)}%</span>`:'<span class="na">–</span>'}</td><td data-l="Max fall">${f.mdd!=null?(()=>{const bm=parseFloat(bMdd(f));const c=isNaN(bm)?'':f.mdd>=bm?'g':'r';return`<div class="rc2" title="Smaller fall than benchmark = green"><b class="${c}">${f.mdd.toFixed(2)}%</b><span>vs ${bMdd(f)}</span></div>`})():'–'}</td><td data-l="Compare"><input type="checkbox" data-k="${f.key}" aria-label="Compare ${esc(f.name)}" ${picked.has(f.key)?'checked':''} ${!picked.has(f.key)&&picked.size>=4?'disabled':''}></td><td class="tinv"><button class="inv sm" data-inv="${f.key}">Invest</button></td></tr>`).join('')||'<tr><td colspan="15" style="text-align:center" class="mute">No strategy matches.</td></tr>';
+  let lastC='';document.querySelector('#tbl tbody').innerHTML=rows.map(f=>`${sortK==='name'&&f.cat!==lastC?(lastC=f.cat,`<tr class="tgrp" style="--c:${CATC[f.cat]}"><td colspan="9"><span>${CAT[f.cat]}</span> <small>${rows.filter(x=>x.cat===f.cat).length} strategies</small></td></tr>`):''}<tr class="trw" style="--c:${CATC[f.cat]}"><td class="tnm"><a class="nm" href="#fund-${f.key}">${esc(f.name)}</a>${f.vol!=null?`<span class="vdot vd3" style="--v:${LVC[lvlOf(f.vol)-1]}" title="${['Calm','Steady','Moderate','Bumpy','Very bumpy'][lvlOf(f.vol)-1]} ride · volatility ${f.vol.toFixed(1)}%"></span>`:''}</td><td data-l="NAV ₹">${fmtN(f.nav)}</td>${['m1','m3','m6','rl'].map(k=>`<td data-l="${{rl:'Since inception',m6:'6M',m3:'3M',m1:'1M'}[k]}">${rc3(f,k)}</td>`).join('')}<td data-l="Max fall">${f.mdd!=null?(()=>{const bm=parseFloat(bMdd(f));const c=isNaN(bm)?'':f.mdd>=bm?'g':'r';return`<span class="rc3 ${c}" title="Strategy ${f.mdd.toFixed(2)}% · Benchmark ${bMdd(f)}${c?' · '+(c==='g'?'smaller':'bigger')+' fall':''}">${f.mdd.toFixed(2)}%${c?`<i>${c==='g'?'▲':'▼'}</i>`:''}</span><small class="rbv">vs ${bMdd(f)}</small>`})():'–'}</td><td data-l="Compare"><input type="checkbox" data-k="${f.key}" aria-label="Compare ${esc(f.name)}" ${picked.has(f.key)?'checked':''} ${!picked.has(f.key)&&picked.size>=4?'disabled':''}></td><td class="tinv"><button class="inv sm" data-inv="${f.key}">Invest</button></tr>`).join('')||'<tr><td colspan="9" style="text-align:center" class="mute">No strategy matches.</td></tr>';
   for(const b of document.querySelectorAll('#tbl th button')){b.classList.toggle('on',b.dataset.k===sortK);b.textContent=b.textContent.replace(/ [↑↓]$/,'')+(b.dataset.k===sortK?(sortDir<0?' ↓':' ↑'):'')}
   document.getElementById('gocmp').textContent=`Compare selected (${picked.size})`;
 }
 document.getElementById('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;catSel=b.dataset.c;renderFunds()});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();renderFunds()});
 document.getElementById('amcf').addEventListener('change',e=>{amcSel=e.target.value;renderFunds()});
+document.getElementById('tbshow').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);document.getElementById('tbl').classList.toggle('showb',on)});
 document.querySelector('#tbl thead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(sortK===b.dataset.k)sortDir*=-1;else{sortK=b.dataset.k;sortDir=b.dataset.k==='vol'?1:-1}renderFunds()});
 document.querySelector('#tbl tbody').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)picked.add(k);else picked.delete(k);renderFunds()});
 
@@ -2355,7 +2371,7 @@ foldArt('#v-method .art',[]);
 
 /* header fit: keep one row, compacting step by step (14 Dec) */
 (function(){const h=document.querySelector('header'),b=h&&h.querySelector('.bar0');if(!b)return;
-function fit(){const L=['ht','hs','hc1','hc2','hc3','hc4'];h.classList.remove(...L);if(innerWidth<=700)return;
+function fit(){const L=['hs','hc1','hc2','hc3','hc5','hc4'];h.classList.remove(...L);if(innerWidth<=700)return;
  const tops=()=>{const k=[...b.children].filter(e=>e.offsetParent&&getComputedStyle(e).position!=='absolute');return b.scrollWidth>b.clientWidth+1||Math.max(...k.map(e=>e.getBoundingClientRect().top))-Math.min(...k.map(e=>e.getBoundingClientRect().top))>24};
  for(let n=0;n<6&&tops();n++)h.classList.add(L[n]);}
 let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120)});addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit();})();
