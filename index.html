@@ -762,6 +762,8 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
 .chip.cc:not([aria-pressed=true]){border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 .chip.cc[aria-pressed=true]{background:color-mix(in srgb,var(--c) 82%,#000);border-color:transparent;color:#fff}
 .chip.cc[aria-pressed=true]::before{background:#fff}
+
+.sc3 .s3d{flex:none;font-size:13.5px;font-weight:700;padding:3px 10px;border-radius:99px;color:color-mix(in srgb,var(--c) 72%,light-dark(#000,#fff));background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);transition:.15s}.sc3 .s3d i{font-style:normal;display:inline-block;transition:transform .15s}.sc3:hover .s3d{background:var(--c);color:#fff;border-color:var(--c)}.sc3:hover .s3d i{transform:translateX(3px)}
 </style>
 <meta name="build" content="__BUILD__">
 <script>(async()=>{try{const B=document.querySelector('meta[name=build]').content;if(B.indexOf('__')===0)return;const t=await fetch(location.pathname,{cache:'reload'}).then(r=>r.text());const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==B&&!sessionStorage.getItem('rb'+m[1])){sessionStorage.setItem('rb'+m[1],1);location.reload()}}catch(e){}})();</script>
@@ -1882,7 +1884,7 @@ function renderScores(){if(!S||!B)Promise.all([ensureSeries(),ensureBench()]).th
     const sh=f.sharpe,bs=bSharpe(f),shc=bs!=null?(sh>=bs?'g':'r'):(sh>=1?'g':sh>=0?'a':'r'),alc=j?(j.alpha>=0?'g':'r'):'n';
     const rb=fundB(f,'rl'),rd=rb!=null&&f.rl!=null?+f.rl.toFixed(2)-+rb.toFixed(2):null;
     const row=(l,v,b,good)=>`<span class="s3r"><span class="s3l">${l}</span><b class="${good==null?'':good?'g':'r'}">${v}</b><span class="s3b">vs ${b}</span></span>`;
-    return`<a class="card sc2 sc3" href="#fund-${f.key}" style="--c:${CATC[f.cat]||'#6b7280'}"><span class="s3h"><h3>${esc(short(f.name))}</h3>${lv?`<span class="h2ride l${lv}">${RD[lv]}</span>`:''}</span><span class="s2i">Inception ${fmtD(f.launch)}</span>
+    return`<a class="card sc2 sc3" href="#fund-${f.key}" style="--c:${CATC[f.cat]||'#6b7280'}"><span class="s3h"><h3>${esc(short(f.name))}</h3><span class="s3d">Details <i>→</i></span></span><span class="s2i">Inception ${fmtD(f.launch)}</span>
     <span class="s3g">${row('Return since inception',pt(f.rl),rb!=null?pt(rb):'–',rd==null?null:rd>=0)}${rd!=null?`<span class="s2p ${rd>=0?'g':'r'}">${rd>=0?'▲ '+rd.toFixed(2)+'% ahead':'▼ '+(-rd).toFixed(2)+'% behind'}</span>`:''}</span>
     <span class="s3g"><span class="s3l">Biggest fall${RQ('mdd')}</span>${bar('Strategy',f.mdd,'var(--c)','')}${b!=null?bar('Benchmark',b,'var(--bmk)',' bm'):''}${d!=null?`<span class="s2p ${d>=0?'g':'r'}">${d>=0?'✓ '+d.toFixed(2)+'% smaller fall':'! '+(-d).toFixed(2)+'% bigger fall'}</span>`:''}</span>
     <span class="s2k"><span class="${shc}"><i>Sharpe${RQ('sharpe')}</i><b>${sh.toFixed(2)}</b><small>${bs!=null?'vs '+bs.toFixed(2):'&nbsp;'}</small></span><span class="${alc}"><i>Jensen's alpha${RQ('alpha')}</i><b>${j?alTxt(j):'…'}</b><small>&nbsp;</small></span></span></a>`};
@@ -2454,9 +2456,9 @@ foldArt('#v-method .art',[]);
 /* header fit: keep one row, compacting step by step (14 Dec) */
 (function(){const h=document.querySelector('header'),b=h&&h.querySelector('.bar0');if(!b)return;
 function fit(){const L=['hs','hc1','hc2','hc3','hc5','hc6','hc7','hc8','hc4'];h.classList.remove(...L);if(innerWidth<=700)return;
- const tops=()=>{const k=[...b.children].filter(e=>e.offsetParent&&getComputedStyle(e).position!=='absolute');const c=e=>{const r=e.getBoundingClientRect();return r.top+r.height/2};return b.scrollWidth>b.clientWidth+1||Math.max(...k.map(c))-Math.min(...k.map(c))>24};
+ const tops=()=>{const k=[...b.children].filter(e=>e.offsetParent&&getComputedStyle(e).position!=='absolute');const c=e=>{const r=e.getBoundingClientRect();return r.top+r.height/2};return b.scrollWidth>b.clientWidth+1||Math.max(...k.map(e=>e.getBoundingClientRect().right))>document.documentElement.clientWidth-2||Math.max(...k.map(c))-Math.min(...k.map(c))>24};
  for(let n=0;n<9&&tops();n++)h.classList.add(L[n]);}
-let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120)});addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit();})();
+let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120)});addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit();setTimeout(fit,1200);setTimeout(fit,3500);})();
 </script>
 <script>(()=>{const h=document.querySelector('header');if(!h)return;const f=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');f();new ResizeObserver(f).observe(h)})()</script>
 <script>(()=>{const t=document.getElementById('labt');if(!t)return;const g=()=>{const r=t.querySelector('thead tr');if(r&&r.offsetHeight)t.style.setProperty('--lh1',r.offsetHeight+'px')};new ResizeObserver(g).observe(t);new MutationObserver(g).observe(t,{childList:true})})()</script>
