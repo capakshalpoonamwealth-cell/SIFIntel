@@ -401,6 +401,9 @@ details.fold[open]>summary::after{content:"–"}
 .s2b i{grid-column:1/-1;grid-row:2;height:12px;border-radius:6px;background:var(--panel);overflow:hidden}.s2b em{display:block;height:100%;border-radius:6px}.s2b b{text-align:right;font-variant-numeric:tabular-nums;font-size:16px}
 .s2p{justify-self:start;font-size:16px;font-weight:700;padding:4px 10px;border-radius:999px;margin-top:2px}.s2p.g{background:light-dark(#e3f3ea,#173d29);color:light-dark(#17693d,#8fdcae)}.s2p.r{background:light-dark(#fbe3df,#47201b);color:light-dark(#a5301f,#f4a397)}
 .s2k{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px;margin-top:12px}.s2k>span{border-radius:12px;padding:8px 9px;font-size:16px;font-weight:600;line-height:1.25}.s2k b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.sc2 .s2r{order:3;display:grid;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.sc2 .s2f{order:4;border-top:0;padding-top:0}.sc2 .s2k{order:5;grid-template-columns:1fr 1fr}
+.s2v{display:grid;grid-template-columns:1fr 1fr;gap:8px}.s2v>span{font-size:16px;font-weight:600;color:var(--ink)}.s2v>span.bm{color:var(--mute)}.s2v b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.s2bs{display:block;font-size:15px;font-weight:600;opacity:.85;margin-top:2px}
 .s2k .g{background:light-dark(#e9f6ee,#16301f);color:light-dark(#17693d,#8fdcae)}.s2k .a{background:light-dark(#fdf3d6,#3a2e10);color:light-dark(#7a5800,#f3cd6b)}.s2k .r{background:light-dark(#fbe7e3,#3d1c18);color:light-dark(#a5301f,#f4a397)}.s2k .n{background:var(--panel);color:var(--mute)}
 .rgf,.rgh{grid-column:1/-1}.rgf{display:flex;gap:8px;flex-wrap:wrap}.rgh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding:12px 16px;border-radius:14px;border-left:6px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card))}
 .rgh .ctag{font-size:17px}.rgn{font-size:17px;font-weight:700}.rgs{font-size:15.5px;font-weight:700;padding:4px 12px;border-radius:999px}.rgs.g{background:light-dark(#e3f3ea,#173d29);color:light-dark(#17693d,#8fdcae)}.rgs.r{background:light-dark(#fbe3df,#47201b);color:light-dark(#a5301f,#f4a397)}
@@ -617,15 +620,22 @@ details.fold[open]>summary::after{content:"–"}
 /* header: search beside Pulse, actions in the right corner (14 Dec) */
 .brk{display:none}
 @media(min-width:701px){
- .bar0 .brand{order:1}.bar0 nav.main{order:2}.bar0 .srch{order:3;flex:0 1 380px;min-width:220px}
- .bar0 .tgl{order:4;margin-left:auto}.bar0 .inv{order:5}.bar0 .cta2{order:6}.bar0 .more{order:7}
-}
-@media(min-width:701px) and (max-width:2100px){
- .bar0 .brand{order:1}.bar0 .tgl{order:2}.bar0 .inv{order:3}.bar0 .cta2{order:4}.bar0 .more{order:5}
- .brk{display:block;order:6;flex-basis:100%;height:0}
- .bar0 nav.main{order:7;width:auto;flex:0 1 auto}.bar0 .srch{order:8;flex:1 1 170px;min-width:170px;max-width:420px}
+ .bar0{flex-wrap:nowrap!important;gap:10px}
+ .bar0 .brand{order:1;flex:none}.bar0 nav.main{order:2;width:auto!important;flex:none;flex-wrap:nowrap!important;gap:2px}
+ .bar0 .srch{order:3;flex:1 1 300px;min-width:150px;max-width:420px}
+ .bar0 .tgl{order:4;margin-left:auto;flex:none}.bar0 .inv{order:5;flex:none}.bar0 .cta2{order:6}.bar0 .more{order:7;flex:none}
+ header.hc1 .bar0 .cta2{padding:0 12px}header.hc1 .bar0 .cta2 span{display:none}
+ header.hc2 nav.main>a,header.hc2 nav.main summary{padding:8px 8px}
+ header.hc2 .bar0 .srch{flex:1 1 46px;min-width:46px}header.hc2 .bar0 .srch input::placeholder{color:transparent}
+ header.hc3 nav.main>a,header.hc3 nav.main summary{font-size:15.5px;padding:8px 6px}
+ header.hc3 nav.main summary:after{margin-left:5px}header.hc3 .bar0 .brand img.logo{height:44px}header.hc3 .bar0 .inv{padding-inline:14px}
+ header.hc4 .bar0{flex-wrap:wrap!important}
+ header.hc4 .bar0 .tgl{order:2}header.hc4 .bar0 .inv{order:3}header.hc4 .bar0 .cta2{order:4}header.hc4 .bar0 .more{order:5}
+ header.hc4 .brk{display:block;order:6;flex-basis:100%;height:0}
+ header.hc4 .bar0 nav.main{order:7;flex:0 1 auto;flex-wrap:wrap!important}header.hc4 .bar0 .srch{order:8;flex:1 1 170px;min-width:170px;max-width:420px}
 }
 /* ---------- mobile pass (14 Dec) ---------- */
+@media(max-width:700px){.sc2 .s2l{display:block!important}}
 .rrm,.rrmc{display:none}
 .mnb{display:none}
 @media(max-width:700px){
@@ -699,7 +709,7 @@ details.fold[open]>summary::after{content:"–"}
   <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="sq" type="search" placeholder="Search SIFs, fund houses…" aria-label="Search SIFs and fund houses" autocomplete="off"><ul id="sres" hidden></ul></div>
   <div class="tgl" role="group" aria-label="Theme"><button id="tl" aria-label="Light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button><button id="td" aria-label="Dark theme"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="currentColor"/></svg></button></div>
   <button class="inv" data-inv="">Invest Now</button>
-  <a class="cta2" href="https://wa.me/919925005898"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Talk to our MFD desk</span></a>
+  <a class="cta2" href="https://wa.me/919925005898" title="Talk to our MFD desk" aria-label="Talk to our MFD desk"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Talk to our MFD desk</span></a>
   <details class="dd right more"><summary aria-label="More"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg></summary><div class="menu mx">
     <a href="https://www.poonamwealth.com/" style="--c:#e2701f"><span class="mi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span><span>About Poonam Wealth</span></a>
     <a href="mailto:wealthdesk@poonamwealth.com" style="--c:#2f6db5"><span class="mi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span>Email us<small>wealthdesk@poonamwealth.com</small></span></a>
@@ -1465,6 +1475,11 @@ function jensen(f){const s=S&&S[f.key],b=bSer(f);if(!s||!b||s.length<40)return n
   const beta=cv/vb,yrs=(new Date(pr[pr.length-1][0])-new Date(pr[0][0]))/31557600000,ann=j=>(Math.pow(pr[pr.length-1][j]/pr[0][j],1/yrs)-1)*100;
   const r={ck,alpha:ann(1)-(6.5+beta*(ann(2)-6.5)),beta,n,short:n<120};JC[f.key]=r;return r}
 const alTxt=j=>j?`${j.alpha>=0?'+':''}${j.alpha.toFixed(2)}%${j.short?'<sup class="shh" title="Short history: under 6 months of NAVs, annualised figures can swing a lot">*</sup>':''}`:'–';
+// benchmark Sharpe over the strategy's dates (first NAV to latest NAV); same method as the strategy: (annualised return - 6.5%) / annualised volatility
+function bSharpe(f){const b=bSer(f),s=S&&S[f.key];if(!b||f.sharpe==null)return null;const st=f.launch||(s&&s[0]&&s[0][0]),en=f.date;
+  const p=b.filter(x=>x[0]>=st&&x[0]<=en);if(p.length<120)return null;const r=[];for(let i=1;i<p.length;i++)r.push(p[i][1]/p[i-1][1]-1);
+  const m=r.reduce((a,c)=>a+c,0)/r.length,v=Math.sqrt(r.reduce((a,c)=>a+(c-m)**2,0)/(r.length-1))*Math.sqrt(252);
+  const yrs=(new Date(p[p.length-1][0])-new Date(p[0][0]))/31557600000,ann=Math.pow(p[p.length-1][1]/p[0][1],1/yrs)-1;return v>0?(ann-0.065)/v:null}
 function bMdd(f){const b=bSer(f),s=S&&S[f.key];if(!b)return'–';const st=f.launch||(s&&s[0]&&s[0][0]),en=f.date;let pk=0,m=0,ok=0;for(const p of b){if(p[0]<st||p[0]>en)continue;ok++;pk=Math.max(pk,p[1]);m=Math.min(m,p[1]/pk-1)}return ok>5?(m*100).toFixed(2)+'%':'–'}
 function vsBench(f,s){const el=document.getElementById('fvb');if(!el)return;
   const b=s.length?bSer(f):null;
@@ -1757,10 +1772,12 @@ function renderScores(){if(!S||!B)Promise.all([ensureSeries(),ensureBench()]).th
   const MX=Math.max(1,...top.map(f=>Math.abs(f.mdd)),...top.map(f=>Math.abs(bm(f)||0)));
   const bar=(l,v,c,cl)=>`<span class="s2b${cl}"><span>${l}</span><i><em style="width:${(Math.abs(v)/MX*100).toFixed(1)}%;background:${c}"></em></i><b>${v.toFixed(2)}%</b></span>`;
   const card=f=>{const b=bm(f),lv=lvlOf(f.vol),j=S&&B?jensen(f):null,d=b!=null?f.mdd-b:null;
-    const sh=f.sharpe,shc=sh>=1?'g':sh>=0?'a':'r',alc=j?(j.alpha>=0?'g':'r'):'n';
+    const sh=f.sharpe,bs=bSharpe(f),shc=bs!=null?(sh>=bs?'g':'r'):(sh>=1?'g':sh>=0?'a':'r'),alc=j?(j.alpha>=0?'g':'r'):'n';
+    const rb=fundB(f,'rl'),rd=rb!=null&&f.rl!=null?+f.rl.toFixed(2)-+rb.toFixed(2):null;
     return`<a class="card sc2" href="#fund-${f.key}" style="--c:${CATC[f.cat]||'#6b7280'}"><span class="s2h"><span class="s2i">Inception ${fmtD(f.launch)}</span>${lv?`<span class="h2ride l${lv}">${RD[lv]}</span>`:''}</span><h3>${esc(short(f.name))}</h3>
+    <span class="s2r"><span class="s2l">Return since inception</span><span class="s2v"><span>Strategy<b>${pt(f.rl)}</b></span><span class="bm">Benchmark<b>${rb!=null?pt(rb):'–'}</b></span></span>${rd!=null?`<span class="s2p ${rd>=0?'g':'r'}">${rd>=0?'▲ '+rd.toFixed(2)+'% ahead':'▼ '+(-rd).toFixed(2)+'% behind'}</span>`:''}</span>
     <span class="s2f"><span class="s2l">Biggest fall${RQ('mdd')}</span>${bar('Strategy',f.mdd,'var(--c)','')}${b!=null?bar('Benchmark',b,'#9aa0a6',' bm'):''}${d!=null?`<span class="s2p ${d>=0?'g':'r'}">${d>=0?'✓ '+d.toFixed(2)+'% smaller fall':'! '+(-d).toFixed(2)+'% bigger fall'}</span>`:''}</span>
-    <span class="s2k"><span class="${shc}">Sharpe${RQ('sharpe')}<b>${sh.toFixed(2)}</b></span><span class="${alc}">Jensen's alpha${RQ('alpha')}<b>${j?alTxt(j):'…'}</b></span></span></a>`};
+    <span class="s2k"><span class="${shc}">Sharpe${RQ('sharpe')}<b>${sh.toFixed(2)}</b>${bs!=null?`<small class="s2bs">Benchmark ${bs.toFixed(2)}</small>`:''}</span><span class="${alc}">Jensen's alpha${RQ('alpha')}<b>${j?alTxt(j):'…'}</b></span></span></a>`};
   const cs=CORD.filter(c=>top.some(f=>f.cat===c));
   const _scH=`<div class="rgf"><button class="chip" data-rc="all" aria-pressed="true">All</button>${cs.map(c=>`<button class="chip" data-rc="${c}" aria-pressed="false">${CAT[c]}</button>`).join('')}</div>`+cs.map(c=>{const g=top.filter(f=>f.cat===c),n=g.length,wb=g.filter(f=>bm(f)!=null).length,sm=g.filter(f=>{const x=bm(f);return x!=null&&f.mdd>=x}).length;
     return`<div class="rgh" data-c="${c}" style="--c:${CATC[c]}"><span class="ctag" style="--c:${CATC[c]}">${CAT[c]}</span><span class="rgn">${n} strateg${n===1?'y':'ies'}</span>${wb?`<span class="rgs ${sm*2>=wb?'g':'r'}">${sm} of ${wb} fell less than benchmark</span>`:''}</div>`+g.map(f=>card(f).replace('<a class="card sc2"',`<a data-c="${c}" class="card sc2"`)).join('')}).join('');for(const id of ['scores','scores2']){const e=document.getElementById(id);if(e){e.innerHTML=_scH;if(matchMedia('(max-width:700px)').matches)rcApply(e,cs[0])}};
@@ -2313,6 +2330,13 @@ load().catch(e=>{console.error('load failed',e&&e.stack||e);document.getElementB
 
 function foldArt(sel,open){const a=document.querySelector(sel);if(!a||a.dataset.f)return;a.dataset.f=1;[...a.querySelectorAll(':scope > h3')].forEach((h,i)=>{const d=document.createElement('details');d.className='fold';if(open.includes(h.textContent.trim()))d.open=true;const sm=document.createElement('summary');sm.innerHTML=h.innerHTML;d.appendChild(sm);let n=h.nextSibling;while(n&&!(n.nodeType===1&&/^H[23]$/.test(n.tagName))){const nx=n.nextSibling;d.appendChild(n);n=nx}h.replaceWith(d)})}
 foldArt('#v-method .art',[]);
+
+/* header fit: keep one row, compacting step by step (14 Dec) */
+(function(){const h=document.querySelector('header'),b=h&&h.querySelector('.bar0');if(!b)return;
+function fit(){const L=['hc1','hc2','hc3','hc4'];h.classList.remove(...L);if(innerWidth<=700)return;
+ const tops=()=>{const k=[...b.children].filter(e=>e.offsetParent&&getComputedStyle(e).position!=='absolute');return b.scrollWidth>b.clientWidth+1||Math.max(...k.map(e=>e.getBoundingClientRect().top))-Math.min(...k.map(e=>e.getBoundingClientRect().top))>24};
+ for(let n=0;n<4&&tops();n++)h.classList.add(L[n]);}
+let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120)});addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit();})();
 </script>
 </body>
 </html>
