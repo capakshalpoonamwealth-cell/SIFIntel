@@ -86,7 +86,7 @@ const CATR = {
 // Fund house profiles: neutral facts only.
 const AMCR = {
   qsif: 'quant Mutual Fund opened the SIF market: its qSIF platform ran the first SIF NFO and now offers the widest range of SIF categories. quant is known for an active, data-driven style with high portfolio turnover.',
-  Altiva: 'Edelweiss Mutual Fund launched Altiva SIF. Edelweiss MF is known for its hybrid, arbitrage and passive debt products, which fits the hedged style of its hybrid long-short strategy.',
+  Altiva: 'Edelweiss Mutual Fund launched Altiva SIF. Edelweiss MF is known for its hybrid, arbitrage and passive debt products, which fits the hedged style of its long-short strategies.',
   Magnum: 'SBI Mutual Fund, India’s largest fund house by assets, launched Magnum SIF.',
   Diviniti: 'ITI Mutual Fund launched Diviniti SIF with an equity long-short strategy.',
   Titanium: 'Tata Mutual Fund launched Titanium SIF and has since added an active asset allocator strategy.',
