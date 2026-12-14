@@ -467,6 +467,23 @@ details.fold[open]>summary::after{content:"–"}
 #tbl tr.trw td:first-child{box-shadow:inset 5px 0 0 var(--c);padding-left:16px}#tbl tr.tgrp td{background:color-mix(in srgb,var(--c) 9%,var(--bg));border-top:4px solid var(--c);padding:10px 16px;text-align:left}#tbl tr.tgrp span{font-weight:800;font-size:17px;color:color-mix(in srgb,var(--c) 75%,#000)}#tbl tr.tgrp small{color:var(--mute);margin-left:8px}
 #tbl .agec{display:table;margin:4px 0 0 auto;font-size:14px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--panel);color:var(--mute)}#tbl .mfp{display:inline-block;font-weight:800;padding:2px 9px;border-radius:8px;background:color-mix(in srgb,#c0392b 11%,transparent);color:#a5301f}#tbl td .rbk{display:block;white-space:nowrap}
 @media(max-width:760px){#tbl tr.trw td.tnm{padding-inline-start:16px}#tbl tr.trw td.tnm::before{display:none}#tbl tr.trw td.tnm .nm{white-space:normal!important}#tbl .rc,#tbl .rbar{align-items:flex-start}#tbl td.sm{font-size:inherit}#tbl .agec{display:inline-block;margin:0 0 0 8px}#tbl tr.tgrp{display:block}#tbl tr.tgrp td{display:block;padding-inline-start:16px}#tbl tr.tgrp td::before{display:none}#tbl td.tinv{padding-inline-start:8em}}
+.ab .abh{margin-bottom:22px}.ab .abh h2{margin:8px 0 4px}
+.abp{display:grid;grid-template-columns:1fr;gap:20px}@media(min-width:900px){.abp{grid-template-columns:1fr 1fr}}
+.abc{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center;background:var(--card,#fff);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.05);border-top:5px solid #f2943a}
+.abc+.abc{border-top-color:#2e8a57}
+.abimg{width:180px;height:220px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#fff3e6,#f7c948 140%)}.abimg img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+.abtx small{text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#b05a12;font-size:14px}.abtx h3{margin:4px 0 10px;font-size:26px}
+.abch{display:flex;flex-wrap:wrap;gap:8px}.abch span{font-size:15px;font-weight:700;padding:4px 12px;border-radius:999px;background:#fff3e6;color:#8a4310}
+.abtx blockquote{margin:14px 0 0;padding:10px 14px;border-left:4px solid #f2943a;background:#fffaf3;border-radius:0 12px 12px 0;font-style:italic;font-size:17px}
+.abst{display:grid;grid-template-columns:1fr 1fr;gap:10px}.abst div{background:#eef7f1;border-radius:12px;padding:10px 12px}.abst b{display:block;font-size:24px;color:#1f6b40;font-family:Satoshi,Inter,sans-serif}.abst span{font-size:15px;color:var(--mute)}
+.abs{margin:34px 0 14px;font-size:22px}
+.abl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(min-width:1000px){.abl{grid-template-columns:repeat(4,1fr)}}
+.abl div{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:16px;background:color-mix(in srgb,var(--c) 6%,#fff)}.abl i{font-style:normal;font-size:26px;display:block}.abl b{display:block;margin:6px 0 2px;font-size:17px}.abl span{font-size:15px;color:var(--mute)}
+.abw{display:grid;grid-template-columns:1fr;gap:14px;margin:24px 0}@media(min-width:900px){.abw{grid-template-columns:1fr 1fr}}
+.abw div{border-radius:16px;padding:16px 18px}.abw .g{background:#eef7f1;border-left:5px solid #2e8a57}.abw .r{background:#fdf0ee;border-left:5px solid #c0392b}.abw b{font-size:17px}.abw .g b{color:#1f6b40}.abw .r b{color:#a5301f}.abw p{margin:6px 0 0;font-size:16px}
+.abf{margin:8px 0}
+.abk{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px;padding:18px 20px;border-radius:18px;background:linear-gradient(100deg,#1d2125,#3a2a1c 60%,#e2701f)}.abk div{flex:1;min-width:220px;color:#fff}.abk b{display:block;font-size:20px}.abk span{opacity:.85;font-size:15px}.abk .btn{background:#f7c948;color:#1d2125}.abk .btn.ghost{background:transparent;color:#fff;border:1px solid #fff8}
+@media(max-width:560px){.abc{grid-template-columns:1fr}.abimg{width:100%;height:300px}}
 </style>
 </head>
 <body>
@@ -749,19 +766,27 @@ details.fold[open]>summary::after{content:"–"}
 </article></div></section></div>
 
 <!-- ANALYST -->
-<div class="view" id="v-analyst" hidden><section><div class="w"><article class="art">
-  <span class="tag">About us and disclosures</span>
-  <h2 style="margin-top:8px">About SIFable</h2>
-  <p class="lede">SIFable is run by Poonam Wealth (CA Pakshal Shah), AMFI-registered Mutual Fund Distributor, ARN-349123, Gujarat, India.</p>
-  <p>The aim is to help investors and their families understand Specialized Investment Funds in India, using official data, SEBI's rules and plain language.</p>
-  <h3>About the founder</h3>
-  <p><b>CA Pakshal Shah</b> is a Chartered Accountant and AMFI-registered Mutual Fund Distributor (ARN-349123). Before joining Poonam Wealth, Pakshal spent six years in investment banking and audit, work that meant reading company accounts line by line, testing numbers against their source and looking at capital markets from the inside.</p>
-  <p>Poonam Wealth is a family firm with more than three decades in investments and insurance, founded by Dhansukh Shah, CFP. It serves more than 1,200 families, over 300 of them retired, and runs a financial literacy programme for students. Pakshal brings a capital-markets view and a newer generation's approach to the firm's long-standing, disciplined way of investing.</p>
-  <p><b>A Chartered Accountant's lens on SIFs.</b> Audit teaches you to ask what sits behind a headline number. SIFable applies that habit to Specialized Investment Funds: each return is shown beside its benchmark over the same dates, risk is shown next to return, every figure is recalculated from AMFI's published NAVs, and the rules are read from SEBI's own circulars. SIFs are new, can take long and short positions and need at least ₹10 lakh per investor, so investors deserve clear, comparable facts before they decide. SIFable exists to put those facts in one place.</p>
-  <h3>How the notes are written</h3><ul><li>Every number is calculated from AMFI's published NAVs, using the method set out in our <a href="#method">methodology</a>.</li><li>Rules and facts are taken from SEBI circulars and FAQs, fund house documents and reputable financial news, and every note lists its sources.</li><li>Notes explain how categories and strategies work and how they have behaved. They do not give scores, ratings, rankings, price targets or buy, sell or hold calls on any scheme.</li></ul>
-  <h3>Who we are, and who we are not</h3><p>Poonam Wealth is an AMFI-registered Mutual Fund Distributor (ARN-349123), including for Specialized Investment Funds. We are not registered with SEBI as an Investment Adviser or a Research Analyst. SIFable provides information only and is not investment advice, a research report or a recommendation to buy, sell or hold any scheme.</p><h3>Commission disclosure</h3><p>As a distributor, Poonam Wealth receives commission from fund houses on investments made through it, including trail commission on Regular plans of SIFs. The commission can differ between fund houses and strategies. Details of the commission we earn on any scheme are available on request, and are also shown in your consolidated account statement. You can also invest in Direct plans, which carry no distributor commission, without us.</p><h3>Before you invest</h3><p>Mutual Fund / SIF investments are subject to market risks, read all scheme and investment strategy related documents carefully. Past performance may or may not be sustained in future. Consider your own situation, or speak to a SEBI-registered Investment Adviser for personalised advice.</p>
-  <h3>Contact</h3><p>Email wealthdesk@poonamwealth.com · Phone +91 99250 05898 · <a href="https://wa.me/919925005898">WhatsApp</a></p>
-</article></div></section></div>
+<div class="view" id="v-analyst" hidden><section><div class="w ab">
+  <div class="abh"><span class="tag">About us and disclosures</span><h2>About SIFable</h2><p class="lede">Clear, checked facts on Specialized Investment Funds, from Poonam Wealth, Gujarat, India.</p></div>
+  <div class="abp">
+    <div class="abc"><div class="abimg"><img src="https://poonamwealth.com/assets/9ca63bc7de534b41450fc75869c66aedfe23e290-CGM8SWr8.png" alt="CA Pakshal Shah" loading="lazy" decoding="async"></div><div class="abtx"><small>Runs SIFable</small><h3>CA Pakshal Shah</h3><div class="abch"><span>Chartered Accountant</span><span>6 years in investment banking and audit</span><span>AMFI-registered MFD · ARN-349123</span></div><blockquote>“Audit teaches you to ask what sits behind a headline number. SIFable puts that habit to work on SIFs.”</blockquote></div></div>
+    <div class="abc"><div class="abimg"><img src="https://poonamwealth.com/assets/a71fe7a544c96fb9ae4ff2b935fa9eb00b46c6cd-BdxNxZyi.png" alt="Dhansukh Shah" loading="lazy" decoding="async"></div><div class="abtx"><small>Founder, Poonam Wealth</small><h3>Dhansukh Shah, CFP</h3><div class="abst"><div><b>30+</b><span>years in investments</span></div><div><b>1,200+</b><span>families served</span></div><div><b>300+</b><span>retired families</span></div><div><b>🎓</b><span>student literacy programme</span></div></div></div></div>
+  </div>
+  <h3 class="abs">The CA lens: how every number is checked</h3>
+  <div class="abl">
+    <div style="--c:#e2701f"><i>⚖️</i><b>Benchmark beside every return</b><span>Same dates, difference shown</span></div>
+    <div style="--c:#2f6db5"><i>📉</i><b>Risk next to return</b><span>Volatility and biggest fall</span></div>
+    <div style="--c:#2e8a57"><i>🧮</i><b>Recalculated from AMFI NAVs</b><span>Every figure rechecked</span></div>
+    <div style="--c:#7b4fc4"><i>📜</i><b>Rules from SEBI circulars</b><span>Sources listed on every note</span></div>
+  </div>
+  <div class="abw">
+    <div class="g"><b>✓ We are</b><p>An AMFI-registered Mutual Fund Distributor (ARN-349123), including for SIFs.</p></div>
+    <div class="r"><b>✕ We are not</b><p>A SEBI-registered Investment Adviser or Research Analyst. No ratings, rankings or buy/sell calls. SIFable is information, not advice. <a href="#method">How numbers are calculated</a></p></div>
+  </div>
+  <details class="fold abf"><summary>Commission disclosure</summary><p>As a distributor, Poonam Wealth receives commission from fund houses on investments made through it, including trail commission on Regular plans of SIFs. The commission can differ between fund houses and strategies. Details of the commission we earn on any scheme are available on request, and are also shown in your consolidated account statement. You can also invest in Direct plans, which carry no distributor commission, without us.</p></details>
+  <details class="fold abf"><summary>Before you invest</summary><p>Mutual Fund / SIF investments are subject to market risks, read all scheme and investment strategy related documents carefully. Past performance may or may not be sustained in future. Consider your own situation, or speak to a SEBI-registered Investment Adviser for personalised advice.</p></details>
+  <div class="abk"><div><b>Talk to us</b><span>wealthdesk@poonamwealth.com · +91 99250 05898</span></div><a class="btn" href="https://wa.me/919925005898" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" href="mailto:wealthdesk@poonamwealth.com">Email us</a></div>
+</div></section></div>
 
 <!-- FUNDS -->
 <div class="view" id="v-funds" hidden><section><div class="w">
@@ -2022,7 +2047,7 @@ load().catch(e=>{console.error('load failed',e&&e.stack||e);document.getElementB
 }
 
 function foldArt(sel,open){const a=document.querySelector(sel);if(!a||a.dataset.f)return;a.dataset.f=1;[...a.querySelectorAll(':scope > h3')].forEach((h,i)=>{const d=document.createElement('details');d.className='fold';if(open.includes(h.textContent.trim()))d.open=true;const sm=document.createElement('summary');sm.innerHTML=h.innerHTML;d.appendChild(sm);let n=h.nextSibling;while(n&&!(n.nodeType===1&&/^H[23]$/.test(n.tagName))){const nx=n.nextSibling;d.appendChild(n);n=nx}h.replaceWith(d)})}
-foldArt('#v-method .art',[]);foldArt('#v-analyst .art',['About the founder','Who we are, and who we are not']);
+foldArt('#v-method .art',[]);
 </script>
 </body>
 </html>
