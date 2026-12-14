@@ -1194,7 +1194,7 @@ function renderHome(){
   // categories: medians over seasoned strategies
   const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
   const list=Object.entries(CAT).filter(([k])=>F.some(f=>f.cat===k)).map(([k,v])=>{const all=F.filter(f=>f.cat===k),w=all.filter(f=>f.m6!=null);return{k,v,a:med(w.map(f=>f.m6)),vol:med(w.map(f=>f.vol)),mdd:med(w.map(f=>f.mdd)),n:all.length,s:w.length}});
-  document.getElementById('catcards').innerHTML=list.map(c=>`<a class="cat" href="#lab" data-labc="${c.k}"><h3>${c.v}</h3><b>${c.a!=null?pt(c.a):'New'}</b><p>${c.a!=null?`Benchmark ${(()=>{const x=catB(c.k);const v=x&&x.a?serRet(x.a,'m6'):null;return v!=null?pt(v):'–'})()} · median 6M of the ${c.s} of ${c.n} strategies with a full 6 months`:`${c.n} strateg${c.n>1?'ies':'y'}, none with 6 months of NAVs yet`}${c.vol!=null?` · median volatility ${c.vol.toFixed(1)}% · median worst fall ${c.mdd.toFixed(1)}%`:''}</p></a>`).join('');
+  document.getElementById('catcards').innerHTML=list.map(c=>`<a class="cat" href="#lab-${c.k}" data-labc="${c.k}"><h3>${c.v}</h3><b>${c.a!=null?pt(c.a):'New'}</b><p>${c.a!=null?`Benchmark ${(()=>{const x=catB(c.k);const v=x&&x.a?serRet(x.a,'m6'):null;return v!=null?pt(v):'–'})()} · median 6M of the ${c.s} of ${c.n} strategies with a full 6 months`:`${c.n} strateg${c.n>1?'ies':'y'}, none with 6 months of NAVs yet`}${c.vol!=null?` · median volatility ${c.vol.toFixed(1)}% · median worst fall ${c.mdd.toFixed(1)}%`:''}</p></a>`).join('');
   document.getElementById('homenotes').innerHTML=noteCards(3);
   // launches
   const m={};for(const f of F)if(f.launch){const k=f.launch.slice(0,7);m[k]=(m[k]||0)+1}
@@ -1683,7 +1683,7 @@ function renderFinder(){
     '100':'With ₹25 lakh to ₹1 crore you can meet the ₹10 lakh minimum at several fund houses, so you can spread across fund houses and categories rather than relying on one manager. SIFs are usually one part of a wider portfolio, not all of it.',
     max:'Above ₹1 crore, PMS (minimum ₹50 lakh) and Category III AIFs (minimum ₹1 crore) are also open to you. SIFs differ from both: they are regulated as mutual fund products, with daily or interval NAVs, mutual fund taxation and published portfolios. Comparing costs, taxation and lock-ins side by side is worth doing before deciding.'}[ans.amt];
   const why=f=>[`Launched ${f.launch?fmtD(f.launch):'–'}`,f.interval?'Interval: redeem only on set days':'Daily redemption',f.mdd!=null?`Worst fall so far ${f.mdd.toFixed(1)}%`:'',f.vol!=null?`Volatility ${f.vol.toFixed(1)}%`:''].filter(Boolean).join(' · ');
-  el.innerHTML=`<h3>Categories generally designed for these needs</h3><ul>${cats.map(c=>`<li><b>${CAT[c]}</b>${RES.CATR[c]?': '+esc(RES.CATR[c].suits):''} <a href="#lab" data-labc="${c}">How it works</a></li>`).join('')}</ul><p class="note">${amtNote}</p>${fallNote?`<p class="note">${fallNote}</p>`:''}
+  el.innerHTML=`<h3>Categories generally designed for these needs</h3><ul>${cats.map(c=>`<li><b>${CAT[c]}</b>${RES.CATR[c]?': '+esc(RES.CATR[c].suits):''} <a href="#lab-${c}" data-labc="${c}">How it works</a></li>`).join('')}</ul><p class="note">${amtNote}</p>${fallNote?`<p class="note">${fallNote}</p>`:''}
   ${list.length?`<h3 style="margin-top:18px">Strategies in these categories (A to Z)</h3><div class="res">${list.map(f=>`<a class="card" href="#fund-${f.key}"><div><span class="ctag" style="--c:${CATC[f.cat]||'#6b7280'}">${CAT[f.cat]||''}</span><h3 style="margin-top:6px">${esc(f.name)}</h3><div class="sm mute">${esc(why(f))}</div></div></a>`).join('')}</div>`:'<p class="mute">No strategy in these categories has launched yet.</p>'}
   <div class="card" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><h3>Want to talk it through?</h3><p class="mute" style="margin:4px 0 0">Speak to our MFD desk. AMFI-registered Mutual Fund Distributor, ARN-349123.</p></div><a class="btn" href="https://wa.me/919925005898">WhatsApp us</a></div>
   <p class="note">Listed alphabetically, not ranked. Past performance may or may not be sustained in future. SIFs need at least ₹10 lakh per fund house. ${DISC}</p>`;
@@ -1753,7 +1753,7 @@ function renderLab(){
   if(!F.some(f=>f.cat===labC))labC=cats[0][0];
   document.getElementById('labc').innerHTML=cats.map(([k,v])=>`<button role="tab" data-c="${k}" aria-selected="${k===labC}">${v}<span>${F.filter(f=>f.cat===k).length}</span></button>`).join('')+'<button role="tab" disabled style="opacity:.55">Debt<span>coming</span></button>';
   const rows=F.filter(f=>f.cat===labC);
-  document.getElementById('labh').textContent=`${CAT[labC]}: ${rows.length} strategies side by side`;
+  document.getElementById('labh').textContent=`${CAT[labC]}: ${rows.length} ${rows.length===1?"strategy":"strategies"} side by side`;
   document.getElementById('labasof').textContent='Data as of '+fmtD(asof);
   const avg=k=>{const w=rows.filter(f=>f[k]!=null);return w.length?w.reduce((s,f)=>s+f[k],0)/w.length:null};
   const best=(k,lo)=>rows.filter(f=>f[k]!=null).sort((a,b)=>lo?a[k]-b[k]:b[k]-a[k])[0];
@@ -1781,7 +1781,7 @@ function renderLab(){
     <tr>${cols.map(([k,l,t],i)=>`<th class="${t==='r'?'g-r':'g-v'}${(i===0||(t==='v'&&cols[i-1][2]==='r'))?' sep':''}"><button data-k="${k}" style="background:none;border:0;color:inherit;font:inherit;min-height:32px">${l}${labS===k?(labD<0?' ↓':' ↑'):''}</button></th>`).join('')}</tr></thead>
     <tbody>${list.map(f=>`<tr><td class="nm"><a href="#fund-${f.key}">${esc(sifB(f.brand))}</a><small>${[amcOf(f),f.interval?'interval':''].filter(Boolean).map(esc).join(' · ')}</small>${f.meta&&f.meta.managers?`<small>${esc(f.meta.managers.slice(0,2).join(', '))}${f.meta.managers.length>2?' +'+(f.meta.managers.length-2):''}</small>`:''}</td><td class="sm" style="white-space:nowrap">${f.launch?new Date(f.launch+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'}):'–'}</td><td class="sm" title="${f.aumD?'As on '+fmtD(f.aumD)+', AMC factsheet':'Month-end factsheet awaited'}">${f.aum!=null?Math.round(f.aum).toLocaleString('en-IN')+(''):'–'}</td><td style="white-space:nowrap">${lvlHtml(f.vol)}</td>${cols.map(([k,,t],i)=>`<td class="${(i===0||(t==='v'&&cols[i-1][2]==='r'))?'sep':''}">${shade(k,f[k],t)}</td>`).join('')}</tr>`).join('')}${(()=>{const bl=[...new Map(rows.filter(f=>bSer(f)).map(f=>[bLab(f).toLowerCase().replace(/\(category benchmark\)|\btri\b|index|-/g,'').replace(/[^a-z0-9%+]/g,''),f])).values()];if(!bl.length)return'';const KV={y1:'y1',m6:'m6',m3:'m3',m1:'m1',v_y1:'y1',v_m6:'m6',v_m3:'m3',v_m1:'m1'};const bc=(a,k,t)=>{if(k==='rl'||k==='vol')return'<span class="na" title="Each strategy has its own inception date; see its page">–</span>';const v=t==='r'?serRet(a,KV[k]):serVol(a,KV[k]);return v==null?'<span class="na">–</span>':`<span class="pill bpill">${t==='r'?pt(v):v.toFixed(2)+'%'}</span>`};return`<tr class="bsep"><td colspan="${4+cols.length}">Benchmarks of these strategies, same periods</td></tr>`+bl.map(f=>{const a=bSer(f);return`<tr class="brt"><td class="nm">${esc(bShort(bName(f)).replace(/ \(.*$/,''))}<small>Benchmark for ${rows.filter(x=>bSer(x)===bSer(f)).map(x=>esc(x.brand)).join(', ')}</small></td><td></td><td></td><td></td>${cols.map(([k,,t],i)=>`<td class="${(i===0||(t==='v'&&cols[i-1][2]==='r'))?'sep':''}">${bc(a,k,t)}</td>`).join('')}</tr>`}).join('')})()}</tbody>`;
 }
-document.getElementById('labc').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){labC=b.dataset.c;labS=null;renderLab()}});
+document.getElementById('labc').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){labC=b.dataset.c;labS=null;history.replaceState(null,'','#lab-'+labC);renderLab()}});
 document.getElementById('labv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;labV=b.dataset.v;for(const x of document.querySelectorAll('#labv button'))x.setAttribute('aria-pressed',x===b);renderLab()});
 document.getElementById('labt').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if(labS===k)labD*=-1;else{labS=k;labD=k.startsWith('v')?1:-1}renderLab()});
 
@@ -1849,7 +1849,7 @@ function noteCards(n){return allNotes().slice(0,n||99).map(x=>{const [c,ic]=NTAG
 function renderResearch(){
   document.getElementById('allnotes').innerHTML=noteCards();
   const RD=['','Calm','Steady','Moderate','Bumpy','Very bumpy'];
-  document.getElementById('catnotes').innerHTML=CORD.filter(c=>RES.CATR[c]&&F.some(f=>f.cat===c)).map(c=>{const n=F.filter(f=>f.cat===c).length,lv=lvlOf(medOf(F.filter(f=>f.cat===c&&f.vol!=null).map(f=>f.vol)));return`<a class="card ncard2 cg" href="#lab" data-labc="${c}" style="--c:${CATC[c]}"><span class="nh">${nIcon('ca')}<span class="nt">Category guide</span></span><h3>${CAT[c]}</h3><p>${CDESC[c]}</p><span class="cgf"><span><b>${n}</b> strateg${n===1?'y':'ies'}</span><span><b>Up to 25%</b> bets on falls</span>${lv?`<span class="h2ride l${lv}">Ride: ${RD[lv]}</span>`:''}</span><span class="nf"><span class="nrt">How it earns · risks</span><span class="ngo">Open →</span></span></a>`}).join('');
+  document.getElementById('catnotes').innerHTML=CORD.filter(c=>RES.CATR[c]&&F.some(f=>f.cat===c)).map(c=>{const n=F.filter(f=>f.cat===c).length,lv=lvlOf(medOf(F.filter(f=>f.cat===c&&f.vol!=null).map(f=>f.vol)));return`<a class="card ncard2 cg" href="#lab-${c}" data-labc="${c}" style="--c:${CATC[c]}"><span class="nh">${nIcon('ca')}<span class="nt">Category guide</span></span><h3>${CAT[c]}</h3><p>${CDESC[c]}</p><span class="cgf"><span><b>${n}</b> strateg${n===1?'y':'ies'}</span><span><b>Up to 25%</b> bets on falls</span>${lv?`<span class="h2ride l${lv}">Ride: ${RD[lv]}</span>`:''}</span><span class="nf"><span class="nrt">How it earns · risks</span><span class="ngo">Open →</span></span></a>`}).join('');
 }
 document.getElementById('catnotes').addEventListener('click',e=>{const a=e.target.closest('[data-labc]');if(a){labC=a.dataset.labc;labS=null}});
 function renderNote(id){
@@ -1886,7 +1886,7 @@ function renderHome2(){
   const catAum=c=>lm?lm.cats.filter(x=>amfiCat(x.n)===c).reduce((s,x)=>s+x.aum,0):null;
   const cards=ORD.map(c=>{const a=IX&&IX[c];const ok=a&&a[0][0]<=st6;const r=ok?bBetween(a,st6,last):null;const xb=catB(c);const b=ok&&xb&&xb.a?bBetween(xb.a,st6,last):null;
     const n=F.filter(f=>f.cat===c).length,w=F.filter(f=>f.cat===c&&f.vol!=null).map(f=>f.vol),lv=lvlOf(medOf(w)),ca=catAum(c);
-    return`<a class="h2c" href="#lab" data-labc="${c}" style="--c:${CATC[c]}"><div class="h2ch"><h3>${CAT[c]}</h3><span class="h2n">${n} strateg${n===1?'y':'ies'}</span></div><p>${DESC[c]}</p>
+    return`<a class="h2c" href="#lab-${c}" data-labc="${c}" style="--c:${CATC[c]}"><div class="h2ch"><h3>${CAT[c]}</h3><span class="h2n">${n} strateg${n===1?'y':'ies'}</span></div><p>${DESC[c]}</p>
       <div class="h2cf"><div><small>Last 6 months</small><b class="${r==null?'':r>=0?'up':'down'}">${r!=null?pt(r):'Too new'}</b><span>Benchmark ${b!=null?pt(b):'–'}</span>${r!=null&&b!=null?dPill(r-b,r-b>=0,2,'%'):''}</div><div><small>Share of SIF money</small><b>${ca!=null&&lm?(ca/lm.total.aum<.005?'<1':Math.round(ca/lm.total.aum*100))+'%':'–'}</b><span>${ca!=null?crore(ca):''}</span></div></div>
       <div class="h2cr">${lv?`<span class="h2ride l${lv}">Ride: ${RIDE[lv]}</span>`:''}<span class="h2go">See strategies →</span></div></a>`}).join('');
   // ---------- analytics ----------
@@ -2133,7 +2133,8 @@ function route(){
   if(!F.length)return;
   const h=location.hash.slice(1)||'home';
   if(h==='homenew'){history.replaceState(null,'','#home');}
-  let v=h.startsWith('fund-')?'fund':h.startsWith('note-')?'note':h.startsWith('pulse-')?'issue':(VIEWS.includes(h)?h:'home');
+  if(h.startsWith('lab-')&&CAT[h.slice(4)]){labC=h.slice(4);labS=null}
+  let v=h.startsWith('fund-')?'fund':h.startsWith('lab-')?'lab':h.startsWith('note-')?'note':h.startsWith('pulse-')?'issue':(VIEWS.includes(h)?h:'home');
   if(v==='home'||v==='homenew')v='homenew';
   for(const x of VIEWS)document.getElementById('v-'+x).hidden=x!==v;
   for(const a of document.querySelectorAll('#nav>a'))a.classList.toggle('on',a.getAttribute('href')==='#'+(v==='homenew'?'home':v));for(const d of document.querySelectorAll('header details'))d.open=false;
