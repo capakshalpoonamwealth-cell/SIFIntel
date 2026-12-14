@@ -505,7 +505,7 @@ details.fold[open]>summary::after{content:"–"}
       <a href="#lab">Category Hub<small>Returns and volatility, category by category</small></a>
       <a href="#finder">Category Finder<small>Match SIF categories to your needs</small></a>
       <a href="#amcs">Fund houses<small>Every AMC and its strategies</small></a>
-      <a href="#home" data-go="heat">Month by month<small>Returns heatmap</small></a>
+      <a href="#performance" data-go="heat">Month by month<small>Returns heatmap</small></a>
     </div></details>
     <details class="dd"><summary>Compare</summary><div class="menu">
       <a href="#compare">Compare strategies<small>Up to 4, side by side</small></a>
@@ -611,12 +611,6 @@ details.fold[open]>summary::after{content:"–"}
     <div class="g3" id="scores"></div>
   </div></section>
 
-  <section><div class="w">
-    <div class="head"><div><h2 id="heat-h">Month by month</h2><p class="lede">Calendar-month returns · green rose, red fell</p></div><div class="tabs" id="heatc"></div></div>
-    <div class="tabs" id="heatm" style="margin:-4px 0 12px"><button class="chip" data-m="abs" aria-pressed="true">Absolute returns</button><button class="chip" data-m="rel" aria-pressed="false">Vs benchmark (strategy minus its benchmark)</button></div>
-    <div class="scroll"><table class="heat" id="heat"></table></div>
-    <p class="sm mute" id="heatn" style="margin-top:8px"></p>
-  </div></section>
 
   <section class="alt"><div class="w">
     <div class="head"><div><h2>Learning notes</h2><p class="lede">Notes on SIF rules, strategies and categories, with sources.</p></div><a class="btn" href="#research">All notes</a></div>
@@ -809,7 +803,13 @@ details.fold[open]>summary::after{content:"–"}
   <div class="head"><div><h2 id="perfh">Returns over a common window</h2><p class="lede" id="perfl"></p></div><div class="tabs" id="perfper"></div></div>
   <div class="ctrl" id="perfcat"></div>
   <div id="perfbars"></div>
-</div></section></div>
+</div></section>
+  <section class="alt"><div class="w">
+    <div class="head"><div><h2 id="heat-h">Month by month</h2><p class="lede">Calendar-month returns · green rose, red fell</p></div><div class="tabs" id="heatc"></div></div>
+    <div class="tabs" id="heatm" style="margin:-4px 0 12px"><button class="chip" data-m="abs" aria-pressed="true">Absolute returns</button><button class="chip" data-m="rel" aria-pressed="false">Vs benchmark (strategy minus its benchmark)</button></div>
+    <div class="scroll"><table class="heat" id="heat"></table></div>
+    <p class="sm mute" id="heatn" style="margin-top:8px"></p>
+  </div></section></div>
 
 <!-- COMPARE -->
 <div class="view" id="v-compare" hidden><section><div class="w">
@@ -1048,7 +1048,7 @@ async function load(){
   renderHomeCharts();route();
   IX=await fetch('data/index.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
   renderIndex();renderWeek();ensureBench().then(()=>{renderIndex();renderMethodBench();renderMkt()});renderMkt();
-  if(/^#pulse-|^#homenew/.test(location.hash))route();
+  if(/^#pulse-|^#homenew|^#home$|^$/.test(location.hash))route();
   if(false){const L=IX.ALL;document.getElementById('s3').textContent=pt(L[L.length-1][1]-100);document.getElementById('s3l').textContent='SIF Index since '+new Date(L[0][0]+'T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'})}
 }
 let B=null,AU=null;
@@ -1762,7 +1762,7 @@ function renderNote(id){
   el.innerHTML=`<a href="#research" class="sm">← All notes</a><br><span class="tag" style="margin-top:14px">${esc(n.tag)}</span><h2 style="margin-top:8px">${esc(n.t)}</h2>${by()}<p class="lede">${esc(n.d)}</p>${body}<p class="src">${DISC} Sources: ${srcLinks(n.src||[])}</p>`;
 }
 
-// ---------- Home (new design, preview at #homenew) ----------
+// ---------- Home (main Home since 14 Dec; old #v-home kept hidden as data source for #scores) ----------
 function renderHome2(){
   const el=document.getElementById('h2');if(!el)return;
   if(!B){ensureBench().then(()=>{if(B)renderHome2()})}
@@ -2035,9 +2035,11 @@ const VIEWS=['homenew','ratios','nfo','pulse','issue','research','note','method'
 function route(){
   if(!F.length)return;
   const h=location.hash.slice(1)||'home';
-  const v=h.startsWith('fund-')?'fund':h.startsWith('note-')?'note':h.startsWith('pulse-')?'issue':(VIEWS.includes(h)?h:'home');
+  if(h==='homenew'){history.replaceState(null,'','#home');}
+  let v=h.startsWith('fund-')?'fund':h.startsWith('note-')?'note':h.startsWith('pulse-')?'issue':(VIEWS.includes(h)?h:'home');
+  if(v==='home'||v==='homenew')v='homenew';
   for(const x of VIEWS)document.getElementById('v-'+x).hidden=x!==v;
-  for(const a of document.querySelectorAll('#nav>a'))a.classList.toggle('on',a.getAttribute('href')==='#'+v);for(const d of document.querySelectorAll('header details'))d.open=false;
+  for(const a of document.querySelectorAll('#nav>a'))a.classList.toggle('on',a.getAttribute('href')==='#'+(v==='homenew'?'home':v));for(const d of document.querySelectorAll('header details'))d.open=false;
   if(v==='homenew'){renderHome2();try{renderScores()}catch(e){}}
   if(v==='funds')renderFunds();
   if(v==='research')renderResearch();
