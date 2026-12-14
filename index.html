@@ -486,6 +486,8 @@ details.fold[open]>summary::after{content:"–"}
 @media(max-width:560px){.abc{grid-template-columns:1fr}.abimg{width:100%;height:300px}}
 #scores,#scores2{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:700px){#scores,#scores2{grid-template-columns:repeat(2,minmax(0,1fr))}#scores>:last-child:nth-child(odd),#scores2>:last-child:nth-child(odd){grid-column:1/-1}}@media(min-width:1100px){#scores,#scores2{grid-template-columns:repeat(5,minmax(0,1fr))}#scores>:last-child:nth-child(odd),#scores2>:last-child:nth-child(odd){grid-column:auto}}
 .rmtr{display:inline-flex;align-items:flex-end;gap:6px;vertical-align:middle;color:var(--ink)}.rmtr svg{display:block}.rmtr em{font-style:normal;font-weight:800;font-size:15px;line-height:1.2}
+.cap{display:grid;gap:12px;margin-top:12px}.caph,.capr{display:grid;grid-template-columns:7.4em 1fr 1fr;gap:14px;align-items:center}.caph span{font-weight:800;font-size:15px}.caph small{display:block;font-weight:500;color:var(--mute);font-size:14px}.capr b{color:color-mix(in srgb,var(--c) 72%,light-dark(#000,#fff));font-size:15.5px}.capr span{display:grid;grid-template-columns:1fr 2.4em;gap:6px;align-items:center;font-weight:800;font-size:17px;text-align:right;font-variant-numeric:tabular-nums}.capr i{height:12px;border-radius:6px;background:var(--panel);overflow:hidden;display:block}.capr em{display:block;height:100%;border-radius:6px}.capr .r em{background:#d0533f}.capr .g em{background:#2e8a57}.capr .r,.caph .r,.anp b.r{color:light-dark(#b3261e,#f2988a)}.capr .g,.caph .g,.anp b.g{color:light-dark(#17804a,#7fd3a0)}
+@media(min-width:1100px){.gl6{grid-template-columns:repeat(6,minmax(0,1fr))!important}}@media(min-width:700px) and (max-width:1099px){.gl6{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
@@ -910,7 +912,7 @@ details.fold[open]>summary::after{content:"–"}
   </div></section>
   <section><div class="w">
     <h2 id="gloss">Glossary</h2>
-    <div class="g3" style="margin-top:16px">
+    <div class="g3 gl6" style="margin-top:16px">
       <div class="card"><h3>NAV</h3><p class="mute">Net asset value per unit, published every business day.</p></div>
       <div class="card"><h3>Long-short</h3><p class="mute">Buying assets expected to rise and selling short those expected to fall.</p></div>
       <div class="card"><h3>Max fall (drawdown)</h3><p class="mute">The biggest drop from a previous high. Shows how bad it got.</p></div>
@@ -1827,20 +1829,21 @@ function renderHome2(){
     const n5avg=dn.length?dn.reduce((a,d)=>a+n5[d],0)/dn.length:null,n5up=up.length?up.reduce((a,d)=>a+n5[d],0)/up.length:null;
     const barsH=(arr,nv,neg)=>{if(!arr.length)return'';const mx=Math.max(Math.abs(nv),...arr.map(k=>Math.abs(k.v)));const row=(l,v,c)=>`<div class="cu"><span style="color:color-mix(in srgb,${c} 72%,light-dark(#000,#fff))">${l}</span><i><em style="width:${(Math.abs(v)/mx*100).toFixed(1)}%;background:${c}"></em></i><b class="${v<0?'r':'g'}">${pt(v)}</b></div>`;return row('Nifty 500',nv,'#777')+arr.map(k=>row(CATS[k.c],k.v,CATC[k.c])).join('')};
     const cushH=()=>barsH(cush,n5avg),liftH=()=>barsH(lift,n5up);
+    const capH=()=>{if(!cush.length||!n5avg||!n5up)return'';const L={};for(const k of lift)L[k.c]=k.v;return`<div class="cap"><div class="caph"><span></span><span class="r">▼ Bad days<small>fell, per ₹100</small></span><span class="g">▲ Good days<small>rose, per ₹100</small></span></div>${cush.map(k=>{const dc=k.v/n5avg*100,uc=L[k.c]!=null?L[k.c]/n5up*100:null;return`<div class="capr" style="--c:${CATC[k.c]}"><b>${CATS[k.c]}</b><span class="r"><i><em style="width:${Math.min(100,Math.max(0,dc)).toFixed(0)}%"></em></i>₹${Math.round(dc)}</span><span class="g">${uc==null?'–':`<i><em style="width:${Math.min(100,Math.max(0,uc)).toFixed(0)}%"></em></i>₹${Math.round(uc)}`}</span></div>`}).join('')}</div>`};
     // E. month strip: index vs benchmark, last 12 full months
     const cm=asof.slice(0,7),months=[];{let [yy,mm]=cm.split('-').map(Number);for(let i=0;i<12;i++){mm--;if(!mm){mm=12;yy--}const id=`${yy}-${String(mm).padStart(2,'0')}`;if(pmEnd(id)>=AL[0][0])months.unshift(id)}}
     const strip=months.map(m=>{const a=bMonth(AL,m),b=bMonth(BA,m);if(a==null)return'';const d=b==null?null:a-b;return`<div class="ms ${(d==null?a:d)>=0?'p':'n'}" title="Tile colour: ahead of (green) or behind (red) the benchmark"><small>${mShort(m)}</small><b class="${a>=0?'up':'down'}">${pt(a)}</b><span>Bench ${pt(b)}</span>${d==null?'':`<em class="${d>=0?'g':'r'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(2)}%</em>`}</div>`}).join('');
     const upM=months.filter(m=>(bMonth(AL,m)||0)>0).length;const ahM=months.filter(m=>{const x=bMonth(AL,m),y=bMonth(BA,m);return x!=null&&y!=null&&x>=y}).length;
     // F. index worst fall vs benchmark, 1Y window
     const dI=mdd(AL,st1,last),dB=mdd(BA,st1,last);
-    window._anaCheck={st1,last,st6,ah,tot,dn:dn.length,up:up.length,n5avg,n5up,cush,lift,cats,months:months.map(m=>[m,bMonth(AL,m),bMonth(BA,m)]),dI,dB,per:PER.map(([l,n])=>[l,bBetween(AL,backISO(last,n),last),bBetween(BA,backISO(last,n),last)])};
+    window._anaCheck={st1,last,st6,ah,tot,cap:cush.map(k=>[k.c,k.v/n5avg*100,(lift.find(x=>x.c===k.c)||{}).v/n5up*100]),dn:dn.length,up:up.length,n5avg,n5up,cush,lift,cats,months:months.map(m=>[m,bMonth(AL,m),bMonth(BA,m)]),dI,dB,per:PER.map(([l,n])=>[l,bBetween(AL,backISO(last,n),last),bBetween(BA,backISO(last,n),last)])};
     return`<section><div class="w">
     <div class="h2sh"><span class="tag">SIF analytics</span><h2>The SIF market in numbers</h2><p class="lede">All SIFs as one equal-weighted index, always next to its benchmark (${esc(bShort((B._meta._ALL||{}).label||''))}).</p></div>
     <div class="ang">
       <div class="anp sp2" style="--c:#e2701f"><h3>₹10 lakh in all SIFs vs the benchmark</h3><p class="sm mute">Since ${fmtM(st1)} · orange = SIFable Index · grey dashed = benchmark</p>${lc()}<div class="anper">${perRow}</div></div>
       <div class="anp" style="--c:#2e8a57"><h3>Ahead of their own benchmark</h3><p class="sm mute">Strategies with 6 months of NAVs</p><div class="anring">${ring(ah,tot)}</div><p style="text-align:center;margin:0 0 12px;font-weight:600">${ah} of ${tot} strategies beat their own benchmark over the last 6 months</p><div class="anbc">${byC}</div></div>
       <div class="anp sp2" style="--c:#7b4fc4"><h3>Return vs ride, by category</h3><p class="sm mute">Last 6 months · bubble = category (size = assets) · ◇ = its benchmark</p>${rr()}</div>
-      <div class="anp" style="--c:#c0392b"><h3>Bad days and good days</h3><p class="sm mute">Average daily move, last 6 months</p><h4 class="cuh r">▼ On the ${dn.length} days Nifty 500 fell</h4><div class="cus">${cushH()}</div><h4 class="cuh g">▲ On the ${up.length} days Nifty 500 rose</h4><div class="cus up">${liftH()}</div><p class="sm" style="margin-top:10px">Ideal: a small fall on bad days, a good share of the rise on good days.</p></div>
+      <div class="anp" style="--c:#c0392b"><h3>When Nifty 500 moves ₹100, SIFs move…</h3><p class="sm mute">Average day, last 6 months</p>${capH()}<p class="sm" style="margin-top:12px"><b class="r">Bad days:</b> lower = better cushion. <b class="g">Good days:</b> higher = more of the rise.</p></div>
       <div class="anp sp3" style="--c:#2f6db5"><h3>Month by month: SIFable Index vs benchmark</h3><p class="sm mute">Green = ahead of benchmark (${ahM} of ${months.length} months), red = behind · ${upM} of ${months.length} months up · worst fall in the last year ${dI.toFixed(2)}% (benchmark ${dB.toFixed(2)}%)</p><div class="mstrip">${strip}</div></div>
     </div></div></section>`})();
   // donut
