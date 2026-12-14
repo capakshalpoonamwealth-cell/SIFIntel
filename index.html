@@ -1792,7 +1792,7 @@ async function renderFund2(k){
   const kf=[['cal','Inception date',fmtD(f.launch),age],['tgt','Benchmark',`<span title="${esc(bLab(f))}">${esc(bTiny(bLab(f))||'–')}</span>`,f.cat==='E'||f.cat==='X'?'Same for the whole category':'From the strategy document'],
     ['bank','Money managed',f.aumD?crore(f.aum):'Awaited',f.aumD?`As on ${fmtD(f.aumD)}`:'Month-end factsheet awaited'],
     ['pct','Expense ratio',M.ter_direct!=null?M.ter_direct.toFixed(2)+'%':'Awaited',M.ter_direct!=null?'Direct plan, per year (max)':'Not in the AMFI summary yet'],
-    ['door','Exit load',ex||(M.exit?'See details':'–'),ex?'On redemption':'Full text at the end of the page'],
+    ['door','Exit load',ex||(M.exit?'See details':'Awaited'),ex?'On redemption':M.exit?'Full text in About, below':'Not in the AMFI summary yet'],
     ['rup','Minimum investment','₹10 lakh','Per PAN, across the SIF']];
   const pers=[['m1','1M'],['m3','3M'],['m6','6M'],['y1','1Y'],['rl','Since inception']];
   const cmed=k=>{const w=peers.filter(x=>x[k]!=null);return w.length>1?medOf(w.map(x=>x[k])):null};
