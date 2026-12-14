@@ -1698,7 +1698,7 @@ async function renderFund(k){
 <tr class="bmr"><td>Benchmark</td>${RPO.map(([k])=>{const b=fundB(f,k);return`<td>${b!=null&&f[k]!=null?pt(b):'<span class="na">–</span>'}</td>`}).join('')}</tr>
 <tr class="dfr"><td>Difference</td>${RPO.map(([k])=>{const b=fundB(f,k);return`<td>${b!=null&&f[k]!=null?`<span class="${f[k]-b>=0?'up':'down'}">${(f[k]-b>=0?'+':'')+(f[k]-b).toFixed(2)}</span>`:'<span class="na">–</span>'}</td>`}).join('')}</tr>
 <tr class="cm"><td>${CAT[f.cat]} median</td>${RPO.map(([k])=>{const w=peers.filter(x=>x[k]!=null);return`<td>${w.length>1?pt(medOf(w.map(x=>x[k]))):'<span class="na">–</span>'}</td>`}).join('')}</tr>
-<tr class="cm"><td>Strategies with data</td>${RPO.map(([k])=>`<td>${peers.filter(x=>x[k]!=null).length}</td>`).join('')}</tr></tbody></table></div><p class="sm mute" style="margin-top:6px">Benchmark: ${esc(bLab(f))||'not available'} · same dates as the strategy · as on ${fmtD(f.date)}</p></div>
+</tbody></table></div><p class="sm mute" style="margin-top:6px">Benchmark: ${esc(bLab(f))||'not available'} · same dates as the strategy · as on ${fmtD(f.date)}</p></div>
     <div class="card" id="fvb"></div></div>
     <div class="card" id="fsec-risk"><h3>Risk and facts</h3><dl class="kv" style="margin-top:12px">
       <dt>Sharpe ratio${RQ('sharpe')}</dt><dd>${f.sharpe!=null?f.sharpe.toFixed(2):'After 6 months'}</dd>
@@ -1714,7 +1714,7 @@ async function renderFund(k){
       <dt>Inception date</dt><dd>${f.launch?fmtD(f.launch):'–'}</dd>
       <dt>Fund manager${f.meta&&f.meta.managers&&f.meta.managers.length>1?'s':''}</dt><dd style="text-align:right">${f.meta&&f.meta.managers?esc(f.meta.managers.join(', ')):'–'}</dd>
       ${f.aumD?`<dt>AUM as on ${fmtD(f.aumD)}</dt><dd>${crore(f.aum)} <a class="sm" href="${f.aumSrc}" target="_blank" rel="noopener">source</a></dd>`:''}${f.aumD?'':'<dt>AUM</dt><dd>Month-end factsheet awaited</dd>'}
-      <dt>Benchmark</dt><dd>${f.meta&&f.meta.bench?esc(bShort(bNice(f.meta.bench))):'–'}</dd>
+      <dt>Benchmark</dt><dd title="${esc(bLab(f))}">${bLab(f)?esc(bLab(f)):'–'}</dd>
       <dt>Riskometer (fund house)</dt><dd>${f.meta&&f.meta.risk?rmeter(f.meta.risk,84):'–'}</dd>
       <dt>Expense ratio, Direct (max)</dt><dd>${f.meta&&f.meta.ter_direct!=null?f.meta.ter_direct.toFixed(2)+'%':'–'}</dd>
       <dt>Redemption</dt><dd>${f.interval?'Interval (set dealing days)':'Open-ended'}</dd>
@@ -2114,7 +2114,7 @@ function analystNote(f){
   if(f.sharpe!=null){const mv=medOf(seas.map(x=>x.vol)),mm=medOf(seas.map(x=>x.mdd));
     t+=` Its volatility of ${f.vol.toFixed(1)}% is ${f.vol<mv*0.85?'lower than':f.vol>mv*1.15?'higher than':'close to'} the category median of ${mv.toFixed(1)}%, and its worst fall of ${f.mdd.toFixed(1)}% compares with ${bMdd(f)} for its benchmark over the same dates and a category median of ${mm.toFixed(1)}%.`}
   else t+=' That is too short a record for a meaningful risk comparison; it will be compared once it has about six months of NAVs.';
-  const bm=f.meta&&f.meta.bench;if(bm)t+=` Its benchmark is the ${esc(bShort(bNice(bm)))}.`;
+  const bm=bLab(f);if(bm)t+=` Its benchmark is the ${esc(bm)}.`;
   P.push(t);
   const b=[];
   if(f.posm!=null)b.push(`${f.posm}% of its months so far ended with a gain`);
