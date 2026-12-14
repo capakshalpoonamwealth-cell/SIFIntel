@@ -242,14 +242,18 @@ a.ncard2{text-decoration:none;color:var(--ink);display:flex;flex-direction:colum
 .kpis span{font-size:15.5px;color:var(--mute)}
 .kpis i{display:block;font-style:normal;font-size:16.5px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .labw{border:1px solid var(--line);border-radius:16px}
-table.lab{border-collapse:separate;border-spacing:0;min-width:980px}
-table.lab th,table.lab td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:center}
+table.lab{border-collapse:separate;border-spacing:0;width:100%;min-width:900px}
+table.lab th,table.lab td{border-bottom:1px solid var(--line);padding:9px 5px;text-align:center}
+table.lab .pill{padding-inline:7px}
+table.lab thead th{white-space:normal;line-height:1.2}table.lab thead th button{white-space:normal}
+@media(min-width:761px) and (max-width:1360px){#tbl td.tnm{min-width:8.5em}#tbl .agec{display:block;margin:2px 0 0}#tbl .agec::before{content:none}table.lab th,table.lab td{padding-inline:3px}#heat td{padding-inline:3px}}
+@media(max-width:1700px){table.lab td,table.lab th{font-size:15.5px}table.lab .pill{padding-inline:5px}#tbl{font-size:15.5px}#tbl .rv{font-size:15.5px;padding:2px 6px}#tbl .rc2 b{font-size:16px}}
 table.lab thead th{position:sticky;top:0;background:var(--panel);font-size:16px}
 table.lab thead tr:first-child th{font-size:15.5px;color:var(--ink);letter-spacing:.02em}
 table.lab th.g-r{background:color-mix(in srgb,var(--fill) 14%,var(--panel))}
 table.lab th.g-v{background:color-mix(in srgb,#5a7391 14%,var(--panel))}
-table.lab td.nm{text-align:left;min-width:220px;background:var(--bg);position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--line)}
-table.lab td.nm a{font-weight:700;text-decoration:none}
+table.lab td.nm{text-align:left;min-width:0;max-width:16em;background:var(--bg);position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--line)}
+table.lab td.nm a{font-weight:700;text-decoration:none;white-space:nowrap}
 table.lab td.nm a:hover{text-decoration:underline}
 table.lab td.nm small{display:block;color:var(--mute);font-size:16px}
 table.lab td.sep,table.lab th.sep{border-left:2px solid var(--line)}
@@ -605,7 +609,8 @@ details.fold[open]>summary::after{content:"–"}
 .rc2 b{font-size:17.5px;font-variant-numeric:tabular-nums}
 .rc2 b.g{color:light-dark(#17804a,#7fd1a6)}.rc2 b.r{color:light-dark(#b3261e,#f2988a)}
 .rc2 span{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(min-width:701px){#tbl td,#tbl th{padding-left:9px;padding-right:9px}#tbl a.nm{white-space:normal!important}#tbl td.tnm{min-width:15em}#tbl .agec{background:none;padding:0}}
+@media(min-width:701px){#tbl td,#tbl th{padding-left:9px;padding-right:9px}#tbl a.nm{white-space:normal!important}#tbl td.tnm{min-width:11em}#tbl .agec{background:none;padding:0}}
+@media(min-width:761px){#tbl{width:100%}#tbl td,#tbl th{padding-left:6px;padding-right:6px}#tbl .agec{display:inline;margin:0 0 0 6px}#tbl .agec::before{content:'· '}#tbl .inv.sm{min-height:32px;padding:0 10px;font-size:15.5px}#tbl .rc{min-width:0}#tbl thead th,#tbl thead th button{white-space:normal;line-height:1.2}#tbl thead th .rq{margin-left:3px}}
 .vdot{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-variant-numeric:tabular-nums}.vdot::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--v)}
 .tleg{margin:10px 0 0;font-size:15px;color:var(--mute)}.tleg .g{color:light-dark(#17804a,#7fd1a6);font-weight:700}.tleg .r{color:light-dark(#b3261e,#f2988a);font-weight:700}
 .h2what>div{position:relative;overflow:hidden;border-radius:22px!important;padding:22px 22px 20px!important;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 16%,var(--bg)),color-mix(in srgb,var(--c) 4%,var(--bg)) 70%)!important;border:1px solid color-mix(in srgb,var(--c) 25%,transparent)!important;transition:transform .15s,box-shadow .15s}
@@ -626,7 +631,7 @@ details.fold[open]>summary::after{content:"–"}
  .bar0 .tgl{order:4;margin-left:auto;flex:none}.bar0 .inv{order:5;flex:none}.bar0 .cta2{order:6}.bar0 .more{order:7;flex:none}
  header.hc1 .bar0 .cta2{padding:0 12px}header.hc1 .bar0 .cta2 span{display:none}
  header.hc2 nav.main>a,header.hc2 nav.main summary{padding:8px 8px}
- header.hc2 .bar0 .srch{flex:1 1 46px;min-width:46px}header.hc2 .bar0 .srch input::placeholder{color:transparent}
+ header.hs .bar0 .srch{flex:1 1 46px;min-width:46px}header.hs .bar0 .srch input::placeholder{color:transparent}
  header.hc3 nav.main>a,header.hc3 nav.main summary{font-size:15.5px;padding:8px 6px}
  header.hc3 nav.main summary:after{margin-left:5px}header.hc3 .bar0 .brand img.logo{height:44px}header.hc3 .bar0 .inv{padding-inline:14px}
  header.hc4 .bar0{flex-wrap:wrap!important}
@@ -634,6 +639,9 @@ details.fold[open]>summary::after{content:"–"}
  header.hc4 .brk{display:block;order:6;flex-basis:100%;height:0}
  header.hc4 .bar0 nav.main{order:7;flex:0 1 auto;flex-wrap:wrap!important}header.hc4 .bar0 .srch{order:8;flex:1 1 170px;min-width:170px;max-width:420px}
 }
+.tagl{font-size:15px;font-weight:600;color:var(--mute);white-space:nowrap;letter-spacing:.01em;padding-left:12px;border-left:2px solid var(--line);line-height:1.3}.tagl b{color:light-dark(#d9651a,#f5a04f);font-weight:800}
+header.ht .bar0 .brand{flex-direction:column;align-items:flex-start;gap:2px}header.ht .tagl{padding-left:2px;border-left:0}
+@media(max-width:700px){.tagl{display:none}}
 /* ---------- mobile pass (14 Dec) ---------- */
 @media(max-width:700px){.sc2 .s2l{display:block!important}}
 .rrm,.rrmc{display:none}
@@ -677,7 +685,7 @@ details.fold[open]>summary::after{content:"–"}
 <header>
 <div class="ticker" aria-label="SIF movers"><b class="lbl">SIF MOVERS</b><div class="trk"><div id="tick"></div></div></div>
 <div class="w bar0">
-  <a class="brand" href="#home" aria-label="SIFable home"><img class="logo lg-l" src="assets/sifable-logo.png" alt="SIFable"><img class="logo lg-d" src="assets/sifable-logo-dark.png" alt="SIFable"></a><button class="mnb" id="mnb" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+  <a class="brand" href="#home" aria-label="SIFable home"><img class="logo lg-l" src="assets/sifable-logo.png" alt="SIFable"><img class="logo lg-d" src="assets/sifable-logo-dark.png" alt="SIFable"><span class="tagl">Compare-<b>able</b>. Invest-<b>able</b>. SIF<b>able</b>.</span></a><button class="mnb" id="mnb" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
   <nav class="main" id="nav">
     <a href="#home">Home</a>
     <a href="#performance">Performance</a>
@@ -1362,7 +1370,7 @@ function renderFunds(){
   if(!sel.options.length)sel.innerHTML='<option value="">All fund houses</option>'+am.map(b=>`<option value="${esc(b)}">${esc(b)}${AMC[b]?' ('+esc(AMC[b])+')':''}</option>`).join('');
   let rows=F.filter(f=>(catSel==='all'||f.cat===catSel)&&(!amcSel||f.brand===amcSel)&&(!q||(f.name+' '+amcOf(f)).toLowerCase().includes(q)));
   rows.sort((a,b)=>{if(sortK==='name')return byCat(a,b)*sortDir;const x=a[sortK],y=b[sortK];if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y):x-y)*sortDir});
-  let lastC='';document.querySelector('#tbl tbody').innerHTML=rows.map(f=>`${sortK==='name'&&f.cat!==lastC?(lastC=f.cat,`<tr class="tgrp" style="--c:${CATC[f.cat]}"><td colspan="14"><span>${CAT[f.cat]}</span> <small>${rows.filter(x=>x.cat===f.cat).length} strategies</small></td></tr>`):''}<tr class="trw" style="--c:${CATC[f.cat]}"><td class="tnm"><a class="nm" style="white-space:nowrap" href="#fund-${f.key}">${esc(f.name)}</a><div class="am">${esc(amcOf(f)||sifB(f.brand))}</div></td><td data-l="NAV ₹">${fmtN(f.nav)}</td><td data-l="AUM ₹ Cr">${f.aum!=null?Math.round(f.aum).toLocaleString('en-IN')+`<small class="am" style="display:block;white-space:nowrap">${fmtD(f.aumD).replace(/ 20(\d\d)$/," '$1")}</small>`:'<span class="na" title="Month-end factsheet awaited">–</span>'}</td><td class="sm" data-l="Inception" style="white-space:nowrap">${f.launch?fmtD(f.launch)+`<span class="agec">Age ${age(f.launch)}</span>`:'–'}</td>${['rl','m6','m3','m1'].map(k=>`<td data-l="${{rl:'Since inception',m6:'6M',m3:'3M',m1:'1M'}[k]}">${rcell(f,k)}</td>`).join('')}<td data-l="Sharpe">${f.sharpe!=null?f.sharpe.toFixed(2):'<span class="na">–</span>'}</td><td data-l="Volatility">${f.vol!=null?`<span class="vdot" style="--v:${LVC[lvlOf(f.vol)-1]}" title="${['Calm','Steady','Moderate','Bumpy','Very bumpy'][lvlOf(f.vol)-1]} ride">${f.vol.toFixed(1)}%</span>`:'<span class="na">–</span>'}</td><td data-l="Max fall">${f.mdd!=null?(()=>{const bm=parseFloat(bMdd(f));const c=isNaN(bm)?'':f.mdd>=bm?'g':'r';return`<div class="rc2" title="Smaller fall than benchmark = green"><b class="${c}">${f.mdd.toFixed(2)}%</b><span>vs ${bMdd(f)}</span></div>`})():'–'}</td><td data-l="Compare"><input type="checkbox" data-k="${f.key}" aria-label="Compare ${esc(f.name)}" ${picked.has(f.key)?'checked':''} ${!picked.has(f.key)&&picked.size>=4?'disabled':''}></td><td class="tinv"><button class="inv sm" data-inv="${f.key}">Invest</button></td></tr>`).join('')||'<tr><td colspan="15" style="text-align:center" class="mute">No strategy matches.</td></tr>';
+  let lastC='';document.querySelector('#tbl tbody').innerHTML=rows.map(f=>`${sortK==='name'&&f.cat!==lastC?(lastC=f.cat,`<tr class="tgrp" style="--c:${CATC[f.cat]}"><td colspan="14"><span>${CAT[f.cat]}</span> <small>${rows.filter(x=>x.cat===f.cat).length} strategies</small></td></tr>`):''}<tr class="trw" style="--c:${CATC[f.cat]}"><td class="tnm"><a class="nm" href="#fund-${f.key}">${esc(f.name)}</a></td><td data-l="NAV ₹">${fmtN(f.nav)}</td><td data-l="AUM ₹ Cr">${f.aum!=null?`<span title="As on ${fmtD(f.aumD)}, AMC factsheet">${Math.round(f.aum).toLocaleString('en-IN')}</span>`:'<span class="na" title="Month-end factsheet awaited">–</span>'}</td><td class="sm" data-l="Inception" style="white-space:nowrap">${f.launch?fmtD(f.launch).replace(/ 20(\d\d)$/," '$1")+`<span class="agec">${age(f.launch)}</span>`:'–'}</td>${['rl','m6','m3','m1'].map(k=>`<td data-l="${{rl:'Since inception',m6:'6M',m3:'3M',m1:'1M'}[k]}">${rcell(f,k)}</td>`).join('')}<td data-l="Sharpe">${f.sharpe!=null?f.sharpe.toFixed(2):'<span class="na">–</span>'}</td><td data-l="Volatility">${f.vol!=null?`<span class="vdot" style="--v:${LVC[lvlOf(f.vol)-1]}" title="${['Calm','Steady','Moderate','Bumpy','Very bumpy'][lvlOf(f.vol)-1]} ride">${f.vol.toFixed(1)}%</span>`:'<span class="na">–</span>'}</td><td data-l="Max fall">${f.mdd!=null?(()=>{const bm=parseFloat(bMdd(f));const c=isNaN(bm)?'':f.mdd>=bm?'g':'r';return`<div class="rc2" title="Smaller fall than benchmark = green"><b class="${c}">${f.mdd.toFixed(2)}%</b><span>vs ${bMdd(f)}</span></div>`})():'–'}</td><td data-l="Compare"><input type="checkbox" data-k="${f.key}" aria-label="Compare ${esc(f.name)}" ${picked.has(f.key)?'checked':''} ${!picked.has(f.key)&&picked.size>=4?'disabled':''}></td><td class="tinv"><button class="inv sm" data-inv="${f.key}">Invest</button></td></tr>`).join('')||'<tr><td colspan="15" style="text-align:center" class="mute">No strategy matches.</td></tr>';
   for(const b of document.querySelectorAll('#tbl th button')){b.classList.toggle('on',b.dataset.k===sortK);b.textContent=b.textContent.replace(/ [↑↓]$/,'')+(b.dataset.k===sortK?(sortDir<0?' ↓':' ↑'):'')}
   document.getElementById('gocmp').textContent=`Compare selected (${picked.size})`;
 }
@@ -1922,7 +1930,7 @@ function renderLab(){
   const nr=cols.filter(c=>c[2]==='r').length,nv=cols.filter(c=>c[2]==='v').length;
   document.getElementById('labt').innerHTML=`<thead><tr><th rowspan="2" style="text-align:left">Strategy</th><th rowspan="2">Inception date</th><th rowspan="2">AUM ₹ Cr</th><th rowspan="2">Volatility level</th>${nr?`<th class="g-r sep" colspan="${nr}">Absolute return</th>`:''}${nv?`<th class="g-v sep" colspan="${nv}">Volatility, annualised</th>`:''}</tr>
     <tr>${cols.map(([k,l,t],i)=>`<th class="${t==='r'?'g-r':'g-v'}${(i===0||(t==='v'&&cols[i-1][2]==='r'))?' sep':''}"><button data-k="${k}" style="background:none;border:0;color:inherit;font:inherit;min-height:32px">${l}${labS===k?(labD<0?' ↓':' ↑'):''}</button></th>`).join('')}</tr></thead>
-    <tbody>${list.map(f=>`<tr><td class="nm"><a href="#fund-${f.key}">${esc(sifB(f.brand))}</a><small>${[amcOf(f),f.interval?'interval':''].filter(Boolean).map(esc).join(' · ')}</small>${f.meta&&f.meta.managers?`<small>${esc(f.meta.managers.slice(0,2).join(', '))}${f.meta.managers.length>2?' +'+(f.meta.managers.length-2):''}</small>`:''}</td><td class="sm" style="white-space:nowrap">${f.launch?new Date(f.launch+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'}):'–'}</td><td class="sm" title="${f.aumD?'As on '+fmtD(f.aumD)+', AMC factsheet':'Month-end factsheet awaited'}">${f.aum!=null?Math.round(f.aum).toLocaleString('en-IN')+(''):'–'}</td><td style="white-space:nowrap">${lvlHtml(f.vol)}</td>${cols.map(([k,,t],i)=>`<td class="${(i===0||(t==='v'&&cols[i-1][2]==='r'))?'sep':''}">${shade(k,f[k],t)}</td>`).join('')}</tr>`).join('')}${(()=>{const bl=[...new Map(rows.filter(f=>bSer(f)).map(f=>[bLab(f).toLowerCase().replace(/\(category benchmark\)|\btri\b|index|-/g,'').replace(/[^a-z0-9%+]/g,''),f])).values()];if(!bl.length)return'';const KV={y1:'y1',m6:'m6',m3:'m3',m1:'m1',v_y1:'y1',v_m6:'m6',v_m3:'m3',v_m1:'m1'};const bc=(a,k,t)=>{if(k==='rl'||k==='vol')return'<span class="na" title="Each strategy has its own inception date; see its page">–</span>';const v=t==='r'?serRet(a,KV[k]):serVol(a,KV[k]);return v==null?'<span class="na">–</span>':`<span class="pill bpill">${t==='r'?pt(v):v.toFixed(2)+'%'}</span>`};return`<tr class="bsep"><td colspan="${4+cols.length}">Benchmarks of these strategies, same periods</td></tr>`+bl.map(f=>{const a=bSer(f);return`<tr class="brt"><td class="nm">${esc(bShort(bName(f)).replace(/ \(.*$/,''))}<small>Benchmark for ${rows.filter(x=>bSer(x)===bSer(f)).map(x=>esc(x.brand)).join(', ')}</small></td><td></td><td></td><td></td>${cols.map(([k,,t],i)=>`<td class="${(i===0||(t==='v'&&cols[i-1][2]==='r'))?'sep':''}">${bc(a,k,t)}</td>`).join('')}</tr>`}).join('')})()}</tbody>`;
+    <tbody>${list.map(f=>`<tr><td class="nm"><a href="#fund-${f.key}" title="${esc(f.name)}">${esc(sifB(f.brand))}</a></td><td class="sm" style="white-space:nowrap">${f.launch?new Date(f.launch+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'}):'–'}</td><td class="sm" title="${f.aumD?'As on '+fmtD(f.aumD)+', AMC factsheet':'Month-end factsheet awaited'}">${f.aum!=null?Math.round(f.aum).toLocaleString('en-IN')+(''):'–'}</td><td style="white-space:nowrap">${lvlHtml(f.vol)}</td>${cols.map(([k,,t],i)=>`<td class="${(i===0||(t==='v'&&cols[i-1][2]==='r'))?'sep':''}">${shade(k,f[k],t)}</td>`).join('')}</tr>`).join('')}${(()=>{const bl=[...new Map(rows.filter(f=>bSer(f)).map(f=>[bLab(f).toLowerCase().replace(/\(category benchmark\)|\btri\b|index|-/g,'').replace(/[^a-z0-9%+]/g,''),f])).values()];if(!bl.length)return'';const KV={y1:'y1',m6:'m6',m3:'m3',m1:'m1',v_y1:'y1',v_m6:'m6',v_m3:'m3',v_m1:'m1'};const bc=(a,k,t)=>{if(k==='rl'||k==='vol')return'<span class="na" title="Each strategy has its own inception date; see its page">–</span>';const v=t==='r'?serRet(a,KV[k]):serVol(a,KV[k]);return v==null?'<span class="na">–</span>':`<span class="pill bpill">${t==='r'?pt(v):v.toFixed(2)+'%'}</span>`};return`<tr class="bsep"><td colspan="${4+cols.length}">Benchmarks of these strategies, same periods</td></tr>`+bl.map(f=>{const a=bSer(f);return`<tr class="brt"><td class="nm">${esc(bShort(bName(f)).replace(/ \(.*$/,''))}<small>Benchmark for ${rows.filter(x=>bSer(x)===bSer(f)).map(x=>esc(x.brand)).join(', ')}</small></td><td></td><td></td><td></td>${cols.map(([k,,t],i)=>`<td class="${(i===0||(t==='v'&&cols[i-1][2]==='r'))?'sep':''}">${bc(a,k,t)}</td>`).join('')}</tr>`}).join('')})()}</tbody>`;
 }
 document.getElementById('labc').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){labC=b.dataset.c;labS=null;history.replaceState(null,'','#lab-'+labC);renderLab()}});
 document.getElementById('labv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;labV=b.dataset.v;for(const x of document.querySelectorAll('#labv button'))x.setAttribute('aria-pressed',x===b);renderLab()});
@@ -2333,9 +2341,9 @@ foldArt('#v-method .art',[]);
 
 /* header fit: keep one row, compacting step by step (14 Dec) */
 (function(){const h=document.querySelector('header'),b=h&&h.querySelector('.bar0');if(!b)return;
-function fit(){const L=['hc1','hc2','hc3','hc4'];h.classList.remove(...L);if(innerWidth<=700)return;
+function fit(){const L=['ht','hs','hc1','hc2','hc3','hc4'];h.classList.remove(...L);if(innerWidth<=700)return;
  const tops=()=>{const k=[...b.children].filter(e=>e.offsetParent&&getComputedStyle(e).position!=='absolute');return b.scrollWidth>b.clientWidth+1||Math.max(...k.map(e=>e.getBoundingClientRect().top))-Math.min(...k.map(e=>e.getBoundingClientRect().top))>24};
- for(let n=0;n<4&&tops();n++)h.classList.add(L[n]);}
+ for(let n=0;n<6&&tops();n++)h.classList.add(L[n]);}
 let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120)});addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit();})();
 </script>
 </body>
