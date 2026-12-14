@@ -671,12 +671,6 @@ table tbody td a,table tbody td a *,table tbody td.nm a,table tbody td.tnm a{fon
 svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
 #cmpleg i.dsh{display:inline-block;width:28px;height:0;border-top:3px dashed;background:none!important;vertical-align:middle}
 .ltip{display:none;position:absolute;z-index:5;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;box-shadow:0 8px 22px rgba(0,0,0,.12);font-size:14px;min-width:210px}.ltip b{display:block;margin-bottom:4px}.ltip span{display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:center}.ltip i{display:block;width:18px;border-top:2.5px solid}.ltip em{font-style:normal;font-variant-numeric:tabular-nums}
-/* square risk cards (14 Dec) */
-.sc4{gap:4px;padding:12px 12px 10px}.sc4 .s4g{display:grid;gap:6px;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
-.sc4 .s4r{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:baseline}.sc4 .s4l{font-size:13.5px;color:var(--mute);font-weight:600;white-space:nowrap}.sc4 .s4r b{font-size:15.5px;font-weight:600!important;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.sc4 .s4r b.g{color:light-dark(#17693d,#8fdcae)}.sc4 .s4r b.r{color:light-dark(#a5301f,#f4a397)}
-.sc4 .s4r b i{font-style:normal;font-size:.72em;margin-left:3px;vertical-align:1px}.sc4 .s4b{grid-column:1/-1;justify-self:end;font-size:13px;color:var(--mute);margin-top:-2px}.sc4 .s4b:empty{display:none}
-.sc4 h3{font-size:16px}.sc4 .s2i{font-size:13px}.sc4 .h2ride{font-size:12.5px;padding:1px 7px}
-@media(min-width:1250px){#scores2,#scores{grid-template-columns:repeat(6,minmax(0,1fr))!important}}@media(min-width:1750px){#scores2,#scores{grid-template-columns:repeat(7,minmax(0,1fr))!important}}
 /* ---------- mobile pass (14 Dec) ---------- */
 @media(max-width:700px){.sc2 .s2l{display:block!important}}
 .rrm,.rrmc{display:none}
@@ -1829,13 +1823,14 @@ function renderScores(){if(!S||!B)Promise.all([ensureSeries(),ensureBench()]).th
   const card=f=>{const b=bm(f),lv=lvlOf(f.vol),j=S&&B?jensen(f):null,d=b!=null?f.mdd-b:null;
     const sh=f.sharpe,bs=bSharpe(f),shc=bs!=null?(sh>=bs?'g':'r'):(sh>=1?'g':sh>=0?'a':'r'),alc=j?(j.alpha>=0?'g':'r'):'n';
     const rb=fundB(f,'rl'),rd=rb!=null&&f.rl!=null?+f.rl.toFixed(2)-+rb.toFixed(2):null;
-    const ic=(g,t)=>g==null?'':`<i class="${g?'g':'r'}">${t||(g?'▲':'▼')}</i>`;
-    const row=(l,v,b,g,t,tip)=>`<span class="s4r" title="${tip||''}"><span class="s4l">${l}</span><b class="${g==null?'':g?'g':'r'}">${v}${ic(g,t)}</b><span class="s4b">${b!=null?'vs '+b:''}</span></span>`;
-    return`<a class="card sc2 sc3 sc4" href="#fund-${f.key}" style="--c:${CATC[f.cat]||'#6b7280'}"><span class="s3h"><h3>${esc(short(f.name))}</h3>${lv?`<span class="h2ride l${lv}">${RD[lv]}</span>`:''}</span><span class="s2i">Since ${fmtD(f.launch)}</span>
-    <span class="s4g">${row('Return',pt(f.rl),rb!=null?pt(rb):'–',rd==null?null:rd>=0,null,rd==null?'':`Since inception · ${rd>=0?'ahead':'behind'} of benchmark by ${Math.abs(rd).toFixed(2)}%`)}${row('Max fall',f.mdd.toFixed(2)+'%',b!=null?b.toFixed(2)+'%':'–',d==null?null:d>=0,d==null?null:d>=0?'✓':'!',d==null?'':`${d>=0?'Smaller':'Bigger'} fall than benchmark by ${Math.abs(d).toFixed(2)}%`)}${row('Sharpe',sh.toFixed(2),bs!=null?bs.toFixed(2):null,bs==null?null:sh>=bs)}${row("Jensen's α",j?alTxt(j):'…',null,j?j.alpha>=0:null)}</span></a>`};
+    const row=(l,v,b,good)=>`<span class="s3r"><span class="s3l">${l}</span><b class="${good==null?'':good?'g':'r'}">${v}</b><span class="s3b">vs ${b}</span></span>`;
+    return`<a class="card sc2 sc3" href="#fund-${f.key}" style="--c:${CATC[f.cat]||'#6b7280'}"><span class="s3h"><h3>${esc(short(f.name))}</h3>${lv?`<span class="h2ride l${lv}">${RD[lv]}</span>`:''}</span><span class="s2i">Inception ${fmtD(f.launch)}</span>
+    <span class="s3g">${row('Return since inception',pt(f.rl),rb!=null?pt(rb):'–',rd==null?null:rd>=0)}${rd!=null?`<span class="s2p ${rd>=0?'g':'r'}">${rd>=0?'▲ '+rd.toFixed(2)+'% ahead':'▼ '+(-rd).toFixed(2)+'% behind'}</span>`:''}</span>
+    <span class="s3g"><span class="s3l">Biggest fall${RQ('mdd')}</span>${bar('Strategy',f.mdd,'var(--c)','')}${b!=null?bar('Benchmark',b,'#9aa0a6',' bm'):''}${d!=null?`<span class="s2p ${d>=0?'g':'r'}">${d>=0?'✓ '+d.toFixed(2)+'% smaller fall':'! '+(-d).toFixed(2)+'% bigger fall'}</span>`:''}</span>
+    <span class="s2k"><span class="${shc}"><i>Sharpe${RQ('sharpe')}</i><b>${sh.toFixed(2)}</b><small>${bs!=null?'vs '+bs.toFixed(2):'&nbsp;'}</small></span><span class="${alc}"><i>Jensen's alpha${RQ('alpha')}</i><b>${j?alTxt(j):'…'}</b><small>&nbsp;</small></span></span></a>`};
   const cs=CORD.filter(c=>top.some(f=>f.cat===c));
   const _scH=`<div class="rgf"><button class="chip" data-rc="all" aria-pressed="true">All</button>${cs.map(c=>`<button class="chip" data-rc="${c}" aria-pressed="false">${CAT[c]}</button>`).join('')}</div>`+cs.map(c=>{const g=top.filter(f=>f.cat===c),n=g.length,wb=g.filter(f=>bm(f)!=null).length,sm=g.filter(f=>{const x=bm(f);return x!=null&&f.mdd>=x}).length;
-    return`<div class="rgh" data-c="${c}" style="--c:${CATC[c]}"><span class="ctag" style="--c:${CATC[c]}">${CAT[c]}</span><span class="rgn">${n} strateg${n===1?'y':'ies'}</span></div>`+g.map(f=>card(f).replace('<a class="card sc2 sc3 sc4"',`<a data-c="${c}" class="card sc2 sc3 sc4"`)).join('')}).join('');for(const id of ['scores','scores2']){const e=document.getElementById(id);if(e){e.innerHTML=_scH;if(matchMedia('(max-width:700px)').matches)rcApply(e,cs[0])}};
+    return`<div class="rgh" data-c="${c}" style="--c:${CATC[c]}"><span class="ctag" style="--c:${CATC[c]}">${CAT[c]}</span><span class="rgn">${n} strateg${n===1?'y':'ies'}</span></div>`+g.map(f=>card(f).replace('<a class="card sc2 sc3"',`<a data-c="${c}" class="card sc2 sc3"`)).join('')}).join('');for(const id of ['scores','scores2']){const e=document.getElementById(id);if(e){e.innerHTML=_scH;if(matchMedia('(max-width:700px)').matches)rcApply(e,cs[0])}};
 }
 let heatC='all',heatM='abs';
 const bTiny=l=>String(l||'').replace(/CRISIL Short Term Bond Fund( Index)?/ig,'CRISIL ST Bond').replace(/i?COMDEX Composite( Index)?/ig,'iCOMDEX').replace(/Nifty 50 Hybrid Composite Debt 50:50( Index)?/ig,'Nifty 50 Hybrid 50:50').replace(/Nifty Composite Debt( Index)?/ig,'Nifty Comp Debt').replace(/Domestic Price of /ig,'').replace(/CRISIL Hybrid (\d+\+\d+)\s*-?\s*/ig,'CRISIL Hybrid $1 ').replace(/\.$/,'').replace(/\s+/g,' ').trim();
