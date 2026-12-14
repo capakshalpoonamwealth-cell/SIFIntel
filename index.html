@@ -8,7 +8,7 @@
 <meta name="claude:search" content="SIFable is an information website for Specialized Investment Funds (SIFs) in India. It shows daily NAVs, returns over many periods, risk numbers, NAV charts, fund house and category views, comparisons, calculators and a learning guide, all from AMFI data. Like a fund screener and learning portal, run by an AMFI-registered Mutual Fund Distributor.">
 <link rel="icon" href="assets/sifable-icon-64.png"><link rel="apple-touch-icon" href="assets/sifable-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
@@ -80,19 +80,19 @@ nav.main>a.on{background:var(--brand);color:#fff}
 .inv{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--accent);color:#1a1a1a;font-weight:800;text-decoration:none;cursor:pointer}
 .inv:hover{filter:brightness(1.05)}
 .inv.sm{min-height:34px;padding:0 12px;font-size:16.5px}
-dialog#invd{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
-dialog#invd::backdrop{background:rgba(0,20,6,.55)}
+dialog#invd,#pulsed{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog#invd::backdrop,#pulsed::backdrop{background:rgba(0,20,6,.55)}
 .iamh{display:block;font-size:15px;font-weight:600;color:var(--mute);margin-top:4px}.iamh.bad{color:light-dark(#a5301f,#f4a397)}#i_a.bad{border-color:#c0392b;box-shadow:0 0 0 3px color-mix(in srgb,#c0392b 20%,transparent)}
-#invd .hd{background:var(--deep);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-#invd .hd h3{font-size:22.5px}
-#invd .hd button{background:none;border:0;color:#fff;font-size:29px;width:44px;height:44px}
-#invd form{padding:18px 22px 22px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-#invd .full{grid-column:1/-1}
-@media(max-width:520px){#invd form{grid-template-columns:minmax(0,1fr)}}
-#invd .err{color:var(--down);font-size:16.5px;min-height:1em}
-#invd .ok{font-size:15.5px;color:var(--mute)}
-#invd label.chk{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--mute);font-weight:500}
-#invd label.chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--brand)}
+#invd .hd,#pulsed .hd{background:var(--deep);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#invd .hd h3,#pulsed .hd h3{font-size:22.5px}
+#invd .hd button,#pulsed .hd button{background:none;border:0;color:#fff;font-size:29px;width:44px;height:44px}
+#invd form,#pulsed form{padding:18px 22px 22px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#invd .full,#pulsed .full{grid-column:1/-1}
+@media(max-width:520px){#invd form,#pulsed form{grid-template-columns:minmax(0,1fr)}}
+#invd .err,#pulsed .err{color:var(--down);font-size:16.5px;min-height:1em}
+#invd .ok,#pulsed .ok{font-size:15.5px;color:var(--mute)}
+#invd label.chk,#pulsed label.chk{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--mute);font-weight:500}
+#invd label.chk input,#pulsed label.chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--brand)}
 .more summary{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;cursor:pointer;list-style:none}
 .more summary::-webkit-details-marker{display:none}
 .more summary:hover{background:var(--panel)}
@@ -323,7 +323,7 @@ h2{font-weight:700}h3{font-weight:700}
 .board{border:1px solid var(--line);box-shadow:0 18px 44px rgba(29,33,37,.08);border-radius:22px}
 .btn{border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;padding:0 22px}
 .btn:hover{background:var(--accentD);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.labhd .btn.ghost,.issue-cover .btn.ghost,footer .btn.ghost,#invd .hd .btn.ghost{color:#fff;border-color:rgba(255,255,255,.85)}.labhd .btn.ghost:hover,.issue-cover .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.labhd .btn.ghost,.issue-cover .btn.ghost,footer .btn.ghost,#invd .hd .btn.ghost,#pulsed .hd .btn.ghost{color:#fff;border-color:rgba(255,255,255,.85)}.labhd .btn.ghost:hover,.issue-cover .btn.ghost:hover{background:rgba(255,255,255,.12)}
 .inv{background:var(--ink);color:var(--bg);font-weight:600}.inv:hover{background:var(--accentD);color:#fff}
 .cta2{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}:root[data-theme=dark] .cta2{background:transparent}
 .cta2:hover{background:var(--ink);color:var(--bg)}
@@ -395,13 +395,15 @@ details.fold>summary::after{content:"+";font-weight:800;color:var(--accentD)}
 details.fold[open]>summary::after{content:"–"}
 .art details.fold>summary{font-size:21.5px;font-weight:800;padding:6px 0}
 .card.sc>span{display:block;width:100%}.sc2{display:flex;flex-direction:column;gap:4px;text-decoration:none;border-top:5px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,var(--card)) 0,var(--card) 110px)}
-.sc2 .s2h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.sc2 h3{margin:8px 0 0;font-size:20px}.s2i{font-size:16px;color:var(--mute)}
+.sc2 .s2h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.sc2 h3{margin:4px 0 0;font-size:20px}.sc2 .s2h{order:2}.sc2 h3{order:1}.sc2 .s2f{order:3}.sc2 .s2k{order:4}.s2i{font-size:16px;color:var(--mute)}
 .s2f{display:grid;gap:7px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.s2l{font-size:16px;font-weight:700;color:var(--mute)}
 .s2b{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center;font-size:16px;color:var(--ink)}.s2b>span{font-weight:600}.s2b.bm{color:var(--mute)}
 .s2b i{grid-column:1/-1;grid-row:2;height:12px;border-radius:6px;background:var(--panel);overflow:hidden}.s2b em{display:block;height:100%;border-radius:6px}.s2b b{text-align:right;font-variant-numeric:tabular-nums;font-size:16px}
 .s2p{justify-self:start;font-size:16px;font-weight:700;padding:4px 10px;border-radius:999px;margin-top:2px}.s2p.g{background:light-dark(#e3f3ea,#173d29);color:light-dark(#17693d,#8fdcae)}.s2p.r{background:light-dark(#fbe3df,#47201b);color:light-dark(#a5301f,#f4a397)}
 .s2k{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px;margin-top:12px}.s2k>span{border-radius:12px;padding:8px 9px;font-size:16px;font-weight:600;line-height:1.25}.s2k b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
 .s2k .g{background:light-dark(#e9f6ee,#16301f);color:light-dark(#17693d,#8fdcae)}.s2k .a{background:light-dark(#fdf3d6,#3a2e10);color:light-dark(#7a5800,#f3cd6b)}.s2k .r{background:light-dark(#fbe7e3,#3d1c18);color:light-dark(#a5301f,#f4a397)}.s2k .n{background:var(--panel);color:var(--mute)}
+.rgf,.rgh{grid-column:1/-1}.rgf{display:flex;gap:8px;flex-wrap:wrap}.rgh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding:12px 16px;border-radius:14px;border-left:6px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card))}
+.rgh .ctag{font-size:17px}.rgn{font-size:17px;font-weight:700}.rgs{font-size:15.5px;font-weight:700;padding:4px 12px;border-radius:999px}.rgs.g{background:light-dark(#e3f3ea,#173d29);color:light-dark(#17693d,#8fdcae)}.rgs.r{background:light-dark(#fbe3df,#47201b);color:light-dark(#a5301f,#f4a397)}
 .rsn{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.rsn>span{white-space:nowrap;font-size:15px;color:var(--mute)}.rsn b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
 @media(min-width:1700px){#scores{grid-template-columns:repeat(5,1fr)}}.shh{color:var(--accentD);font-weight:800;margin-left:1px;cursor:help}
 
@@ -516,6 +518,29 @@ details.fold[open]>summary::after{content:"–"}
 .rmtr{display:inline-flex;align-items:flex-end;gap:6px;vertical-align:middle;color:var(--ink)}.rmtr svg{display:block}.rmtr em{font-style:normal;font-weight:800;font-size:16px;line-height:1.2}
 .cap{display:grid;gap:12px;margin-top:12px}.caph,.capr{display:grid;grid-template-columns:7.4em 1fr 1fr;gap:14px;align-items:center}.caph span{font-weight:800;font-size:16px}.caph small{display:block;font-weight:500;color:var(--mute);font-size:15px}.capr b{color:color-mix(in srgb,var(--c) 72%,light-dark(#000,#fff));font-size:16.5px}.capr span{display:grid;grid-template-columns:1fr 2.4em;gap:6px;align-items:center;font-weight:800;font-size:17px;text-align:right;font-variant-numeric:tabular-nums}.capr i{height:12px;border-radius:6px;background:var(--panel);overflow:hidden;display:block}.capr em{display:block;height:100%;border-radius:6px}.capr .r em{background:#d0533f}.capr .g em{background:#2e8a57}.capr .r,.caph .r,.anp b.r{color:light-dark(#b3261e,#f2988a)}.capr .g,.caph .g,.anp b.g{color:light-dark(#17804a,#7fd3a0)}
 @media(min-width:1100px){.gl6{grid-template-columns:repeat(6,minmax(0,1fr))!important}}@media(min-width:700px) and (max-width:1099px){.gl6{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* ---------- Pulse premium ---------- */
+#v-pulse,#v-issue{color-scheme:dark;--bg:#0b1120;--card:#121a2d;--panel:#18223a;--line:#27324c;--ink:#f3efe4;--mute:#a7b0c3;--gold:#e3b95f;background:radial-gradient(1200px 500px at 85% -10%,rgba(227,185,95,.16),transparent 60%),#0b1120;color:var(--ink)}
+#v-pulse section,#v-issue section{background:transparent}
+.pser{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:-.01em}.pser em{font-style:italic;color:var(--gold)}
+.pgold{display:inline-block;font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.phero{padding:56px 0 40px;border-bottom:1px solid var(--line)}.phero h2.pser{font-size:clamp(48px,6vw,84px);margin:10px 0 6px;color:var(--ink)}.plede{font-size:20px;color:var(--mute);max-width:46em;margin:0 0 28px}
+.pcov{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:stretch;background:linear-gradient(135deg,#141d33,#0e1526);border:1px solid rgba(227,185,95,.45);border-radius:22px;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.pcov h3.pser{font-size:clamp(34px,4vw,54px);margin:8px 0 4px;color:var(--ink)}.pcov p{color:var(--mute);margin:0 0 20px;font-size:18px}
+.pcr{border-radius:16px;background:linear-gradient(160deg,#1c2744 0%,#0b1120 60%),#0b1120;border:1px solid rgba(227,185,95,.35);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;min-height:240px;position:relative;overflow:hidden}
+.pcr:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#f7c948,#e2701f 60%,transparent 62%);opacity:.85}
+.pcr span{font-weight:700;color:var(--mute);letter-spacing:.2em;font-size:15px;text-transform:uppercase;position:relative}.pcr b{font-family:Fraunces,Georgia,serif;font-size:56px;color:var(--gold);line-height:1;position:relative}.pcr i{color:var(--ink);font-size:18px;position:relative}
+.pbtns{display:flex;gap:12px;flex-wrap:wrap}.pbtn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:800;font-size:17px;border:1.5px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;text-decoration:none;font-family:inherit}.pbtn.gold{background:linear-gradient(90deg,#f7c948,#e3b95f);color:#1d1606;border-color:transparent}.pbtn:hover{filter:brightness(1.08)}
+.pinside{border-bottom:1px solid var(--line)}.pin6{display:grid;gap:14px;grid-template-columns:1fr;margin-top:18px}@media(min-width:700px){.pin6{grid-template-columns:repeat(2,1fr)}}@media(min-width:1100px){.pin6{grid-template-columns:repeat(3,1fr)}}
+.pin6>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.pin6 b{font-family:Fraunces,Georgia,serif;font-size:30px;color:var(--gold)}.pin6 h4{margin:6px 0 4px;font-size:20px;color:var(--ink)}.pin6 p{margin:0;color:var(--mute);font-size:17px}
+.parch{display:grid;gap:14px;grid-template-columns:1fr;margin-top:16px}@media(min-width:700px){.parch{grid-template-columns:repeat(2,1fr)}}@media(min-width:1100px){.parch{grid-template-columns:repeat(4,1fr)}}
+.parc{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.parc a{text-decoration:none;color:var(--ink)}.parc h3{margin:6px 0 2px;font-size:26px}.parc .sm{color:var(--mute)}
+.pdl{border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit;font-size:15px}
+#v-issue .pcover{background:linear-gradient(120deg,#141d33 0%,#0e1526 55%,#3a2a0c 100%);border:1px solid rgba(227,185,95,.45)}#v-issue .pcover h2{font-family:Fraunces,Georgia,serif;font-size:46px}#v-issue .pcover:after{background:linear-gradient(90deg,#f7c948,#e3b95f,#c99a3a)}#v-issue .pkick{color:var(--gold)}
+#v-issue .psh{font-family:Fraunces,Georgia,serif;color:var(--ink);border-left:4px solid var(--gold);padding-left:12px}
+#v-issue .card,#v-issue .pbox{background:var(--card);border-color:var(--line)}#v-issue a{color:inherit}
+@media(max-width:800px){.pcov{grid-template-columns:1fr}.pcr{min-height:160px}}
+@media print{#v-issue{color-scheme:light;--bg:#fff;--card:#fff;--panel:#f7f6f3;--line:#e8e6e1;--ink:#1d2125;--mute:#62686f;background:#fff}#v-issue .pcover{-webkit-print-color-adjust:exact;print-color-adjust:exact}#v-issue .pcover h2,#v-issue .pcover p,#v-issue .pdate{color:#fff}}
 </style>
 <meta name="build" content="__BUILD__">
 <script>(async()=>{try{const B=document.querySelector('meta[name=build]').content;if(B.indexOf('__')===0)return;const t=await fetch(location.pathname,{cache:'reload'}).then(r=>r.text());const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==B&&!sessionStorage.getItem('rb'+m[1])){sessionStorage.setItem('rb'+m[1],1);location.reload()}}catch(e){}})();</script>
@@ -762,14 +787,34 @@ details.fold[open]>summary::after{content:"–"}
 
 <!-- PULSE -->
 <div class="view" id="v-pulse" hidden>
-  <div class="labhd"><div class="w" style="padding-bottom:36px">
-    <span class="tag" style="background:rgba(255,255,255,.14);color:#fff">Monthly report</span>
-    <h2 style="margin-top:10px">SIFable Pulse</h2>
-    <p class="lede" style="color:rgba(255,255,255,.88)">The month in SIFs, in plain language. Out on the 10th of every month.</p>
-    <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" style="background:var(--accent);color:#1d2125;border:0" href="https://wa.me/919925005898?text=Please%20send%20me%20SIFable%20Pulse%20every%20month">Get Pulse on WhatsApp</a><a class="btn ghost" href="#pulse-latest">Read the latest issue</a></p>
+  <div class="phero"><div class="w">
+    <span class="pgold">Monthly report · out on the 10th</span>
+    <h2 class="pser">SIFable <em>Pulse</em></h2>
+    <p class="plede">The month in Specialized Investment Funds: returns against benchmarks, money flows, risk, new launches and rule changes, in plain language.</p>
+    <div id="platest"></div>
   </div></div>
-  <section><div class="w"><h2>All issues</h2><div class="g3" id="pulselist" style="margin-top:16px"></div></div></section>
+  <section class="pinside"><div class="w"><h2 class="pser">Inside every issue</h2><div class="pin6">
+    <div><b>01</b><h4>Key numbers</h4><p>Returns, AUM, flows and folios, each against last month.</p></div>
+    <div><b>02</b><h4>Category by category</h4><p>Each category against its benchmark, same dates.</p></div>
+    <div><b>03</b><h4>Money and risk</h4><p>Where the money sits and how bumpy the month was.</p></div>
+    <div><b>04</b><h4>New launches</h4><p>Strategies that started NAVs, with their benchmarks.</p></div>
+    <div><b>05</b><h4>Rules and industry</h4><p>SEBI and AMFI changes that matter, with sources.</p></div>
+    <div><b>06</b><h4>What it means</h4><p>Plain takeaways for investors.</p></div>
+  </div></div></section>
+  <section><div class="w"><h2 class="pser">Archive</h2><div class="parch" id="pulselist"></div></div></section>
 </div>
+<dialog id="pulsed" aria-labelledby="pult">
+  <div class="hd"><div><h3 id="pult">Download SIFable Pulse</h3><div class="sm" style="opacity:.85" id="pulsub">Monthly PDF report</div></div><button type="button" id="pulx" aria-label="Close">×</button></div>
+  <form id="pulf" novalidate>
+    <label class="f full">Your name<input id="p_n" autocomplete="name" required></label>
+    <label class="f">Email<input id="p_e" type="email" autocomplete="email" required></label>
+    <label class="f">Mobile number<input id="p_m" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required></label>
+    <label class="chk full"><input type="checkbox" id="p_ok"><span>I agree that Poonam Wealth (AMFI-registered MFD, ARN-349123) may contact me by email, phone or WhatsApp about SIFs and future Pulse issues. I can opt out any time.</span></label>
+    <div class="err full" id="p_err" role="alert"></div>
+    <button class="inv full" type="submit" style="justify-content:center">Download the PDF</button>
+    <p class="ok full" style="margin:0">We do not share your details. Past performance may or may not be sustained in future.</p>
+  </form>
+</dialog>
 <div class="view" id="v-issue" hidden><section><div class="w"><article class="art" style="max-width:1500px" id="issueart"></article></div></section></div>
 
 <!-- METHOD -->
@@ -1586,11 +1631,14 @@ function renderScores(){if(!S||!B)Promise.all([ensureSeries(),ensureBench()]).th
   const bm=f=>{const t=bMdd(f);return t==='–'?null:parseFloat(t)};
   const MX=Math.max(1,...top.map(f=>Math.abs(f.mdd)),...top.map(f=>Math.abs(bm(f)||0)));
   const bar=(l,v,c,cl)=>`<span class="s2b${cl}"><span>${l}</span><i><em style="width:${(Math.abs(v)/MX*100).toFixed(1)}%;background:${c}"></em></i><b>${v.toFixed(2)}%</b></span>`;
-  const _scH=top.map((f,i)=>{const b=bm(f),lv=lvlOf(f.vol),j=S&&B?jensen(f):null,d=b!=null?f.mdd-b:null;
+  const card=f=>{const b=bm(f),lv=lvlOf(f.vol),j=S&&B?jensen(f):null,d=b!=null?f.mdd-b:null;
     const sh=f.sharpe,shc=sh>=1?'g':sh>=0?'a':'r',alc=j?(j.alpha>=0?'g':'r'):'n';
-    return`<a class="card sc2" href="#fund-${f.key}" style="--c:${CATC[f.cat]||'#6b7280'}"><span class="s2h"><span class="ctag" style="--c:${CATC[f.cat]||'#6b7280'}">${CAT[f.cat]||''}</span>${lv?`<span class="h2ride l${lv}">${RD[lv]}</span>`:''}</span><h3>${esc(short(f.name))}</h3><span class="s2i">Inception ${fmtD(f.launch)}</span>
+    return`<a class="card sc2" href="#fund-${f.key}" style="--c:${CATC[f.cat]||'#6b7280'}"><span class="s2h"><span class="s2i">Inception ${fmtD(f.launch)}</span>${lv?`<span class="h2ride l${lv}">${RD[lv]}</span>`:''}</span><h3>${esc(short(f.name))}</h3>
     <span class="s2f"><span class="s2l">Biggest fall${RQ('mdd')}</span>${bar('Strategy',f.mdd,'var(--c)','')}${b!=null?bar('Benchmark',b,'#9aa0a6',' bm'):''}${d!=null?`<span class="s2p ${d>=0?'g':'r'}">${d>=0?'✓ '+d.toFixed(2)+'% smaller fall':'! '+(-d).toFixed(2)+'% bigger fall'}</span>`:''}</span>
-    <span class="s2k"><span class="${shc}">Sharpe${RQ('sharpe')}<b>${sh.toFixed(2)}</b></span><span class="${alc}">Jensen's alpha${RQ('alpha')}<b>${j?alTxt(j):'…'}</b></span></span></a>`}).join('');for(const id of ['scores','scores2']){const e=document.getElementById(id);if(e)e.innerHTML=_scH};
+    <span class="s2k"><span class="${shc}">Sharpe${RQ('sharpe')}<b>${sh.toFixed(2)}</b></span><span class="${alc}">Jensen's alpha${RQ('alpha')}<b>${j?alTxt(j):'…'}</b></span></span></a>`};
+  const cs=CORD.filter(c=>top.some(f=>f.cat===c));
+  const _scH=`<div class="rgf"><button class="chip" data-rc="all" aria-pressed="true">All</button>${cs.map(c=>`<button class="chip" data-rc="${c}" aria-pressed="false">${CAT[c]}</button>`).join('')}</div>`+cs.map(c=>{const g=top.filter(f=>f.cat===c),n=g.length,wb=g.filter(f=>bm(f)!=null).length,sm=g.filter(f=>{const x=bm(f);return x!=null&&f.mdd>=x}).length;
+    return`<div class="rgh" data-c="${c}" style="--c:${CATC[c]}"><span class="ctag" style="--c:${CATC[c]}">${CAT[c]}</span><span class="rgn">${n} strateg${n===1?'y':'ies'}</span>${wb?`<span class="rgs ${sm*2>=wb?'g':'r'}">${sm} of ${wb} fell less than benchmark</span>`:''}</div>`+g.map(f=>card(f).replace('<a class="card sc2"',`<a data-c="${c}" class="card sc2"`)).join('')}).join('');for(const id of ['scores','scores2']){const e=document.getElementById(id);if(e)e.innerHTML=_scH};
 }
 let heatC='all',heatM='abs';
 const bTiny=l=>String(l||'').replace(/CRISIL Short Term Bond Fund( Index)?/ig,'CRISIL ST Bond').replace(/i?COMDEX Composite( Index)?/ig,'iCOMDEX').replace(/Nifty 50 Hybrid Composite Debt 50:50( Index)?/ig,'Nifty 50 Hybrid 50:50').replace(/Nifty Composite Debt( Index)?/ig,'Nifty Comp Debt').replace(/Domestic Price of /ig,'').replace(/CRISIL Hybrid (\d+\+\d+)\s*-?\s*/ig,'CRISIL Hybrid $1 ').replace(/\.$/,'').replace(/\s+/g,' ').trim();
@@ -1948,8 +1996,9 @@ function pulseIssues(){
 }
 const monthName=id=>new Date(id+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
 function renderPulse(){
-  const L=pulseIssues();
-  document.getElementById('pulselist').innerHTML=L.length?L.map((x,i)=>`<a class="card ncard" href="#pulse-${x.id}"><span class="tag" style="align-self:flex-start">${i===0?'Latest issue':'Issue'}</span><h3>Pulse: ${monthName(x.id)}</h3><p>Published ${x.pub.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}. New launches, category behaviour, risk, regulation and what it means for investors.</p><span class="by" style="margin-top:auto">Read the issue →</span></a>`).join(''):'<p class="mute">The first issue arrives on 10 December 2026.</p>';
+  const L=pulseIssues(),x=L[0];
+  document.getElementById('platest').innerHTML=x?`<div class="pcov"><div class="pcl"><span class="pgold">Latest issue · No. ${String(L.length).padStart(2,'0')}</span><h3 class="pser">${monthName(x.id)}</h3><p>Published ${x.pub.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</p><div class="pbtns"><a class="pbtn gold" href="#pulse-${x.id}">Read online</a><button class="pbtn" type="button" data-pdl="${x.id}">⬇ Download PDF</button></div></div><div class="pcr" aria-hidden="true"><span>SIFable</span><b>PULSE</b><i>${monthName(x.id)}</i></div></div>`:'<p class="plede">The first issue arrives on 10 December 2026.</p>';
+  document.getElementById('pulselist').innerHTML=L.map((x,i)=>`<div class="parc"><a href="#pulse-${x.id}"><span class="pgold">No. ${String(L.length-i).padStart(2,'0')}${i===0?' · Latest':''}</span><h3 class="pser">${monthName(x.id)}</h3><span class="sm">Published ${x.pub.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span></a><button type="button" class="pdl" data-pdl="${x.id}">⬇ PDF</button></div>`).join('');
 }
 function renderIssue(id){
   const el=document.getElementById('issueart');const L=pulseIssues();
@@ -2057,7 +2106,7 @@ function renderIssue(id){
   const M=[['ey','#2f6db5','Look past the label: same category, very different results.'],['sh','#2e8a57','Hybrids cushion bad days and usually rise less on good days.'],['ca','#7b4fc4','Compare over the same 3M or 6M window, not one month.'],['lk','#c47a0c','Check redemption days and notice periods before investing.'],['au','#e2701f','₹10 lakh minimum per PAN per fund house (accredited investors excepted).']];
   const EVC={list:'#0f8a8a',tax:'#7b4fc4',faq:'#2f6db5'};
   const brief=P.brief||`${up} of ${full.length} strategies rose; all SIFs (average) ${pt(ich)} vs benchmark ${pt(ib)}.${mo?` Net inflow ${crore(mo.total.net)}; AUM ${crore(mo.total.aum)}.`:''}`;
-  el.innerHTML=`<div class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><a href="#pulse" class="sm">← All issues</a><button class="btn ghost" type="button" onclick="window.print()" style="color:var(--ink);border-color:var(--ink)">Download PDF</button></div>
+  el.innerHTML=`<div class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><a href="#pulse" class="sm">← All issues</a><button class="pbtn gold" type="button" data-pdl="${id}">⬇ Download PDF</button></div>
   <div class="pcover"><div><span class="pkick">SIFable Pulse</span><h2>${monthName(id)}</h2><p>${esc(brief)}</p></div><span class="pdate">Published ${it.pub.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span></div>
   <div class="ptiles">${T.map(([c,k,l,v,s,m])=>`<div class="ptile" style="--c:${c}"><div class="pth">${ico(k,c)}<span>${l}</span></div>${v}<small>${s}</small>${m}</div>`).join('')}</div>
   <h3 class="psh">Insights</h3><div class="pins">${I.map(([t,x])=>`<div>${t}<p>${x}</p></div>`).join('')}</div>
@@ -2101,6 +2150,28 @@ function route(){
   if(v==='tools')renderTools();
   if(v==='fund')renderFund(h.slice(5));
 }
+
+// ---------- Pulse download gate ----------
+const LEADURL='';// Google Apps Script web-app URL (set once the person deploys it)
+let pdlId=null;
+function pulsePrint(id){if(location.hash!=='#pulse-'+id){location.hash='#pulse-'+id;setTimeout(()=>window.print(),1200)}else window.print()}
+function sendLead(d){try{const k='pulseLeads';const a=JSON.parse(localStorage.getItem(k)||'[]');a.push(d);localStorage.setItem(k,JSON.stringify(a.slice(-20)))}catch(e){}
+  if(LEADURL){const b=new URLSearchParams(d);return fetch(LEADURL,{method:'POST',mode:'no-cors',body:b}).catch(()=>{})}
+  return Promise.resolve()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pdl]');if(!b)return;e.preventDefault();pdlId=b.dataset.pdl;
+  let me=null;try{me=JSON.parse(localStorage.getItem('pulseMe')||'null')}catch(_){}
+  if(me){sendLead({...me,issue:pdlId,at:new Date().toISOString(),repeat:'yes'});pulsePrint(pdlId);return}
+  document.getElementById('pulsub').textContent='Issue: '+monthName(pdlId);document.getElementById('p_err').textContent='';document.getElementById('pulsed').showModal()});
+document.getElementById('pulx').addEventListener('click',()=>document.getElementById('pulsed').close());
+document.getElementById('pulf').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim(),err=document.getElementById('p_err');
+  const mob=v('p_m').replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
+  if(!v('p_n'))return err.textContent='Please enter your name.';
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('p_e')))return err.textContent='Please enter a valid email address.';
+  if(!/^[6-9]\d{9}$/.test(mob))return err.textContent='Please enter a valid 10-digit Indian mobile number.';
+  if(!document.getElementById('p_ok').checked)return err.textContent='Please tick the box to continue.';
+  const me={name:v('p_n'),email:v('p_e'),mobile:mob};try{localStorage.setItem('pulseMe',JSON.stringify(me))}catch(_){}
+  sendLead({...me,issue:pdlId,at:new Date().toISOString(),repeat:'no'}).then(()=>{document.getElementById('pulsed').close();pulsePrint(pdlId)})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const box=b.closest('#scores,#scores2');const c=b.dataset.rc;for(const x of box.querySelectorAll('[data-rc]'))x.setAttribute('aria-pressed',x===b);for(const x of box.querySelectorAll('.rgh,.sc2'))x.hidden=c!=='all'&&x.dataset.c!==c});
 let lastH='';
 addEventListener('hashchange',()=>{route();if(location.hash!==lastH)scrollTo(0,0);lastH=location.hash});
 load().catch(e=>{console.error('load failed',e&&e.stack||e);document.getElementById('navdate').textContent='Could not load data. Please refresh.'});
