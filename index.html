@@ -698,6 +698,7 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
 .rrm,.rrmc{display:none}
 .brw.byg{opacity:.75}.bynote{font-size:15px;color:var(--mute);font-style:italic;align-self:center;padding-left:4px}
 @media(min-width:701px){.tbls{overflow:visible}#heat thead th{position:sticky;top:var(--hh,0px);z-index:6;box-shadow:0 -8px 0 var(--card),0 4px 0 var(--card)}#tbl thead th{position:sticky;top:var(--hh,0px);z-index:6;background:var(--bg);box-shadow:inset 0 -2px 0 var(--line)}}
+@media(min-width:1000px){.labw{overflow:visible}table.lab thead th{top:var(--hh,0px);z-index:6;box-shadow:inset 0 -1px 0 var(--line)}table.lab thead tr:nth-child(2) th{top:calc(var(--hh,0px) + var(--lh1,0px))}table.lab thead tr:first-child th:first-child{border-top-left-radius:16px}table.lab thead tr:first-child th:last-child{border-top-right-radius:16px}}
 
 #tbl .mf{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums}#tbl .mfg{position:relative;width:46px;height:7px;border-radius:9px;background:color-mix(in srgb,var(--bmc) 12%,transparent);flex:none}#tbl .mfg i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:color-mix(in srgb,#d64545 72%,transparent)}#tbl .mfg b,.mfk{position:absolute;top:-4px;width:3px;height:15px;border-radius:2px;background:var(--bmk);transform:translateX(-50%)}.mfk{position:static;display:inline-block;vertical-align:middle;transform:none}
 
@@ -750,6 +751,17 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
  table{font-size:16px}
 }
 @media(max-width:380px){.srch{flex-basis:100%}.h2facts b{font-size:21px}}
+
+.ihd{position:relative;overflow:hidden;background:linear-gradient(120deg,light-dark(#fff1de,#2b2218) 0%,light-dark(#fff8ec,#221d17) 55%,light-dark(#fffdf7,#1c1a16) 100%);border:1px solid light-dark(#f3d9b6,#3b3024);border-radius:20px;padding:24px clamp(18px,2vw,30px) 18px;margin-bottom:24px}
+.ihd::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#e2701f,#f2943a,#f7c948)}
+.ihd>.head{margin-bottom:6px}.ihd .lede{margin-bottom:4px}.ihd .ctrl:last-child,.ihd>.ctrl{margin-bottom:6px}
+.ihd input,.ihd select{background:var(--bg)}
+.ihd .chip:not([aria-pressed=true]){background:light-dark(#fff,#16181b)}
+.ihd .tleg{background:light-dark(rgba(255,255,255,.75),rgba(0,0,0,.22));border:1px solid light-dark(#f0dcc0,#3b3024);border-radius:12px;padding:8px 14px;margin-top:12px}
+.chip.cc::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px}
+.chip.cc:not([aria-pressed=true]){border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.chip.cc[aria-pressed=true]{background:color-mix(in srgb,var(--c) 82%,#000);border-color:transparent;color:#fff}
+.chip.cc[aria-pressed=true]::before{background:#fff}
 </style>
 <meta name="build" content="__BUILD__">
 <script>(async()=>{try{const B=document.querySelector('meta[name=build]').content;if(B.indexOf('__')===0)return;const t=await fetch(location.pathname,{cache:'reload'}).then(r=>r.text());const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==B&&!sessionStorage.getItem('rb'+m[1])){sessionStorage.setItem('rb'+m[1],1);location.reload()}}catch(e){}})();</script>
@@ -934,18 +946,16 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
     </div>
     <div class="lableg" id="lableg"><span><b>Returns</b> <i class="sw" style="background:color-mix(in srgb,#c0392b 40%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#17804a 14%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#17804a 50%,var(--bg))"></i> red = loss, deeper green = higher return</span><span><b>Volatility</b> <i class="sw" style="background:color-mix(in srgb,#2f6db5 8%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#2f6db5 28%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#2f6db5 48%,var(--bg))"></i> deeper blue = bigger swings</span><span class="mute">Shades compare within each column · L1 calm to L5 bumpy (our scale) · Past performance may or may not be sustained in future.</span></div>
     <div class="scroll labw"><table class="lab" id="labt"></table></div>
-    <div class="g3" style="margin-top:18px">
-      <div class="card"><h3>Reading the table</h3><p class="mute sm">Direct plan, growth. Returns are absolute (NAV to NAV). Volatility is annualised. A dash = strategy younger than the period.</p></div>
+    <div style="margin-top:18px">
       <div class="card"><h3>Volatility level (our scale)</h3><p class="mute sm">From volatility since inception: under 3%, 3–6%, 6–10%, 10–15%, over 15%. Not the fund house's riskometer.</p><div id="lvlkey" style="margin-top:8px"></div></div>
-      <div class="card"><h3>Read with the inception date</h3><p class="mute sm">Compare 3M, 6M and 1Y (same dates for all). Since inception is for reference only.</p></div>
     </div>
   </div></section>
 </div>
 
 <!-- NFO -->
 <div class="view" id="v-nfo" hidden><section><div class="w">
-  <span class="tag">NFO Tracker</span><h2 style="margin-top:8px">SIF new fund offers</h2>
-  <p class="lede">Open and upcoming SIF NFOs · dates from AMFI documents · links to each fund house's own page.</p>
+  <div class="ihd"><span class="tag">NFO Tracker</span><h2 style="margin-top:8px">SIF new fund offers</h2>
+  <p class="lede">Open and upcoming SIF NFOs · dates from AMFI documents · links to each fund house's own page.</p></div>
   <div class="nfok" id="nfok"></div>
   <h3 style="margin-top:22px">Open now</h3><div id="nfoopen"></div>
   <h3 style="margin-top:22px">Coming up</h3><div id="nfoup"></div>
@@ -955,8 +965,8 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
 
 <!-- FINDER -->
 <div class="view" id="v-finder" hidden><section><div class="w">
-  <h2>Category Finder</h2>
-  <p class="lede">Four quick questions, matching SIF categories. For information, not a suitability assessment.</p>
+  <div class="ihd"><h2>Category Finder</h2>
+  <p class="lede">Four quick questions, matching SIF categories. For information, not a suitability assessment.</p></div>
   <div class="fstep" id="fstep"></div>
   <div class="q" data-n="1"><h3><i>1</i>What matters most to you?</h3><div class="opts" data-q="goal">
     <button class="opt" data-v="preserve"><b>Protect what I have</b><span>The calmest ride, modest returns</span></button>
@@ -985,7 +995,7 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
 
 <!-- RESEARCH -->
 <div class="view" id="v-research" hidden><section><div class="w">
-  <div class="head"><div><span class="tag">SIFable Insights</span><h2 style="margin-top:8px">Learning notes</h2><p class="lede">Notes on SIF rules, strategies and categories. Not recommendations.</p></div><a class="btn ghost" style="color:var(--mark)" href="#method">Our methodology</a></div>
+  <div class="ihd"><div class="head"><div><span class="tag">SIFable Insights</span><h2 style="margin-top:8px">Learning notes</h2><p class="lede">Notes on SIF rules, strategies and categories. Not recommendations.</p></div><a class="btn ghost" style="color:var(--mark)" href="#method">Our methodology</a></div></div>
   <div class="g3" id="allnotes"></div>
   <h2 style="margin-top:40px">Category guides</h2>
   <p class="lede">What each SEBI category may do, how it earns, what can go wrong and what to check.</p>
@@ -1064,10 +1074,10 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
 
 <!-- FUNDS -->
 <div class="view" id="v-funds" hidden><section><div class="w">
-  <div class="head"><div><h2>All SIF strategies</h2><p class="lede">Every live strategy, Direct plan, growth option. Tick up to four to compare.</p></div><a class="btn" id="gocmp" href="#compare">Compare selected (0)</a></div>
+  <div class="ihd"><div class="head"><div><h2>All SIF strategies</h2><p class="lede">Every live strategy, Direct plan, growth option. Tick up to four to compare.</p></div><a class="btn" id="gocmp" href="#compare">Compare selected (0)</a></div>
   <div class="ctrl" id="cats"></div>
   <div class="ctrl"><input id="q" type="search" placeholder="Search a strategy or fund house" aria-label="Search"><select id="amcf" aria-label="Fund house"></select></div>
-  <p class="tleg"><span class="g">▲ Green</span> = ahead of its benchmark · <span class="r">▼ Red</span> = behind · Max fall: red bar = strategy, <span class="mfk"></span> = benchmark · hover a figure for the benchmark <button class="chip" id="tbshow" aria-pressed="false" type="button">Show benchmark</button></p>
+  <p class="tleg"><span class="g">▲ Green</span> = ahead of its benchmark · <span class="r">▼ Red</span> = behind · Max fall: red bar = strategy, <span class="mfk"></span> = benchmark · hover a figure for the benchmark <button class="chip" id="tbshow" aria-pressed="false" type="button">Show benchmark</button></p></div>
   <div class="scroll tbls"><table class="stack" id="tbl">
     <thead><tr><th><button data-k="name" title="Category, then A to Z">Strategy A–Z</button></th><th><button data-k="nav">NAV ₹</button></th><th><button data-k="m1">1M</button></th><th><button data-k="m3">3M</button></th><th><button data-k="m6">6M</button></th><th title="From inception date; benchmark over the same dates. Not sortable: strategies started on different dates.">Since inception</th><th><button data-k="mdd">Max fall</button><span class="rq" role="link" tabindex="0" data-r="r-mdd" title="What does this mean?">i</span></th><th>Compare</th><th></th></tr></thead>
     <tbody></tbody>
@@ -1077,8 +1087,8 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
 
 <!-- PERFORMANCE -->
 <div class="view" id="v-performance" hidden><section><div class="w">
-  <div class="head"><div><h2 id="perfh">Returns over a common window</h2><p class="lede" id="perfl"></p></div><div class="tabs" id="perfper"></div></div>
-  <div class="ctrl" id="perfcat"></div>
+  <div class="ihd"><div class="head"><div><h2 id="perfh">Returns over a common window</h2><p class="lede" id="perfl"></p></div><div class="tabs" id="perfper"></div></div>
+  <div class="ctrl" id="perfcat"></div></div>
   <div id="perfbars"></div>
 </div></section>
   <section class="alt"><div class="w">
@@ -1090,17 +1100,17 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
 
 <!-- COMPARE -->
 <div class="view" id="v-compare" hidden><section><div class="w">
-  <h2>Compare strategies</h2>
+  <div class="ihd"><h2>Compare strategies</h2>
   <p class="lede">Pick up to four. The chart shows how ₹10 lakh grew in each, from the first day all of them had a NAV.</p>
-  <div class="ctrl" style="margin-top:16px" id="cmpsel"></div>
+  <div class="ctrl" style="margin-top:16px" id="cmpsel"></div></div>
   <div class="card"><svg class="chart" id="cmpchart" role="img" aria-label="Growth of 10 lakh rupees comparison chart"></svg><div class="legend" id="cmpleg"></div></div>
   <div id="cmptbl" style="margin-top:18px"></div>
 </div></section></div>
 
 <!-- AMCS -->
 <div class="view" id="v-amcs" hidden><section><div class="w">
-  <h2>Fund houses</h2>
-  <p class="lede">Every fund house with a live SIF, its SIF brand name and its strategies.</p>
+  <div class="ihd"><h2>Fund houses</h2>
+  <p class="lede">Every fund house with a live SIF, its SIF brand name and its strategies.</p></div>
   <div class="g3" style="margin-top:18px" id="amcall"></div>
 </div></section></div>
 
@@ -1112,9 +1122,9 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
 
 <!-- TOOLS -->
 <div class="view" id="v-tools" hidden><section><div class="w">
-  <span class="kick2">Calculator</span>
+  <div class="ihd"><span class="kick2">Calculator</span>
   <h2>Investment calculator</h2>
-  <p class="lede">What ₹10 lakh or more in a strategy would be worth today, next to its benchmark.</p>
+  <p class="lede">What ₹10 lakh or more in a strategy would be worth today, next to its benchmark.</p></div>
   <div class="calc2">
     <div class="cin">
       <label class="f">Strategy<select id="cs"></select></label>
@@ -1139,8 +1149,8 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
 <!-- LEARN -->
 <div class="view" id="v-homenew" hidden><div id="h2"></div></div>
 <div class="view" id="v-ratios" hidden><section><div class="w">
-  <span class="tag">Knowledge Hub</span><h2 style="margin-top:8px">Ratios explained</h2>
-  <p class="lede">What each ratio on SIFable means, how it is calculated and how to read it.</p>
+  <div class="ihd"><span class="tag">Knowledge Hub</span><h2 style="margin-top:8px">Ratios explained</h2>
+  <p class="lede">What each ratio on SIFable means, how it is calculated and how to read it.</p></div>
   <div class="rgrid"><div class="rcard" id="r-alpha" style="--c:#e2701f"><h3>Jensen's alpha</h3><p>Return earned above what the strategy's market risk (beta) would explain.</p><code>Alpha = Return − [6.5% + Beta × (Benchmark return − 6.5%)]</code><span class="rread">Higher is better · above 0 = added value</span><p class="rex"><b>Example</b> Return 14%, benchmark 12%, beta 0.8 → expected 6.5 + 0.8 × 5.5 = 10.9% → alpha +3.1%</p></div><div class="rcard" id="r-beta" style="--c:#7b4fc4"><h3>Beta</h3><p>How strongly the strategy moves with its benchmark.</p><code>Beta = Covariance(strategy, benchmark) ÷ Variance(benchmark), daily returns</code><span class="rread">1 = moves like the benchmark · below 1 = moves less</span><p class="rex"><b>Example</b> Beta 0.8 → benchmark +1% in a day, strategy tends to move +0.8%</p></div><div class="rcard" id="r-sharpe" style="--c:#2f6db5"><h3>Sharpe ratio</h3><p>Return earned for each unit of total ups and downs.</p><code>Sharpe = (Annualised return − 6.5%) ÷ Volatility</code><span class="rread">Higher is better</span><p class="rex"><b>Example</b> Return 14%, volatility 10% → (14 − 6.5) ÷ 10 = 0.75</p></div><div class="rcard" id="r-sortino" style="--c:#0f8a8a"><h3>Sortino ratio</h3><p>Like Sharpe, but counts only the downward moves as risk.</p><code>Sortino = (Annualised return − 6.5%) ÷ Downside volatility</code><span class="rread">Higher is better</span><p class="rex"><b>Example</b> Return 14%, downside volatility 6% → 7.5 ÷ 6 = 1.25</p></div><div class="rcard" id="r-vol" style="--c:#c47a0c"><h3>Volatility</h3><p>How much the NAV swings day to day, expressed per year.</p><code>Volatility = Std. deviation of daily returns × √252</code><span class="rread">Lower = smoother ride</span><p class="rex"><b>Example</b> Volatility 10% → yearly returns typically swing about ±10% around the average</p></div><div class="rcard" id="r-mdd" style="--c:#c0392b"><h3>Max fall</h3><p>The deepest drop from a previous high NAV, before recovery.</p><code>Max fall = (Lowest NAV after a peak ÷ Peak NAV) − 1</code><span class="rread">Smaller fall is better</span><p class="rex"><b>Example</b> NAV 12.00 falls to 10.80 → max fall −10%</p></div><div class="rcard" id="r-capture" style="--c:#2e8a57"><h3>Up / down capture</h3><p>How much of the benchmark's rise and fall the strategy took.</p><code>Capture = Strategy's average daily move ÷ Benchmark's average daily move (up days or down days)</code><span class="rread">Up: higher is better · Down: lower is better</span><p class="rex"><b>Example</b> Benchmark −1.0% on down days, strategy −0.5% → down capture 50%</p></div><div class="rcard" id="r-roll" style="--c:#6b7280"><h3>Rolling 1M ahead</h3><p>Share of all 1-month windows in which the strategy beat its benchmark.</p><code>Ahead % = Windows with strategy return > benchmark return ÷ All 21-day windows</code><span class="rread">Higher = ahead more often</span><p class="rex"><b>Example</b> 60% → ahead of the benchmark in 60 of every 100 one-month windows</p></div></div>
   <p class="sm mute" style="margin-top:16px">Since inception, NAV data (Direct, growth) against the strategy's own benchmark · risk-free rate 6.5% · ratios shown after about 6 months (120 NAVs) · <a href="#method">Methodology</a></p>
 </div></section></div>
@@ -1452,7 +1462,7 @@ function rcell(f,k){if(f[k]==null)return'<span class="na">–</span>';const v=f[
   return`<div class="rc2" title="${b==null?'No benchmark data':`Strategy ${pt(v)} · Benchmark ${pt(b)} · Difference ${(v-b>=0?'+':'')+(v-b).toFixed(2)}%`}"><b class="${c}">${pt(v)}</b><span>vs ${b==null?'–':pt(b)}</span></div>`}
 function renderFunds(){
   const opts=[['all','All']].concat(Object.entries(CAT).filter(([k])=>F.some(f=>f.cat===k)));
-  document.getElementById('cats').innerHTML=opts.map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${catSel===k}">${v} <span style="opacity:.6">${k==='all'?F.length:F.filter(f=>f.cat===k).length}</span></button>`).join('');
+  document.getElementById('cats').innerHTML=opts.map(([k,v])=>`<button class="chip${CATC[k]?' cc':''}" style="${CATC[k]?'--c:'+CATC[k]:''}" data-c="${k}" aria-pressed="${catSel===k}">${v} <span style="opacity:.6">${k==='all'?F.length:F.filter(f=>f.cat===k).length}</span></button>`).join('');
   const am=[...new Set(F.map(f=>f.brand))].sort((a,b)=>a.localeCompare(b));
   const sel=document.getElementById('amcf');
   if(!sel.options.length)sel.innerHTML='<option value="">All fund houses</option>'+am.map(b=>`<option value="${esc(b)}">${esc(b)}${AMC[b]?' ('+esc(AMC[b])+')':''}</option>`).join('');
@@ -1474,7 +1484,7 @@ const perfStart=k=>{const d=new Date(asof+'T00:00:00Z');if(k==='ytd')return `${d
 let perfP='m6',perfC='all';
 function renderPerf(){
   document.getElementById('perfper').innerHTML=PER.filter(([k])=>k!=='rl'&&k!=='w1').map(([k,l])=>`<button class="chip" data-p="${k}" aria-pressed="${k===perfP}">${l}</button>`).join('');
-  document.getElementById('perfcat').innerHTML=[['all','All']].concat(Object.entries(CAT).filter(([k])=>F.some(f=>f.cat===k))).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${k===perfC}">${v}</button>`).join('');
+  document.getElementById('perfcat').innerHTML=[['all','All']].concat(Object.entries(CAT).filter(([k])=>F.some(f=>f.cat===k))).map(([k,v])=>`<button class="chip${CATC[k]?' cc':''}" style="${CATC[k]?'--c:'+CATC[k]:''}" data-c="${k}" aria-pressed="${k===perfC}">${v}</button>`).join('');
   const CO=Object.keys(CAT);const list=F.filter(f=>f[perfP]!=null&&(perfC==='all'||f.cat===perfC)).sort((a,b)=>CO.indexOf(a.cat)-CO.indexOf(b.cat)||a.name.localeCompare(b.name));
   const st=perfStart(perfP);document.getElementById('perfh').textContent=`Returns over ${PERL[perfP]==='YTD'?'the year to date':'the same '+PERL[perfP]+' window'}`;document.getElementById('perfl').textContent=list.length?`${list.length} of ${F.filter(f=>perfC==='all'||f.cat===perfC).length} strategies old enough for this period · ${st?fmtD(st)+' to ':''}${fmtD(asof)} · same dates for all`:'No strategy is old enough for this period yet.';
   benchTable(document.getElementById('perfbars'),list,perfP,perfC,F.filter(f=>f[perfP]==null&&(perfC==='all'||f.cat===perfC)));
@@ -2020,7 +2030,7 @@ function renderLab(){
   const nr=cols.filter(c=>c[2]==='r').length,nv=cols.filter(c=>c[2]==='v').length;
   document.getElementById('labt').innerHTML=`<thead><tr><th rowspan="2" style="text-align:left">Strategy</th><th rowspan="2">Inception date</th><th rowspan="2">AUM ₹ Cr</th><th rowspan="2">Volatility level</th>${nr?`<th class="g-r sep" colspan="${nr}">Absolute return</th>`:''}${nv?`<th class="g-v sep" colspan="${nv}">Volatility, annualised</th>`:''}</tr>
     <tr>${cols.map(([k,l,t],i)=>`<th class="${t==='r'?'g-r':'g-v'}${(i===0||(t==='v'&&cols[i-1][2]==='r'))?' sep':''}"><button data-k="${k}" style="background:none;border:0;color:inherit;font:inherit;min-height:32px">${l}${labS===k?(labD<0?' ↓':' ↑'):''}</button></th>`).join('')}</tr></thead>
-    <tbody>${list.map(f=>`<tr><td class="nm"><a href="#fund-${f.key}" title="${esc(f.name)}">${esc(sifB(f.brand))}</a></td><td class="sm" style="white-space:nowrap">${f.launch?new Date(f.launch+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'}):'–'}</td><td class="sm" title="${f.aumD?'As on '+fmtD(f.aumD)+', AMC factsheet':'Month-end factsheet awaited'}">${f.aum!=null?Math.round(f.aum).toLocaleString('en-IN')+(''):'–'}</td><td style="white-space:nowrap">${lvlHtml(f.vol)}</td>${cols.map(([k,,t],i)=>`<td class="${(i===0||(t==='v'&&cols[i-1][2]==='r'))?'sep':''}">${shade(k,f[k],t)}</td>`).join('')}</tr>`).join('')}${(()=>{const bl=[...new Map(rows.filter(f=>bSer(f)).map(f=>[bLab(f).toLowerCase().replace(/\(category benchmark\)|\btri\b|index|-/g,'').replace(/[^a-z0-9%+]/g,''),f])).values()];if(!bl.length)return'';const KV={y1:'y1',m6:'m6',m3:'m3',m1:'m1',v_y1:'y1',v_m6:'m6',v_m3:'m3',v_m1:'m1'};const bc=(a,k,t)=>{if(k==='rl'||k==='vol')return'<span class="na" title="Each strategy has its own inception date; see its page">–</span>';const v=t==='r'?serRet(a,KV[k]):serVol(a,KV[k]);return v==null?'<span class="na">–</span>':`<span class="pill bpill">${t==='r'?pt(v):v.toFixed(2)+'%'}</span>`};return`<tr class="bsep"><td colspan="${4+cols.length}">Benchmarks of these strategies, same periods</td></tr>`+bl.map(f=>{const a=bSer(f);return`<tr class="brt"><td class="nm">${esc(bShort(bName(f)).replace(/ \(.*$/,''))}<small>Benchmark for ${rows.filter(x=>bSer(x)===bSer(f)).map(x=>esc(x.brand)).join(', ')}</small></td><td></td><td></td><td></td>${cols.map(([k,,t],i)=>`<td class="${(i===0||(t==='v'&&cols[i-1][2]==='r'))?'sep':''}">${bc(a,k,t)}</td>`).join('')}</tr>`}).join('')})()}</tbody>`;
+    <tbody>${list.map(f=>`<tr><td class="nm"><a href="#fund-${f.key}" title="${esc(f.name)}">${esc(sifB(f.brand))}</a></td><td class="sm" style="white-space:nowrap">${f.launch?new Date(f.launch+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'}):'–'}</td><td class="sm" title="${f.aumD?'As on '+fmtD(f.aumD)+', AMC factsheet':'Month-end factsheet awaited'}">${f.aum!=null?Math.round(f.aum).toLocaleString('en-IN')+(''):'–'}</td><td style="white-space:nowrap">${lvlHtml(f.vol)}</td>${cols.map(([k,,t],i)=>`<td class="${(i===0||(t==='v'&&cols[i-1][2]==='r'))?'sep':''}">${shade(k,f[k],t)}</td>`).join('')}</tr>`).join('')}${(()=>{const bl=[...new Map(rows.filter(f=>bSer(f)).map(f=>[bLab(f).toLowerCase().replace(/\(category benchmark\)|\btri\b|index|-/g,'').replace(/[^a-z0-9%+]/g,''),f])).values()];if(!bl.length)return'';const KV={y1:'y1',m6:'m6',m3:'m3',m1:'m1',v_y1:'y1',v_m6:'m6',v_m3:'m3',v_m1:'m1'};const bc=(a,k,t)=>{if(k==='rl'||k==='vol')return'<span class="na" title="Each strategy has its own inception date; see its page">–</span>';const v=t==='r'?serRet(a,KV[k]):serVol(a,KV[k]);return v==null?'<span class="na">–</span>':`<span class="pill bpill">${t==='r'?pt(v):v.toFixed(2)+'%'}</span>`};return`<tr class="bsep"><td colspan="${4+cols.length}">Benchmarks of these strategies, same periods</td></tr>`+bl.map(f=>{const a=bSer(f);return`<tr class="brt"><td class="nm">${esc(bShort(bName(f)).replace(/ \(.*$/,''))}</td><td></td><td></td><td></td>${cols.map(([k,,t],i)=>`<td class="${(i===0||(t==='v'&&cols[i-1][2]==='r'))?'sep':''}">${bc(a,k,t)}</td>`).join('')}</tr>`}).join('')})()}</tbody>`;
 }
 document.getElementById('labc').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){labC=b.dataset.c;labS=null;history.replaceState(null,'','#lab-'+labC);renderLab()}});
 document.getElementById('labv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;labV=b.dataset.v;for(const x of document.querySelectorAll('#labv button'))x.setAttribute('aria-pressed',x===b);renderLab()});
@@ -2449,5 +2459,6 @@ function fit(){const L=['hs','hc1','hc2','hc3','hc5','hc6','hc7','hc8','hc4'];h.
 let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120)});addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit();})();
 </script>
 <script>(()=>{const h=document.querySelector('header');if(!h)return;const f=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');f();new ResizeObserver(f).observe(h)})()</script>
+<script>(()=>{const t=document.getElementById('labt');if(!t)return;const g=()=>{const r=t.querySelector('thead tr');if(r&&r.offsetHeight)t.style.setProperty('--lh1',r.offsetHeight+'px')};new ResizeObserver(g).observe(t);new MutationObserver(g).observe(t,{childList:true})})()</script>
 </body>
 </html>
