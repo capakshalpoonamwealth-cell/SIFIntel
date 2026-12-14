@@ -1034,7 +1034,7 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
   <h3>SIFable volatility level (1 to 5)</h3><p>Our own scale from volatility since inception: under 3%, 3 to 6%, 6 to 10%, 10 to 15%, over 15%. It is not the fund house's official risk band, which you should read in the strategy's documents.</p>
   <h3>All SIFs (average)</h3><p>An equal-weighted average of all SIF strategies that starts at 100 on the first SIF NAV. Each day it moves by the average daily return of all strategies with NAVs on both days. Category indices use the same method.</p>
   <h3>Assets under management (AUM)</h3><p>Strategy and fund-house AUM is the month-end figure from each AMC's own factsheet, with its date and a link. Fund-house totals add up that AMC's strategies. Industry and category totals come from AMFI's monthly SIF data. Size is information, not a measure of quality.</p>
-  <h3>How benchmark values are calculated</h3><p>Index providers do not offer an open automated data feed, so every benchmark figure on SIFable is calculated from the published AMFI NAV of an index fund or ETF that tracks the same index (Direct plan, growth). Where a benchmark mixes assets, such as 50% Nifty 50 and 50% debt, we combine the matching funds in those proportions and rebalance daily. Fund NAVs are after the fund's own costs, so the figure shown usually trails the index itself by a small margin (typically well under 1% a year). Benchmarks for which no tracking fund exists are approximated as shown below. Strategies whose benchmark is not yet available are compared with their category benchmark, labelled "(category benchmark)".</p><div id="methbench" class="sm"></div>
+  <h3>How benchmark values are calculated</h3><p>Index providers do not offer an open automated data feed, so every benchmark figure on SIFable is calculated from the published AMFI NAV of an index fund or ETF that tracks the same index (Direct plan, growth). Where a benchmark mixes assets, such as 50% Nifty 50 and 50% debt, we combine the matching funds in those proportions and rebalance daily. Fund NAVs are after the fund's own costs, so the figure shown usually trails the index itself by a small margin (typically well under 1% a year). Benchmarks for which no tracking fund exists are approximated as shown below. Strategies whose benchmark is not yet available are compared with their category benchmark, labelled "(category benchmark)".</p><p><b>One benchmark per category for two categories.</b> To compare like with like, every Equity Long-Short strategy is measured against Nifty 500 TRI and every Equity Ex-Top 100 strategy against Nifty MidSmallcap 400 TRI. This can differ from the benchmark in the strategy's own documents. Other categories use each strategy's own benchmark.</p><div id="methbench" class="sm"></div>
   <h3>What we cannot show yet</h3><p>Portfolios and holdings are published by fund houses only as documents, so we do not show them yet.</p>
   <p class="src" id="methsrc"></p>
 </article></div></section></div>
@@ -1286,10 +1286,13 @@ const valAt=(a,d)=>{if(!a||!a.length||a[0][0]>d)return null;let v=null;for(const
 const bBetween=(a,from,to)=>{const v0=valAt(a,from),v1=valAt(a,to);return v0&&v1?(v1/v0-1)*100:null};
 const mEnd=m=>{const [y,mm]=m.split('-').map(Number);return isoD(new Date(y,mm,0))};
 const pmEnd=m=>{const [y,mm]=m.split('-').map(Number);return isoD(new Date(y,mm-1,0))};
-const bOwn=f=>(B&&f&&f.meta&&f.meta.bench)?(B[normB(f.meta.bench)]||null):null;
+const CATFIX={E:['NIFTY 500','Nifty 500 TRI'],X:['NIFTY MIDSMALLCAP 400','Nifty MidSmallcap 400 TRI']};
+const bOwn=f=>{if(!B||!f)return null;const cf=CATFIX[f.cat];if(cf)return B[cf[0]]||null;return f.meta&&f.meta.bench?(B[normB(f.meta.bench)]||null):null};
+const bCov=(f,b)=>{const st=f.launch||'';if(!st||!b||!b.length)return true;const d=new Date(st+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+7);return b[0][0]<=d.toISOString().slice(0,10)};
+const bTxt=f=>{const cf=f&&CATFIX[f.cat];return cf?cf[1]:(f&&f.meta&&f.meta.bench)||''};
 // own benchmark; if the scheme's benchmark is not yet in AMFI documents or has no proxy, the category reference (labelled as such)
 const bSer=f=>{if(!f)return null;const o=bOwn(f);if(o)return o;const c=catB(f.cat);return c&&c.a&&c.key!=='_ALL'?c.a:null};
-const bName=f=>{if(!f)return'';if(bOwn(f))return bShort(bNice(f.meta.bench));const c=catB(f.cat);return c?bShort(bNice(c.label))+' (category benchmark)':''};
+const bName=f=>{if(!f)return'';if(bOwn(f))return bShort(bNice(bTxt(f)));const c=catB(f.cat);return c?bShort(bNice(c.label))+' (category benchmark)':''};
 const bKey=f=>bShort(bName(f)).toLowerCase().replace(/[^a-z0-9+%]/g,'');
 // benchmark month return; for a strategy's first month, measured from its inception, as its own return is
 const bMonth=(a,m,f)=>{if(!a)return null;let st=pmEnd(m);if(f&&f.launch&&f.launch>st&&f.launch.slice(0,7)===m)st=f.launch;const en=mEnd(m)<asof?mEnd(m):asof;return bBetween(a,st,en)};
@@ -1305,7 +1308,7 @@ const serRet=(a,k)=>{if(!a)return null;const st=perfStartG(k);return st?bBetween
 const serVol=(a,k)=>{if(!a)return null;const st=perfStartG(k)||a[0][0];const w=a.filter(x=>x[0]>=st);if(w.length<15)return null;const r=[];for(let i=1;i<w.length;i++)r.push(w[i][1]/w[i-1][1]-1);const m=r.reduce((x,y)=>x+y,0)/r.length;return Math.sqrt(r.reduce((x,y)=>x+(y-m)**2,0)/(r.length-1))*Math.sqrt(252)*100};
 const catB=c=>B&&B._cat&&B._cat[c]?{key:B._cat[c],a:B[B._cat[c]],label:B._cat[c]==='_ALL'?'All SIFs reference blend':B._cat[c]}:null;
 const bNice=n=>String(n||'').replace(/\b[A-Z][A-Z]{3,}\b/g,w=>/^(CRISIL|ICOMDEX|SENSEX)$/.test(w)?(w==='SENSEX'?'Sensex':w):w[0]+w.slice(1).toLowerCase());
-const bLab=f=>{if(!f)return'';if(bOwn(f))return bShort(bNice(f.meta.bench));const c=catB(f.cat);return c?bShort(bNice(c.label))+' (category benchmark)':''};
+const bLab=f=>{if(!f)return'';if(bOwn(f))return bShort(bNice(bTxt(f)));const c=catB(f.cat);return c?bShort(bNice(c.label))+' (category benchmark)':''};
 const bShort=n=>String(n).replace(/\s*\((?:TRI|Total Return(?: Index)?)\)/ig,'').replace(/\bTotal Returns? Index\b/ig,'TRI');
 
 async function load(){
@@ -1562,7 +1565,7 @@ function renderAmcs(){
 // strategy vs its benchmark, same dates since inception
 const JC={};
 // Jensen's alpha and beta since inception vs the strategy's own benchmark; daily returns; risk-free 6.5% (same as Sharpe)
-function jensen(f){const s=S&&S[f.key],b=bSer(f);if(!s||!b||s.length<40)return null;const ck=f.key+'|'+s.length+'|'+b.length;if(JC[f.key]&&JC[f.key].ck===ck)return JC[f.key];
+function jensen(f){const s=S&&S[f.key],b=bSer(f);if(!s||!b||!bCov(f,b)||s.length<40)return null;const ck=f.key+'|'+s.length+'|'+b.length;if(JC[f.key]&&JC[f.key].ck===ck)return JC[f.key];
   const pr=[];for(const p of s){const v=valAt(b,p[0]);if(v)pr.push([p[0],p[1],v])}if(pr.length<40)return null;
   const rf=[],rb=[];for(let i=1;i<pr.length;i++){rf.push(pr[i][1]/pr[i-1][1]-1);rb.push(pr[i][2]/pr[i-1][2]-1)}
   const n=rf.length,mf=rf.reduce((x,y)=>x+y,0)/n,mb=rb.reduce((x,y)=>x+y,0)/n;let cv=0,vb=0;for(let i=0;i<n;i++){cv+=(rf[i]-mf)*(rb[i]-mb);vb+=(rb[i]-mb)**2}
@@ -1570,11 +1573,11 @@ function jensen(f){const s=S&&S[f.key],b=bSer(f);if(!s||!b||s.length<40)return n
   const r={ck,alpha:ann(1)-(6.5+beta*(ann(2)-6.5)),beta,n,short:n<120};JC[f.key]=r;return r}
 const alTxt=j=>j?`${j.alpha>=0?'+':''}${j.alpha.toFixed(2)}%${j.short?'<sup class="shh" title="Short history: under 6 months of NAVs, annualised figures can swing a lot">*</sup>':''}`:'–';
 // benchmark Sharpe over the strategy's dates (first NAV to latest NAV); same method as the strategy: (annualised return - 6.5%) / annualised volatility
-function bSharpe(f){const b=bSer(f),s=S&&S[f.key];if(!b||f.sharpe==null)return null;const st=f.launch||(s&&s[0]&&s[0][0]),en=f.date;
+function bSharpe(f){const b=bSer(f),s=S&&S[f.key];if(!b||!bCov(f,b)||f.sharpe==null)return null;const st=f.launch||(s&&s[0]&&s[0][0]),en=f.date;
   const p=b.filter(x=>x[0]>=st&&x[0]<=en);if(p.length<120)return null;const r=[];for(let i=1;i<p.length;i++)r.push(p[i][1]/p[i-1][1]-1);
   const m=r.reduce((a,c)=>a+c,0)/r.length,v=Math.sqrt(r.reduce((a,c)=>a+(c-m)**2,0)/(r.length-1))*Math.sqrt(252);
   const yrs=(new Date(p[p.length-1][0])-new Date(p[0][0]))/31557600000,ann=Math.pow(p[p.length-1][1]/p[0][1],1/yrs)-1;return v>0?(ann-0.065)/v:null}
-function bMdd(f){const b=bSer(f),s=S&&S[f.key];if(!b)return'–';const st=f.launch||(s&&s[0]&&s[0][0]),en=f.date;let pk=0,m=0,ok=0;for(const p of b){if(p[0]<st||p[0]>en)continue;ok++;pk=Math.max(pk,p[1]);m=Math.min(m,p[1]/pk-1)}return ok>5?(m*100).toFixed(2)+'%':'–'}
+function bMdd(f){const b=bSer(f),s=S&&S[f.key];if(!b||!bCov(f,b))return'–';const st=f.launch||(s&&s[0]&&s[0][0]),en=f.date;let pk=0,m=0,ok=0;for(const p of b){if(p[0]<st||p[0]>en)continue;ok++;pk=Math.max(pk,p[1]);m=Math.min(m,p[1]/pk-1)}return ok>5?(m*100).toFixed(2)+'%':'–'}
 function vsBench(f,s){const el=document.getElementById('fvb');if(!el)return;
   const b=s.length?bSer(f):null;
   if(!b||s.length<40){el.innerHTML=`<h3>Against its benchmark</h3><p class="mute" style="margin-top:6px">${b?'Needs about two months of NAVs.':'Benchmark data not available yet.'}</p>`;return}
@@ -2368,7 +2371,7 @@ function renderIssue(id){
   <div class="ptri"><div class="pbox"><h4>AUM trend</h4>${trendAum()}<div class="sm">${mo?`<b>${crore(mo.total.aum)}</b> at ${monthName(id).split(' ')[0]} end`:''}</div></div><div class="pbox"><h4>Net inflow by month</h4>${trendNet()}<div class="sm">${mo?`<b>${crore(mo.total.net)}</b> in ${monthName(id).split(' ')[0]}`:''}</div></div><div class="pbox"><h4>Calm or bumpy?</h4>${gauge()}</div></div>
   <h3 class="psh">Where the money sits</h3>${share}${moneyTable}
   <div class="pduo"><div class="pbox"><h4>Same label, different results</h4><p class="sm mute">Lowest to highest monthly return · dot = ${tip('median','The middle result: half did better, half worse')}</p>${rangeChart()}</div><div class="pbox"><h4>Up days vs down days</h4><p class="sm mute">Average daily move when the average of all SIFs rose or fell</p>${udChart()}</div></div>
-  <h3 class="psh">New launches</h3>${fresh.length?`<div class="pnew">${fresh.map(f=>`<a class="pnc" href="#fund-${f.key}" style="--c:${CATC[f.cat]}">${catTagS(f.cat)}<b>${esc(f.name)}</b><span class="sm mute">${esc(amcOf(f)||f.brand)} · Inception ${fmtD(f.launch)}</span>${f.meta&&f.meta.bench?`<span class="sm">Benchmark: ${esc(bShort(bNice(f.meta.bench)))}</span>`:''}</a>`).join('')}</div>`:'<p class="mute">No new strategy started NAVs this month.</p>'}
+  <h3 class="psh">New launches</h3>${fresh.length?`<div class="pnew">${fresh.map(f=>`<a class="pnc" href="#fund-${f.key}" style="--c:${CATC[f.cat]}">${catTagS(f.cat)}<b>${esc(f.name)}</b><span class="sm mute">${esc(amcOf(f)||f.brand)} · Inception ${fmtD(f.launch)}</span>${bTxt(f)?`<span class="sm">Benchmark: ${esc(bShort(bNice(bTxt(f))))}</span>`:''}</a>`).join('')}</div>`:'<p class="mute">No new strategy started NAVs this month.</p>'}
   <h3 class="psh">Regulation and industry</h3>${P.events&&P.events.length?`<div class="pevs">${P.events.map(([h,t,sk])=>`<div style="--c:${EVC[sk]||'#e2701f'}"><span class="itag" style="--c:${EVC[sk]||'#e2701f'}">${esc(h)}</span><p>${esc(t)}${sk&&RES.SRC[sk]?` <a class="sm" href="${RES.SRC[sk][1]}">Source</a>`:''}</p></div>`).join('')}</div>`:'<p class="mute">No notable regulatory change this month.</p>'}
   <h3 class="psh">What it means for investors</h3><div class="pmean">${M.map(([k,c,t])=>`<div>${ico(k,c)}<p>${t}</p></div>`).join('')}</div>
   ${P.comment?`<details class="fold"><summary>Notes on the month</summary><p>${esc(P.comment)}</p></details>`:''}
