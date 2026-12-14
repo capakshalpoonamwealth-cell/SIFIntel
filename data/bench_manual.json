@@ -1,0 +1,14 @@
+{
+  "_note": "Benchmarks for strategies whose AMFI Scheme Summary Document has no benchmark. Taken from the fund house's own strategy page (checked 14 Dec 2026). Used only when the AMFI document has none.",
+  "SIF-79":  {"bench": "NIFTY 50 Hybrid Composite Debt 50:50 Index", "src": "https://apexsif.adityabirlacapital.com/strategies/apex-hybrid-long-short-fund"},
+  "SIF-153": {"bench": "NIFTY 500 TRI", "src": "https://apexsif.adityabirlacapital.com/strategies/apex-equity-long-short-fund"},
+  "SIF-155": {"bench": "NIFTY 500 TRI", "src": "https://apexsif.adityabirlacapital.com/strategies/apex-equity-ex-top-100-long-short-fund"},
+  "SIF-14":  {"bench": "NIFTY 50 Hybrid Composite Debt 50:50 Index TRI", "src": "https://www.sbimf.com/magnumsif/longshorthybridfund"},
+  "SIF-159": {"bench": "BSE 500 TRI", "src": "https://www.sbimf.com/magnumsif/equity-ex-top100-longshortfund"},
+  "SIF-134": {"bench": "Nifty 50 Hybrid Composite Debt 50:50 Index", "src": "https://platinumsif.miraeassetmf.co.in/"},
+  "SIF-19":  {"bench": "Nifty 50 TRI", "src": "https://sif.itiamc.com/"},
+  "SIF-140": {"bench": "BSE 500 TRI", "src": "https://www.advisorkhoj.com/news/NFO/360-ONE-Mutual-Fund-SIF-launches-DynaSIF-Equity-Ex-Top-100-Long-Short-Fund", "secondary": true},
+  "SIF-186": {"bench": "Nifty MidSmallcap 400 TRI", "src": "https://www.sundarammutual.com/selectsif/fund/select-equity-ex-top-100-long-short-fund"},
+  "SIF-149": {"bench": "BSE 500 TRI", "src": "https://summitsif.invescomutualfund.com/product-strategies/summit-equity-long-short-fund"},
+  "SIF-175": {"bench": "40% NSE 500 TRI + 40% CRISIL Short Term Bond Fund Index + 20% iCOMDEX Composite Index", "src": "https://summitsif.invescomutualfund.com/summit-active-asset-allocator-long-short-fund"}
+}

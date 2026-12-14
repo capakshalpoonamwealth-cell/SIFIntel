@@ -45,6 +45,10 @@ jobs:
         timeout-minutes: 25
         run: python scripts/meta.py
 
+      - name: Fill benchmarks missing from AMFI documents
+        continue-on-error: true
+        run: python scripts/bench_manual.py
+
       - name: Fetch AUM from AMFI disclosures
         if: github.event_name != 'push'
         continue-on-error: true

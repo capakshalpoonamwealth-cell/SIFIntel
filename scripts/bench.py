@@ -29,6 +29,7 @@ COMP = {
     "N50": ("Nifty 50", r"\bnifty 50 index fund\b", r"next|equal|value|hybrid"),
     "MID150": ("Nifty Midcap 150", r"\bnifty midcap 150 index\b", r"momentum|quality|value|alpha|low vol"),
     "SMALL250": ("Nifty Smallcap 250", r"\bnifty smallcap 250 index\b", r"momentum|quality|value|alpha|low vol"),
+    "MS400": ("Nifty MidSmallcap 400", r"\bnifty midsmallcap 400 index\b", r"momentum|quality|value|alpha|low vol|equal"),
     "NEXT50": ("Nifty Next 50", r"\bnifty next 50 index\b", r"equal|value|quality"),
     "DEBT": ("Government bonds (5-year G-Sec)", r"5 ?(yr|year) benchmark g-?sec", r"zzz"),
     "GOLD": ("Gold", r"\bgold (etf|bees)\b|\betf gold\b", r"fund of fund|fof|silver"),
@@ -115,6 +116,8 @@ def parts_for(name):
             out.append((w, "SILVER"))
         elif re.search(r"BOND|DEBT|GILT|G-SEC|LIQUID|MONEY", seg):
             out.append((w, "DEBT"))
+        elif "MIDSMALLCAP 400" in seg:
+            out.append((w, "MS400"))
         elif re.search(r"(NIFTY|NSE) 500", seg):
             out.append((w, "N500"))
         elif "BSE 500" in seg:
