@@ -696,7 +696,8 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
 /* ---------- mobile pass (14 Dec) ---------- */
 @media(max-width:700px){.sc2 .s2l{display:block!important}}
 .rrm,.rrmc{display:none}
-@media(min-width:701px){.tbls{overflow:visible}#tbl thead th{position:sticky;top:var(--hh,0px);z-index:6;background:var(--bg);box-shadow:inset 0 -2px 0 var(--line)}}
+.brw.byg{opacity:.75}.bynote{font-size:15px;color:var(--mute);font-style:italic;align-self:center;padding-left:4px}
+@media(min-width:701px){.tbls{overflow:visible}#heat thead th{position:sticky;top:var(--hh,0px);z-index:6;box-shadow:0 -8px 0 var(--card),0 4px 0 var(--card)}#tbl thead th{position:sticky;top:var(--hh,0px);z-index:6;background:var(--bg);box-shadow:inset 0 -2px 0 var(--line)}}
 
 #tbl .mf{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums}#tbl .mfg{position:relative;width:46px;height:7px;border-radius:9px;background:color-mix(in srgb,var(--bmc) 12%,transparent);flex:none}#tbl .mfg i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:color-mix(in srgb,#d64545 72%,transparent)}#tbl .mfg b,.mfk{position:absolute;top:-4px;width:3px;height:15px;border-radius:2px;background:var(--bmk);transform:translateX(-50%)}.mfk{position:static;display:inline-block;vertical-align:middle;transform:none}
 
@@ -1083,7 +1084,7 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
   <section class="alt"><div class="w">
     <div class="head"><div><h2 id="heat-h">Month by month</h2><p class="lede">Calendar-month returns · green rose, red fell</p></div><div class="tabs" id="heatc"></div></div>
     <div class="tabs" id="heatm" style="margin:-4px 0 12px"><button class="chip" data-m="abs" aria-pressed="true">Absolute returns</button><button class="chip" data-m="rel" aria-pressed="false">Vs benchmark (strategy minus its benchmark)</button></div>
-    <div class="scroll"><table class="heat" id="heat"></table></div>
+    <div class="scroll tbls"><table class="heat" id="heat"></table></div>
     <p class="sm mute" id="heatn" style="margin-top:8px"></p>
   </div></section></div>
 
@@ -1472,12 +1473,12 @@ function renderPerf(){
   document.getElementById('perfper').innerHTML=PER.filter(([k])=>k!=='rl'&&k!=='w1').map(([k,l])=>`<button class="chip" data-p="${k}" aria-pressed="${k===perfP}">${l}</button>`).join('');
   document.getElementById('perfcat').innerHTML=[['all','All']].concat(Object.entries(CAT).filter(([k])=>F.some(f=>f.cat===k))).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${k===perfC}">${v}</button>`).join('');
   const CO=Object.keys(CAT);const list=F.filter(f=>f[perfP]!=null&&(perfC==='all'||f.cat===perfC)).sort((a,b)=>CO.indexOf(a.cat)-CO.indexOf(b.cat)||a.name.localeCompare(b.name));
-  const st=perfStart(perfP);document.getElementById('perfh').textContent=`Returns over ${PERL[perfP]==='YTD'?'the year to date':'the same '+PERL[perfP]+' window'}`;document.getElementById('perfl').textContent=list.length?`${list.length} strategies · ${st?fmtD(st)+' to ':''}${fmtD(asof)} · same dates for all`:'No strategy is old enough for this period yet.';
-  benchTable(document.getElementById('perfbars'),list,perfP,perfC);
+  const st=perfStart(perfP);document.getElementById('perfh').textContent=`Returns over ${PERL[perfP]==='YTD'?'the year to date':'the same '+PERL[perfP]+' window'}`;document.getElementById('perfl').textContent=list.length?`${list.length} of ${F.filter(f=>perfC==='all'||f.cat===perfC).length} strategies old enough for this period · ${st?fmtD(st)+' to ':''}${fmtD(asof)} · same dates for all`:'No strategy is old enough for this period yet.';
+  benchTable(document.getElementById('perfbars'),list,perfP,perfC,F.filter(f=>f[perfP]==null&&(perfC==='all'||f.cat===perfC)));
 }
 // strategy vs its own benchmark, same window; grouped by category, A to Z (not a ranking)
-function benchTable(el,list,k,cat){
-  if(!list.length){el.innerHTML='';return}
+function benchTable(el,list,k,cat,young){
+  young=young||[];if(!list.length&&!young.length){el.innerHTML='';return}
   const rows=list.map(f=>({f,v:f[k],b:fundB(f,k)}));
   const vals=[0,...rows.map(r=>r.v),...rows.map(r=>r.b).filter(x=>x!=null)];
   const lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.1||1,L0=lo-pad,sp=(hi+pad-L0),P=v=>((v-L0)/sp*100).toFixed(2);
@@ -1487,10 +1488,10 @@ function benchTable(el,list,k,cat){
   const dumb=(v,b,c)=>{const g=b==null?null:v-b;const lc=g==null?'#999':g>=0?'#2e8a57':'#e2701f';return`<div class="db"><span class="dz" style="left:${P(0)}%"></span>${b!=null?`<span class="dl" style="left:${Math.min(P(v),P(b))}%;width:${Math.abs(P(v)-P(b))}%;background:${lc}"></span><span class="dbm" style="left:${P(b)}%" title="Benchmark ${pt(b)}"></span><span class="dlb" style="left:${P(b)}%;transform:${TX(+P(b))}">Bench ${pt(b)}</span>`:''}<span class="dsd" style="left:${P(v)}%;background:${c}"></span><span class="dls" style="left:${P(v)}%;color:color-mix(in srgb,${c} 72%,light-dark(#000,#fff));transform:${TX(+P(v))}">${pt(v)}</span></div>`};
   const verdict=(v,b)=>{if(b==null)return'<span class="vd na">No benchmark data</span>';const d=+v.toFixed(2)-+b.toFixed(2);return d>=0?`<span class="vd g">▲ Ahead by ${d.toFixed(2)}%</span>`:`<span class="vd r">▼ Behind by ${(-d).toFixed(2)}%</span>`};
   let h='';
-  for(const c of CORD){const g=rows.filter(r=>r.f.cat===c);if(!g.length)continue;const wb=g.filter(r=>r.b!=null),ah=wb.filter(r=>r.v>=r.b).length;const cc=CATC[c];
+  for(const c of CORD){const g=rows.filter(r=>r.f.cat===c),yg=young.filter(f=>f.cat===c).sort((a,b)=>a.name.localeCompare(b.name));if(!g.length&&!yg.length)continue;const wb=g.filter(r=>r.b!=null),ah=wb.filter(r=>r.v>=r.b).length;const cc=CATC[c];
     const xb=catB(c);const cbv=xb&&xb.a?serRet(xb.a,k):null;const md=medOf(g.map(r=>r.v));
-    h+=`<div class="bgp" style="--c:${cc}"><div class="bgh"><div><h3>${CAT[c]}</h3><span>${g.length} strateg${g.length===1?'y':'ies'}</span></div></div>
-    ${g.map(r=>`<div class="brw"><div class="bnm"><a href="#fund-${r.f.key}" title="${esc(r.f.name)}">${esc(short(r.f.name))}</a><small title="${esc(bLab(r.f))}">vs ${esc(bTiny(bLab(r.f)))||'benchmark not available'}</small></div>${dumb(r.v,r.b,cc)}<div class="bvd">${verdict(r.v,r.b)}</div></div>`).join('')}</div>`}
+    h+=`<div class="bgp" style="--c:${cc}"><div class="bgh"><div><h3>${CAT[c]}</h3><span>${g.length+yg.length} strateg${g.length+yg.length===1?'y':'ies'}${yg.length?` · ${yg.length} too new for this period`:''}</span></div></div>
+    ${g.map(r=>`<div class="brw"><div class="bnm"><a href="#fund-${r.f.key}" title="${esc(r.f.name)}">${esc(short(r.f.name))}</a><small title="${esc(bLab(r.f))}">vs ${esc(bTiny(bLab(r.f)))||'benchmark not available'}</small></div>${dumb(r.v,r.b,cc)}<div class="bvd">${verdict(r.v,r.b)}</div></div>`).join('')}${yg.map(f=>`<div class="brw byg"><div class="bnm"><a href="#fund-${f.key}" title="${esc(f.name)}">${esc(short(f.name))}</a><small>Inception ${fmtD(f.launch)}</small></div><div class="bynote">Too new for ${PL||'this period'}: not yet comparable</div><div class="bvd"></div></div>`).join('')}</div>`}
   el.innerHTML=`<div class="blg"><span><i class="dsd" style="position:static;display:inline-block;background:#2f6db5"></i> Strategy</span><span><i class="dbm" style="position:static;display:inline-block"></i> Its benchmark</span><span><i style="display:inline-block;width:26px;height:6px;border-radius:3px;background:#2e8a57"></i> Ahead</span><span><i style="display:inline-block;width:26px;height:6px;border-radius:3px;background:#e2701f"></i> Behind</span><span class="mute">${PL?PL+' · ':''}same dates for strategy and benchmark · category, then A to Z</span></div>${h}<p class="sm mute" style="margin-top:8px"><a href="#method">How benchmarks are calculated</a> · Past performance may or may not be sustained in future.</p>`;
 }
 document.getElementById('perfper').addEventListener('click',e=>{const b=e.target.closest('button');if(b){perfP=b.dataset.p;renderPerf()}});
