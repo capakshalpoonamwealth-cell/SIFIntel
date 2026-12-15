@@ -929,6 +929,17 @@ table.pmx .capl{font-size:14px;gap:10px}
 .bpo .brw{grid-template-columns:minmax(0,13em) minmax(0,1fr) 10.5em minmax(0,18em)}
 .bpo .brw.bph{padding-block:8px;font-size:14px;color:var(--mute);font-weight:600;background:transparent}
 .bpo .brw.me{background:color-mix(in srgb,var(--c) 10%,var(--bg));box-shadow:inset 4px 0 0 var(--c)}
+table.snap{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.snap th{font-size:13.5px;font-weight:600;color:var(--mute);text-align:left;padding:10px 6px;border-bottom:2px solid var(--line);vertical-align:bottom;line-height:1.25}table.snap th.num{text-align:right}table.snap th .mute{font-weight:400}
+table.snap td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:15.5px}
+table.snap td.nm{white-space:nowrap}table.snap td.nm a{font-weight:600}table.snap td.nw{white-space:nowrap;color:var(--mute);font-size:14.5px}
+table.snap td.pc{min-width:11.5em;font-size:13.5px;line-height:1.35}table.snap td.sr b{color:var(--ink)}table.snap td.pc .sm{color:var(--mute)}table.snap td.pc .ptag{font-size:12px;padding:1px 7px;margin-bottom:3px}
+table.snap .capb.sm2{display:flex;height:8px;margin:0 0 4px;border-radius:5px;max-width:8.5em}
+table.snap td.sr{white-space:nowrap}table.snap td.sr b{display:block;font-weight:500}table.snap td.sr small{display:block;font-size:12.5px;color:var(--bmk,var(--mute))}
+table.snap td.sr.sup{background:color-mix(in srgb,#17804a 9%,transparent)}table.snap td.sr.sdn{background:color-mix(in srgb,#c0392b 8%,transparent)}
+table.snap td.sr small i{font-style:normal}table.snap td.sr.sup em{font-style:normal;color:color-mix(in srgb,#17804a 80%,light-dark(#000,#fff))}table.snap td.sr.sdn em{font-style:normal;color:color-mix(in srgb,#c0392b 80%,light-dark(#000,#fff))}
+@media(max-width:1180px) and (min-width:701px){table.snap .hm2{display:none}table.snap td.sr small i{display:none}table.snap td.sr small span{display:block}table.snap td.pc{min-width:9em}table.snap td,table.snap th{font-size:14px}}
+table.snap tbody tr:hover td{background-color:color-mix(in srgb,var(--ink) 4%,transparent)}
 .bpf{display:grid;grid-template-columns:4.8em minmax(0,1fr) 1.4em;align-items:center;gap:2px 10px;font-size:15px;line-height:1.3}
 .bpf .bnq b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.bpf.aw .bnq b{color:var(--mute);font-weight:400}
 .bpf .bdt{display:flex;flex-direction:column;gap:4px;min-width:0}.bpf .capb{height:10px;margin:0;border-radius:6px}
@@ -1117,7 +1128,7 @@ table.pmx .capl{font-size:14px;gap:10px}
     <div class="kpis" id="labk"></div>
     <div class="card research" id="labr" style="margin-top:20px"></div>
     <div class="ctrl" style="margin-top:22px;justify-content:space-between">
-      <div class="tabs" id="labv"><button class="chip" data-v="both" aria-pressed="true">Returns and volatility</button><button class="chip" data-v="ret" aria-pressed="false">Returns only</button><button class="chip" data-v="vol" aria-pressed="false">Volatility only</button><button class="chip" data-v="mix" aria-pressed="false">Portfolio mix</button></div>
+      <div class="tabs" id="labv"><button class="chip" data-v="snap" aria-pressed="true">Snapshot</button><button class="chip" data-v="both" aria-pressed="false">Returns and volatility</button><button class="chip" data-v="ret" aria-pressed="false">Returns only</button><button class="chip" data-v="vol" aria-pressed="false">Volatility only</button><button class="chip" data-v="mix" aria-pressed="false">Portfolio mix</button></div>
       <span class="sm mute" id="labasof"></span>
     </div>
     <div class="lableg" id="lableg"><span><b>Returns</b> <i class="sw" style="background:color-mix(in srgb,#c0392b 40%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#17804a 14%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#17804a 50%,var(--bg))"></i> red = loss, deeper green = higher return</span><span><b>Volatility</b> <i class="sw" style="background:color-mix(in srgb,#2f6db5 8%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#2f6db5 28%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#2f6db5 48%,var(--bg))"></i> deeper blue = bigger swings</span><span class="mute">Shades compare within each column · L1 calm to L5 bumpy (our scale) · Past performance may or may not be sustained in future.</span></div>
@@ -1901,6 +1912,16 @@ function portCard(f){const P=portOf(f);
   if(P.mix)parts.push(`<div><h4 style="margin:0">Asset mix</h4><p class="sm mute" style="margin:2px 0 0">% of the strategy's money</p><ul class="mixl">${P.mix.map(([l,v])=>`<li><span>${esc(l)}</span><span>${v.toFixed(v%1?2:0).replace(/0$/,'').replace(/\.$/,'')}%</span></li>`).join('')}</ul></div>`);else miss.push('asset mix');
   return`<div class="card pfc" style="margin-top:20px">${head}${P.ln?`<p style="margin:6px 0 0">${esc(P.ln)} ${pTag(P.prof)}</p>`:''}
   <div class="pfg" style="grid-template-columns:${parts.length===3?'minmax(150px,200px) 1fr 1fr':parts.length===2?(P.ne!=null?'minmax(150px,200px) 1fr':'1fr 1fr'):'1fr'}">${parts.join('')}</div>${miss.length?`<p class="sm mute" style="margin:12px 0 0">Not printed in this factsheet: ${miss.join(', ')}. Shown as awaited.</p>`:''}</div>`}
+function labSnap(rows){
+  const H=labC==='H'||labC==='A';const r2=v=>Math.round(v*100)/100;
+  const PR=[['m1','1M'],['m3','3M'],['m6','6M'],['y1','1Y'],['rl','Since inception']];
+  const cell=(f,k)=>{const v=f[k];if(v==null)return'<td class="num sr"><span class="na">–</span></td>';const b=fundB(f,k);
+    if(b==null)return`<td class="num sr"><b>${v.toFixed(2)}%</b><small>No benchmark data</small></td>`;
+    const d=r2(r2(v)-r2(b));return`<td class="num sr ${d>=0?'sup':'sdn'}" title="Strategy ${pt(v)} · Benchmark ${pt(b)} · Difference ${d>=0?'+':''}${d.toFixed(2)}%"><b>${v.toFixed(2)}%</b><small><em>${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(2)}%</em><i> · </i><span>B ${b.toFixed(2)}%</span></small></td>`};
+  return`<thead><tr><th>Strategy</th><th class="num">AUM<br><span class="mute">₹ Cr</span></th><th class="hm2">Inception</th><th class="num">Net<br>equity</th><th>${H?'Main holdings':'Large · Mid · Small<br><span class="mute">% of stocks</span>'}</th>${PR.map(([,l])=>`<th class="num">${l}</th>`).join('')}<th class="num hm2" title="Annualised, since inception">Volatility</th></tr></thead><tbody>${[...rows].sort(byCat).map(f=>{const P=portOf(f),c=capRb(P);
+    const mix=P&&P.mix?[...P.mix].filter(([l])=>P.ne==null||!/^(net equity|equity \(net\)|unhedged equity)$/i.test(l)).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([l,v])=>`${esc(P.ne!=null&&l==='Equity'?'Gross equity':/^Equity \(/.test(l)?l.replace(/ \((.*)\)$/,', $1'):l.replace(/ \(.*\)$/,''))} ${Math.round(v)}%`).join('<br>'):'';
+    const pc=!P?'<span class="na">Awaited</span>':H?(P.prof?pTag(P.prof)+'<br>':'')+`<span class="sm">${mix}</span>`:c?`<span class="capb sm2">${c.map((x,i)=>x>0?`<i style="width:${x}%;background:${CAPC[i]}"></i>`:'').join('')}</span><span class="sm">${c.map(x=>Math.round(x)).join(' · ')}</span>`:'<span class="na">Not printed</span>';
+    return`<tr><td class="nm"><a href="#fund-${f.key}" title="${esc(f.name)}${P&&P.ln?' · '+esc(P.ln):''}">${esc(sifB(f.brand))}</a></td><td class="num">${f.aumD?`<span title="Month-end, as on ${fmtD(f.aumD)}">${Math.round(f.aum).toLocaleString('en-IN')}</span>${f.aumD<'2026-11-30'?'<sup class="mute" title="Latest factsheet is for October">Oct</sup>':''}`:'<span class="na">–</span>'}</td><td class="nw hm2">${fmtD(f.launch).replace(/ 20(\d\d)$/," '$1")}</td><td class="num">${P&&P.ne!=null?`<span title="${esc(P.neS||'')}">${Math.round(P.ne)}%</span>`:'<span class="na">–</span>'}</td><td class="pc">${pc}</td>${PR.map(([k])=>cell(f,k)).join('')}<td class="num hm2">${f.vol!=null?f.vol.toFixed(2)+'%':'<span class="na">–</span>'}</td></tr>`}).join('')}</tbody>`}
 function labMix(rows){
   const H=labC==='H'||labC==='A';
   return`<thead><tr><th>Strategy</th><th class="num hm" style="text-align:right">AUM ₹ Cr</th><th class="num" style="text-align:right">Net equity</th><th>Stocks by size (Large · Mid · Small)</th>${H?'<th class="hm">Biggest parts of the mix</th>':''}${labC==='H'?'<th>Type</th>':''}</tr></thead><tbody>${[...rows].sort(byCat).map(f=>{const P=portOf(f),c=capRb(P);const top=P&&P.mix?[...P.mix].sort((a,b)=>b[1]-a[1]).slice(0,2).map(([l,v])=>`${esc(l)} ${Math.round(v)}%`).join(' · '):'';
@@ -1961,8 +1982,8 @@ async function renderFund2(k){
     <p class="sm mute" style="margin-top:12px">Bar = allowed range, as % of net assets. Actual holdings are in the fund house’s monthly portfolio.</p></div>
     <div class="card"><div class="f2rh"><h3>Category rules and main risks</h3></div><p class="sm" style="margin-top:8px">${esc(R.mandate||'')}</p>${risks?`<ul class="f2rk">${risks}</ul>`:''}</div></div>
 
-  <h3 class="f2h" id="f2-peer"><span>4</span>All strategies side by side</h3>
-  <p class="f2hs">${CAT[f.cat]} strategies with NAVs for the whole period, each beside its own benchmark.</p>
+  <h3 class="f2h" id="f2-peer"><span>4</span>Same category, same 6 months</h3>
+  <p class="f2hs">${CAT[f.cat]} strategies with NAVs for the whole period, each beside its own benchmark. <a href="#lab-${f.cat}">See all in one table →</a></p>
   <div id="peerbars"></div>
 
   <h3 class="f2h" id="f2-about"><span>5</span>About this strategy</h3>
@@ -1970,7 +1991,7 @@ async function renderFund2(k){
   <div class="card note-card" id="anote" style="margin-top:16px"></div>
   </div>`;
   document.getElementById('anote').innerHTML=analystNote(f,1);
-  const p6=peers.filter(x=>x.m6!=null).sort((a,b)=>a.name.localeCompare(b.name));if(p6.length)benchTable(document.getElementById('peerbars'),p6,'m6',f.cat,peers.filter(x=>x.m6==null),f.key);else document.getElementById('peerbars').innerHTML='<p class="mute">No strategy in this category has 6 months of NAVs yet.</p>';
+  const p6=peers.filter(x=>x.m6!=null).sort((a,b)=>a.name.localeCompare(b.name));if(p6.length)benchTable(document.getElementById('peerbars'),p6,'m6',f.cat,peers.filter(x=>x.m6==null));else document.getElementById('peerbars').innerHTML='<p class="mute">No strategy in this category has 6 months of NAVs yet.</p>';
   el.querySelector('.f2jump').onclick=e=>{const b=e.target.closest('[data-j]');if(b){const t=document.getElementById(b.dataset.j);if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-(document.querySelector('header')?.offsetHeight||0)-60,behavior:'smooth'})}};
   document.getElementById('frange').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){fundRange=b.dataset.r;el.querySelectorAll('#frange button').forEach(x=>x.setAttribute('aria-pressed',x===b));navChart(document.getElementById('fsec-chart'),f,fundRange)}};
   document.getElementById('addcmp').onclick=()=>{if(picked.size<4)picked.add(k);location.hash='compare'};
@@ -2026,10 +2047,10 @@ async function renderFund(k){
     <div class="card" id="fsec-dd"><h3>Falls from peak</h3><p class="sm mute" style="margin:4px 0 0">Below previous high, each day · dashed = benchmark</p><svg class="chart" id="ddchart" style="height:200px" role="img" aria-label="Drawdown chart"></svg><div class="legend" id="ddleg"></div></div>
     <div class="card"><h3>Monthly returns</h3><div class="scroll" style="margin-top:10px"><table class="heat"><tbody id="fmon"></tbody></table></div><p class="sm mute" id="fmonn" style="margin-top:6px"></p></div>
   </div>
-  <h3 style="margin-top:28px">${CAT[f.cat]}: all strategies side by side</h3><p class="sm mute" style="margin:4px 0 0">6-month return vs each one's own benchmark · portfolio mix from the 30 Nov factsheets · this strategy highlighted.</p>
+  <h3 style="margin-top:28px">${CAT[f.cat]} strategies over the same 6 months</h3><p class="sm mute" style="margin:4px 0 0">Only strategies with NAVs for the whole period, A to Z, each beside its own benchmark over the same dates. <a href="#lab-${f.cat}">See all ${CAT[f.cat]} strategies in one table →</a></p>
   <div style="margin-top:10px" id="peerbars"></div>`;
   document.getElementById('anote').innerHTML=analystNote(f);
-  const p6=peers.filter(x=>x.m6!=null).sort((a,b)=>a.name.localeCompare(b.name));document.getElementById('peerbars').innerHTML='';if(p6.length)benchTable(document.getElementById('peerbars'),p6,'m6',f.cat,peers.filter(x=>x.m6==null),f.key);else document.getElementById('peerbars').innerHTML='<p class="mute">No strategy in this category has 6 months of NAVs yet.</p>';
+  const p6=peers.filter(x=>x.m6!=null).sort((a,b)=>a.name.localeCompare(b.name));document.getElementById('peerbars').innerHTML='';if(p6.length)benchTable(document.getElementById('peerbars'),p6,'m6',f.cat,peers.filter(x=>x.m6==null));else document.getElementById('peerbars').innerHTML='<p class="mute">No strategy in this category has 6 months of NAVs yet.</p>';
   el.querySelector('.fsub').onclick=e=>{const b=e.target.closest('[data-jump]');if(b){const t=document.getElementById(b.dataset.jump);if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-(document.querySelector('header')?.offsetHeight||0)-12,behavior:'smooth'})}};
   document.getElementById('frange').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){fundRange=b.dataset.r;const ff=F.find(x=>x.key===k);el.querySelectorAll('#frange button').forEach(x=>x.setAttribute('aria-pressed',x===b));navChart(document.getElementById('fsec-chart'),ff,fundRange)}};
   document.getElementById('addcmp').onclick=()=>{if(picked.size<4)picked.add(k);location.hash='compare'};
@@ -2338,7 +2359,7 @@ document.getElementById('invf').addEventListener('submit',e=>{
 });
 
 // ---------- category lab ----------
-let labC='H',labV='both',labS=null,labD=-1;
+let labC='H',labV='snap',labS=null,labD=-1;
 const LVC=['#2e9e5b','#8cc152','#f2c037','#ef8a2f','#d64541'];
 const lvlOf=v=>v==null?null:v<3?1:v<6?2:v<10?3:v<15?4:5;
 const lvlHtml=v=>{const l=lvlOf(v);return l?`<span class="lvl" title="Volatility since inception ${v.toFixed(2)}%">${[1,2,3,4,5].map(i=>`<i style="${i<=l?'background:'+LVC[l-1]:''}"></i>`).join('')}<small>L${l}</small></span>`:'<span class="na">–</span>'};
@@ -2361,7 +2382,7 @@ function renderLab(){
     <div class="g2" style="margin-top:12px"><div class="cbx" style="--c:#2f6db5"><h4><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.4-3.4 8.2-8 9-4.6-.8-8-4.6-8-9V6z"/></svg>What SEBI allows</h4><p>${esc(R.mandate)}</p></div><div class="cbx" style="--c:#c0392b"><h4><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>Key risks</h4><ul>${R.risks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
     <details class="fold"><summary>More: what drives returns, who it suits, what to check</summary><div class="g2" style="margin-top:8px"><div><h4>What drives returns</h4><p>${esc(R.engine)}</p><h4>Generally designed for</h4><p>${esc(R.suits)}</p><p class="mute sm">${esc(R.peer)}</p></div><div><h4>What to check before investing</h4><ul>${R.watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>What the data shows</h4><p>${esc(catView(labC))}</p></div></div></details>
     <p class="src">Sources: ${srcLinks(R.src)}</p>`:'';
-  {const T=document.getElementById('labt'),lg=document.getElementById('lableg');T.className=labV==='mix'?'pmx':'lab';if(lg)lg.hidden=labV==='mix';if(labV!=='mix'&&innerWidth<=700){T.className='pmx labph';T.dataset.pf='skip';const P=[['m1','1M'],['m3','3M'],['m6','6M'],['y1','1Y'],['rl','Since inception']];const vk={m1:'v_m1',m3:'v_m3',m6:'v_m6',y1:'v_y1',rl:'vol'}[labP];const bl=f=>{const a=bSer(f);return a&&labP!=='rl'?serRet(a,labP):null};
+  {const T=document.getElementById('labt'),lg=document.getElementById('lableg');T.className=labV==='mix'?'pmx':labV==='snap'?'pmx snap':'lab';if(lg)lg.hidden=labV==='mix'||labV==='snap';delete T.dataset.pf;if(labV==='snap'){T.innerHTML=labSnap(rows)+`<caption style="caption-side:bottom;text-align:left;padding-top:8px" class="sm mute">Returns: Direct plan, to ${fmtD(asof)} · ▲▼ = difference vs each strategy's own benchmark (B) · Portfolio and AUM from each fund house's month-end factsheet · – = not available yet</caption>`;return}if(labV!=='mix'&&innerWidth<=700){T.className='pmx labph';T.dataset.pf='skip';const P=[['m1','1M'],['m3','3M'],['m6','6M'],['y1','1Y'],['rl','Since inception']];const vk={m1:'v_m1',m3:'v_m3',m6:'v_m6',y1:'v_y1',rl:'vol'}[labP];const bl=f=>{const a=bSer(f);return a&&labP!=='rl'?serRet(a,labP):null};
    T.innerHTML=`<caption style="caption-side:top;text-align:left"><div class="pfsel">${P.map(([k,l])=>`<button class="chip" data-lp="${k}" aria-pressed="${k===labP}">${l}</button>`).join('')}</div></caption><thead><tr><th>Strategy</th><th class="num" style="text-align:right">Return</th><th class="num" style="text-align:right">Volatility</th></tr></thead><tbody>${[...rows].sort(byCat).map(f=>{const r=f[labP],b=bl(f);return`<tr><td class="nm"><a href="#fund-${f.key}">${esc(sifB(f.brand))}</a><div class="sm mute">${lvlHtml(f.vol)}</div></td><td class="num">${r!=null?`<span class="pill" style="background:color-mix(in srgb,${r>=0?'#17804a':'#c0392b'} 22%,var(--bg));color:var(--ink)">${pt(r)}</span>`:'<span class="na">–</span>'}${b!=null&&r!=null?`<div class="sm mute">Bench ${pt(b)}</div>`:''}</td><td class="num">${f[vk]!=null?f[vk].toFixed(2)+'%':'<span class="na">–</span>'}</td></tr>`}).join('')}</tbody>`;return}
    if(labV==='mix'){T.innerHTML=labMix(rows)+`<caption style="caption-side:bottom;text-align:left;padding-top:8px" class="sm mute">Month-end figures from each fund house's factsheet (30 Nov 2026). Hover a figure for how it is printed. "Awaited" = not printed yet.</caption>`;return}}
   const RC=[['y1','1Y'],['m6','6M'],['m3','3M'],['m1','1M'],['rl','Since inception']];
