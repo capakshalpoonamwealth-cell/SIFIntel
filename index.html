@@ -924,6 +924,20 @@ table.pmx .capl{font-size:14px;gap:10px}
  table.pftab{width:100%!important;min-width:0!important;table-layout:auto!important}table.pftab td,table.pftab th{min-width:0!important;white-space:normal!important}#heat.pftab{table-layout:auto!important}#heat.pftab th:first-child,#heat.pftab td.n{width:auto!important;max-width:none!important;position:static}#heat.pftab td.n a,#heat.pftab td.n small,#heat.pftab td.n span{white-space:normal}
 }
 @media(max-width:380px){table.vbt,table.pftab{font-size:14.5px}table.vbt th,table.vbt td,table.pftab th,table.pftab td{padding-inline:3px!important}table.vbt td:first-child{max-width:8em}}
+
+/* peer list with portfolio */
+.bpo .brw{grid-template-columns:minmax(0,13em) minmax(0,1fr) 10.5em minmax(0,18em)}
+.bpo .brw.bph{padding-block:8px;font-size:14px;color:var(--mute);font-weight:600;background:transparent}
+.bpo .brw.me{background:color-mix(in srgb,var(--c) 10%,var(--bg));box-shadow:inset 4px 0 0 var(--c)}
+.bpf{display:grid;grid-template-columns:4.8em minmax(0,1fr) 1.4em;align-items:center;gap:2px 10px;font-size:15px;line-height:1.3}
+.bpf .bnq b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.bpf.aw .bnq b{color:var(--mute);font-weight:400}
+.bpf .bdt{display:flex;flex-direction:column;gap:4px;min-width:0}.bpf .capb{height:10px;margin:0;border-radius:6px}
+.bpf .bcl{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.bpf .ptag{font-size:12.5px;padding:1px 8px;margin-right:4px}
+.bpf .bsrc{font-size:15px;color:var(--mute);text-decoration:none;justify-self:end}.bpf .bsrc:hover{color:var(--ink)}
+.bpfh{display:grid;grid-template-columns:4.8em 1fr;gap:10px}.bpfh span:first-child{white-space:nowrap}
+.bpo .brw.byg .bpf{opacity:1}
+@media(max-width:900px){.bpo .brw{grid-template-columns:1fr 1fr}.bpo .bpf{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:6px}.bpo .brw.bph{display:none}}
+@media(max-width:700px){.bpo .brw.byg{display:grid!important}.bpo .bygl{display:none!important}}
 </style>
 <meta name="build" content="__BUILD__">
 <script>(async()=>{try{const B=document.querySelector('meta[name=build]').content;if(B.indexOf('__')===0)return;const t=await fetch(location.pathname,{cache:'reload'}).then(r=>r.text());const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==B&&!sessionStorage.getItem('rb'+m[1])){sessionStorage.setItem('rb'+m[1],1);location.reload()}}catch(e){}})();</script>
@@ -1685,7 +1699,14 @@ function renderPerf(){
   benchTable(document.getElementById('perfbars'),list,perfP,perfC,F.filter(f=>f[perfP]==null&&(perfC==='all'||f.cat===perfC)));
 }
 // strategy vs its own benchmark, same window; grouped by category, A to Z (not a ranking)
-function benchTable(el,list,k,cat,young){
+function pfCell(f){const P=portOf(f);if(!P)return`<div class="bpf aw"><span class="bnq"><b>–</b></span><span class="pfaw">Portfolio awaited</span></div>`;const c=capRb(P);const H=f.cat==='H'||f.cat==='A';
+  const ne=P.ne!=null?`<span class="bnq" title="${esc(P.neS||'Net equity, % of NAV')}"><b>${Math.round(P.ne)}%</b></span>`:`<span class="bnq" title="Net equity not printed in this factsheet"><b>–</b></span>`;
+  let det;
+  if(c&&!H)det=`<span class="capb">${c.map((x,i)=>x>0?`<i style="width:${x}%;background:${CAPC[i]}"></i>`:'').join('')}</span><span class="bcl">Large ${Math.round(c[0])} · Mid ${Math.round(c[1])} · Small ${Math.round(c[2])}</span>`;
+  else if(!H)det=`<span class="bcl pfaw">Large / Mid / Small not printed</span>`;
+  else det=`<span class="bcl">${P.prof?pTag(P.prof)+' ':''}${[...(P.mix||[])].filter(([l])=>P.ne==null||!/^(net equity|equity \(net\)|unhedged equity)$/i.test(l)).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([l,v])=>`${esc(P.ne!=null&&l==='Equity'?'Gross equity':/^Equity \(/.test(l)?l.replace(/ \((.*)\)$/,', $1'):l.replace(/ \(.*\)$/,''))} ${Math.round(v)}%`).join(' · ')}</span>`;
+  return`<div class="bpf">${ne}<span class="bdt">${det}</span><a class="bsrc" href="${P.u}" target="_blank" rel="noopener" title="Fund house factsheet, ${fmtD(P.d)}" aria-label="Factsheet">↗</a></div>`}
+function benchTable(el,list,k,cat,young,po){
   young=young||[];if(!list.length&&!young.length){el.innerHTML='';return}
   const rows=list.map(f=>({f,v:f[k],b:fundB(f,k)}));
   const vals=[0,...rows.map(r=>r.v),...rows.map(r=>r.b).filter(x=>x!=null)];
@@ -1698,8 +1719,9 @@ function benchTable(el,list,k,cat,young){
   let h='';
   for(const c of CORD){const g=rows.filter(r=>r.f.cat===c),yg=young.filter(f=>f.cat===c).sort((a,b)=>a.name.localeCompare(b.name));if(!g.length&&!yg.length)continue;const wb=g.filter(r=>r.b!=null),ah=wb.filter(r=>r.v>=r.b).length;const cc=CATC[c];
     const xb=catB(c);const cbv=xb&&xb.a?serRet(xb.a,k):null;const md=medOf(g.map(r=>r.v));
-    h+=`<div class="bgp" style="--c:${cc}"><div class="bgh"><div><h3>${CAT[c]}</h3><span>${g.length+yg.length} strateg${g.length+yg.length===1?'y':'ies'}${yg.length?` · ${yg.length} too new for this period`:''}</span></div></div>
-    ${g.map(r=>`<div class="brw"><div class="bnm"><a href="#fund-${r.f.key}" title="${esc(r.f.name)}">${esc(short(r.f.name))}</a><small title="${esc(bLab(r.f))}">vs ${esc(bTiny(bLab(r.f)))||'benchmark not available'}</small></div>${dumb(r.v,r.b,cc)}<div class="bvd">${verdict(r.v,r.b)}</div></div>`).join('')}${yg.map(f=>`<div class="brw byg"><div class="bnm"><a href="#fund-${f.key}" title="${esc(f.name)}">${esc(short(f.name))}</a><small>Inception ${fmtD(f.launch)}</small></div><div class="bynote">Too new for ${PL||'this period'}: not yet comparable</div><div class="bvd"></div></div>`).join('')}${yg.length?`<p class="bygl">Too new for this period: ${yg.map(f=>`<a href="#fund-${f.key}">${esc(short(f.name))}</a>`).join(', ')}</p>`:''}</div>`}
+    h+=`<div class="bgp" style="--c:${cc}"><div class="bgh"><div><h3>${CAT[c]}</h3><span>${g.length+yg.length} strateg${g.length+yg.length===1?'y':'ies'}${yg.length?` · ${yg.length} too new for this period`:''}</span></div></div>${po?`<div class="brw bph"><div>Strategy</div><div>${PL||'Return'} vs its benchmark</div><div></div><div class="bpfh"><span>Net equity</span><span>${c==='H'||c==='A'?'Main holdings':'Large / Mid / Small (of stocks)'} · 30 Nov</span></div></div>`:''}
+    ${g.map(r=>`<div class="brw${po&&r.f.key===po?' me':''}"><div class="bnm"><a href="#fund-${r.f.key}" title="${esc(r.f.name)}">${esc(short(r.f.name))}</a><small title="${esc(bLab(r.f))}">vs ${esc(bTiny(bLab(r.f)))||'benchmark not available'}</small></div>${dumb(r.v,r.b,cc)}<div class="bvd">${verdict(r.v,r.b)}</div>${po?pfCell(r.f):''}</div>`).join('')}${yg.map(f=>`<div class="brw byg${po&&f.key===po?' me':''}"><div class="bnm"><a href="#fund-${f.key}" title="${esc(f.name)}">${esc(short(f.name))}</a><small>Inception ${fmtD(f.launch)}</small></div><div class="bynote">Too new for ${PL||'this period'}: not yet comparable</div><div class="bvd"></div>${po?pfCell(f):''}</div>`).join('')}${yg.length?`<p class="bygl">Too new for this period: ${yg.map(f=>`<a href="#fund-${f.key}">${esc(short(f.name))}</a>`).join(', ')}</p>`:''}</div>`}
+  el.classList.toggle('bpo',!!po);
   el.innerHTML=`<div class="blg"><span><i class="dsd" style="position:static;display:inline-block;background:#2f6db5"></i> Strategy</span><span><i class="dbm" style="position:static;display:inline-block"></i> Its benchmark</span><span><i style="display:inline-block;width:26px;height:6px;border-radius:3px;background:#2e8a57"></i> Ahead</span><span><i style="display:inline-block;width:26px;height:6px;border-radius:3px;background:#e2701f"></i> Behind</span><span class="mute">${PL?PL+' · ':''}same dates for strategy and benchmark · category, then A to Z</span></div>${h}<p class="sm mute" style="margin-top:8px"><a href="#method">How benchmarks are calculated</a> · Past performance may or may not be sustained in future.</p>`;
 }
 document.getElementById('perfper').addEventListener('click',e=>{const b=e.target.closest('button');if(b){perfP=b.dataset.p;renderPerf()}});
@@ -1934,13 +1956,12 @@ async function renderFund2(k){
   <div class="card" id="fsec-dd" style="margin-top:16px"><div class="f2rh"><h3>Falls from its high</h3><span class="sm mute">Each day, how far below its previous high · dashed = benchmark</span></div><svg class="chart" id="ddchart" style="height:220px" role="img" aria-label="Falls from high chart"></svg><div class="legend" id="ddleg"></div></div>
 
   <h3 class="f2h" id="f2-hold"><span>3</span>What can it hold?</h3>
-  ${portCard(f).replace('style="margin-top:20px"','style="margin-bottom:20px"')}
   <div class="f2g2 st"><div class="card"><div class="f2rh"><h3>Allowed range</h3><span class="sm mute">From the strategy document (AMFI)</span></div>
     ${al?`<div class="f2al">${al.map(a=>`<div title="${esc(a.raw)}"><span>${esc(a.k)}</span><em><i style="left:${a.lo}%;width:${Math.max(1.5,a.hi-a.lo)}%"></i></em><b>${a.lo}–${a.hi}%</b></div>`).join('')}</div>`:`<p class="mute" style="margin-top:10px">Not in the AMFI summary yet. See the strategy document below.</p>`}
     <p class="sm mute" style="margin-top:12px">Bar = allowed range, as % of net assets. Actual holdings are in the fund house’s monthly portfolio.</p></div>
     <div class="card"><div class="f2rh"><h3>Category rules and main risks</h3></div><p class="sm" style="margin-top:8px">${esc(R.mandate||'')}</p>${risks?`<ul class="f2rk">${risks}</ul>`:''}</div></div>
 
-  <h3 class="f2h" id="f2-peer"><span>4</span>Same category, same 6 months</h3>
+  <h3 class="f2h" id="f2-peer"><span>4</span>All strategies side by side</h3>
   <p class="f2hs">${CAT[f.cat]} strategies with NAVs for the whole period, each beside its own benchmark.</p>
   <div id="peerbars"></div>
 
@@ -1949,7 +1970,7 @@ async function renderFund2(k){
   <div class="card note-card" id="anote" style="margin-top:16px"></div>
   </div>`;
   document.getElementById('anote').innerHTML=analystNote(f,1);
-  const p6=peers.filter(x=>x.m6!=null).sort((a,b)=>a.name.localeCompare(b.name));if(p6.length)benchTable(document.getElementById('peerbars'),p6,'m6',f.cat);else document.getElementById('peerbars').innerHTML='<p class="mute">No strategy in this category has 6 months of NAVs yet.</p>';
+  const p6=peers.filter(x=>x.m6!=null).sort((a,b)=>a.name.localeCompare(b.name));if(p6.length)benchTable(document.getElementById('peerbars'),p6,'m6',f.cat,peers.filter(x=>x.m6==null),f.key);else document.getElementById('peerbars').innerHTML='<p class="mute">No strategy in this category has 6 months of NAVs yet.</p>';
   el.querySelector('.f2jump').onclick=e=>{const b=e.target.closest('[data-j]');if(b){const t=document.getElementById(b.dataset.j);if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-(document.querySelector('header')?.offsetHeight||0)-60,behavior:'smooth'})}};
   document.getElementById('frange').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){fundRange=b.dataset.r;el.querySelectorAll('#frange button').forEach(x=>x.setAttribute('aria-pressed',x===b));navChart(document.getElementById('fsec-chart'),f,fundRange)}};
   document.getElementById('addcmp').onclick=()=>{if(picked.size<4)picked.add(k);location.hash='compare'};
@@ -2005,11 +2026,10 @@ async function renderFund(k){
     <div class="card" id="fsec-dd"><h3>Falls from peak</h3><p class="sm mute" style="margin:4px 0 0">Below previous high, each day · dashed = benchmark</p><svg class="chart" id="ddchart" style="height:200px" role="img" aria-label="Drawdown chart"></svg><div class="legend" id="ddleg"></div></div>
     <div class="card"><h3>Monthly returns</h3><div class="scroll" style="margin-top:10px"><table class="heat"><tbody id="fmon"></tbody></table></div><p class="sm mute" id="fmonn" style="margin-top:6px"></p></div>
   </div>
-  ${portCard(f)}
-  <h3 style="margin-top:28px">${CAT[f.cat]} strategies over the same 6 months</h3><p class="sm mute" style="margin:4px 0 0">Only strategies with NAVs for the whole period, A to Z, each beside its own benchmark over the same dates.</p>
+  <h3 style="margin-top:28px">${CAT[f.cat]}: all strategies side by side</h3><p class="sm mute" style="margin:4px 0 0">6-month return vs each one's own benchmark · portfolio mix from the 30 Nov factsheets · this strategy highlighted.</p>
   <div style="margin-top:10px" id="peerbars"></div>`;
   document.getElementById('anote').innerHTML=analystNote(f);
-  const p6=peers.filter(x=>x.m6!=null).sort((a,b)=>a.name.localeCompare(b.name));document.getElementById('peerbars').innerHTML='';if(p6.length)benchTable(document.getElementById('peerbars'),p6,'m6',f.cat);else document.getElementById('peerbars').innerHTML='<p class="mute">No strategy in this category has 6 months of NAVs yet.</p>';
+  const p6=peers.filter(x=>x.m6!=null).sort((a,b)=>a.name.localeCompare(b.name));document.getElementById('peerbars').innerHTML='';if(p6.length)benchTable(document.getElementById('peerbars'),p6,'m6',f.cat,peers.filter(x=>x.m6==null),f.key);else document.getElementById('peerbars').innerHTML='<p class="mute">No strategy in this category has 6 months of NAVs yet.</p>';
   el.querySelector('.fsub').onclick=e=>{const b=e.target.closest('[data-jump]');if(b){const t=document.getElementById(b.dataset.jump);if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-(document.querySelector('header')?.offsetHeight||0)-12,behavior:'smooth'})}};
   document.getElementById('frange').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){fundRange=b.dataset.r;const ff=F.find(x=>x.key===k);el.querySelectorAll('#frange button').forEach(x=>x.setAttribute('aria-pressed',x===b));navChart(document.getElementById('fsec-chart'),ff,fundRange)}};
   document.getElementById('addcmp').onclick=()=>{if(picked.size<4)picked.add(k);location.hash='compare'};
