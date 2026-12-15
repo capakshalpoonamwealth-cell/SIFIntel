@@ -210,3 +210,46 @@ window.AUMME = {
   'Sapphire Equity Long-Short Fund': [211.74, '2026-10-30', 'https://www.franklintempletonindia.com/download/en-in/sif-fund-factsheets/c408ca3b-6824-4681-9ccd-9ec59dba19fe/Sapphire-SIF-Factsheet-as-on-October-30-2026.pdf'],
   'Summit Equity Long-Short Fund': [417.08, '2026-10-31', 'https://summitsif.invescomutualfund.com/docs/siflibraries/literature---forms/sif-factsheet/summit-sif-factsheet---october-2026.pdf']
 };
+
+// Month-end portfolio facts read from each fund house's own factsheet (as on 30 Nov 2026).
+// cap: [Large, Mid, Small] exactly as printed (b:'nav' = % of NAV, b:'eq' = % of equity book). Site rebases to 100% of the equity book.
+// ne: net equity % of NAV as printed or as long minus short printed for month-end (neS says which). mix: asset mix chips [label, % NAV].
+// prof: hybrid profile tag (our plain label from the mix; method on Methodology). Missing figures stay out and show "Awaited".
+(function(){
+const ED='https://www.edelweissmf.com/Files/SIF/Downloads/Factsheet/Factsheets/';
+const IS='https://www.icicipruamc.com/blob/downloads/Files/sif%20factsheets/iSIF%20Factsheet%20November%202026.pdf';
+const SB='https://www.sbimf.com/docs/default-source/sif-scheme-facsheets/magnum-sif-factsheet-as-on-november-2026-final.pdf';
+const QS='https://www.qsif.com/Admin/Factsheet/qsif_Factsheet-December_2026.pdf';
+const TT='https://www.tatamutualfund.com/system/files/2026-12/SIF%20Factsheet_30th%20Nov.pdf';
+const DY='https://x-docket.360.one/Dyna_SIF_Factsheet_as_on_November_30_2026_c89d794f74.pdf';
+const PR='https://cdnstorage-ddh3hqhvg3gyedd9.a02.azurefd.net/brcms/siffactshe-mxh9ed7r-afbc45.pdf';
+const WS='https://www.wealthcompanyamc.in/uploads/WSIF_Factsheet_November_2026_250ffa4767.pdf';
+const D='2026-11-30';
+window.PORT={
+ altivaequityextop100longshort:{d:D,u:ED+'Altiva_Equity_ExTop_100_LongShort_Fund_Portfolio_Update_November26_09122026103146.pdf',cap:[6,22,72],b:'eq',ln:'Mid and small caps outside the top 100, mostly small caps'},
+ altivaequitylongshort:{d:D,u:ED+'Altiva_Equity_LongShort_Fund_Portfolio_Update_November_2026_08122026095656.pdf',cap:[81,9,10],b:'eq',ne:90.5,neS:'Net equity as printed (includes long futures)',mix:[['Net equity',90.5],['Covered calls and other derivative strategies',9.0],['Cash',0.5]],ln:'Large-cap led long-short with covered calls'},
+ altivahybridlongshort:{d:D,u:ED+'Altiva_Hybrid_LongShort_Fund_Portfolio_Update_November_2026_07122026085234.pdf',mix:[['Fixed income',43],['Cash-futures arbitrage and covered calls',39],['Other derivative strategies',6],['Special situations',4],['REIT / InvIT',4],['Others',4]],prof:'Arbitrage+',ln:'Arbitrage and covered calls on top of a debt core'},
+ isifequitylongshort:{d:D,u:IS,cap:[37.56,17.09,33.80],b:'nav',ne:88.45,neS:'Net of derivatives, as printed',ln:'Diversified long-short across market caps'},
+ isifequityextop100longshort:{d:D,u:IS,cap:[4.46,31.80,27.83],b:'nav',ne:64.09,neS:'Net of derivatives, as printed',ln:'Mid and small caps, with sizeable hedges'},
+ isifhybridlongshort:{d:D,u:IS,ne:61.47,neS:'Equity 64.56% less derivatives 3.09%, as printed',mix:[['Equity (net)',61.47],['Debt',35.44]],prof:'BAF+',ln:'Equity-heavy hybrid with a debt cushion'},
+ isifactiveassetallocatorlongshort:{d:D,u:IS,ne:11.68,neS:'Equity 43.16% less derivatives 31.48%, as printed',mix:[['Debt incl. cash',51.87],['Equity (net)',11.68],['InvITs',3.17],['Gold',2.48]],ln:'Multi-asset, mostly debt with hedged equity'},
+ magnumhybridlongshort:{d:D,u:SB,mix:[['Equity (mostly hedged)',68.14],['Debt',25.54],['InvIT / REIT',4.48],['Cash and margin',1.84]],prof:'Arbitrage+',ln:'Covered calls and arbitrage with a debt sleeve'},
+ magnumequityextop100longshort:{d:D,u:SB,cap:[8.74,9.68,65.34],b:'nav',mix:[['Equity',83.76],['Derivatives',10.87],['ETFs',5.85]],ln:'Small-cap heavy, outside the top 100'},
+ qsifequitylongshort:{d:D,u:QS,cap:[75.86,20.71,1.98],b:'nav',ne:83,neS:'Long 89% minus short 6% on 30 Nov, from the factsheet chart',sh:6,ln:'Flexi-cap long-short, mostly large caps'},
+ qsifequityextop100longshort:{d:D,u:QS,cap:[20.04,49.11,26.86],b:'nav',ne:84,neS:'Long 90% minus short 6% on 30 Nov, from the factsheet chart',sh:6,ln:'Mid and small caps with a 25% shorting option'},
+ qsifhybridlongshort:{d:D,u:QS,ne:54,neS:'Long 58% minus short 4% on 30 Nov, from the factsheet chart',sh:4,mix:[['Equity',62.0],['Debt',24.9],['InvIT',5.9],['Covered calls',3.4]],prof:'BAF+',ln:'Equity-led hybrid with debt and covered calls'},
+ qsifactiveassetallocatorlongshort:{d:D,u:QS,cap:[35.98,5.92,12.97],b:'nav',ne:46,neS:'Long 49% minus short 3% on 30 Nov, from the factsheet chart',sh:3,mix:[['Equity',51.5],['Gold and silver (ETCDs)',11.05],['Debt',8.1],['Covered calls',3.4]],ln:'Equity, debt and gold/silver in one strategy'},
+ qsifsectorrotationlongshort:{d:D,u:QS,cap:[49.26,27.20,11.69],b:'nav',ne:82,neS:'Long 82%, short 0% on 30 Nov, from the factsheet chart',sh:0,ln:'Up to four sectors at a time'},
+ prismhybridlongshort:{d:D,u:PR,mix:[['Fixed income',43.7],['Collars',26.7],['Merger arbitrage',12.5],['REITs',5.7],['InvITs',4.8]],prof:'Arbitrage+',ln:'Collars, merger arbitrage and debt; low market link'},
+ wsifequitylongshort:{d:D,u:WS,mix:[['Cash and TREPS',21.58],['Futures (net short)',0.94],['Options (net short)',0.55]],ln:'Theme-led flexi-cap with a large cash buffer'},
+ wsifequityextop100longshort:{d:D,u:WS,mix:[['Cash and TREPS',22.73],['Futures (net short)',2.66],['Options (net short)',0.55]],ln:'Mid and small caps with a large cash buffer'},
+ titaniumhybridlongshort:{d:D,u:TT,cap:[35.6,8.8,12.2],b:'nav',ne:55.0,neS:'Equity 56.6% less futures 1.6%, as printed',mix:[['Equity (net)',55.0],['Debt',28.8],['Repo and cash',12.9],['REIT',1.7]],prof:'BAF+',ln:'Equity-led hybrid with corporate bonds'},
+ titaniumequitylongshort:{d:D,u:TT,cap:[43.9,20.5,19.1],b:'nav',ne:89.8,neS:'Net exposure as printed (delta-adjusted about 80%)',ln:'Diversified long-short, large-cap tilt'},
+ titaniumactiveassetallocatorlongshort:{d:D,u:TT,cap:[30.3,6.4,0],b:'nav',ne:0,neS:'Net exposure as printed: cash equity 37.7% fully offset by short derivatives',mix:[['Fixed income',48.2],['Covered calls',28],['Commodity arbitrage',14.4],['Cash-futures arbitrage',9.6]],ln:'Fully hedged equity, debt and commodity arbitrage'},
+ infinityhybridlongshort:{d:D,u:'https://vatseelabs-s3.kotakmf.com/SIFForms/2026/Factsheet---November/Infinity_Hybrid_Longg__Short_Fund.pdf',mix:[['Debt',45.12],['Covered calls',18.53],['Arbitrage',11.19],['Others',8.38],['REIT / InvIT',5.88],['Directional equity (special situations)',5.67],['Relative value trades',5.24]],prof:'Arbitrage+',ln:'Covered calls and arbitrage on a debt base'},
+ arthayaequitylongshort:{d:D,u:'https://www.unionmf.com/docs/arthayasiflibraries/downloads/factsheets-portfolios/factsheets/sif-factsheet---november-2026.pdf',cap:[54.32,11.36,5.37],b:'nav',ne:88.13,neS:'Unhedged equity 67.08% plus long stock futures 21.05%, as printed',mix:[['Unhedged equity',67.08],['Long stock futures',21.05],['Cash, repo and current assets',15.70],['T-bills',13.25],['Arbitrage',3.97]],ln:'Large-cap led long-short using futures'},
+ dynasifequitylongshort:{d:D,u:DY,ne:86.05,neS:'Unhedged equity as printed',mix:[['Unhedged equity',86.05],['Net current assets',13.71]],ln:'Diversified long-short'},
+ dynasifequityextop100longshort:{d:D,u:DY,ne:96.33,neS:'Unhedged equity as printed',mix:[['Unhedged equity',96.33],['Net current assets',3.67]],ln:'Mid and small caps, almost fully invested'},
+ dynasifactiveassetallocatorlongshort:{d:D,u:DY,ne:22.66,neS:'Unhedged equity as printed',mix:[['Unhedged equity',22.66],['Corporate bonds',20.51],['REIT',18.70],['InvIT',15.57],['Net current assets',10.77],['Govt bonds and T-bills',4.83],['Commercial paper',3.87],['Hedged equity',3.09]],ln:'REITs, InvITs and bonds with some equity'}
+};
+})();

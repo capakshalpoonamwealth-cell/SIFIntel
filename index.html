@@ -286,7 +286,7 @@ footer .brand .n{color:#fff}
 .social svg{width:20px;height:20px}
 .fbot{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-block:20px;font-size:15.5px}
 .fbot p{margin:0;opacity:.7}
-.lableg{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:15.5px;margin:10px 0 12px;padding:10px 14px;border:1px solid var(--line,#e3e0d6);border-radius:12px;background:var(--card,transparent)}.lableg span{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}.lableg .sw{display:inline-block;width:22px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.08)}
+.lableg[hidden]{display:none}.lableg{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:15.5px;margin:10px 0 12px;padding:10px 14px;border:1px solid var(--line,#e3e0d6);border-radius:12px;background:var(--card,transparent)}.lableg span{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}.lableg .sw{display:inline-block;width:22px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.08)}
 .iss{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}@media(max-width:860px){.iss{grid-template-columns:1fr}}
 .gloss{position:sticky;top:150px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel);font-size:15.5px}.gloss h4{margin:0 0 8px}.gloss dt{font-weight:700;margin-top:8px}.gloss dd{margin:2px 0 0;color:var(--mute);line-height:1.45}
 .glance{background:var(--tint);border-radius:14px;padding:14px 18px}.glance h3{margin:0 0 6px}.glance li{margin:6px 0;line-height:1.5}
@@ -875,6 +875,32 @@ section.h2hero{padding-block:0}
 .h2leg{min-width:0}.h2leg>div{grid-template-columns:14px 1fr 3.2em 6.5em}.h2leg b{text-align:right}
 
 @media(max-width:700px){.h2leg>div{grid-template-columns:14px 1fr auto;gap:12px}.h2leg>div>span{white-space:normal}}
+
+/* portfolio mix */
+.pfc .pfh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pfg{display:grid;grid-template-columns:minmax(150px,200px) 1fr 1fr;gap:18px;margin-top:14px;align-items:start}
+@media(max-width:900px){.pfg{grid-template-columns:1fr}}
+.pft{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:color-mix(in srgb,#2f6db5 7%,var(--bg))}
+.pft b{display:block;font-size:1.9em;font-weight:500;line-height:1.1;margin-top:4px}
+.pft span{font-size:14.5px;color:var(--mute)}
+.capb{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:8px 0 8px;background:var(--line)}
+.capb i{display:block;height:100%}
+.capl{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+.capl span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.capl em{width:11px;height:11px;border-radius:3px;display:inline-block;font-style:normal}
+.mixl{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.mixl li{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:15px;padding:5px 10px;border-radius:8px;background:color-mix(in srgb,var(--ink) 4%,var(--bg))}
+.mixl li span:last-child{font-variant-numeric:tabular-nums}
+.ptag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:600;background:color-mix(in srgb,#2e8a57 16%,var(--bg));color:color-mix(in srgb,#2e8a57 72%,light-dark(#000,#fff));border:1px solid color-mix(in srgb,#2e8a57 35%,transparent)}
+.ptag.bf{background:color-mix(in srgb,#c47a0c 16%,var(--bg));color:color-mix(in srgb,#c47a0c 72%,light-dark(#000,#fff));border-color:color-mix(in srgb,#c47a0c 35%,transparent)}
+.pfaw{color:var(--mute);font-size:15px}
+table.pmx{width:100%;border-collapse:collapse}
+table.pmx th,table.pmx td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.pmx th{font-size:14.5px;color:var(--mute);font-weight:600}
+table.pmx td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.pmx .capb{margin:0 0 5px;height:12px;min-width:120px}
+table.pmx .capl{font-size:14px;gap:10px}
+@media(max-width:700px){table.pmx .hm{display:none}table.pmx td,table.pmx th{padding:9px 5px}table.pmx .capb{min-width:80px}}
 </style>
 <meta name="build" content="__BUILD__">
 <script>(async()=>{try{const B=document.querySelector('meta[name=build]').content;if(B.indexOf('__')===0)return;const t=await fetch(location.pathname,{cache:'reload'}).then(r=>r.text());const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==B&&!sessionStorage.getItem('rb'+m[1])){sessionStorage.setItem('rb'+m[1],1);location.reload()}}catch(e){}})();</script>
@@ -1054,7 +1080,7 @@ section.h2hero{padding-block:0}
     <div class="kpis" id="labk"></div>
     <div class="card research" id="labr" style="margin-top:20px"></div>
     <div class="ctrl" style="margin-top:22px;justify-content:space-between">
-      <div class="tabs" id="labv"><button class="chip" data-v="both" aria-pressed="true">Returns and volatility</button><button class="chip" data-v="ret" aria-pressed="false">Returns only</button><button class="chip" data-v="vol" aria-pressed="false">Volatility only</button></div>
+      <div class="tabs" id="labv"><button class="chip" data-v="both" aria-pressed="true">Returns and volatility</button><button class="chip" data-v="ret" aria-pressed="false">Returns only</button><button class="chip" data-v="vol" aria-pressed="false">Volatility only</button><button class="chip" data-v="mix" aria-pressed="false">Portfolio mix</button></div>
       <span class="sm mute" id="labasof"></span>
     </div>
     <div class="lableg" id="lableg"><span><b>Returns</b> <i class="sw" style="background:color-mix(in srgb,#c0392b 40%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#17804a 14%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#17804a 50%,var(--bg))"></i> red = loss, deeper green = higher return</span><span><b>Volatility</b> <i class="sw" style="background:color-mix(in srgb,#2f6db5 8%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#2f6db5 28%,var(--bg))"></i><i class="sw" style="background:color-mix(in srgb,#2f6db5 48%,var(--bg))"></i> deeper blue = bigger swings</span><span class="mute">Shades compare within each column · L1 calm to L5 bumpy (our scale) · Past performance may or may not be sustained in future.</span></div>
@@ -1156,6 +1182,7 @@ section.h2hero{padding-block:0}
   <h3>Why there is no score, rating or ranking</h3><p>SIFable is run by an AMFI-registered Mutual Fund Distributor. A distributor is not registered with SEBI as a Research Analyst or Investment Adviser, so we do not publish scores, star ratings, buy or sell calls, target returns or rankings of schemes. We show factual NAV-based figures over the same window for every strategy, with inception dates, and explain how each category works.</p>
   <h3>SIFable volatility level (1 to 5)</h3><p>Our own scale from volatility since inception: under 3%, 3 to 6%, 6 to 10%, 10 to 15%, over 15%. It is not the fund house's official risk band, which you should read in the strategy's documents.</p>
   <h3>All SIFs (average)</h3><p>An equal-weighted average of all SIF strategies that starts at 100 on the first SIF NAV. Each day it moves by the average daily return of all strategies with NAVs on both days. Category indices use the same method.</p>
+  <h3>Portfolio mix</h3><p>Large, mid and small cap shares, net equity and the asset mix are read by hand from each fund house's own month-end factsheet, with the date and a link. Large, mid and small are shown as a share of the stock holdings (they add up to 100%). Net equity is the share of money exposed to share prices after hedges, as the factsheet prints it. Where a factsheet does not print a figure, we show "Awaited" instead of estimating it. The hybrid tags are our plain labels from that mix: <b>Arbitrage+</b> when most equity is hedged (arbitrage, covered calls, collars) on a debt base; <b>BAF+</b> when net equity is above about 40% with debt alongside, similar to a balanced advantage fund plus a short option. They are descriptions, not ratings.</p>
   <h3>Assets under management (AUM)</h3><p>Strategy and fund-house AUM is the month-end figure from each AMC's own factsheet, with its date and a link. Fund-house totals add up that AMC's strategies. Industry and category totals come from AMFI's monthly SIF data. Size is information, not a measure of quality.</p>
   <h3>How benchmark values are calculated</h3><p>Index providers do not offer an open automated data feed, so every benchmark figure on SIFable is calculated from the published AMFI NAV of an index fund or ETF that tracks the same index (Direct plan, growth). Where a benchmark mixes assets, such as 50% Nifty 50 and 50% debt, we combine the matching funds in those proportions and rebalance daily. Fund NAVs are after the fund's own costs, so the figure shown usually trails the index itself by a small margin (typically well under 1% a year). Benchmarks for which no tracking fund exists are approximated as shown below. Strategies whose benchmark is not yet available are compared with their category benchmark, labelled "(category benchmark)".</p><p><b>One benchmark per category for two categories.</b> To compare like with like, every Equity Long-Short strategy is measured against Nifty 500 TRI and every Equity Ex-Top 100 strategy against Nifty MidSmallcap 400 TRI. This can differ from the benchmark in the strategy's own documents. Other categories use each strategy's own benchmark.</p><div id="methbench" class="sm"></div>
   <h3>What we cannot show yet</h3><p>Portfolios and holdings are published by fund houses only as documents, so we do not show them yet.</p>
@@ -1812,6 +1839,23 @@ function vsCalc(f){const s=S&&S[f.key]||[],b=bSer(f);if(!b||s.length<40||!bCov(f
   const W=21,roll=[];for(let i=W;i<pr.length;i++)roll.push([(pr[i][1]/pr[i-W][1]-1)*100,(pr[i][2]/pr[i-W][2]-1)*100]);
   const fv=vol(rf),bv=vol(rb);
   return {from:pr[0][0],to:pr[pr.length-1][0],n:rf.length,seasoned,fv,bv,fm:mdd(1),bm:mdd(2),fs:seasoned?(ann(1)-6.5)/fv:null,bs:seasoned?(ann(2)-6.5)/bv:null,up:cap(true),dn:cap(false),beat:roll.length?Math.round(roll.filter(r=>r[0]>r[1]).length/roll.length*100):null,nroll:roll.length}}
+const CAPC=['#1f5f8b','#3d9bd1','#a9d8f2'];
+const portOf=f=>(window.PORT||{})[f.key]||null;
+const capRb=P=>{if(!P||!P.cap)return null;const s=P.cap.reduce((a,b)=>a+b,0);return s>0?P.cap.map(x=>x/s*100):null};
+const capBar=(c,lab)=>c?`<div class="capb" role="img" aria-label="Large ${c[0].toFixed(0)}%, mid ${c[1].toFixed(0)}%, small ${c[2].toFixed(0)}%">${c.map((x,i)=>x>0?`<i style="width:${x}%;background:${CAPC[i]}"></i>`:'').join('')}</div><div class="capl">${['Large','Mid','Small'].map((l,i)=>`<span><em style="background:${CAPC[i]}"></em>${lab?l+' ':''}${c[i].toFixed(0)}%</span>`).join('')}</div>`:'<span class="pfaw">Awaited</span>';
+const pTag=t=>t?`<span class="ptag${t==='BAF+'?' bf':''}" title="${t==='BAF+'?'Net equity above about 40% with debt alongside':'Most equity hedged (arbitrage, covered calls, collars) on a debt base'}. Our plain label; see Methodology.">${t}</span>`:'';
+function portCard(f){const P=portOf(f);
+  const head=`<div class="pfh"><h3>Portfolio at month-end</h3><span class="sm mute">${P?`As on ${fmtD(P.d)} · <a href="${P.u}">fund house factsheet</a>`:'From the fund house factsheet'}</span></div>`;
+  if(!P)return`<div class="card pfc" style="margin-top:20px">${head}<p class="pfaw" style="margin-top:10px">Market-cap split and asset mix awaited from this fund house's month-end factsheet.</p></div>`;
+  const c=capRb(P);
+  return`<div class="card pfc" style="margin-top:20px">${head}${P.ln?`<p style="margin:6px 0 0">${esc(P.ln)} ${pTag(P.prof)}</p>`:''}
+  <div class="pfg"><div class="pft"><span>Net equity</span><b>${P.ne!=null?P.ne.toFixed(P.ne%1?1:0)+'%':'Awaited'}</b><span>${P.ne!=null?esc(P.neS||''):'Not printed in the factsheet'}</span>${P.sh!=null?`<span style="display:block;margin-top:6px">Short positions: ${P.sh}% of NAV</span>`:''}</div>
+  <div><h4 style="margin:0">Stocks by size</h4><p class="sm mute" style="margin:2px 0 0">Share of the stock holdings</p>${capBar(c,1)}</div>
+  <div><h4 style="margin:0">Asset mix</h4><p class="sm mute" style="margin:2px 0 0">% of the strategy's money</p>${P.mix?`<ul class="mixl">${P.mix.map(([l,v])=>`<li><span>${esc(l)}</span><span>${v.toFixed(v%1?2:0).replace(/0$/,'').replace(/\.$/,'')}%</span></li>`).join('')}</ul>`:'<span class="pfaw">Awaited</span>'}</div></div></div>`}
+function labMix(rows){
+  const H=labC==='H'||labC==='A';
+  return`<thead><tr><th>Strategy</th><th class="num hm" style="text-align:right">AUM ₹ Cr</th><th class="num" style="text-align:right">Net equity</th><th>Stocks by size (Large · Mid · Small)</th>${H?'<th class="hm">Biggest parts of the mix</th>':''}${labC==='H'?'<th>Type</th>':''}</tr></thead><tbody>${[...rows].sort(byCat).map(f=>{const P=portOf(f),c=capRb(P);const top=P&&P.mix?[...P.mix].sort((a,b)=>b[1]-a[1]).slice(0,2).map(([l,v])=>`${esc(l)} ${Math.round(v)}%`).join(' · '):'';
+    return`<tr><td class="nm"><a href="#fund-${f.key}" title="${esc(f.name)}">${esc(sifB(f.brand))}</a></td><td class="num hm">${f.aum!=null?Math.round(f.aum).toLocaleString('en-IN'):'–'}</td><td class="num">${P&&P.ne!=null?`<span title="${esc(P.neS||'')}">${Math.round(P.ne)}%</span>`:'<span class="pfaw">Awaited</span>'}</td><td>${c?capBar(c,0):'<span class="pfaw">Awaited</span>'}</td>${H?`<td class="hm sm">${top||'<span class="pfaw">Awaited</span>'}</td>`:''}${labC==='H'?`<td>${P&&P.prof?pTag(P.prof):'<span class="pfaw">Awaited</span>'}</td>`:''}</tr>`}).join('')}</tbody>`}
 async function renderFund2(k){
   const f=byKey(k),el=document.getElementById('fd');
   if(!f){el.innerHTML='<p>Strategy not found.</p>';return}
@@ -1863,6 +1907,7 @@ async function renderFund2(k){
   <div class="card" id="fsec-dd" style="margin-top:16px"><div class="f2rh"><h3>Falls from its high</h3><span class="sm mute">Each day, how far below its previous high · dashed = benchmark</span></div><svg class="chart" id="ddchart" style="height:220px" role="img" aria-label="Falls from high chart"></svg><div class="legend" id="ddleg"></div></div>
 
   <h3 class="f2h" id="f2-hold"><span>3</span>What can it hold?</h3>
+  ${portCard(f).replace('style="margin-top:20px"','style="margin-bottom:20px"')}
   <div class="f2g2 st"><div class="card"><div class="f2rh"><h3>Allowed range</h3><span class="sm mute">From the strategy document (AMFI)</span></div>
     ${al?`<div class="f2al">${al.map(a=>`<div title="${esc(a.raw)}"><span>${esc(a.k)}</span><em><i style="left:${a.lo}%;width:${Math.max(1.5,a.hi-a.lo)}%"></i></em><b>${a.lo}–${a.hi}%</b></div>`).join('')}</div>`:`<p class="mute" style="margin-top:10px">Not in the AMFI summary yet. See the strategy document below.</p>`}
     <p class="sm mute" style="margin-top:12px">Bar = allowed range, as % of net assets. Actual holdings are in the fund house’s monthly portfolio.</p></div>
@@ -1933,6 +1978,7 @@ async function renderFund(k){
     <div class="card" id="fsec-dd"><h3>Falls from peak</h3><p class="sm mute" style="margin:4px 0 0">Below previous high, each day · dashed = benchmark</p><svg class="chart" id="ddchart" style="height:200px" role="img" aria-label="Drawdown chart"></svg><div class="legend" id="ddleg"></div></div>
     <div class="card"><h3>Monthly returns</h3><div class="scroll" style="margin-top:10px"><table class="heat"><tbody id="fmon"></tbody></table></div><p class="sm mute" id="fmonn" style="margin-top:6px"></p></div>
   </div>
+  ${portCard(f)}
   <h3 style="margin-top:28px">${CAT[f.cat]} strategies over the same 6 months</h3><p class="sm mute" style="margin:4px 0 0">Only strategies with NAVs for the whole period, A to Z, each beside its own benchmark over the same dates.</p>
   <div style="margin-top:10px" id="peerbars"></div>`;
   document.getElementById('anote').innerHTML=analystNote(f);
@@ -2267,6 +2313,7 @@ function renderLab(){
     <div class="g2" style="margin-top:12px"><div class="cbx" style="--c:#2f6db5"><h4><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.4-3.4 8.2-8 9-4.6-.8-8-4.6-8-9V6z"/></svg>What SEBI allows</h4><p>${esc(R.mandate)}</p></div><div class="cbx" style="--c:#c0392b"><h4><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>Key risks</h4><ul>${R.risks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
     <details class="fold"><summary>More: what drives returns, who it suits, what to check</summary><div class="g2" style="margin-top:8px"><div><h4>What drives returns</h4><p>${esc(R.engine)}</p><h4>Generally designed for</h4><p>${esc(R.suits)}</p><p class="mute sm">${esc(R.peer)}</p></div><div><h4>What to check before investing</h4><ul>${R.watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>What the data shows</h4><p>${esc(catView(labC))}</p></div></div></details>
     <p class="src">Sources: ${srcLinks(R.src)}</p>`:'';
+  {const T=document.getElementById('labt'),lg=document.getElementById('lableg');T.className=labV==='mix'?'pmx':'lab';if(lg)lg.hidden=labV==='mix';if(labV==='mix'){T.innerHTML=labMix(rows)+`<caption style="caption-side:bottom;text-align:left;padding-top:8px" class="sm mute">Month-end figures from each fund house's factsheet (30 Nov 2026). Hover a figure for how it is printed. "Awaited" = not printed yet.</caption>`;return}}
   const RC=[['y1','1Y'],['m6','6M'],['m3','3M'],['m1','1M'],['rl','Since inception']];
   const VC=[['v_y1','1Y'],['v_m6','6M'],['v_m3','3M'],['v_m1','1M'],['vol','Since inception']];
   const cols=[...(labV!=='vol'?RC.map(c=>[...c,'r']):[]),...(labV!=='ret'?VC.map(c=>[...c,'v']):[])];
