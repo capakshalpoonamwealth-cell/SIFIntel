@@ -857,6 +857,24 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
 .nt2s{margin:12px 0 0;font-size:15.5px}
 .nt2d{margin:12px 0 0;font-size:14px;color:var(--mute)}
 .nt2f{margin-top:6px;font-size:14px;color:var(--mute)}.nt2f summary{cursor:pointer;font-weight:600}.nt2f p{margin:6px 0 0}
+
+section.h2hero{padding-block:0}
+.h2hero .w{padding-block:34px 36px}
+.h2top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px}
+.h2top .h2cta{margin:0;display:flex;flex-direction:column;gap:10px;flex:none;align-items:stretch}
+.h2top .h2cta .btn{justify-content:center;text-align:center}
+.h2hero .h2facts{margin-top:24px}
+@media(max-width:900px){.h2top{flex-direction:column;align-items:flex-start}.h2top .h2cta{flex-direction:row;flex-wrap:wrap}}
+@media(max-width:700px){.h2hero .w{padding-block:22px 24px}}
+
+#h2 section:not(.h2hero){padding-block:36px}
+.h2don svg{width:210px;height:210px;flex:none}
+.h2leg>div{gap:8px;font-size:16px}.h2leg>div>span{white-space:nowrap}.h2leg em{font-size:15px;min-width:5.5em}
+
+.h2don{flex-direction:column;align-items:stretch;gap:16px}.h2don svg{align-self:center;width:190px;height:190px}
+.h2leg{min-width:0}.h2leg>div{grid-template-columns:14px 1fr 3.2em 6.5em}.h2leg b{text-align:right}
+
+@media(max-width:700px){.h2leg>div{grid-template-columns:14px 1fr auto;gap:12px}.h2leg>div>span{white-space:normal}}
 </style>
 <meta name="build" content="__BUILD__">
 <script>(async()=>{try{const B=document.querySelector('meta[name=build]').content;if(B.indexOf('__')===0)return;const t=await fetch(location.pathname,{cache:'reload'}).then(r=>r.text());const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==B&&!sessionStorage.getItem('rb'+m[1])){sessionStorage.setItem('rb'+m[1],1);location.reload()}}catch(e){}})();</script>
@@ -2441,11 +2459,11 @@ function renderHome2(){
   const nfoC=[...op.map(it=>['Open',it,dl(it.m.nfo_close)]),...up.map(it=>['Upcoming',it,dl(it.m.nfo_open)])].map(([t,it,d])=>{const n=(it.m.fund||'').replace(/\s+-\s+/g,'-'),c=catOfName(n);return`<div class="h2nf" style="--c:${CATC[c]}"><div class="nchips"><span class="nst" style="--c:${t==='Open'?'#2e8a57':'#2f6db5'}">${t}</span><span class="ncd" style="--c:${t==='Open'?(d<=3?'#c0392b':d<=7?'#e2701f':'#2e8a57'):'#2f6db5'}">${t==='Open'?(d===0?'Closes today':`Closes in ${d} day${d===1?'':'s'}`):`Opens in ${d} day${d===1?'':'s'}`}</span></div><b>${esc(n)}</b><span>${catTagS(c)}</span></div>`}).join('');
   el.innerHTML=`
   <section class="h2hero"><div class="w">
-    <span class="h2kick">Specialized Investment Funds · India</span>
+    <div class="h2top"><div><span class="h2kick">Specialized Investment Funds · India</span>
     <h1>Know your SIF before you invest <em style="white-space:nowrap">₹10 lakh</em>.</h1>
-    <p>Returns, falls and benchmarks for every live strategy.</p>
+    <p>Returns, falls and benchmarks for every live strategy.</p></div>
+    <div class="h2cta"><a class="btn" href="#funds">Explore all strategies</a><a class="btn ghost h2gh" href="https://wa.me/919925005898">Speak to our MFD desk</a></div></div>
     <div class="h2facts">${H.map(([c,i,v,l,s])=>`<div style="--c:${c}">${sv(IC[i],c,28)}<b>${v}</b><span>${l}</span><small>${s}</small></div>`).join('')}</div>
-    <div class="h2cta"><a class="btn" href="#funds">Explore all strategies</a><a class="btn ghost h2gh" href="https://wa.me/919925005898">Speak to our MFD desk</a></div>
   </div></section>
   <section><div class="w">
     <div class="h2sh"><span class="tag">The basics</span><h2>What is a SIF?</h2></div>
