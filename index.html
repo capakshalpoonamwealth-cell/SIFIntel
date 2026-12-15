@@ -842,6 +842,21 @@ svg .lend{font-size:13px}svg .lbase{font-size:12.5px;fill:var(--mute)}
 .f2col{display:flex;flex-direction:column;gap:16px}.f2col .card+.card{margin-top:0}
 @media(max-width:1300px){.f2kf{grid-template-columns:repeat(3,1fr)!important}}
 @media(max-width:700px){.f2kf{grid-template-columns:1fr 1fr!important}.f2rmh{margin-left:0}}
+
+.note-card:has(.nt2){border:0;padding:0;background:none}
+.nt2{border-radius:20px;padding:20px clamp(16px,2vw,26px);background:linear-gradient(120deg,light-dark(#fff1de,#2b2218),light-dark(#fffaf1,#1f1c17));border:1px solid light-dark(#f3d9b6,#3b3024);position:relative;overflow:hidden}
+.nt2::before{content:'';position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#e2701f,#f2943a,#f7c948)}
+.nt2h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.nt2h h3{margin:0}
+.nt2i{margin:8px 0 0;font-size:16px;color:var(--mute)}
+.nt2l{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.nt2l li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:light-dark(rgba(255,255,255,.85),rgba(0,0,0,.25));border-left:4px solid light-dark(#b8b3a8,#5a5650);font-size:16px;line-height:1.35}
+.nt2l li i{font-style:normal;flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:800;background:light-dark(#f1ede5,#2c2a26);color:var(--ink)}
+.nt2l li.g{border-left-color:#2e8a57}.nt2l li.g i{background:light-dark(#e3f4ea,#16352a);color:light-dark(#17693d,#8fdcae)}
+.nt2l li.r{border-left-color:#c0392b}.nt2l li.r i{background:light-dark(#fde8e4,#3a1d1a);color:light-dark(#a5301f,#f4a397)}
+.nt2l em{font-style:normal;color:var(--mute)}.nt2l b{font-variant-numeric:tabular-nums}
+.nt2s{margin:12px 0 0;font-size:15.5px}
+.nt2d{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.nt2f{margin-top:6px;font-size:14px;color:var(--mute)}.nt2f summary{cursor:pointer;font-weight:600}.nt2f p{margin:6px 0 0}
 </style>
 <meta name="build" content="__BUILD__">
 <script>(async()=>{try{const B=document.querySelector('meta[name=build]').content;if(B.indexOf('__')===0)return;const t=await fetch(location.pathname,{cache:'reload'}).then(r=>r.text());const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==B&&!sessionStorage.getItem('rb'+m[1])){sessionStorage.setItem('rb'+m[1],1);location.reload()}}catch(e){}})();</script>
@@ -2270,31 +2285,18 @@ function catView(c){
 }
 function analystNote(f,lite){
   const peers=F.filter(x=>x.cat===f.cat),seas=peers.filter(x=>x.sharpe!=null),R=RES.CATR[f.cat]||{};
-  const mo=Math.max(1,Math.round(f.days/21)),P=[];
-  P.push(`<b>${esc(f.name)}</b> is ${/^[AEIOU]/.test(CAT[f.cat])?'an':'a'} ${CAT[f.cat]} strategy from ${esc(amcOf(f)||f.brand)}. ${esc(R.mandate||'')} ${/interval/i.test(R.mandate||'')?'':f.interval?'Redemption only on set dealing days.':'It is open-ended.'}`);
-  let t=`It has about ${mo} month${mo>1?'s':''} of NAVs since ${fmtD(f.launch)} and is ${f.rl>=0?'up':'down'} ${Math.abs(f.rl).toFixed(2)}% since its inception${(()=>{const b=fundB(f,'rl');return b!=null?`, against ${pt(b)} for its benchmark over the same dates`:''})()}.`;
+  const T=[],add=(cls,ic,txt)=>T.push(`<li class="${cls}"><i>${ic}</i><span>${txt}</span></li>`);
+  const br=fundB(f,'rl');
+  if(f.rl!=null)add(br==null?'n':f.rl>=br?'g':'r','₹',`<b>${pt(f.rl)}</b> since inception${br!=null?` <em>vs ${pt(br)} benchmark</em>`:''}`);
   const w6=peers.filter(x=>x.m6!=null);
-  if(f.m6!=null&&w6.length>1){const cm=medOf(w6.map(x=>x.m6));t+=` Over the last 6 months, a window every one of these ${w6.length} strategies shares, it returned ${pt(f.m6)}${(()=>{const b=fundB(f,'m6');return b!=null?` against ${pt(b)} for its benchmark`:''})()} (category median ${pt(cm)}).`}
-  if(f.sharpe!=null){const mv=medOf(seas.map(x=>x.vol)),mm=medOf(seas.map(x=>x.mdd));
-    t+=` Its volatility of ${f.vol.toFixed(1)}% is ${f.vol<mv*0.85?'lower than':f.vol>mv*1.15?'higher than':'close to'} the category median of ${mv.toFixed(1)}%, and its worst fall of ${f.mdd.toFixed(1)}% compares with ${bMdd(f)} for its benchmark over the same dates and a category median of ${mm.toFixed(1)}%.`}
-  else t+=' That is too short a record for a meaningful risk comparison; it will be compared once it has about six months of NAVs.';
-  const bm=bLab(f);if(bm)t+=` Its benchmark is the ${esc(bm)}.`;
-  P.push(t);
-  const b=[];
-  if(f.posm!=null)b.push(`${f.posm}% of its months so far ended with a gain`);
-  if(f.cdd!=null)b.push(f.cdd>-0.05?'the NAV is at its highest level':`the NAV is ${Math.abs(f.cdd).toFixed(1)}% below its highest level`);
-  if(b.length)P.push(b.join('; ').replace(/^./,c=>c.toUpperCase())+'.');
-  const take=[];
-  if(f.cat==='H'&&f.vol!=null&&f.vol<4)take.push('Its volatility so far has been low, closer to arbitrage-style products than to equity funds.');
-  if(f.cat==='H'&&f.vol!=null&&f.vol>8)take.push('Its volatility so far is above most strategies in the hybrid category.');
-  if((f.cat==='E'||f.cat==='X')&&f.vol!=null)take.push(f.vol<9?'Its volatility so far has been lower than is typical for an equity strategy.':'Its volatility so far is close to that of a regular diversified equity fund.');
-  if(f.cdd!=null&&f.cdd<-3)take.push('Its NAV is still below its earlier high.');
-  if(f.days<120)take.push('Its record is short, so these figures cover a limited period; the strategy documents describe its approach.');
-  P.push(`<b>What the numbers show.</b> ${take.join(' ')||'Its record so far is in line with its category.'} ${esc(R.suits?'As described in SEBI’s framework and fund house documents, this category is generally designed for '+R.suits.charAt(0).toLowerCase()+R.suits.slice(1):'')}`);
-  if(!lite&&f.meta&&f.meta.managers&&f.meta.managers.length)P.push(`<b>Managed by</b> ${esc(f.meta.managers.join(', '))}${f.meta.mgr_from?'.':'.'}`);
-  if(!lite&&RES.AMCR[f.brand])P.push(`<b>Fund house.</b> ${esc(RES.AMCR[f.brand])}`);
-  if(lite)return `<div class="rhead"><h3>In plain words</h3></div>${by()}${P.slice(1).map(x=>`<p>${x}</p>`).join('')}<p class="src">${DISC} Sources: ${srcLinks(['amfi',...(R.src||[])])}. <a href="#method">Methodology</a></p>`;
-  return `<div class="rhead"><h3>Strategy facts and notes</h3></div>${by()}<p>${P[0]}</p>${P.length>1?`<details class="fold"><summary>Read the full note</summary>${P.slice(1).map(x=>`<p>${x}</p>`).join('')}</details>`:''}<p class="src">${DISC} Sources: ${srcLinks(['amfi',...(R.src||[])])}${f.meta?` · <a href="${f.meta.doc}">Investment strategy information document</a>`:''}. <a href="#method">Methodology</a></p>`;
+  if(f.m6!=null){const b6=fundB(f,'m6');add(b6==null?'n':f.m6>=b6?'g':'r','6M',`<b>${pt(f.m6)}</b> in 6 months${b6!=null?` <em>vs ${pt(b6)} benchmark</em>`:''}`)}
+  if(f.sharpe!=null&&seas.length){const mv=medOf(seas.map(x=>x.vol));add(f.vol<=mv?'g':'r','〰',`Swings <b>${f.vol.toFixed(1)}%</b> a year <em>vs ${mv.toFixed(1)}% category</em>`)}
+  if(f.mdd!=null){const bm=parseFloat(bMdd(f));add(isNaN(bm)?'n':f.mdd>=bm?'g':'r','▼',`Biggest fall <b>${f.mdd.toFixed(2)}%</b>${isNaN(bm)?'':` <em>vs ${bm.toFixed(2)}% benchmark</em>`}`)}
+  if(f.days<120)add('n','⏱','Short record: under 6 months of NAVs');
+  const suits='';
+  const head=lite?'In plain words':'Strategy at a glance';
+  const intro=lite?'':`<p class="nt2i">${esc((R.mandate||'').split(/(?<=\.)\s/)[0])}</p>`;
+  return `<div class="nt2"><div class="nt2h"><h3>${head}</h3></div>${intro}<ul class="nt2l">${T.join('')}</ul>${suits}<details class="nt2f"><summary>Market risks apply · read all strategy documents · disclosure and sources</summary><p>${DISC}</p><p>Sources: ${srcLinks(['amfi',...(R.src||[])])}${f.meta&&f.meta.doc?` · <a href="${f.meta.doc}">Investment strategy information document</a>`:''} · <a href="#method">Methodology</a></p></details></div>`;
 }
 function reviewNote(){
   const seas=F.filter(f=>f.sharpe!=null),ix=IX&&IX.ALL,last=ix?ix[ix.length-1]:null;
