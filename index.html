@@ -959,7 +959,24 @@ table.plt .na,table.pltm .na{display:inline-block;color:color-mix(in srgb,var(--
 table.plt tbody tr:not(.tg):hover td{background-color:transparent}table.plt tbody tr:not(.tg):hover th.rl{color:var(--accent,#e2701f)}
 table.plt td,table.plt th.rl{border-bottom-color:color-mix(in srgb,var(--line) 60%,transparent)}
 table.plt thead th.me a{background:linear-gradient(135deg,#f2943a,#e2701f);color:#fff;padding:2px 7px;border-radius:999px;font-size:14px}table.plt thead th.me{box-shadow:none}
-@media(max-width:900px){table.pltm .pv{min-width:3.2em;padding:3px 7px}}
+
+
+/* VR-style clean look (16 Dec) */
+.vrs{padding:4px 2px 18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.vrh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:14px}.vrh b{font-size:19px}.vrh span{color:var(--mute);font-size:15px}
+.vrg{margin:10px 0 16px}.vrg h4,.vrt{font-size:17px;font-weight:600;margin:0 0 10px;color:var(--ink)}.vrg h4 small{font-weight:400;color:var(--mute);font-size:14.5px}
+.vrr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 28px;max-width:900px}
+.vrl{font-size:16px;font-weight:600}.vrc.b .vrl{font-size:16.5px;color:var(--mute);font-weight:500}
+.vrv{font-size:22px;margin:4px 0 2px;font-variant-numeric:tabular-nums}.vrc.b .vrv{font-size:32px;font-weight:600;letter-spacing:-.01em}.vrv.neg{color:light-dark(#b02a2a,#ff8f8f)}
+.vra{font-size:14px;color:var(--mute)}.vrt{margin-top:6px}
+.vrv .na{font-size:15px}
+/* table: plain numbers */
+.platw .pv{background:none!important;padding:0;min-width:0;font-size:17px}
+.platw .k-dv .pv.neg{color:light-dark(#b02a2a,#ff8f8f)}.platw .k-dv .pv.pos{color:inherit}
+.platw .kd{display:none}
+table.plt tr.tg th{box-shadow:inset 0 -1px 0 var(--line);color:var(--ink)!important;padding-left:8px;font-size:16.5px}
+table.plt tr.tm td,table.plt tr.tm th.rl{background:none}
+table.plt .na,table.pltm .na{border:0;padding:0;font-size:14px}
 @media(max-width:900px){.plt-d{display:none}.plt-m{display:block}.platw{padding:12px}.platw .plg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 table.pltm{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:17px}table.pltm th{font-size:14.5px;color:var(--mute);font-weight:600;text-align:left;padding:9px 6px;border-bottom:2px solid var(--line)}table.pltm th.num{text-align:right}
 table.pltm td{padding:11px 6px;border-bottom:1px solid var(--line)}table.pltm td.num{text-align:right}table.pltm td.nm a{font-weight:700;color:var(--ink);text-decoration:none}table.pltm td.nm small{display:block;font-size:12.5px;color:#b4630b}
@@ -1968,7 +1985,14 @@ function platHtml(cat,me){
   // phone: strategies down the side, two views
   const G=EQ?[[1,'Stocks by size',['L','M','S'],['Large','Mid','Small']],[2,'Where the money is',['ne','dv','ca'],['Net equity','Deriv.','Cash & debt']]]:[[1,'Equity',['ne','dv'],['Net equity','Hedged']],[2,'Debt & cash',['db','ca','ot'],['Debt','Cash','Other']]];
   const mob=`<div class="plt-m"><div class="pfsel plg">${G.map(([g,l])=>`<button class="chip" data-pg="${g}" aria-pressed="${platG===g}">${l}</button>`).join('')}</div>${G.map(([g,,ks,ls])=>`<table class="pltm" data-pf="skip" data-pgv="${g}"${platG===g?'':' hidden'}><thead><tr><th>Strategy</th>${ls.map(l=>`<th class="num">${l}</th>`).join('')}</tr></thead><tbody>${data.map(({f,v})=>`<tr class="${f.key===me?'me':''}"><td class="nm"><a href="#fund-${f.key}">${esc(f.brand)}</a>${v&&v.d&&v.d<'2026-11-30'?'<small>Oct data</small>':''}</td>${ks.map(k=>`<td class="num k-${k}">${pv(k,v&&v[k],v&&v.cs&&'LMS'.includes(k))}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('')}</div>`;
-  return desk+mob+`<p class="plc">From each fund house's latest factsheet · <sup class="cs">*</sup> Large/Mid/Small from a 30 Nov data sheet, not printed in the factsheet · NA = not published</p>`}
+  let sum='';const mine=me&&data.find(x=>x.f.key===me);
+  if(mine){const v=mine.v||{};const avg=k=>{const xs=data.map(x=>x.v&&x.v[k]).filter(x=>x!=null);return xs.length>1?xs.reduce((a,b)=>a+b,0)/xs.length:null};
+    const big=EQ?[['ne','Net equity'],['dv','Derivatives'],['ca','Cash & debt']]:[['ne','Net equity'],['dv','Hedged / arbitrage'],['db','Debt'],['ca','Cash']];
+    const cell=(k,l,cls)=>{const x=v[k],c=avg(k);return`<div class="vrc ${cls}"><div class="vrl">${l}</div><div class="vrv${k==='dv'&&x<-0.05?' neg':''}">${x==null?'<span class="na">NA</span>':pc(x)+(v.cs&&'LMS'.includes(k)?'<sup class="cs">*</sup>':'')}</div><div class="vra">Category avg: ${c==null?'NA':pc(c)}</div></div>`};
+    sum=`<div class="vrs"><div class="vrh"><b>${esc(mine.f.name)}</b><span>${v.d?'As on '+mon(v.d):''}${mine.f.aumD?' · AUM ₹'+Math.round(mine.f.aum).toLocaleString('en-IN')+' Cr':''}</span></div>
+    <div class="vrg"><h4>Asset allocation</h4><div class="vrr">${big.map(([k,l])=>cell(k,l,'b')).join('')}</div></div>
+    ${EQ?`<div class="vrg"><h4>Market cap <small>(share of stocks held)</small></h4><div class="vrr">${[['L','Large'],['M','Mid'],['S','Small']].map(([k,l])=>cell(k,l,'m')).join('')}</div></div>`:''}</div><h4 class="vrt">All ${data.length} strategies in this category</h4>`}
+  return sum+desk+mob+`<p class="plc">From each fund house's latest factsheet · <sup class="cs">*</sup> Large/Mid/Small from a 30 Nov data sheet, not printed in the factsheet · NA = not published</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;platG=+b.dataset.pg;const w=b.closest('.platw');if(!w)return;for(const t of w.querySelectorAll('[data-pgv]'))t.hidden=+t.dataset.pgv!==platG;for(const x of w.querySelectorAll('[data-pg]'))x.setAttribute('aria-pressed',+x.dataset.pg===platG)});
 function labSnap(rows){
   const H=labC==='H'||labC==='A';const r2=v=>Math.round(v*100)/100;
