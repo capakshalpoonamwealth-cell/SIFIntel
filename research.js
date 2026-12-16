@@ -253,3 +253,33 @@ window.PORT={
  dynasifactiveassetallocatorlongshort:{d:D,u:DY,ne:22.66,neS:'Unhedged equity as printed',mix:[['Unhedged equity',22.66],['Corporate bonds',20.51],['REIT',18.70],['InvIT',15.57],['Net current assets',10.77],['Govt bonds and T-bills',4.83],['Commercial paper',3.87],['Hedged equity',3.09]],ln:'REITs, InvITs and bonds with some equity'}
 };
 })();
+
+// Simple portfolio platter (% of NAV), sorted from the 30 Nov 2026 factsheet mix in window.PORT. Built 16 Dec 2026.
+// ne = net equity, dv = derivatives / arbitrage / hedged (negative = net short), db = debt, ca = cash, ot = REIT, InvIT, gold, ETFs and other.
+// Each sum is noted from the printed parts; anything not printed is left out (shown as "–").
+(function(){window.PLAT={
+altivaequitylongshort:{ne:90.5,dv:9.0,ca:0.5},
+arthayaequitylongshort:{ne:88.13,dv:3.97,ca:28.95},          // dv = arbitrage; ca = cash, repo, NCA 15.70 + T-bills 13.25; ne includes long stock futures 21.05
+dynasifequitylongshort:{ne:86.05,ca:13.71,ot:0.24},       // ot = REIT 0.15 + InvIT 0.09
+dynasifequityextop100longshort:{ne:96.33,ca:3.67},
+isifequitylongshort:{ne:88.45},
+isifequityextop100longshort:{ne:64.09},
+magnumequityextop100longshort:{dv:10.87,ca:-0.48,ot:5.85},          // ot = ETFs; equity 83.76 gross
+qsifequitylongshort:{ne:83,dv:-6},
+qsifequityextop100longshort:{ne:84,dv:-6},
+qsifsectorrotationlongshort:{ne:82,dv:0},
+titaniumequitylongshort:{ne:89.8},
+wsifequitylongshort:{dv:-1.49,ca:21.58},                     // futures -0.94, options -0.55 (net short)
+wsifequityextop100longshort:{dv:-3.21,ca:22.73},             // futures -2.66, options -0.55 (net short)
+altivahybridlongshort:{dv:45,db:43,ot:12},                   // arb+CC 39 + other deriv 6; special sit 4 + REIT/InvIT 4 + others 4
+isifhybridlongshort:{ne:61.47,db:35.44},
+isifactiveassetallocatorlongshort:{ne:11.68,db:51.87,ot:5.65}, // debt incl cash; InvIT 3.17 + gold 2.48
+magnumhybridlongshort:{dv:68.14,db:25.54,ca:1.84,ot:4.48},   // dv = equity, mostly hedged
+qsifhybridlongshort:{ne:54,dv:3.4,db:24.9,ot:5.9},           // dv = covered calls; ot = InvIT
+qsifactiveassetallocatorlongshort:{ne:46,dv:3.4,db:8.1,ot:11.05}, // ot = gold and silver ETCDs
+prismhybridlongshort:{dv:39.2,db:43.7,ot:10.5},              // collars 26.7 + merger arb 12.5; REITs 5.7 + InvITs 4.8
+titaniumhybridlongshort:{ne:55,db:28.8,ca:12.9,ot:1.7},
+titaniumactiveassetallocatorlongshort:{ne:0,dv:52.0,db:48.2}, // CC 28 + commodity arb 14.4 + cash-futures arb 9.6
+dynasifactiveassetallocatorlongshort:{ne:22.66,dv:3.09,db:29.21,ca:10.77,ot:34.27}, // corp 20.51+govt/T-bill 4.83+CP 3.87; REIT 18.70+InvIT 15.57
+infinityhybridlongshort:{dv:34.96,db:45.12,ot:19.93}          // CC 18.53+arb 11.19+relative value 5.24; others 8.38+REIT/InvIT 5.88+directional 5.67
+}})();

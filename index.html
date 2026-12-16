@@ -929,6 +929,20 @@ table.pmx .capl{font-size:14px;gap:10px}
 .bpo .brw{grid-template-columns:minmax(0,13em) minmax(0,1fr) 10.5em minmax(0,18em)}
 .bpo .brw.bph{padding-block:8px;font-size:14px;color:var(--mute);font-weight:600;background:transparent}
 .bpo .brw.me{background:color-mix(in srgb,var(--c) 10%,var(--bg));box-shadow:inset 4px 0 0 var(--c)}
+.platw{padding:14px 16px}.platw .plg{display:none;margin:0 0 10px}
+table.plat{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;font-size:15.5px}
+table.plat th{font-size:13.5px;font-weight:600;color:var(--mute);padding:8px 10px;text-align:left;vertical-align:bottom;white-space:nowrap}table.plat th.num{text-align:right}table.plat th span{font-weight:400}
+table.plat tr.pgh th.grp{text-align:center;color:var(--ink);font-size:13.5px;border-bottom:2px solid var(--line);padding-bottom:6px}table.plat tr.pgh th.grp span{color:var(--mute);margin-left:4px}
+table.plat thead tr:last-child th{border-bottom:2px solid var(--line)}table.plat tr.pgh th[rowspan]{border-bottom:2px solid var(--line)}
+table.plat th .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+table.plat td{padding:11px 10px;border-bottom:1px solid var(--line);position:relative}table.plat td.num{text-align:right}
+table.plat td.nm{white-space:nowrap}table.plat td.nm a{font-weight:600;text-decoration:none;color:var(--ink)}table.plat td.nm a:hover{text-decoration:underline}
+table.plat .pb{position:absolute;right:10px;bottom:5px;height:3px;border-radius:2px;opacity:.75;max-width:calc(100% - 20px)}
+table.plat td.aw{color:var(--mute);font-size:14px;text-align:center}
+table.plat tr.me td{background:color-mix(in srgb,var(--accent,#f2943a) 9%,transparent)}table.plat tr.me td:first-child{box-shadow:inset 4px 0 0 var(--accent,#f2943a)}
+table.plat tbody tr:hover td{background-color:color-mix(in srgb,var(--ink) 4%,transparent)}
+.platw .plc{margin:8px 0 0}
+@media(max-width:700px){.platw{padding:10px}.platw .plg{display:flex;gap:6px;flex-wrap:wrap}table.plat[data-g="1"] .pg2,table.plat[data-g="2"] .pg1{display:none}table.plat td,table.plat th{padding:9px 6px}table.plat{font-size:15px}table.plat th{white-space:normal}table.plat .pb{right:6px;max-width:calc(100% - 12px)}table.plat[data-g="2"] .pau{display:none}table.plat th .dot{display:none}}
 table.snap{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 table.snap th{font-size:13.5px;font-weight:600;color:var(--mute);text-align:left;padding:10px 6px;border-bottom:2px solid var(--line);vertical-align:bottom;line-height:1.25}table.snap th.num{text-align:right}table.snap th .mute{font-weight:400}
 table.snap td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:15.5px}
@@ -1912,6 +1926,25 @@ function portCard(f){const P=portOf(f);
   if(P.mix)parts.push(`<div><h4 style="margin:0">Asset mix</h4><p class="sm mute" style="margin:2px 0 0">% of the strategy's money</p><ul class="mixl">${P.mix.map(([l,v])=>`<li><span>${esc(l)}</span><span>${v.toFixed(v%1?2:0).replace(/0$/,'').replace(/\.$/,'')}%</span></li>`).join('')}</ul></div>`);else miss.push('asset mix');
   return`<div class="card pfc" style="margin-top:20px">${head}${P.ln?`<p style="margin:6px 0 0">${esc(P.ln)} ${pTag(P.prof)}</p>`:''}
   <div class="pfg" style="grid-template-columns:${parts.length===3?'minmax(150px,200px) 1fr 1fr':parts.length===2?(P.ne!=null?'minmax(150px,200px) 1fr':'1fr 1fr'):'1fr'}">${parts.join('')}</div>${miss.length?`<p class="sm mute" style="margin:12px 0 0">Not printed in this factsheet: ${miss.join(', ')}. Shown as awaited.</p>`:''}</div>`}
+const PFV=/[?&]pf\b/.test(location.search);
+let platG=1;
+function platHtml(cat,me){
+  const fs=F.filter(f=>f.cat===cat).sort((a,b)=>a.name.localeCompare(b.name));const EQ=cat==='E'||cat==='X'||cat==='S';
+  const nf=v=>{const a=Math.abs(v);return (v<0?'−':'')+(Math.round(a*10)/10).toString()};
+  const td=(v,g,c,mx)=>v==null?`<td class="num pg${g}"><span class="na">–</span></td>`:`<td class="num pg${g}"><span class="pv">${nf(v)}</span>${v>0?`<i class="pb" style="width:${Math.min(100,v/(mx||100)*100)}%;background:${c}"></i>`:''}</td>`;
+  const C={L:CAPC[0],M:CAPC[1],S:CAPC[2],ne:'#2f6db5',dv:'#e2701f',db:'#7b4fc4',ca:'#0f8a8a',ot:'#8a8f98'};
+  const cols=EQ?[['L','Large',1],['M','Mid',1],['S','Small',1],['ne','Net equity',2],['dv','Deriv&shy;atives',2],['ca','Cash &amp; debt',2],['ot','Other',2]]
+              :[['ne','Net equity',1],['dv','Hedged / derivatives',1],['db','Debt',2],['ca','Cash',2],['ot','REIT, InvIT & other',2]];
+  const head=EQ?`<tr class="pgh"><th rowspan="2">Strategy</th><th rowspan="2" class="num pau">AUM<br><span>₹ Cr</span></th><th colspan="3" class="pg1 grp">Stocks by size <span>% of stocks</span></th><th colspan="4" class="pg2 grp">Where the money is <span>% of fund</span></th></tr><tr>${cols.map(([k,l,g])=>`<th class="num pg${g}"><i class="dot" style="background:${C[k]}"></i>${l}</th>`).join('')}</tr>`
+                :`<tr class="pgh"><th rowspan="2">Strategy</th><th rowspan="2" class="num pau">AUM<br><span>₹ Cr</span></th><th colspan="5" class="grp">Where the money is <span>% of fund</span></th></tr><tr>${cols.map(([k,l,g])=>`<th class="num pg${g}"><i class="dot" style="background:${C[k]}"></i>${l}</th>`).join('')}</tr>`;
+  const rows=fs.map(f=>{const P=portOf(f),X=(window.PLAT||{})[f.key]||{},c=capRb(P);const v={...X};if(c){v.L=Math.round(c[0]);v.M=Math.round(c[1]);v.S=Math.round(c[2])}
+    const nm=`<td class="nm"><a href="#fund-${f.key}" title="${esc(f.name)}">${esc(sifB(f.brand))}</a></td>`;
+    const au=`<td class="num pau">${f.aumD?Math.round(f.aum).toLocaleString('en-IN'):'<span class="na">–</span>'}</td>`;
+    if(!P)return`<tr class="${f.key===me?'me':''}">${nm}${au}<td colspan="${cols.length}" class="aw">Factsheet awaited</td></tr>`;
+    return`<tr class="${f.key===me?'me':''}">${nm}${au}${cols.map(([k,,g])=>td(v[k],g,C[k],k==='L'||k==='M'||k==='S'?100:100)).join('')}</tr>`}).join('');
+  const tg=`<div class="pfsel plg">${(EQ?[[1,'Stocks by size'],[2,'Where the money is']]:[[1,'Equity & hedged'],[2,'Debt, cash & other']]).map(([g,l])=>`<button class="chip" data-pg="${g}" aria-pressed="${platG===g}">${l}</button>`).join('')}</div>`;
+  return`${tg}<table class="plat" data-pf="skip" data-g="${platG}"><thead>${head}</thead><tbody>${rows}</tbody></table><p class="sm mute plc">30 Nov 2026 fund house factsheets · – = not printed</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;platG=+b.dataset.pg;const w=b.closest('.platw');if(!w)return;w.querySelector('table.plat').dataset.g=platG;for(const x of w.querySelectorAll('[data-pg]'))x.setAttribute('aria-pressed',+x.dataset.pg===platG)});
 function labSnap(rows){
   const H=labC==='H'||labC==='A';const r2=v=>Math.round(v*100)/100;
   const PR=[['m1','1M'],['m3','3M'],['m6','6M'],['y1','1Y'],['rl','Since inception']];
@@ -1985,6 +2018,7 @@ async function renderFund2(k){
   <h3 class="f2h" id="f2-peer"><span>4</span>Same category, same 6 months</h3>
   <p class="f2hs">${CAT[f.cat]} strategies with NAVs for the whole period, each beside its own benchmark. <a href="#lab-${f.cat}">See all in one table →</a></p>
   <div id="peerbars"></div>
+  ${PFV?`<h3 class="f2h" style="margin-top:26px"><span>★</span>Portfolio: all ${CAT[f.cat]} strategies</h3><div class="platw card">${platHtml(f.cat,f.key)}</div>`:''}
 
   <h3 class="f2h" id="f2-about"><span>5</span>About this strategy</h3>
   <div class="f2g2"><div class="f2col">${M.objective?`<div class="card"><h3>Objective</h3><p style="margin-top:8px">${esc(M.objective)}</p></div>`:''}<div class="card"><h3>Key dates</h3><div class="f2dt">${dates.map(([l,d])=>`<div><small>${l}</small><b>${fmtD(d)}</b></div>`).join('')}</div><p class="sm mute" style="margin-top:10px">Since-inception figures start from the first NAV.</p></div><div class="card"><h3>Documents</h3><ul class="f2doc">${M.doc?`<li><a href="${M.doc}" target="_blank" rel="noopener">Investment strategy summary (AMFI)</a></li>`:''}<li>${amcLink(f.name)}</li>${f.aumSrc?`<li><a href="${f.aumSrc}" target="_blank" rel="noopener">Month-end factsheet (AUM source)</a></li>`:''}</ul></div></div><div class="f2col"><div class="card"><h3>Who runs it</h3><p class="sm mute" style="margin-top:4px">${esc(amcOf(f)||f.brand)}${f.brand?` · SIF brand ${esc(sifB(f.brand))}`:''}</p>${mgrs?`<div class="f2mg">${mgrs.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`:'<p class="mute" style="margin-top:8px">Fund managers: not in the AMFI summary yet.</p>'}${RES.AMCR[f.brand]?`<p class="sm" style="margin-top:12px">${esc(RES.AMCR[f.brand])}</p>`:''}</div><div class="card"><h3>Costs and exit</h3><dl class="kv" style="margin-top:8px"><dt>Expense ratio, Direct (max)</dt><dd>${M.ter_direct!=null?M.ter_direct.toFixed(2)+'%':'Awaited'}</dd><dt>Redemption</dt><dd>${redTxt(f)}</dd><dt>NFO price</dt><dd>₹${f.nav>500?'1,000':'10'}</dd></dl>${M.exit?`<p class="sm" style="margin-top:10px"><b>Exit load:</b> ${esc(M.exit)}</p>`:''}</div></div></div>
@@ -2048,7 +2082,7 @@ async function renderFund(k){
     <div class="card"><h3>Monthly returns</h3><div class="scroll" style="margin-top:10px"><table class="heat"><tbody id="fmon"></tbody></table></div><p class="sm mute" id="fmonn" style="margin-top:6px"></p></div>
   </div>
   <h3 style="margin-top:28px">${CAT[f.cat]} strategies over the same 6 months</h3><p class="sm mute" style="margin:4px 0 0">Only strategies with NAVs for the whole period, A to Z, each beside its own benchmark over the same dates. <a href="#lab-${f.cat}">See all ${CAT[f.cat]} strategies in one table →</a></p>
-  <div style="margin-top:10px" id="peerbars"></div>`;
+  <div style="margin-top:10px" id="peerbars"></div>${PFV?`<h3 style="margin-top:28px">Portfolio: all ${CAT[f.cat]} strategies</h3><div class="platw card" style="margin-top:10px">${platHtml(f.cat,f.key)}</div>`:''}`;
   document.getElementById('anote').innerHTML=analystNote(f);
   const p6=peers.filter(x=>x.m6!=null).sort((a,b)=>a.name.localeCompare(b.name));document.getElementById('peerbars').innerHTML='';if(p6.length)benchTable(document.getElementById('peerbars'),p6,'m6',f.cat,peers.filter(x=>x.m6==null));else document.getElementById('peerbars').innerHTML='<p class="mute">No strategy in this category has 6 months of NAVs yet.</p>';
   el.querySelector('.fsub').onclick=e=>{const b=e.target.closest('[data-jump]');if(b){const t=document.getElementById(b.dataset.jump);if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-(document.querySelector('header')?.offsetHeight||0)-12,behavior:'smooth'})}};
@@ -2384,7 +2418,7 @@ function renderLab(){
     <p class="src">Sources: ${srcLinks(R.src)}</p>`:'';
   {const T=document.getElementById('labt'),lg=document.getElementById('lableg');T.className=labV==='mix'?'pmx':labV==='snap'?'pmx snap':'lab';if(lg)lg.hidden=labV==='mix'||labV==='snap';delete T.dataset.pf;if(labV==='snap'){T.innerHTML=labSnap(rows)+`<caption style="caption-side:bottom;text-align:left;padding-top:8px" class="sm mute">Returns: Direct plan, to ${fmtD(asof)} · ▲▼ = difference vs each strategy's own benchmark (B) · Portfolio and AUM from each fund house's month-end factsheet · – = not available yet</caption>`;return}if(labV!=='mix'&&innerWidth<=700){T.className='pmx labph';T.dataset.pf='skip';const P=[['m1','1M'],['m3','3M'],['m6','6M'],['y1','1Y'],['rl','Since inception']];const vk={m1:'v_m1',m3:'v_m3',m6:'v_m6',y1:'v_y1',rl:'vol'}[labP];const bl=f=>{const a=bSer(f);return a&&labP!=='rl'?serRet(a,labP):null};
    T.innerHTML=`<caption style="caption-side:top;text-align:left"><div class="pfsel">${P.map(([k,l])=>`<button class="chip" data-lp="${k}" aria-pressed="${k===labP}">${l}</button>`).join('')}</div></caption><thead><tr><th>Strategy</th><th class="num" style="text-align:right">Return</th><th class="num" style="text-align:right">Volatility</th></tr></thead><tbody>${[...rows].sort(byCat).map(f=>{const r=f[labP],b=bl(f);return`<tr><td class="nm"><a href="#fund-${f.key}">${esc(sifB(f.brand))}</a><div class="sm mute">${lvlHtml(f.vol)}</div></td><td class="num">${r!=null?`<span class="pill" style="background:color-mix(in srgb,${r>=0?'#17804a':'#c0392b'} 22%,var(--bg));color:var(--ink)">${pt(r)}</span>`:'<span class="na">–</span>'}${b!=null&&r!=null?`<div class="sm mute">Bench ${pt(b)}</div>`:''}</td><td class="num">${f[vk]!=null?f[vk].toFixed(2)+'%':'<span class="na">–</span>'}</td></tr>`}).join('')}</tbody>`;return}
-   if(labV==='mix'){T.innerHTML=labMix(rows)+`<caption style="caption-side:bottom;text-align:left;padding-top:8px" class="sm mute">Month-end figures from each fund house's factsheet (30 Nov 2026). Hover a figure for how it is printed. "Awaited" = not printed yet.</caption>`;return}}
+   if(labV==='mix'&&PFV){T.className='';T.innerHTML=`<tbody><tr><td style="padding:0"><div class="platw">${platHtml(labC,null)}</div></td></tr></tbody>`;return}if(labV==='mix'){T.innerHTML=labMix(rows)+`<caption style="caption-side:bottom;text-align:left;padding-top:8px" class="sm mute">Month-end figures from each fund house's factsheet (30 Nov 2026). Hover a figure for how it is printed. "Awaited" = not printed yet.</caption>`;return}}
   const RC=[['y1','1Y'],['m6','6M'],['m3','3M'],['m1','1M'],['rl','Since inception']];
   const VC=[['v_y1','1Y'],['v_m6','6M'],['v_m3','3M'],['v_m1','1M'],['vol','Since inception']];
   const cols=[...(labV!=='vol'?RC.map(c=>[...c,'r']):[]),...(labV!=='ret'?VC.map(c=>[...c,'v']):[])];
