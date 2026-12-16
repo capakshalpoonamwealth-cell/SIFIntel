@@ -300,3 +300,13 @@ window.AUMME['Arudha Equity Long-Short Fund']=[156.58,'2026-11-30','https://stor
 // 16 Dec 2026: Large/Mid/Small (30 Nov 2026) from the data sheet the person shared, used with their go-ahead where the fund house factsheet does not print the split. cs:1 marks these. Ex-Top 100 sheet figures are % of fund, rebased on the site to 100% of stocks.
 (function(){const S={apexequitylongshort:[59,30,10],arudhaequitylongshort:[54,10,36],dynasifequitylongshort:[52,16,32],msifequitylongshort:[68,25,7],sapphireequitylongshort:[72,17,12],summitequitylongshort:[49,20,31],wsifequitylongshort:[26,26,48],apexequityextop100longshort:[3,44,15],dynasifequityextop100longshort:[19,13,57],wsifequityextop100longshort:[6,20,45]};
 for(const k in S){const e=window.PLAT[k]||(window.PLAT[k]={d:'2026-11-30'});e.cap=S[k];e.cs=1}})();
+// 16 Dec 2026: person's 30 Nov data sheet (used with their go-ahead): Platinum AUM and hybrid return profiles.
+window.AUMME['Platinum Hybrid Long-Short Fund']=[421,'2026-11-30',''];
+window.PROFX={arudhahybridlongshort:'Debt+',redhexhybridlongshort:'Debt+',infinityhybridlongshort:'Arbitrage+',altivahybridlongshort:'Arbitrage+',magnumhybridlongshort:'Arbitrage+',platinumhybridlongshort:'Arbitrage+',prismhybridlongshort:'Arbitrage+',apexhybridlongshort:'ESF+',isifhybridlongshort:'BAF+',titaniumhybridlongshort:'BAF+',qsifhybridlongshort:'BAF+'};
+// 16 Dec 2026 recheck of net equity (Nov factsheets, notes in data-work/portfolio-nov2026.md):
+// Altiva X: holdings list has no derivatives, TREPS 1.35 -> 98.65. Magnum X: stocks 8.74+9.68+65.34 = 83.76 of NAV.
+// WSIF X: 100 - cash 22.73 - futures 2.66 - options 0.55 = 74.06. WSIF E: 100 - 21.58 - 0.94 - 0.55 = 76.93.
+Object.assign(window.PLAT.altivaequityextop100longshort||(window.PLAT.altivaequityextop100longshort={}),{ne:98.65});
+window.PLAT.magnumequityextop100longshort.ne=83.76;
+window.PLAT.wsifequityextop100longshort.ne=74.06;
+window.PLAT.wsifequitylongshort.ne=76.93;

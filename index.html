@@ -1004,6 +1004,24 @@ table.snap tbody tr:hover td{background-color:color-mix(in srgb,var(--ink) 4%,tr
 
 /* no underlines on strategy names (16 Dec) */
 a[href^="#fund-"],td.nm a,.nm a{text-decoration:none!important}a[href^="#fund-"]:hover,td.nm a:hover{text-decoration:underline!important;text-decoration-thickness:1px!important}
+
+/* Snapshot fresh look (16 Dec 06:17) */
+table.snap th,table.snap td{padding:12px 10px}
+table.snap th.num,table.snap td.num{text-align:center}
+table.snap th.sn{text-align:left;padding-left:14px}table.snap td.nm{padding-left:14px}
+table.snap thead tr:last-child th{background:color-mix(in srgb,var(--ink) 4.5%,transparent);color:light-dark(#4a5058,#b8bec6);font-size:14px;border-bottom:1px solid var(--line)}
+table.snap thead tr:last-child th .mute{color:inherit;opacity:.75}
+table.snap tr.sgrp th{background:none;border-bottom:0;padding:8px 10px 6px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:var(--mute)}
+table.snap tr.sgrp th.g1{color:color-mix(in srgb,#2f6db5 85%,light-dark(#000,#fff));box-shadow:inset 0 -2px 0 color-mix(in srgb,#2f6db5 55%,transparent)}
+table.snap tr.sgrp th.g2r{color:color-mix(in srgb,#17804a 85%,light-dark(#000,#fff));box-shadow:inset 0 -2px 0 color-mix(in srgb,#17804a 55%,transparent)}
+table.snap td{font-size:15.5px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+table.snap td.nm a{font-size:15.5px;color:var(--ink)}
+table.snap td.nw{font-size:15px;color:light-dark(#4a5058,#b8bec6)}
+table.snap tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ink) 2.2%,transparent)}
+table.snap tbody tr:hover td{background:color-mix(in srgb,#f2943a 8%,transparent)!important}
+table.snap th.lms,table.snap td.lms{width:4.4em}
+table.snap td.pc{text-align:left}
+table.snap td.pch{text-align:center;min-width:0}table.snap td.pch .ptag{font-size:13px;padding:3px 10px;margin:0}.ptag.db{background:color-mix(in srgb,#2f6db5 14%,transparent);color:color-mix(in srgb,#2f6db5 85%,light-dark(#000,#fff));border-color:color-mix(in srgb,#2f6db5 35%,transparent)}.ptag.es{background:color-mix(in srgb,#7b4fc4 14%,transparent);color:color-mix(in srgb,#7b4fc4 85%,light-dark(#000,#fff));border-color:color-mix(in srgb,#7b4fc4 35%,transparent)}
 </style>
 <meta name="build" content="__BUILD__">
 <script>(async()=>{try{const B=document.querySelector('meta[name=build]').content;if(B.indexOf('__')===0)return;const t=await fetch(location.pathname,{cache:'reload'}).then(r=>r.text());const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==B&&!sessionStorage.getItem('rb'+m[1])){sessionStorage.setItem('rb'+m[1],1);location.reload()}}catch(e){}})();</script>
@@ -1956,7 +1974,7 @@ const CAPC=['#1f5f8b','#3d9bd1','#a9d8f2'];
 const portOf=f=>{const P=(window.PORT||{})[f.key]||null,X=(window.PLAT||{})[f.key]||null;if(!X)return P;if(!P&&!X.cap&&X.ne==null)return null;const o={...(P||{})};if(!o.cap&&X.cap){o.cap=X.cap;o.raw=!!X.cs&&f.cat==='E'}if(o.ne==null&&X.ne!=null)o.ne=X.ne;if(!o.d&&X.d)o.d=X.d;if(!o.u&&X.u)o.u=X.u;return o};
 const capRb=P=>{if(!P||!P.cap)return null;if(P.raw)return P.cap.slice();const s=P.cap.reduce((a,b)=>a+b,0);return s>0?P.cap.map(x=>x/s*100):null};
 const capBar=(c,lab)=>c?`<div class="capb" role="img" aria-label="Large ${c[0].toFixed(0)}%, mid ${c[1].toFixed(0)}%, small ${c[2].toFixed(0)}%">${c.map((x,i)=>x>0?`<i style="width:${x}%;background:${CAPC[i]}"></i>`:'').join('')}</div><div class="capl">${['Large','Mid','Small'].map((l,i)=>`<span><em style="background:${CAPC[i]}"></em>${lab?l+' ':''}${c[i].toFixed(0)}%</span>`).join('')}</div>`:'<span class="pfaw">NA</span>';
-const pTag=t=>t?`<span class="ptag${t==='BAF+'?' bf':''}" title="${t==='BAF+'?'Net equity above about 40% with debt alongside':'Most equity hedged (arbitrage, covered calls, collars) on a debt base'}. Our plain label; see Methodology.">${t}</span>`:'';
+const pTag=t=>t?`<span class="ptag${t==='BAF+'?' bf':t==='Debt+'?' db':t==='ESF+'?' es':''}" title="${({'BAF+':'Balanced: net equity with debt alongside','Debt+':'Mostly debt, small hedged equity','ESF+':'Equity savings style: equity, arbitrage and debt','Arbitrage+':'Most equity hedged (arbitrage, covered calls, collars) on a debt base'})[t]||''}">${t}</span>`:'';
 function portCard(f){const P=portOf(f);
   const head=`<div class="pfh"><h3>Portfolio at month-end</h3><span class="sm mute">${P?`As on ${fmtD(P.d)} · <a href="${P.u}">fund house factsheet</a>`:'From the fund house factsheet'}</span></div>`;
   if(!P)return`<div class="card pfc" style="margin-top:20px">${head}<p class="pfaw" style="margin-top:10px">Portfolio: NA</p></div>`;
@@ -2001,10 +2019,11 @@ function labSnap(rows){
   const H=labC==='H'||labC==='A';const r2=v=>Math.round(v*100)/100;
   const PR=[['m1','1M'],['m3','3M'],['m6','6M'],['y1','1Y'],['rl','Since inception']];
   const cell=(f,k)=>{const v=f[k];if(v==null)return'<td class="num sr"><span class="na">–</span></td>';return`<td class="num sr ${v>=0?'rp':'rn'}">${v.toFixed(2)}%</td>`};
-  return`<thead><tr><th>Strategy</th><th class="num">AUM<br><span class="mute">₹ Cr</span></th><th class="hm2">Inception</th><th class="num">Net<br>equity</th>${H?'<th>Main holdings</th>':'<th class="num lms">Large<br><span class="mute">cap</span></th><th class="num lms">Mid<br><span class="mute">cap</span></th><th class="num lms">Small<br><span class="mute">cap</span></th>'}${PR.map(([,l])=>`<th class="num">${l}</th>`).join('')}<th class="num hm2" title="Annualised, since inception">Volatility</th></tr></thead><tbody>${[...rows].sort(byCat).map(f=>{const P=portOf(f),c=capRb(P);
-    const mix=P&&P.mix?[...P.mix].filter(([l])=>P.ne==null||!/^(net equity|equity \(net\)|unhedged equity)$/i.test(l)).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([l,v])=>`${esc(P.ne!=null&&l==='Equity'?'Gross equity':/^Equity \(/.test(l)?l.replace(/ \((.*)\)$/,', $1'):l.replace(/ \(.*\)$/,''))} ${Math.round(v)}%`).join('<br>'):'';
-    const pc=!P?'<span class="na">NA</span>':H?(!mix&&!P.prof?'<span class="na">NA</span>':(P.prof?pTag(P.prof)+'<br>':'')+`<span class="sm">${mix}</span>`):null;
-    return`<tr><td class="nm"><a href="#fund-${f.key}" title="${esc(f.name)}${P&&P.ln?' · '+esc(P.ln):''}">${esc(f.name)}</a></td><td class="num">${f.aumD?`<span title="Month-end, as on ${fmtD(f.aumD)}">${Math.round(f.aum).toLocaleString('en-IN')}</span>`:'<span class="na">NA</span>'}</td><td class="nw hm2">${fmtD(f.launch).replace(/ 20(\d\d)$/," '$1")}</td><td class="num">${P&&P.ne!=null?`<span title="${esc(P.neS||'')}">${Math.round(P.ne)}%</span>`:'<span class="na">NA</span>'}</td>${H?`<td class="pc">${pc}</td>`:[0,1,2].map(i=>`<td class="num lms">${c?Math.round(c[i])+'%':'<span class="na">NA</span>'}</td>`).join('')}${PR.map(([k])=>cell(f,k)).join('')}<td class="num hm2">${f.vol!=null?f.vol.toFixed(2)+'%':'<span class="na">–</span>'}</td></tr>`}).join('')}</tbody>`}
+  const GR=innerWidth>700?`<tr class="sgrp"><th colspan="2" class="g0"></th><th class="g0 hm2"></th><th colspan="${H?2:4}" class="g1">Portfolio</th><th colspan="5" class="g2r">Returns</th><th class="g0 hm2"></th></tr>`:'';
+  return`<thead>${GR}<tr><th class="sn">Strategy</th><th class="num">AUM<br><span class="mute">₹ Cr</span></th><th class="num hm2">Inception</th><th class="num">Net<br>equity</th>${H?`<th class="${labC==='H'?'num':''}">${labC==='H'?'Type':'Main holdings'}</th>`:'<th class="num lms">Large<br><span class="mute">cap</span></th><th class="num lms">Mid<br><span class="mute">cap</span></th><th class="num lms">Small<br><span class="mute">cap</span></th>'}${PR.map(([,l])=>`<th class="num">${l==='Since inception'?'Since<br><span class="mute">inception</span>':l}</th>`).join('')}<th class="num hm2" title="Annualised, since inception">Volatility</th></tr></thead><tbody>${[...rows].sort(byCat).map(f=>{const P=portOf(f),c=capRb(P);
+    const mix=P&&P.mix?[...P.mix].filter(([l])=>P.ne==null||!/^(net equity|equity \(net\)|unhedged equity)$/i.test(l)).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([l,v])=>`${esc(P.ne!=null&&l==='Equity'?'Gross equity':/^Equity \(/.test(l)?l.replace(/ \((.*)\)$/,', $1'):l.replace(/ \(.*\)$/,''))} ${Math.round(v)}%`).join(' · '):'';
+    const PX=(window.PROFX||{})[f.key];const pc=labC==='H'?(PX?pTag(PX):'<span class="na">NA</span>'):!P?'<span class="na">NA</span>':H?(!mix&&!P.prof?'<span class="na">NA</span>':(P.prof?pTag(P.prof)+'<br>':'')+`<span class="sm">${mix}</span>`):null;
+    return`<tr><td class="nm"><a href="#fund-${f.key}" title="${esc(f.name)}${P&&P.ln?' · '+esc(P.ln):''}">${esc(f.name)}</a></td><td class="num">${f.aumD?`<span title="Month-end, as on ${fmtD(f.aumD)}">${Math.round(f.aum).toLocaleString('en-IN')}</span>`:'<span class="na">NA</span>'}</td><td class="num nw hm2">${fmtD(f.launch).replace(/ 20(\d\d)$/," '$1")}</td><td class="num">${P&&P.ne!=null?`<span title="${esc(P.neS||'')}">${Math.round(P.ne)}%</span>`:'<span class="na">NA</span>'}</td>${H?`<td class="pc${labC==='H'?' pch':''}">${pc}</td>`:[0,1,2].map(i=>`<td class="num lms">${c?Math.round(c[i])+'%':'<span class="na">NA</span>'}</td>`).join('')}${PR.map(([k])=>cell(f,k)).join('')}<td class="num hm2">${f.vol!=null?f.vol.toFixed(2)+'%':'<span class="na">–</span>'}</td></tr>`}).join('')}</tbody>`}
 function labMix(rows){
   const H=labC==='H'||labC==='A';
   return`<thead><tr><th>Strategy</th><th class="num hm" style="text-align:right">AUM ₹ Cr</th><th class="num" style="text-align:right">Net equity</th><th>Stocks by size (Large · Mid · Small)</th>${H?'<th class="hm">Biggest parts of the mix</th>':''}${labC==='H'?'<th>Type</th>':''}</tr></thead><tbody>${[...rows].sort(byCat).map(f=>{const P=portOf(f),c=capRb(P);const top=P&&P.mix?[...P.mix].sort((a,b)=>b[1]-a[1]).slice(0,2).map(([l,v])=>`${esc(l)} ${Math.round(v)}%`).join(' · '):'';
