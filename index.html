@@ -933,10 +933,10 @@ table.pmx .capl{font-size:14px;gap:10px}
 .plt-m{display:none}.plt-d{overflow:visible}
 table.plt{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:17px}
 table.plt th,table.plt td{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line)}
-table.plt thead th{font-size:15px;font-weight:700;vertical-align:bottom;line-height:1.2;border-bottom:2px solid var(--line);word-break:break-word}table.plt thead th a{color:var(--ink);text-decoration:none}table.plt thead th a:hover{text-decoration:underline}
+table.plt thead th{font-size:16px;font-weight:700;vertical-align:bottom;line-height:1.2;border-bottom:2px solid var(--line);word-break:break-word}table.plt thead th a{color:var(--ink);text-decoration:none}table.plt thead th a:hover{text-decoration:underline}
 table.plt th.rl{width:12.5em;text-align:left;font-weight:600;font-size:16px;color:var(--ink)}
 table.plt tr.tg th{text-align:left;font-size:16px;font-weight:700;padding-top:18px;color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}table.plt tr.tg th span{font-weight:400;color:var(--mute);font-size:14.5px}
-table.plt tr.tm td{color:var(--mute);font-size:15.5px}table.plt tr.tm td.old{color:light-dark(#b4630b,#f0a85a)}
+table.plt tr.tm td{color:light-dark(#1d2125,#f3f3f3);font-size:17px}table.plt tr.tm th.rl{font-size:16px}table.plt tr.tgf th{color:color-mix(in srgb,#17804a 85%,light-dark(#000,#fff));padding-top:12px}table.plt tr.tm td{background:color-mix(in srgb,#17804a 5%,transparent)}table.plt tr.tm th.rl{background:color-mix(in srgb,#17804a 5%,transparent)}table.plt tr.tm td.me{background:color-mix(in srgb,var(--accent,#f2943a) 14%,transparent)}table.plt tr.tm td.old{color:light-dark(#b4630b,#f0a85a)}
 table.plt .me{background:color-mix(in srgb,var(--accent,#f2943a) 12%,transparent)}table.plt thead th.me{box-shadow:inset 0 3px 0 var(--accent,#f2943a)}
 table.plt .na,table.pltm .na{color:var(--mute);font-size:.85em;letter-spacing:.03em}
 table.plt tbody tr:not(.tg):hover td{background-color:color-mix(in srgb,var(--ink) 4%,transparent)}
@@ -1963,7 +1963,7 @@ function platHtml(cat,me){
   const th=data.map(({f})=>`<th class="${f.key===me?'me':''}"><a href="#fund-${f.key}" title="${esc(f.name)}">${esc(f.brand)}</a></th>`).join('');
   const body=rowsDef.map(([k,l,sub])=>k==='g'?`<tr class="tg ${l[0]==='S'?'tgs':'tgm'}"><th colspan="${data.length+1}">${l} <span>${sub}</span></th></tr>`
      :`<tr class="k-${k}"><th class="rl"><i class="kd"></i>${l}</th>${data.map(({f,v})=>`<td class="${f.key===me?'me':''}">${pv(k,v&&v[k])}</td>`).join('')}</tr>`).join('');
-  const meta=`<tr class="tm"><th class="rl">AUM (₹ Cr)</th>${data.map(({f})=>`<td class="${f.key===me?'me':''}">${f.aumD?Math.round(f.aum).toLocaleString('en-IN'):'<span class="na">NA</span>'}</td>`).join('')}</tr><tr class="tm"><th class="rl">Data as on</th>${data.map(({f,v})=>`<td class="${f.key===me?'me':''}${v&&v.d&&v.d<'2026-11-30'?' old':''}">${v?mon(v.d):'<span class="na">NA</span>'}</td>`).join('')}</tr>`;
+  const meta=`<tr class="tg tgf"><th colspan="${data.length+1}">Fund size <span>(latest factsheet)</span></th></tr><tr class="tm"><th class="rl">AUM (₹ Cr)</th>${data.map(({f})=>`<td class="${f.key===me?'me':''}">${f.aumD?Math.round(f.aum).toLocaleString('en-IN'):'<span class="na">NA</span>'}</td>`).join('')}</tr><tr class="tm"><th class="rl">Data as on</th>${data.map(({f,v})=>`<td class="${f.key===me?'me':''}${v&&v.d&&v.d<'2026-11-30'?' old':''}">${v?mon(v.d):'<span class="na">NA</span>'}</td>`).join('')}</tr>`;
   const desk=`<div class="plt-d"><table class="plt" data-pf="skip"><thead><tr><th class="rl"></th>${th}</tr></thead><tbody>${meta}${body}</tbody></table></div>`;
   // phone: strategies down the side, two views
   const G=EQ?[[1,'Stocks by size',['L','M','S'],['Large','Mid','Small']],[2,'Where the money is',['ne','dv','ca'],['Net equity','Deriv.','Cash & debt']]]:[[1,'Equity',['ne','dv'],['Net equity','Hedged']],[2,'Debt & cash',['db','ca','ot'],['Debt','Cash','Other']]];
