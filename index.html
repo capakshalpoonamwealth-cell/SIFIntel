@@ -929,20 +929,22 @@ table.pmx .capl{font-size:14px;gap:10px}
 .bpo .brw{grid-template-columns:minmax(0,13em) minmax(0,1fr) 10.5em minmax(0,18em)}
 .bpo .brw.bph{padding-block:8px;font-size:14px;color:var(--mute);font-weight:600;background:transparent}
 .bpo .brw.me{background:color-mix(in srgb,var(--c) 10%,var(--bg));box-shadow:inset 4px 0 0 var(--c)}
-.platw{padding:14px 16px}.platw .plg{display:none;margin:0 0 10px}
-table.plat{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;font-size:15.5px}
-table.plat th{font-size:13.5px;font-weight:600;color:var(--mute);padding:8px 10px;text-align:left;vertical-align:bottom;white-space:nowrap}table.plat th.num{text-align:right}table.plat th span{font-weight:400}
-table.plat tr.pgh th.grp{text-align:center;color:var(--ink);font-size:13.5px;border-bottom:2px solid var(--line);padding-bottom:6px}table.plat tr.pgh th.grp span{color:var(--mute);margin-left:4px}
-table.plat thead tr:last-child th{border-bottom:2px solid var(--line)}table.plat tr.pgh th[rowspan]{border-bottom:2px solid var(--line)}
-table.plat th .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
-table.plat td{padding:11px 10px;border-bottom:1px solid var(--line);position:relative}table.plat td.num{text-align:right}
-table.plat td.nm{white-space:nowrap}table.plat td.nm a{font-weight:600;text-decoration:none;color:var(--ink)}table.plat td.nm a:hover{text-decoration:underline}
-table.plat .pb{position:absolute;right:10px;bottom:5px;height:3px;border-radius:2px;opacity:.75;max-width:calc(100% - 20px)}
-table.plat td.aw{color:var(--mute);font-size:14px;text-align:center}
-table.plat tr.me td{background:color-mix(in srgb,var(--accent,#f2943a) 9%,transparent)}table.plat tr.me td:first-child{box-shadow:inset 4px 0 0 var(--accent,#f2943a)}
-table.plat tbody tr:hover td{background-color:color-mix(in srgb,var(--ink) 4%,transparent)}
-.platw .plc{margin:8px 0 0}
-@media(max-width:700px){.platw{padding:10px}.platw .plg{display:flex;gap:6px;flex-wrap:wrap}table.plat[data-g="1"] .pg2,table.plat[data-g="2"] .pg1{display:none}table.plat td,table.plat th{padding:9px 6px}table.plat{font-size:15px}table.plat th{white-space:normal}table.plat .pb{right:6px;max-width:calc(100% - 12px)}table.plat[data-g="2"] .pau{display:none}table.plat th .dot{display:none}}
+.platw{padding:16px 18px}
+.plt-m{display:none}.plt-d{overflow:visible}
+table.plt{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:17px}
+table.plt th,table.plt td{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line)}
+table.plt thead th{font-size:15px;font-weight:700;vertical-align:bottom;line-height:1.2;border-bottom:2px solid var(--line);word-break:break-word}table.plt thead th a{color:var(--ink);text-decoration:none}table.plt thead th a:hover{text-decoration:underline}
+table.plt th.rl{width:12.5em;text-align:left;font-weight:600;font-size:16px;color:var(--ink)}
+table.plt tr.tg th{text-align:left;font-size:16px;font-weight:700;padding-top:18px;color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}table.plt tr.tg th span{font-weight:400;color:var(--mute);font-size:14.5px}
+table.plt tr.tm td{color:var(--mute);font-size:15.5px}table.plt tr.tm td.old{color:light-dark(#b4630b,#f0a85a)}
+table.plt .me{background:color-mix(in srgb,var(--accent,#f2943a) 12%,transparent)}table.plt thead th.me{box-shadow:inset 0 3px 0 var(--accent,#f2943a)}
+table.plt .na,table.pltm .na{color:var(--mute);font-size:.85em;letter-spacing:.03em}
+table.plt tbody tr:not(.tg):hover td{background-color:color-mix(in srgb,var(--ink) 4%,transparent)}
+.platw .plc{margin:10px 0 0;font-size:14.5px;color:var(--mute)}
+@media(max-width:900px){.plt-d{display:none}.plt-m{display:block}.platw{padding:12px}.platw .plg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+table.pltm{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:17px}table.pltm th{font-size:14.5px;color:var(--mute);font-weight:600;text-align:left;padding:9px 6px;border-bottom:2px solid var(--line)}table.pltm th.num{text-align:right}
+table.pltm td{padding:11px 6px;border-bottom:1px solid var(--line)}table.pltm td.num{text-align:right}table.pltm td.nm a{font-weight:700;color:var(--ink);text-decoration:none}table.pltm td.nm small{display:block;font-size:12.5px;color:#b4630b}
+table.pltm tr.me td{background:color-mix(in srgb,var(--accent,#f2943a) 12%,transparent)}table.pltm tr.me td:first-child{box-shadow:inset 4px 0 0 var(--accent,#f2943a)}}
 table.snap{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 table.snap th{font-size:13.5px;font-weight:600;color:var(--mute);text-align:left;padding:10px 6px;border-bottom:2px solid var(--line);vertical-align:bottom;line-height:1.25}table.snap th.num{text-align:right}table.snap th .mute{font-weight:400}
 table.snap td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:15.5px}
@@ -1930,21 +1932,24 @@ const PFV=/[?&]pf\b/.test(location.search);
 let platG=1;
 function platHtml(cat,me){
   const fs=F.filter(f=>f.cat===cat).sort((a,b)=>a.name.localeCompare(b.name));const EQ=cat==='E'||cat==='X'||cat==='S';
-  const nf=v=>{const a=Math.abs(v);return (v<0?'−':'')+(Math.round(a*10)/10).toString()};
-  const td=(v,g,c,mx)=>v==null?`<td class="num pg${g}"><span class="na">–</span></td>`:`<td class="num pg${g}"><span class="pv">${nf(v)}</span>${v>0?`<i class="pb" style="width:${Math.min(100,v/(mx||100)*100)}%;background:${c}"></i>`:''}</td>`;
-  const C={L:CAPC[0],M:CAPC[1],S:CAPC[2],ne:'#2f6db5',dv:'#e2701f',db:'#7b4fc4',ca:'#0f8a8a',ot:'#8a8f98'};
-  const cols=EQ?[['L','Large',1],['M','Mid',1],['S','Small',1],['ne','Net equity',2],['dv','Deriv&shy;atives',2],['ca','Cash &amp; debt',2],['ot','Other',2]]
-              :[['ne','Net equity',1],['dv','Hedged / derivatives',1],['db','Debt',2],['ca','Cash',2],['ot','REIT, InvIT & other',2]];
-  const head=EQ?`<tr class="pgh"><th rowspan="2">Strategy</th><th rowspan="2" class="num pau">AUM<br><span>₹ Cr</span></th><th colspan="3" class="pg1 grp">Stocks by size <span>% of stocks</span></th><th colspan="4" class="pg2 grp">Where the money is <span>% of fund</span></th></tr><tr>${cols.map(([k,l,g])=>`<th class="num pg${g}"><i class="dot" style="background:${C[k]}"></i>${l}</th>`).join('')}</tr>`
-                :`<tr class="pgh"><th rowspan="2">Strategy</th><th rowspan="2" class="num pau">AUM<br><span>₹ Cr</span></th><th colspan="5" class="grp">Where the money is <span>% of fund</span></th></tr><tr>${cols.map(([k,l,g])=>`<th class="num pg${g}"><i class="dot" style="background:${C[k]}"></i>${l}</th>`).join('')}</tr>`;
-  const rows=fs.map(f=>{const P=portOf(f),X=(window.PLAT||{})[f.key]||{},c=capRb(P);const v={...X};if(c){v.L=Math.round(c[0]);v.M=Math.round(c[1]);v.S=Math.round(c[2])}
-    const nm=`<td class="nm"><a href="#fund-${f.key}" title="${esc(f.name)}">${esc(sifB(f.brand))}</a></td>`;
-    const au=`<td class="num pau">${f.aumD?Math.round(f.aum).toLocaleString('en-IN'):'<span class="na">–</span>'}</td>`;
-    if(!P)return`<tr class="${f.key===me?'me':''}">${nm}${au}<td colspan="${cols.length}" class="aw">Factsheet awaited</td></tr>`;
-    return`<tr class="${f.key===me?'me':''}">${nm}${au}${cols.map(([k,,g])=>td(v[k],g,C[k],k==='L'||k==='M'||k==='S'?100:100)).join('')}</tr>`}).join('');
-  const tg=`<div class="pfsel plg">${(EQ?[[1,'Stocks by size'],[2,'Where the money is']]:[[1,'Equity & hedged'],[2,'Debt, cash & other']]).map(([g,l])=>`<button class="chip" data-pg="${g}" aria-pressed="${platG===g}">${l}</button>`).join('')}</div>`;
-  return`${tg}<table class="plat" data-pf="skip" data-g="${platG}"><thead>${head}</thead><tbody>${rows}</tbody></table><p class="sm mute plc">30 Nov 2026 fund house factsheets · – = not printed</p>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;platG=+b.dataset.pg;const w=b.closest('.platw');if(!w)return;w.querySelector('table.plat').dataset.g=platG;for(const x of w.querySelectorAll('[data-pg]'))x.setAttribute('aria-pressed',+x.dataset.pg===platG)});
+  const pc=v=>{if(v==null)return'<span class="na">NA</span>';const a=Math.abs(v)<0.05?0:Math.round(Math.abs(v)*10)/10;return`${v<0&&a>0?'−':''}${a}%`};
+  const D=f=>{const P=portOf(f),X=(window.PLAT||{})[f.key];if(!P&&!X)return null;const v={...(X||{})};let c=P?capRb(P):null;
+    if(!c&&X&&X.cap){const t=X.cap.reduce((a,b)=>a+b,0);c=X.cap.map(x=>x/t*100)}if(c){v.L=Math.round(c[0]);v.M=Math.round(c[1]);v.S=Math.round(c[2])}v.d=(X&&X.d)||(P&&P.d)||null;return v};
+  const rowsDef=EQ?[['g','Stocks by size','(share of the stocks held)'],['L','Large cap'],['M','Mid cap'],['S','Small cap'],['g','Where the money is','(share of the fund)'],['ne','Net equity'],['dv','Derivatives'],['ca','Cash & debt'],['ot','Other']]
+                  :[['g','Where the money is','(share of the fund)'],['ne','Net equity'],['dv','Hedged / arbitrage'],['db','Debt'],['ca','Cash'],['ot','REIT, InvIT & other']];
+  const data=fs.map(f=>({f,v:D(f)}));
+  const mon=d=>d?new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'NA';
+  // desktop: strategies across the top
+  const th=data.map(({f})=>`<th class="${f.key===me?'me':''}"><a href="#fund-${f.key}" title="${esc(f.name)}">${esc(f.brand)}</a></th>`).join('');
+  const body=rowsDef.map(([k,l,sub])=>k==='g'?`<tr class="tg"><th colspan="${data.length+1}">${l} <span>${sub}</span></th></tr>`
+     :`<tr><th class="rl">${l}</th>${data.map(({f,v})=>`<td class="${f.key===me?'me':''}">${v?pc(v[k]):'<span class="na">NA</span>'}</td>`).join('')}</tr>`).join('');
+  const meta=`<tr class="tm"><th class="rl">AUM (₹ Cr)</th>${data.map(({f})=>`<td class="${f.key===me?'me':''}">${f.aumD?Math.round(f.aum).toLocaleString('en-IN'):'<span class="na">NA</span>'}</td>`).join('')}</tr><tr class="tm"><th class="rl">Data as on</th>${data.map(({f,v})=>`<td class="${f.key===me?'me':''}${v&&v.d&&v.d<'2026-11-30'?' old':''}">${v?mon(v.d):'<span class="na">NA</span>'}</td>`).join('')}</tr>`;
+  const desk=`<div class="plt-d"><table class="plt" data-pf="skip"><thead><tr><th class="rl"></th>${th}</tr></thead><tbody>${meta}${body}</tbody></table></div>`;
+  // phone: strategies down the side, two views
+  const G=EQ?[[1,'Stocks by size',['L','M','S'],['Large','Mid','Small']],[2,'Where the money is',['ne','dv','ca'],['Net equity','Deriv.','Cash & debt']]]:[[1,'Equity',['ne','dv'],['Net equity','Hedged']],[2,'Debt & cash',['db','ca','ot'],['Debt','Cash','Other']]];
+  const mob=`<div class="plt-m"><div class="pfsel plg">${G.map(([g,l])=>`<button class="chip" data-pg="${g}" aria-pressed="${platG===g}">${l}</button>`).join('')}</div>${G.map(([g,,ks,ls])=>`<table class="pltm" data-pf="skip" data-pgv="${g}"${platG===g?'':' hidden'}><thead><tr><th>Strategy</th>${ls.map(l=>`<th class="num">${l}</th>`).join('')}</tr></thead><tbody>${data.map(({f,v})=>`<tr class="${f.key===me?'me':''}"><td class="nm"><a href="#fund-${f.key}">${esc(f.brand)}</a>${v&&v.d&&v.d<'2026-11-30'?'<small>Oct data</small>':''}</td>${ks.map(k=>`<td class="num">${v?pc(v[k]):'<span class="na">NA</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('')}</div>`;
+  return desk+mob+`<p class="plc">From each fund house's latest factsheet · NA = not published by the fund house</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;platG=+b.dataset.pg;const w=b.closest('.platw');if(!w)return;for(const t of w.querySelectorAll('[data-pgv]'))t.hidden=+t.dataset.pgv!==platG;for(const x of w.querySelectorAll('[data-pg]'))x.setAttribute('aria-pressed',+x.dataset.pg===platG)});
 function labSnap(rows){
   const H=labC==='H'||labC==='A';const r2=v=>Math.round(v*100)/100;
   const PR=[['m1','1M'],['m3','3M'],['m6','6M'],['y1','1Y'],['rl','Since inception']];

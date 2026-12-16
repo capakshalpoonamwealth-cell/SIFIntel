@@ -283,3 +283,17 @@ titaniumactiveassetallocatorlongshort:{ne:0,dv:52.0,db:48.2}, // CC 28 + commodi
 dynasifactiveassetallocatorlongshort:{ne:22.66,dv:3.09,db:29.21,ca:10.77,ot:34.27}, // corp 20.51+govt/T-bill 4.83+CP 3.87; REIT 18.70+InvIT 15.57
 infinityhybridlongshort:{dv:34.96,db:45.12,ot:19.93}          // CC 18.53+arb 11.19+relative value 5.24; others 8.38+REIT/InvIT 5.88+directional 5.67
 }})();
+
+// Added 16 Dec 2026 after a second search (latest factsheet each fund house has published; d = as-on date).
+Object.assign(window.PLAT,{
+apexhybridlongshort:{d:'2026-10-30',db:27.17,ca:24.60,ot:7.34,u:'https://apexsif.adityabirlacapital.com/uploads/APEX_SIF_Factsheet_Nov26_2_988fe1216e.pdf'}, // fixed income 20.72 + RBI (SOV) 6.45; TREPS 24.60; MF units 5.78 + REIT/InvIT 1.56. Equity & related 41.35 printed gross (net not printed)
+apexequitylongshort:{d:'2026-10-30',ne:74,ca:24.92,u:'https://apexsif.adityabirlacapital.com/uploads/APEX_SIF_Factsheet_Nov26_2_988fe1216e.pdf'},          // "Net equity exposure ~74%"; RBI (SOV) 13.29 + TREPS 11.63
+apexequityextop100longshort:{d:'2026-10-30',ne:21,ca:56.95,u:'https://apexsif.adityabirlacapital.com/uploads/APEX_SIF_Factsheet_Nov26_2_988fe1216e.pdf'},  // "~21%"; RBI (SOV) 31.15 + TREPS 25.80
+arudhahybridlongshort:{d:'2026-11-30',ne:0,dv:35.27,db:56.71,ca:7.98,u:'https://storage.googleapis.com/nonprod-static-assets-121to59kaawfgfi7bol/2026/12/43490d65-arudha_factsheet_november_2026.pdf'}, // equity 35.27 fully hedged by futures -35.30; corp bonds 31.21 + CDs 17.95 + T-bills 7.55
+arudhaequitylongshort:{d:'2026-11-30',ne:76.75,dv:-4.24,ca:19.01,u:'https://storage.googleapis.com/nonprod-static-assets-121to59kaawfgfi7bol/2026/12/43490d65-arudha_factsheet_november_2026.pdf'}, // equity 80.99 - futures 4.24; T-bills 4.46 + bonds 0.99 + net cash 13.56
+divinitiequitylongshort:{d:'2026-10-30',cap:[69.47,8.84,10.37],ne:88.67,ca:11.33,u:'https://sif.itiamc.com/Files/DIVINITI%20SIF-Factsheet%20October%20-%202026.pdf'}, // L/M/S % of NAV; debt (SOV) 4.42 + TREPS/cash 6.91
+sapphireequitylongshort:{d:'2026-10-30',ne:88.91,dv:-3.82,ca:7.27,u:'https://www.franklintempletonindia.com/download/en-in/sif-fund-factsheets/c408ca3b-6824-4681-9ccd-9ec59dba19fe/Sapphire-SIF-Factsheet-as-on-October-30-2026.pdf'}, // equity 92.73 - derivatives 3.82; cash 6.21 + margin 1.06
+summitequitylongshort:{d:'2026-10-31',ne:95.72,ca:4.28,u:'https://summitsif.invescomutualfund.com/docs/siflibraries/literature---forms/sif-factsheet/eqlssif-holding-of-invesco-sif-oct-26.xlsx'} // equity 95.72, net current assets 4.28 (fund house holdings file)
+});
+window.AUMME['Arudha Hybrid Long-Short Fund']=[198.08,'2026-11-30','https://storage.googleapis.com/nonprod-static-assets-121to59kaawfgfi7bol/2026/12/43490d65-arudha_factsheet_november_2026.pdf'];
+window.AUMME['Arudha Equity Long-Short Fund']=[156.58,'2026-11-30','https://storage.googleapis.com/nonprod-static-assets-121to59kaawfgfi7bol/2026/12/43490d65-arudha_factsheet_november_2026.pdf'];
