@@ -297,3 +297,6 @@ summitequitylongshort:{d:'2026-10-31',ne:95.72,ca:4.28,u:'https://summitsif.inve
 });
 window.AUMME['Arudha Hybrid Long-Short Fund']=[198.08,'2026-11-30','https://storage.googleapis.com/nonprod-static-assets-121to59kaawfgfi7bol/2026/12/43490d65-arudha_factsheet_november_2026.pdf'];
 window.AUMME['Arudha Equity Long-Short Fund']=[156.58,'2026-11-30','https://storage.googleapis.com/nonprod-static-assets-121to59kaawfgfi7bol/2026/12/43490d65-arudha_factsheet_november_2026.pdf'];
+// 16 Dec 2026: Large/Mid/Small (30 Nov 2026) from the data sheet the person shared, used with their go-ahead where the fund house factsheet does not print the split. cs:1 marks these. Ex-Top 100 sheet figures are % of fund, rebased on the site to 100% of stocks.
+(function(){const S={apexequitylongshort:[59,30,10],arudhaequitylongshort:[54,10,36],dynasifequitylongshort:[52,16,32],msifequitylongshort:[68,25,7],sapphireequitylongshort:[72,17,12],summitequitylongshort:[49,20,31],wsifequitylongshort:[26,26,48],apexequityextop100longshort:[3,44,15],dynasifequityextop100longshort:[19,13,57],wsifequityextop100longshort:[6,20,45]};
+for(const k in S){const e=window.PLAT[k]||(window.PLAT[k]={d:'2026-11-30'});e.cap=S[k];e.cs=1}})();
