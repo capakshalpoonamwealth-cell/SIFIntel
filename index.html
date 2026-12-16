@@ -981,7 +981,7 @@ table.plt .na,table.pltm .na{border:0;padding:0;font-size:14px}
 table.pltm{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:17px}table.pltm th{font-size:14.5px;color:var(--mute);font-weight:600;text-align:left;padding:9px 6px;border-bottom:2px solid var(--line)}table.pltm th.num{text-align:right}
 table.pltm td{padding:11px 6px;border-bottom:1px solid var(--line)}table.pltm td.num{text-align:right}table.pltm td.nm a{font-weight:700;color:var(--ink);text-decoration:none}table.pltm td.nm small{display:block;font-size:12.5px;color:#b4630b}
 table.pltm tr.me td{background:color-mix(in srgb,var(--accent,#f2943a) 12%,transparent)}table.pltm tr.me td:first-child{box-shadow:inset 4px 0 0 var(--accent,#f2943a)}}
-table.snap td.nm a{text-decoration:none}table.snap td.rp{color:var(--pos,#17804a)}table.snap td.rn{color:light-dark(#b02a2a,#ff8f8f)}table.snap td.sr{background:none}table.snap td.nm a:hover{text-decoration:underline}table.snap td.lms{white-space:nowrap}table.snap .na{color:var(--mute);font-size:.85em;display:inline!important}table.snap{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.snap td.nm a{text-decoration:none}table.snap td.rp{color:var(--pos,#17804a)}table.snap td.rn{color:light-dark(#b02a2a,#ff8f8f)}table.snap td.sr{background:none}table.snap td.lms{white-space:nowrap}table.snap .na{color:var(--mute);font-size:.85em;display:inline!important}table.snap{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 table.snap th{font-size:13.5px;font-weight:600;color:var(--mute);text-align:left;padding:10px 6px;border-bottom:2px solid var(--line);vertical-align:bottom;line-height:1.25}table.snap th.num{text-align:right}table.snap th .mute{font-weight:400}
 table.snap td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:15.5px}
 table.snap td.nm{white-space:nowrap}table.snap td.nm a{font-weight:600}table.snap td.nw{white-space:nowrap;color:var(--mute);font-size:14.5px}
@@ -1003,7 +1003,7 @@ table.snap tbody tr:hover td{background-color:color-mix(in srgb,var(--ink) 4%,tr
 @media(max-width:700px){.bpo .brw.byg{display:grid!important}.bpo .bygl{display:none!important}}
 
 /* no underlines on strategy names (16 Dec) */
-a[href^="#fund-"],td.nm a,.nm a{text-decoration:none!important}a[href^="#fund-"]:hover,td.nm a:hover{text-decoration:underline!important;text-decoration-thickness:1px!important}
+a[href^="#fund-"],td.nm a,.nm a{text-decoration:none!important}
 
 /* Snapshot fresh look (16 Dec 06:17) */
 table.snap th,table.snap td{padding:12px 10px}
@@ -1030,6 +1030,7 @@ table.snap td.snc{text-align:center!important;vertical-align:middle!important;mi
 .fsub .ftab.on{color:var(--ink);font-weight:700;border-bottom-color:light-dark(#1d2125,#f3f3f3)}
 @media(max-width:700px){.fsub .ftab{padding:10px 12px 9px;font-size:15px}}
 table.snap td.snp .na,table.snap td.snc .na{display:inline-block!important;text-align:center!important;margin:0!important}
+.sc2,.sc2:hover,.sc2 *,.sc2:hover *{text-decoration:none!important}
 </style>
 <meta name="build" content="__BUILD__">
 <script>(async()=>{try{const B=document.querySelector('meta[name=build]').content;if(B.indexOf('__')===0)return;const t=await fetch(location.pathname,{cache:'reload'}).then(r=>r.text());const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==B&&!sessionStorage.getItem('rb'+m[1])){sessionStorage.setItem('rb'+m[1],1);location.reload()}}catch(e){}})();</script>
@@ -1891,7 +1892,7 @@ function jensen(f){const s=S&&S[f.key],b=bSer(f);if(!s||!b||!bCov(f,b)||s.length
   const n=rf.length,mf=rf.reduce((x,y)=>x+y,0)/n,mb=rb.reduce((x,y)=>x+y,0)/n;let cv=0,vb=0;for(let i=0;i<n;i++){cv+=(rf[i]-mf)*(rb[i]-mb);vb+=(rb[i]-mb)**2}
   const beta=cv/vb,yrs=(new Date(pr[pr.length-1][0])-new Date(pr[0][0]))/31557600000,ann=j=>(Math.pow(pr[pr.length-1][j]/pr[0][j],1/yrs)-1)*100;
   const r={ck,alpha:ann(1)-(6.5+beta*(ann(2)-6.5)),beta,n,short:n<120};JC[f.key]=r;return r}
-const alTxt=j=>j?`${j.alpha>=0?'+':''}${j.alpha.toFixed(2)}%${j.short?'<sup class="shh" title="Short history: under 6 months of NAVs, annualised figures can swing a lot">*</sup>':''}`:'–';
+const alTxt=j=>j?`${j.alpha>=0?'+':''}${j.alpha.toFixed(2)}%${j.short?'':''}`:'–';
 // benchmark Sharpe over the strategy's dates (first NAV to latest NAV); same method as the strategy: (annualised return - 6.5%) / annualised volatility
 function bSharpe(f){const b=bSer(f),s=S&&S[f.key];if(!b||!bCov(f,b)||f.sharpe==null)return null;const st=f.launch||(s&&s[0]&&s[0][0]),en=f.date;
   const p=b.filter(x=>x[0]>=st&&x[0]<=en);if(p.length<120)return null;const r=[];for(let i=1;i<p.length;i++)r.push(p[i][1]/p[i-1][1]-1);
@@ -2347,19 +2348,19 @@ function renderAum(){
   document.getElementById('aumsrc').innerHTML=`Sources: <a href="https://www.amfiindia.com/sif/sif-online-center/download-factsheets" target="_blank" rel="noopener">AMC factsheets</a> (fund houses) · AMFI monthly SIF data (totals, categories). Size is not a measure of quality.`;
 }
 function renderScores(){if(!S||!B)Promise.all([ensureSeries(),ensureBench()]).then(()=>{if(S&&B)renderScores()});
-  const top=F.filter(f=>f.sharpe!=null).sort(byCat);
+  const top=F.filter(f=>f.mdd!=null&&f.rl!=null).sort(byCat);
   const RD=['','Calm','Steady','Moderate','Bumpy','Very bumpy'];
   const bm=f=>{const t=bMdd(f);return t==='–'?null:parseFloat(t)};
   const MX=Math.max(1,...top.map(f=>Math.abs(f.mdd)),...top.map(f=>Math.abs(bm(f)||0)));
   const bar=(l,v,c,cl)=>`<span class="s2b${cl}"><span>${l}</span><i><em style="width:${(Math.abs(v)/MX*100).toFixed(1)}%;background:${c}"></em></i><b>${v.toFixed(2)}%</b></span>`;
   const card=f=>{const b=bm(f),lv=lvlOf(f.vol),j=S&&B?jensen(f):null,d=b!=null?f.mdd-b:null;
-    const sh=f.sharpe,bs=bSharpe(f),shc=bs!=null?(sh>=bs?'g':'r'):(sh>=1?'g':sh>=0?'a':'r'),alc=j?(j.alpha>=0?'g':'r'):'n';
+    const sh=f.sharpe,bs=bSharpe(f),shc=sh==null?'n':bs!=null?(sh>=bs?'g':'r'):(sh>=1?'g':sh>=0?'a':'r'),alc=j&&sh!=null?(j.alpha>=0?'g':'r'):'n';
     const rb=fundB(f,'rl'),rd=rb!=null&&f.rl!=null?+f.rl.toFixed(2)-+rb.toFixed(2):null;
     const row=(l,v,b,good)=>`<span class="s3r"><span class="s3l">${l}</span><b class="${good==null?'':good?'g':'r'}">${v}</b><span class="s3b">vs ${b}</span></span>`;
     return`<a class="card sc2 sc3" href="#fund-${f.key}" style="--c:${CATC[f.cat]||'#6b7280'}"><span class="s3h"><h3>${esc(short(f.name))}</h3><span class="s3d">Details <i>→</i></span></span><span class="s2i">Inception ${fmtD(f.launch)}</span>
     <span class="s3g">${row('Return since inception',pt(f.rl),rb!=null?pt(rb):'–',rd==null?null:rd>=0)}${rd!=null?`<span class="s2p ${rd>=0?'g':'r'}">${rd>=0?'▲ '+rd.toFixed(2)+'% ahead':'▼ '+(-rd).toFixed(2)+'% behind'}</span>`:''}</span>
     <span class="s3g"><span class="s3l">Biggest fall${RQ('mdd')}</span>${bar('Strategy',f.mdd,'var(--c)','')}${b!=null?bar('Benchmark',b,'var(--bmk)',' bm'):''}${d!=null?`<span class="s2p ${d>=0?'g':'r'}">${d>=0?'✓ '+d.toFixed(2)+'% smaller fall':'! '+(-d).toFixed(2)+'% bigger fall'}</span>`:''}</span>
-    <span class="s2k"><span class="${shc}"><i>Sharpe${RQ('sharpe')}</i><b>${sh.toFixed(2)}</b><small>${bs!=null?'vs '+bs.toFixed(2):'&nbsp;'}</small></span><span class="${alc}"><i>Jensen's alpha${RQ('alpha')}</i><b>${j?alTxt(j):'…'}</b><small>&nbsp;</small></span></span></a>`};
+    <span class="s2k"><span class="${shc}"><i>Sharpe${RQ('sharpe')}</i><b>${sh!=null?sh.toFixed(2):'NA'}</b><small>${sh!=null&&bs!=null?'vs '+bs.toFixed(2):'&nbsp;'}</small></span><span class="${alc}"><i>Jensen's alpha${RQ('alpha')}</i><b>${j&&sh!=null?alTxt(j):S&&B?'NA':'…'}</b><small>&nbsp;</small></span></span></a>`};
   const cs=CORD.filter(c=>top.some(f=>f.cat===c));
   const _scH=`<div class="rgf"><button class="chip" data-rc="all" aria-pressed="true">All</button>${cs.map(c=>`<button class="chip" data-rc="${c}" aria-pressed="false">${CAT[c]}</button>`).join('')}</div>`+cs.map(c=>{const g=top.filter(f=>f.cat===c),n=g.length,wb=g.filter(f=>bm(f)!=null).length,sm=g.filter(f=>{const x=bm(f);return x!=null&&f.mdd>=x}).length;
     return`<div class="rgh" data-c="${c}" style="--c:${CATC[c]}"><span class="ctag" style="--c:${CATC[c]}">${CAT[c]}</span><span class="rgn">${n} strateg${n===1?'y':'ies'}</span></div>`+g.map(f=>card(f).replace('<a class="card sc2 sc3"',`<a data-c="${c}" class="card sc2 sc3"`)).join('')}).join('');for(const id of ['scores','scores2']){const e=document.getElementById(id);if(e){e.innerHTML=_scH;if(matchMedia('(max-width:700px)').matches)rcApply(e,cs[0])}};
