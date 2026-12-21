@@ -24,6 +24,7 @@
 "magnumequityextop100longshort",
 "magnumhybridlongshort",
 "msifequitylongshort",
+"msifhybridlongshort",
 "platinumhybridlongshort",
 "prismhybridlongshort",
 "qsifactiveassetallocatorlongshort",
@@ -162,6 +163,11 @@
 "brand": "MSIF",
 "cat": "E",
 "name": "MSIF Equity Long-Short"
+},
+"msifhybridlongshort": {
+"brand": "MSIF",
+"cat": "H",
+"name": "MSIF Hybrid Long-Short"
 },
 "platinumhybridlongshort": {
 "brand": "Platinum",
@@ -6776,6 +6782,45 @@
 "titaniumhybridlongshort": 10.7394,
 "wsifequityextop100longshort": 11.0853,
 "wsifequitylongshort": 11.0292
+},
+"2026-12-21": {
+"altivaequityextop100longshort": 10.8484,
+"altivaequitylongshort": 11.2998,
+"altivahybridlongshort": 11.1664,
+"apexequityextop100longshort": 10.4,
+"apexequitylongshort": 10.77,
+"apexhybridlongshort": 11.0847,
+"arthayaequitylongshort": 10.5969,
+"arudhaequitylongshort": 10.666,
+"arudhahybridlongshort": 10.532,
+"divinitiequitylongshort": 942.0661,
+"dynasifequityextop100longshort": 11.177,
+"dynasifequitylongshort": 10.5133,
+"eminencehybridlongshort": 10.0569,
+"hsifhybridlongshort": 9.9531,
+"infinityequitylongshort": 10.102,
+"infinityhybridlongshort": 10.697,
+"isifequityextop100longshort": 10.28,
+"isifequitylongshort": 11.03,
+"isifhybridlongshort": 11.0708,
+"magnumequityextop100longshort": 10.1676,
+"magnumhybridlongshort": 10.6676,
+"msifequitylongshort": 10.4471,
+"msifhybridlongshort": 10.0167,
+"platinumhybridlongshort": 10.383,
+"prismhybridlongshort": 10.3805,
+"qsifequityextop100longshort": 11.5387,
+"qsifequitylongshort": 11.1165,
+"qsifhybridlongshort": 12.8999,
+"qsifsectorrotationlongshort": 10.6506,
+"redhexhybridlongshort": 10.3797,
+"sapphireequitylongshort": 1028.4544,
+"selectequityextop100longshort": 10.2947,
+"summitequitylongshort": 11.34,
+"titaniumequitylongshort": 10.8132,
+"titaniumhybridlongshort": 10.7137,
+"wsifequityextop100longshort": 11.0575,
+"wsifequitylongshort": 10.9959
 }
 }
 }
