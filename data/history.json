@@ -14,6 +14,7 @@
 "dynasifequityextop100longshort",
 "dynasifequitylongshort",
 "eminencehybridlongshort",
+"hsifequityextop100longshort",
 "hsifhybridlongshort",
 "infinityequitylongshort",
 "infinityhybridlongshort",
@@ -113,6 +114,11 @@
 "brand": "Eminence",
 "cat": "H",
 "name": "Eminence Hybrid Long-Short"
+},
+"hsifequityextop100longshort": {
+"brand": "H-SIF",
+"cat": "X",
+"name": "H-SIF Equity Ex-Top 100 Long-Short"
 },
 "hsifhybridlongshort": {
 "brand": "H-SIF",
@@ -6826,6 +6832,46 @@
 "titaniumhybridlongshort": 10.7137,
 "wsifequityextop100longshort": 11.0575,
 "wsifequitylongshort": 10.9959
+},
+"2026-12-22": {
+"altivaequityextop100longshort": 10.7731,
+"altivaequitylongshort": 11.2512,
+"altivahybridlongshort": 11.1484,
+"apexequityextop100longshort": 10.41,
+"apexequitylongshort": 10.78,
+"apexhybridlongshort": 11.0698,
+"arthayaequitylongshort": 10.5313,
+"arudhaequitylongshort": 10.61,
+"arudhahybridlongshort": 10.531,
+"divinitiequitylongshort": 937.8154,
+"dynasifequityextop100longshort": 11.0852,
+"dynasifequitylongshort": 10.4338,
+"eminencehybridlongshort": 10.0534,
+"hsifequityextop100longshort": 10.006,
+"hsifhybridlongshort": 9.9353,
+"infinityequitylongshort": 10.062,
+"infinityhybridlongshort": 10.676,
+"isifequityextop100longshort": 10.2,
+"isifequitylongshort": 10.96,
+"isifhybridlongshort": 11.022,
+"magnumequityextop100longshort": 10.0805,
+"magnumhybridlongshort": 10.6527,
+"msifequitylongshort": 10.4032,
+"msifhybridlongshort": 10.0162,
+"platinumhybridlongshort": 10.372,
+"prismhybridlongshort": 10.3743,
+"qsifequityextop100longshort": 11.3972,
+"qsifequitylongshort": 10.9662,
+"qsifhybridlongshort": 12.8448,
+"qsifsectorrotationlongshort": 10.612,
+"redhexhybridlongshort": 10.3779,
+"sapphireequitylongshort": 1024.966,
+"selectequityextop100longshort": 10.2076,
+"summitequitylongshort": 11.25,
+"titaniumequitylongshort": 10.7628,
+"titaniumhybridlongshort": 10.7044,
+"wsifequityextop100longshort": 10.9542,
+"wsifequitylongshort": 10.9114
 }
 }
 }
