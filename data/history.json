@@ -1,5 +1,6 @@
 {
 "backfilled": [
+"altivaactiveassetallocatorlongshort",
 "altivaequityextop100longshort",
 "altivaequitylongshort",
 "altivahybridlongshort",
@@ -22,6 +23,7 @@
 "isifequityextop100longshort",
 "isifequitylongshort",
 "isifhybridlongshort",
+"isifsectorrotationlongshort",
 "magnumequityextop100longshort",
 "magnumhybridlongshort",
 "msifequitylongshort",
@@ -45,6 +47,11 @@
 "wsifequitylongshort"
 ],
 "meta": {
+"altivaactiveassetallocatorlongshort": {
+"brand": "Altiva",
+"cat": "A",
+"name": "Altiva Active Asset Allocator Long-Short"
+},
 "altivaequityextop100longshort": {
 "brand": "Altiva",
 "cat": "X",
@@ -154,6 +161,11 @@
 "brand": "iSIF",
 "cat": "H",
 "name": "iSIF Hybrid Long-Short"
+},
+"isifsectorrotationlongshort": {
+"brand": "iSIF",
+"cat": "S",
+"name": "iSIF Sector Rotation Long-Short"
 },
 "magnumequityextop100longshort": {
 "brand": "Magnum",
@@ -6967,6 +6979,48 @@
 "titaniumhybridlongshort": 10.6934,
 "wsifequityextop100longshort": 10.9821,
 "wsifequitylongshort": 10.899
+},
+"2026-12-28": {
+"altivaactiveassetallocatorlongshort": 10.0157,
+"altivaequityextop100longshort": 10.7462,
+"altivaequitylongshort": 11.2845,
+"altivahybridlongshort": 11.1933,
+"apexequityextop100longshort": 10.44,
+"apexequitylongshort": 10.81,
+"apexhybridlongshort": 11.0964,
+"arthayaequitylongshort": 10.4898,
+"arudhaequitylongshort": 10.607,
+"arudhahybridlongshort": 10.553,
+"divinitiequitylongshort": 935.5687,
+"dynasifequityextop100longshort": 11.2262,
+"dynasifequitylongshort": 10.4499,
+"eminencehybridlongshort": 10.0698,
+"hsifequityextop100longshort": 10.002,
+"hsifhybridlongshort": 9.9626,
+"infinityequitylongshort": 10.277,
+"infinityhybridlongshort": 10.719,
+"isifequityextop100longshort": 10.18,
+"isifequitylongshort": 10.98,
+"isifhybridlongshort": 11.0225,
+"isifsectorrotationlongshort": 10.03,
+"magnumequityextop100longshort": 10.112,
+"magnumhybridlongshort": 10.6777,
+"msifequitylongshort": 10.3836,
+"msifhybridlongshort": 10.0262,
+"platinumhybridlongshort": 10.378,
+"prismhybridlongshort": 10.3987,
+"qsifequityextop100longshort": 11.2962,
+"qsifequitylongshort": 10.9233,
+"qsifhybridlongshort": 12.8777,
+"qsifsectorrotationlongshort": 10.5305,
+"redhexhybridlongshort": 10.4076,
+"sapphireequitylongshort": 1023.2081,
+"selectequityextop100longshort": 10.2698,
+"summitequitylongshort": 11.25,
+"titaniumequitylongshort": 10.788,
+"titaniumhybridlongshort": 10.7309,
+"wsifequityextop100longshort": 10.9541,
+"wsifequitylongshort": 10.8749
 }
 }
 }
